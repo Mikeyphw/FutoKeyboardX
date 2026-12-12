@@ -1,0 +1,52 @@
+name: FutoKeyboardX qualification
+on:
+  pull_request:
+    branches: [custom]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  GIT_TERMINAL_PROMPT: "0"
+defaults:
+  run:
+    shell: bash {0}
+concurrency:
+  group: futox-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s futox/tests -v
+  android:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]] || exit 1
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-gradle"
+          python3 futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
+          bash futox/sync/hosted-build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-debug-apks
+          path: |
+            build/outputs/apk/unstable/debug/*.apk
+            ${{ runner.temp }}/build-inputs.json
+            ${{ runner.temp }}/build-receipt.json
+          if-no-files-found: error

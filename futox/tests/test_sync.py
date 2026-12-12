@@ -1,0 +1,231 @@
+"""Real Git fixture regressions; no network, Android SDK or fake Gradle execution."""
+import contextlib
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'sync'))
+import build_inputs as inputs
+import upstream as sync
+
+
+@contextlib.contextmanager
+def inside(path):
+    before = Path.cwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(before)
+
+
+class SyncTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / 'repo'
+        self.repo.mkdir()
+        self.ctx = inside(self.repo)
+        self.ctx.__enter__()
+        self.addCleanup(self.ctx.__exit__, None, None, None)
+        sync.git('init', '-b', 'upstream')
+        sync.git('config', 'user.name', 'Fixture')
+        sync.git('config', 'user.email', 'fixture@example.invalid')
+        Path('app.txt').write_text('upstream\n')
+        self.mirror = self.commit('upstream root')
+        sync.git('checkout', '-b', 'custom')
+        Path('futox').mkdir()
+        Path(sync.LOCK).write_text(self.mirror + '\n')
+        Path('custom.txt').write_text('custom\n')
+        self.base = self.commit('custom delta')
+        sync.git('checkout', 'upstream')
+        Path('app.txt').write_text('updated\n')
+        self.latest = self.commit('upstream update')
+        sync.git('checkout', 'custom')
+        self.output = self.root / 'candidate'
+
+    def commit(self, message):
+        sync.git('add', '-A')
+        sync.git('commit', '-m', message)
+        return sync.sha('HEAD')
+
+    def candidate(self):
+        return sync.prepare(self.base, self.mirror, self.latest, self.output)
+
+    def remote(self):
+        remote = self.root / 'remote.git'
+        sync.git('init', '--bare', str(remote))
+        sync.git('push', str(remote), f'{self.base}:refs/heads/custom',
+                 f'{self.mirror}:refs/heads/upstream-mirror')
+        return remote
+
+    def remote_refs(self, remote):
+        return sync.out('ls-remote', str(remote), 'refs/heads/custom', 'refs/heads/upstream-mirror')
+
+    def test_no_change_skips_candidate(self):
+        self.assertIsNone(sync.prepare(self.base, self.mirror, self.mirror, self.output))
+        self.assertFalse(self.output.exists())
+
+    def test_replay_keeps_both_changes_and_source_checkout(self):
+        receipt = self.candidate()
+        result = sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+        self.assertEqual(receipt, result)
+        self.assertEqual(sync.out('show', f'{result["candidate"]}:app.txt'), 'updated')
+        self.assertEqual(sync.out('show', f'{result["candidate"]}:custom.txt'), 'custom')
+        self.assertEqual(sync.lock(result['candidate']), self.latest)
+        self.assertEqual(sync.sha('HEAD'), self.base)
+        self.assertEqual(sync.out('status', '--porcelain'), '')
+
+    def test_conflict_preserves_checkout_and_creates_no_candidate(self):
+        Path('app.txt').write_text('custom edit\n')
+        base = self.commit('conflicting edit')
+        with self.assertRaisesRegex(sync.Refusal, 'conflict'):
+            sync.prepare(base, self.mirror, self.latest, self.output)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(sync.sha('HEAD'), base)
+        self.assertEqual(sync.out('status', '--porcelain'), '')
+
+    def test_upstream_rewrite_refused(self):
+        sync.git('checkout', '--orphan', 'rewrite')
+        Path('app.txt').write_text('unrelated')
+        other = self.commit('unrelated')
+        with self.assertRaisesRegex(sync.Refusal, 'history rewrite'):
+            sync.prepare(self.base, self.mirror, other, self.output)
+
+    def test_protected_license_and_infrastructure_refused(self):
+        sync.git('checkout', 'upstream')
+        Path('LICENSE.md').write_text('changed')
+        latest = self.commit('license changes')
+        with self.assertRaisesRegex(sync.Refusal, 'Protected upstream change'):
+            sync.prepare(self.base, self.mirror, latest, self.output)
+
+    def test_mirror_mismatch_refused(self):
+        with self.assertRaisesRegex(sync.Refusal, 'Mirror does not match'):
+            sync.prepare(self.base, self.latest, self.latest, self.output)
+
+    def test_tampered_bundle_refused(self):
+        self.candidate()
+        with (self.output / 'candidate.bundle').open('ab') as stream:
+            stream.write(b'corrupt')
+        with self.assertRaisesRegex(sync.Refusal, 'digest mismatch'):
+            sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+
+    def test_stale_candidate_refused(self):
+        self.candidate()
+        Path('another.txt').write_text('new custom')
+        newbase = self.commit('concurrent custom')
+        with self.assertRaisesRegex(sync.Refusal, 'stale'):
+            sync.import_candidate(self.output, newbase, self.mirror, self.latest)
+
+    def test_atomic_publish_success(self):
+        remote = self.remote()
+        self.candidate()
+        receipt = sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+        sync.publish(receipt, remote=str(remote))
+        self.assertEqual(self.remote_refs(remote).splitlines(), [
+            receipt['candidate'] + '\trefs/heads/custom', self.latest + '\trefs/heads/upstream-mirror'])
+
+    def test_atomic_push_refusal_preserves_both_refs(self):
+        remote = self.remote()
+        self.candidate()
+        receipt = sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+        Path('another.txt').write_text('concurrent custom')
+        newbase = self.commit('concurrent custom')
+        sync.git('push', str(remote), f'{newbase}:refs/heads/custom')
+        before = self.remote_refs(remote)
+        with self.assertRaisesRegex(sync.Refusal, 'push failed'):
+            sync.publish(receipt, remote=str(remote))
+        self.assertEqual(self.remote_refs(remote), before)
+
+    def test_receive_hook_rejection_preserves_both_refs(self):
+        remote = self.remote()
+        self.candidate()
+        receipt = sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+        hook = remote / 'hooks/update'
+        hook.write_text('#!/bin/sh\n[ "$1" != refs/heads/upstream-mirror ]\n')
+        hook.chmod(0o755)
+        before = self.remote_refs(remote)
+        with self.assertRaisesRegex(sync.Refusal, 'push failed'):
+            sync.publish(receipt, remote=str(remote))
+        self.assertEqual(self.remote_refs(remote), before)
+
+    def test_submodule_url_policy(self):
+        for url in ('https://github.com/futo-org/layouts.git', 'https://gitlab.futo.org/keyboard/libs.git', 'https://huggingface.co/futo-org/model'):
+            inputs.validate_url(url)
+        for url in ('file:///tmp/a', 'http://github.com/a', 'https://evil.invalid/a', 'https://user@github.com/a', 'https://github.com:443/a', '../repo', 'https://github.com/a?secret=1'):
+            with self.subTest(url=url), self.assertRaises(sync.Refusal):
+                inputs.validate_url(url)
+
+    def test_uninitialized_gitlink_refused(self):
+        Path('.gitmodules').write_text('[submodule "sample"]\n\tpath = sample\n\turl = https://github.com/example/sample.git\n')
+        sync.git('add', '.gitmodules')
+        sync.git('update-index', '--add', '--cacheinfo', f'160000,{self.mirror},sample')
+        sync.git('commit', '-m', 'submodule')
+        self.assertEqual(inputs.modules(self.repo), [('sample', 'https://github.com/example/sample.git', self.mirror)])
+        with self.assertRaisesRegex(sync.Refusal, 'Uninitialized submodule'):
+            inputs.inventory(self.repo, False)
+
+    def test_missing_gitlink_config_refused(self):
+        sync.git('update-index', '--add', '--cacheinfo', f'160000,{self.mirror},sample')
+        sync.git('commit', '-m', 'missing config')
+        with self.assertRaisesRegex(sync.Refusal, 'Missing .gitmodules'):
+            inputs.modules(self.repo)
+
+    def test_recursive_gitlink_inventory_and_mismatch(self):
+        def repository(path, url, body):
+            path.mkdir()
+            sync.git('init', '-b', 'main', cwd=path)
+            sync.git('config', 'user.name', 'Fixture', cwd=path)
+            sync.git('config', 'user.email', 'fixture@example.invalid', cwd=path)
+            sync.git('remote', 'add', 'origin', url, cwd=path)
+            (path / 'content.txt').write_text(body)
+            sync.git('add', 'content.txt', cwd=path)
+            sync.git('commit', '-m', 'initial', cwd=path)
+
+        def link(parent, path, url):
+            pin = sync.out('rev-parse', 'HEAD', cwd=parent / path)
+            (parent / '.gitmodules').write_text(f'[submodule "{path}"]\n path = {path}\n url = {url}\n')
+            sync.git('add', '.gitmodules', cwd=parent)
+            sync.git('update-index', '--add', '--cacheinfo', f'160000,{pin},{path}', cwd=parent)
+            sync.git('commit', '-m', 'nested submodule', cwd=parent)
+            return pin
+
+        first = 'https://github.com/example/first.git'
+        second = 'https://gitlab.futo.org/example/second.git'
+        repository(self.repo / 'first', first, 'first')
+        repository(self.repo / 'first/second', second, 'second')
+        nested_pin = link(self.repo / 'first', 'second', second)
+        first_pin = link(self.repo, 'first', first)
+        rows = inputs.inventory(self.repo, False)
+        self.assertEqual([row['path'] for row in rows], ['.', 'first', 'first/second'])
+        self.assertEqual([row['commit'] for row in rows[1:]], [first_pin, nested_pin])
+        sync.git('remote', 'set-url', 'origin', 'https://github.com/example/wrong.git', cwd=self.repo / 'first/second')
+        with self.assertRaisesRegex(sync.Refusal, 'origin mismatch'):
+            inputs.inventory(self.repo, False)
+
+    def test_second_sync_preserves_custom_delta(self):
+        self.candidate()
+        receipt = sync.import_candidate(self.output, self.base, self.mirror, self.latest)
+        sync.git('checkout', '--detach', receipt['candidate'])
+        sync.git('checkout', 'upstream')
+        Path('app.txt').write_text('second update\n')
+        later = self.commit('second upstream update')
+        sync.git('checkout', '--detach', receipt['candidate'])
+        second = sync.prepare(receipt['candidate'], self.latest, later, self.root / 'second')
+        self.assertEqual(sync.out('show', f'{second["candidate"]}:custom.txt'), 'custom')
+        self.assertEqual(sync.out('show', f'{second["candidate"]}:app.txt'), 'second update')
+        self.assertEqual(sync.lock(second['candidate']), later)
+
+    def test_hosted_only_build_refuses_local_execution(self):
+        path = Path(__file__).resolve().parents[1] / 'sync/hosted-build.sh'
+        result = subprocess.run(['bash', str(path)], env={'PATH': os.environ['PATH']}, capture_output=True, check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b'Hosted Linux', result.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,98 @@
+name: FutoKeyboardX upstream integration
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  GIT_TERMINAL_PROMPT: "0"
+defaults:
+  run:
+    shell: bash {0}
+concurrency:
+  group: futox-upstream-integration
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'Mikeyphw/FutoKeyboardX' && github.ref == 'refs/heads/custom'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.prepare.outputs.changed }}
+      candidate: ${{ steps.prepare.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s futox/tests -v
+      - id: prepare
+        run: python3 futox/sync/upstream.py prepare "$RUNNER_TEMP/futox-candidate"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.prepare.outputs.changed == 'true'
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate/
+          if-no-files-found: error
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Verify and check out candidate
+        env:
+          CANDIDATE: ${{ needs.prepare.outputs.candidate }}
+        run: |
+          python3 futox/sync/upstream.py import "$RUNNER_TEMP/futox-candidate" --expected-candidate "$CANDIDATE" || exit 1
+          git checkout --detach "$CANDIDATE"
+      - name: Qualify exact candidate
+        run: |
+          [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]] || exit 1
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-gradle"
+          python3 -m unittest discover -s futox/tests -v || exit 1
+          python3 futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
+          bash futox/sync/hosted-build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-debug-apks
+          path: |
+            build/outputs/apk/unstable/debug/*.apk
+            ${{ runner.temp }}/build-inputs.json
+            ${{ runner.temp }}/build-receipt.json
+          if-no-files-found: error
+  publish:
+    needs: [prepare, build]
+    if: needs.prepare.outputs.changed == 'true' && needs.build.result == 'success'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Always use the original trusted workflow revision, not the candidate.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Reverify replay and atomically integrate
+        env:
+          CANDIDATE: ${{ needs.prepare.outputs.candidate }}
+          FUTOX_PUSH_TOKEN: ${{ github.token }}
+        run: python3 futox/sync/upstream.py publish "$RUNNER_TEMP/futox-candidate" --expected-candidate "$CANDIDATE"
