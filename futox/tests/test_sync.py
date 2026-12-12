@@ -1,6 +1,7 @@
 """Real Git fixture regressions; no network, Android SDK or fake Gradle execution."""
 import contextlib
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -322,6 +323,23 @@ class AndroidSdkTests(unittest.TestCase):
         other.mkdir()
         with self.assertRaisesRegex(ValueError, 'Conflicting'):
             sdk.sdk_root({'ANDROID_HOME': str(self.root), 'ANDROID_SDK_ROOT': str(other)})
+
+
+class ComposeCompatibilityTests(unittest.TestCase):
+    def test_compose_bom_alignment(self):
+        root = Path(__file__).resolve().parents[2]
+        pattern = r"androidx\.compose:compose-bom:([0-9.]+)"
+        app = re.findall(pattern, (root / 'build.gradle').read_text())
+        voice = re.findall(pattern, (root / 'voiceinput-shared/build.gradle').read_text())
+        self.assertEqual(len(app), 1)
+        self.assertEqual(voice, app, 'Compose and lint dependencies must remain aligned')
+
+    def test_hosted_lint_remains_required(self):
+        root = Path(__file__).resolve().parents[2]
+        build = (root / 'futox/sync/hosted-build.sh').read_text()
+        self.assertIn('testUnstableDebugUnitTest lintUnstableDebug assembleUnstableDebug', build)
+        self.assertNotIn('CoroutineCreationDuringComposition',
+                         (root / 'voiceinput-shared/build.gradle').read_text())
 
 
 if __name__ == '__main__':
