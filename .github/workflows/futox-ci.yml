@@ -118,6 +118,8 @@ jobs:
             voiceinput-shared/build/reports/lint-results-debug.txt
             voiceinput-shared/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
             ${{ runner.temp }}/build-inputs.json
+            ${{ runner.temp }}/build-receipt.json
+            ${{ runner.temp }}/post-build-inputs.json
             ${{ runner.temp }}/futox-lint/
             ${{ runner.temp }}/futox-stages/
             ${{ runner.temp }}/gradle-version.txt

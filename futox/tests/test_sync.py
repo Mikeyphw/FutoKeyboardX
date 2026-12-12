@@ -372,6 +372,8 @@ class ComposeCompatibilityTests(unittest.TestCase):
                 self.assertNotIn('continue-on-error:', body)
                 self.assertNotIn('build/outputs/apk/', diagnostic)
                 self.assertIn('if-no-files-found: warn', diagnostic)
+                self.assertIn('runner.temp }}/build-receipt.json', diagnostic)
+                self.assertIn('runner.temp }}/post-build-inputs.json', diagnostic)
 
     def test_upstream_publish_still_requires_successful_build(self):
         root = Path(__file__).resolve().parents[2]
@@ -510,6 +512,42 @@ class DependencyCacheTests(unittest.TestCase):
 
     def test_verified_inventory(self):
         self.assertEqual(list(cache.inventory(self.home).values()), [hashlib.sha256(b'fixture bytes').hexdigest()])
+
+    def test_gradle_unpadded_content_addresses(self):
+        # Generate real content with one, two and three leading SHA-1 zeroes.
+        # The hosted 1.4.0 POM had two; exercise both representations.
+        for zeroes in (1, 2, 3):
+            data = next(
+                candidate for i in range(100000)
+                if (candidate := f'<pom>{i}</pom>'.encode())
+                and hashlib.sha1(candidate).hexdigest().startswith('0' * zeroes)
+                and not hashlib.sha1(candidate).hexdigest().startswith('0' * (zeroes + 1))
+            )
+            full = hashlib.sha1(data).hexdigest()
+            for address in (full, full.lstrip('0')):
+                with self.subTest(address=address):
+                    path = self.path.parents[1] / address / f'example-{zeroes}.pom'
+                    path.parent.mkdir(exist_ok=True)
+                    path.write_bytes(data)
+                    relative = path.relative_to(self.home / 'caches/modules-2/files-2.1').as_posix()
+                    self.assertEqual(cache.inventory(self.home)[relative], hashlib.sha256(data).hexdigest())
+                    path.unlink()
+
+    def test_short_hash_does_not_admit_wrong_bytes_or_partial_padding(self):
+        data = next(f'pom-{i}'.encode() for i in range(100000)
+                    if hashlib.sha1(f'pom-{i}'.encode()).hexdigest().startswith('00'))
+        full = hashlib.sha1(data).hexdigest()
+        for address, content in ((full.lstrip('0'), b'tampered'), (full[1:], data),
+                                 (full.lstrip('0')[1:], data), (full[:-1], data),
+                                 ('1', data), ('g' * 40, data), ('0' + full, data),
+                                 (full.upper(), data)):
+            with self.subTest(address=address):
+                path = self.path.parents[1] / address / 'wrong.pom'
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(content)
+                with self.assertRaises(sync.Refusal):
+                    cache.inventory(self.home)
+                path.unlink()
 
     def test_mutated_bytes_refused(self):
         self.path.write_bytes(b'changed')

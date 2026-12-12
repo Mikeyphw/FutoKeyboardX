@@ -37,11 +37,15 @@ def inventory(home):
         if path.is_dir():
             continue
         parts = path.relative_to(root).parts
-        require(path.is_file() and len(parts) == 5 and re.fullmatch(r'[0-9a-f]{40}', parts[3]),
+        require(path.is_file() and len(parts) == 5 and re.fullmatch(r'[0-9a-f]{1,40}', parts[3]),
                 f'Unexpected Gradle dependency cache layout: {path.name}')
         with path.open('rb') as stream:
             actual = hashlib.file_digest(stream, 'sha1').hexdigest()
-        require(actual == parts[3], f'Gradle content address mismatch: {path.name}')
+        # Gradle 8.14.3 GroupedAndNamedUniqueFileStore.stripLeadingZeros
+        # retains its historical unpadded SHA-1 directory representation.
+        # Compare all 160 bits: a truncated prefix/suffix is not a match.
+        require(parts[3] in (actual, actual.lstrip('0') or '0'),
+                f'Gradle content address mismatch: {path.name}')
         records[path.relative_to(root).as_posix()] = digest(path)
         require(len(records) <= 100000, 'Dependency inventory too large')
     require(records, 'Empty dependency cache')
