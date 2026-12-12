@@ -9,8 +9,14 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'sync'))
+import hashlib
+import xml.etree.ElementTree as ET
+
 import android_sdk as sdk
 import build_inputs as inputs
+import dependency_cache as cache
+import hosted_stage as stage
+import lint_gate as lint
 import upstream as sync
 
 
@@ -337,14 +343,18 @@ class ComposeCompatibilityTests(unittest.TestCase):
     def test_hosted_lint_remains_required(self):
         root = Path(__file__).resolve().parents[2]
         build = (root / 'futox/sync/hosted-build.sh').read_text()
-        lint_gate = './gradlew --no-daemon --stacktrace testUnstableDebugUnitTest lintUnstableDebug || exit 1'
-        assembly = './gradlew --no-daemon --stacktrace assembleUnstableDebug || exit 1'
-        self.assertIn(lint_gate, build)
-        self.assertIn(assembly, build)
-        self.assertLess(build.index(lint_gate), build.index(assembly))
+        gate = (root / 'futox/sync/lint_gate.py').read_text()
+        self.assertIn("TASK = ':lintUnstableDebug'", gate)
+        self.assertIn('strict_result(code', gate)
+        self.assertIn('futox/sync/hosted_stage.py assemble || exit 1', build)
+        self.assertIn('lint = verify_receipt(root, temp)', (root / 'futox/sync/hosted_stage.py').read_text())
         self.assertNotIn('CoroutineCreationDuringComposition',
                          (root / 'voiceinput-shared/build.gradle').read_text())
-
+        for name in ('futox-ci.yml', 'futox-upstream.yml'):
+            workflow = (root / '.github/workflows' / name).read_text()
+            self.assertLess(workflow.index('futox/sync/lint_gate.py'),
+                            workflow.index('futox/sync/hosted-build.sh'))
+            self.assertNotIn('continue-on-error:', workflow)
 
     def test_both_hosted_routes_retain_failed_lint_reports(self):
         root = Path(__file__).resolve().parents[2]
@@ -352,7 +362,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
             with self.subTest(workflow=workflow):
                 body = (root / '.github/workflows' / workflow).read_text()
                 diagnostic = body.split('- name: Retain Android lint diagnostics', 1)[1]
-                diagnostic = diagnostic.split('\n  publish:', 1)[0]
+                diagnostic = diagnostic.split('\n  publish:', 1)[0].split('\n  required:', 1)[0]
                 self.assertIn('if: ${{ !cancelled() }}', diagnostic)
                 self.assertIn('name: android-lint-diagnostics', diagnostic)
                 self.assertIn('build/reports/lint-results-unstableDebug.xml', diagnostic)
@@ -369,6 +379,222 @@ class ComposeCompatibilityTests(unittest.TestCase):
         publish = body.split('\n  publish:', 1)[1]
         self.assertIn('needs: [prepare, build]', publish)
         self.assertIn("needs.build.result == 'success'", publish)
+
+
+class DifferentialLintTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def report(self, name, rows, engine='lint 8.10.1'):
+        path = self.root / name
+        r = ET.Element('issues', {'format': '6', 'by': engine})
+        for rule, severity, msg in rows:
+            issue = ET.SubElement(r, 'issue', id=rule, severity=severity, message=msg)
+            ET.SubElement(issue, 'location', file=str(self.root / 'res/values/strings.xml'))
+        ET.ElementTree(r).write(path, encoding='utf-8')
+        return lint.read_report(path, self.root)
+
+    def test_inherited_translation_allowed(self):
+        a = self.report('a.xml', [('MissingTranslation', 'Error', 'same')])
+        b = self.report('b.xml', [('MissingTranslation', 'Error', 'same')])
+        self.assertEqual(lint.compare(a, b), [])
+
+    def test_new_translation_rejected(self):
+        a = self.report('a.xml', [])
+        b = self.report('b.xml', [('ExtraTranslation', 'Fatal', 'new')])
+        self.assertTrue(lint.compare(a, b))
+
+    def test_same_nontranslation_error_rejected(self):
+        a = self.report('a.xml', [('NewApi', 'Error', 'same')])
+        self.assertTrue(lint.compare(a, a))
+
+    def test_duplicate_and_severity_promotion_rejected(self):
+        a = self.report('a.xml', [('MissingTranslation', 'Error', 'same')])
+        b = self.report('b.xml', [('MissingTranslation', 'Error', 'same')] * 2)
+        self.assertTrue(lint.compare(a, b))
+        c = self.report('c.xml', [('MissingTranslation', 'Fatal', 'same')])
+        self.assertTrue(lint.compare(a, c))
+
+    def test_warning_regression_rejected(self):
+        a = self.report('a.xml', [])
+        b = self.report('b.xml', [('UnusedResources', 'Warning', 'new')])
+        self.assertTrue(lint.compare(a, b))
+
+    def test_locale_order_and_improvement(self):
+        a = self.report('a.xml', [('MissingTranslation', 'Error', '"x" is not translated in "de" (German), "en" (English)')])
+        b = self.report('b.xml', [('MissingTranslation', 'Error', '"x" is not translated in "en" (English), "de" (German)')])
+        c = self.report('c.xml', [('MissingTranslation', 'Error', '"x" is not translated in "de" (German)')])
+        d = self.report('d.xml', [('MissingTranslation', 'Error', '"x" is not translated in "fr" (French)')])
+        self.assertEqual(lint.compare(a, b), [])
+        self.assertEqual(lint.compare(a, c), [])
+        self.assertTrue(lint.compare(a, d))
+        self.assertEqual(a['blocking'], 1)
+
+    def test_engine_mismatch_refused(self):
+        a = self.report('a.xml', [])
+        b = self.report('b.xml', [], 'lint 9')
+        with self.assertRaisesRegex(sync.Refusal, 'engine mismatch'):
+            lint.compare(a, b)
+
+    def test_malformed_xml_and_unlocated_issue_refused(self):
+        p = self.root / 'bad.xml'
+        p.write_text('<!DOCTYPE issues><issues format="6" by="lint"/>')
+        with self.assertRaisesRegex(sync.Refusal, 'Unsafe lint XML'):
+            lint.read_report(p, self.root)
+        p.write_text('<issues format="6" by="lint"><issue id="NewApi" severity="Error" message="bad"/></issues>')
+        with self.assertRaisesRegex(sync.Refusal, 'Unlocated'):
+            lint.read_report(p, self.root)
+        p.write_text('<issues format="6" by="lint"><issue id="NewApi" severity="Error" message="bad"><location file="/other/x"/></issue></issues>')
+        with self.assertRaisesRegex(sync.Refusal, 'Foreign'):
+            lint.read_report(p, self.root)
+
+    def test_lint_engine_error_refused(self):
+        with self.assertRaisesRegex(sync.Refusal, 'incomplete'):
+            self.report('bad.xml', [('LintError', 'Error', 'crash')])
+
+    def test_strict_exit_classification(self):
+        report = self.report('a.xml', [('MissingTranslation', 'Error', 'same')])
+        good = ("> Task :lintUnstableDebug FAILED\nLint found 1 errors, 0 warnings and 0 hints.\n"
+                "Execution failed for task ':lintUnstableDebug'.\n"
+                "Lint found errors in the project; aborting build.\nBUILD FAILED")
+        lint.strict_result(1, good, report)
+        for code, log in [(0, 'BUILD SUCCESSFUL'), (2, good), (1, good.replace('1 errors', '2 errors')),
+                          (1, good + '\n> Task :compile FAILED'),
+                          (1, good + '\nUnexpected failure during lint analysis')]:
+            with self.subTest(code=code, log=log), self.assertRaises(sync.Refusal):
+                lint.strict_result(code, log, report)
+        lint.strict_result(0, 'BUILD SUCCESSFUL', self.report('empty.xml', []))
+
+    def test_normalization_is_only_exact_bom(self):
+        raw = b'prefix\n' + lint.OLD + b'\nsuffix\n'
+        self.assertEqual(lint.normalize_voice(raw), raw.replace(lint.OLD, lint.NEW))
+        self.assertEqual(lint.normalize_voice(raw.replace(lint.OLD, lint.NEW)), raw.replace(lint.OLD, lint.NEW))
+        with self.assertRaises(sync.Refusal):
+            lint.normalize_voice(b'unknown BOM')
+
+    def test_real_baseline_checkout_keeps_original_tree(self):
+        repo = self.root / 'repo'
+        repo.mkdir()
+        sync.git('init', '-b', 'main', cwd=repo)
+        sync.git('config', 'user.name', 'Fixture', cwd=repo)
+        sync.git('config', 'user.email', 'fixture@example.invalid', cwd=repo)
+        voice = repo / lint.MODULE
+        voice.parent.mkdir()
+        voice.write_bytes(lint.OLD + b'\n')
+        wrapper = repo / lint.WRAPPER
+        wrapper.parent.mkdir(parents=True)
+        wrapper.write_bytes(b'distributionUrl=https://services.gradle.org/distributions/gradle-8.14.3-bin.zip\n')
+        sync.git('add', '.', cwd=repo)
+        sync.git('commit', '-m', 'base', cwd=repo)
+        before = sync.out('rev-parse', 'HEAD', cwd=repo)
+        staged = self.root / 'baseline'
+        lint.stage_baseline(repo, staged, before)
+        self.assertEqual(voice.read_bytes(), lint.OLD + b'\n')
+        self.assertEqual((staged / lint.MODULE).read_bytes(), lint.NEW + b'\n')
+        self.assertEqual((staged / lint.WRAPPER).read_bytes(), wrapper.read_bytes() + lint.WRAPPER_PIN)
+        self.assertEqual(sync.out('rev-parse', 'HEAD', cwd=repo), before)
+
+
+class DependencyCacheTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.home = Path(self.temp.name)
+        data = b'fixture bytes'
+        address = hashlib.sha1(data).hexdigest()
+        self.path = self.home / 'caches/modules-2/files-2.1/example/artifact/1' / address / 'artifact.jar'
+        self.path.parent.mkdir(parents=True)
+        self.path.write_bytes(data)
+
+    def test_verified_inventory(self):
+        self.assertEqual(list(cache.inventory(self.home).values()), [hashlib.sha256(b'fixture bytes').hexdigest()])
+
+    def test_mutated_bytes_refused(self):
+        self.path.write_bytes(b'changed')
+        with self.assertRaisesRegex(sync.Refusal, 'content address mismatch'):
+            cache.inventory(self.home)
+
+    def test_symlink_refused(self):
+        self.path.unlink()
+        self.path.symlink_to('/etc/hosts')
+        with self.assertRaisesRegex(sync.Refusal, 'Symlink'):
+            cache.inventory(self.home)
+
+    def test_missing_cache_refused(self):
+        with self.assertRaisesRegex(sync.Refusal, 'missing'):
+            cache.inventory(self.home / 'absent')
+
+
+class HostedStageTests(unittest.TestCase):
+    def test_no_source_not_claimed_as_test_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = '> Task :testUnstableDebugUnitTest NO-SOURCE\nBUILD SUCCESSFUL'
+            self.assertEqual(stage.test_inventory(root, log)['state'], 'NOT_APPLICABLE_NO_SOURCE')
+            src = root / 'src/test/kotlin/Example.kt'
+            src.parent.mkdir(parents=True)
+            src.write_text('class Example')
+            with self.assertRaisesRegex(sync.Refusal, 'contradicts'):
+                stage.test_inventory(root, log)
+
+    def test_actual_junit_roster_and_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            log = '> Task :testUnstableDebugUnitTest\nBUILD SUCCESSFUL'
+            with self.assertRaisesRegex(sync.Refusal, 'No actual'):
+                stage.test_inventory(root, log)
+            report = root / 'build/test-results/testUnstableDebugUnitTest/TEST-Example.xml'
+            report.parent.mkdir(parents=True)
+            report.write_text('<testsuite tests="1" skipped="0" failures="0" errors="0"><testcase name="x"/></testsuite>')
+            self.assertEqual(stage.test_inventory(root, log)['tests'], 1)
+            report.write_text('<testsuite tests="1" skipped="1" failures="0" errors="0"><testcase name="x"><skipped/></testcase></testsuite>')
+            with self.assertRaisesRegex(sync.Refusal, 'No executed'):
+                stage.test_inventory(root, log)
+
+
+class HostedControlTests(unittest.TestCase):
+    def test_offline_command_and_original_exit_using_explicit_stub(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gradle = root / 'gradlew'
+            gradle.write_text('#!/bin/sh\nprintf "%s\\n" "$*"\nexit 7\n')
+            gradle.chmod(0o755)
+            log = root / 'fixture.log'
+            code = lint.run_gradle(root, log, dict(os.environ, FUTOX_GRADLE_OFFLINE='1'),
+                                   [':lintUnstableDebug'], timeout=10)
+            self.assertEqual(code, 7)
+            self.assertIn('--offline', log.read_text())
+            self.assertIn(':lintUnstableDebug', log.read_text())
+            with self.assertRaisesRegex(sync.Refusal, 'Invalid offline selection'):
+                lint.run_gradle(root, root / 'bad.log', dict(os.environ, FUTOX_GRADLE_OFFLINE='yes'),
+                                [':lintUnstableDebug'])
+
+    def test_metadata_inventory_mutation_and_lock_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            metadata = root / 'caches/modules-2/metadata-2.107'
+            metadata.mkdir(parents=True)
+            data = metadata / 'module-metadata.bin'
+            data.write_bytes(b'actual fixture metadata')
+            (metadata / 'metadata.lock').write_text('transient lock')
+            before = cache.metadata_inventory(root)
+            self.assertEqual(len(before), 1)
+            data.write_bytes(b'changed')
+            self.assertNotEqual(cache.metadata_inventory(root), before)
+            data.unlink()
+            data.symlink_to('/etc/hosts')
+            with self.assertRaisesRegex(sync.Refusal, 'Symlink'):
+                cache.metadata_inventory(root)
+
+    def test_wrapper_checksum_normalization_refuses_unknown_version(self):
+        raw = b'distributionUrl=https://services.gradle.org/distributions/gradle-8.14.3-bin.zip\n'
+        self.assertEqual(lint.normalize_wrapper(raw), raw + lint.WRAPPER_PIN)
+        with self.assertRaises(sync.Refusal):
+            lint.normalize_wrapper(raw.replace(b'8.14.3', b'9.0'))
+        with self.assertRaises(sync.Refusal):
+            lint.normalize_wrapper(raw + lint.WRAPPER_PIN)
 
 
 if __name__ == '__main__':

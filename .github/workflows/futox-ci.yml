@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
@@ -28,34 +28,84 @@ jobs:
   android:
     needs: source
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - run: |
+      - name: Verify exact source and provision toolchain
+        id: preflight
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]] || exit 1
           [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]] || exit 1
           export JAVA_HOME="$JAVA_HOME_21_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           export GRADLE_USER_HOME="$RUNNER_TEMP/futox-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV" || exit 1
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH" || exit 1
           python3 -B futox/sync/android_sdk.py || exit 1
-          python3 futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
-          bash futox/sync/hosted-build.sh
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
+          python3 -B futox/sync/dependency_cache.py key
+      - name: Restore exact-input dependency downloads
+        id: dependency_cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-gradle/futox-dependencies.json
+          key: ${{ steps.preflight.outputs.key }}
+          restore-keys: ${{ steps.preflight.outputs.prefix }}
+      - name: Verify restored download bytes
+        run: python3 -B futox/sync/dependency_cache.py verify
+      - name: Verify pinned Gradle distribution before analysis
+        run: |
+          ./gradlew --no-daemon --version > "$RUNNER_TEMP/gradle-version.txt" || exit 1
+          cat "$RUNNER_TEMP/gradle-version.txt" || exit 1
+          grep -Fx 'Gradle 8.14.3' "$RUNNER_TEMP/gradle-version.txt"
+      - name: Strict upstream and candidate lint, compare complete reports
+        run: python3 -B futox/sync/lint_gate.py
+      - name: Independently recompute lint gate
+        run: python3 -B futox/sync/lint_gate.py verify
+      - name: Android unit test task and actual test roster
+        run: bash futox/sync/hosted-build.sh test
+      - name: Assemble APK and verify exact build inputs
+        run: bash futox/sync/hosted-build.sh assemble
+      - name: Record exact dependency download inventory
+        run: python3 -B futox/sync/dependency_cache.py snapshot
+      - name: Save verified dependency downloads
+        if: steps.dependency_cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-gradle/futox-dependencies.json
+          key: ${{ steps.preflight.outputs.key }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qualified-debug-apks
           path: |
             build/outputs/apk/unstable/debug/*.apk
             ${{ runner.temp }}/build-inputs.json
             ${{ runner.temp }}/build-receipt.json
+            ${{ runner.temp }}/futox-lint/receipt.json
+            ${{ runner.temp }}/futox-stages/test.json
+            ${{ runner.temp }}/futox-dependency-receipt.json
           if-no-files-found: error
-      # Keep the complete reports even when strict lint rejects the build.
+      # Keep the complete reports even when differential lint rejects the build.
       # Diagnostic artifacts are never treated as qualified APKs.
       - name: Retain Android lint diagnostics
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: android-lint-diagnostics
           path: |
@@ -68,4 +118,22 @@ jobs:
             voiceinput-shared/build/reports/lint-results-debug.txt
             voiceinput-shared/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
             ${{ runner.temp }}/build-inputs.json
+            ${{ runner.temp }}/futox-lint/
+            ${{ runner.temp }}/futox-stages/
+            ${{ runner.temp }}/gradle-version.txt
+            build/test-results/
+            build/reports/tests/
+            ${{ runner.temp }}/futox-dependency-receipt.json
           if-no-files-found: warn
+  required:
+    name: FutoKeyboardX required CI
+    if: always()
+    needs: [source, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SOURCE_RESULT: ${{ needs.source.result }}
+      ANDROID_RESULT: ${{ needs.android.result }}
+    steps:
+      - name: Require every declared gate
+        run: test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success

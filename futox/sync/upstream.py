@@ -16,7 +16,9 @@ NEXT = "refs/futox/upstream"
 CANDIDATE = "refs/heads/futox-sync-candidate"
 LOCK = "futox/upstream-base.txt"
 PROTECTED = ("LICENSE.md", "NOTICE", ".gitmodules", ".github/workflows", "futox",
-             "config/delivery-required-ci.json")
+             "config/delivery-required-ci.json", "lint.xml", "java/lint-baseline.xml",
+             "build.gradle", "voiceinput-shared/build.gradle", "settings.gradle",
+             "gradle.properties", "gradle", "gradlew", "gradlew.bat")
 OID = re.compile(r"[0-9a-f]{40}\Z")
 
 

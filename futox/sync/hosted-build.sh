@@ -6,16 +6,11 @@ if [[ "${GITHUB_ACTIONS:-}" != true || "${RUNNER_OS:-}" != Linux || -n "${TERMUX
 fi
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 [[ -x ./gradlew && -f "${RUNNER_TEMP:?}/build-inputs.json" && -n "${ANDROID_HOME:-}" ]] || exit 2
-# The source currently pins AGP 8.10.1, Gradle 8.14.3, SDK 35 and NDK 28.2.
-# Missing/changing toolchain requirements fail in Gradle rather than silently changing policy.
-python3 -B futox/sync/android_sdk.py || exit 1
-VERSION_CODE="$(git rev-list --first-parent --count HEAD)" || exit 1
-short_head="$(git rev-parse --short=12 HEAD)" || exit 1
-VERSION_NAME="0.0.0-futox-ci-$short_head"
-export VERSION_CODE VERSION_NAME BRANCH_NAME=custom
-# Finish the strict tests/lint gate before requesting expensive native assembly.
-./gradlew --no-daemon --stacktrace testUnstableDebugUnitTest lintUnstableDebug || exit 1
-./gradlew --no-daemon --stacktrace assembleUnstableDebug || exit 1
+case "${1:-}" in
+    test) python3 -B futox/sync/hosted_stage.py test; exit "$?" ;;
+    assemble) python3 -B futox/sync/hosted_stage.py assemble || exit 1 ;;
+    *) echo 'Select test or assemble hosted stage' >&2; exit 2 ;;
+esac
 python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/post-build-inputs.json" || exit 1
 python3 - <<'PY'
 import hashlib, json, os, pathlib, subprocess
@@ -41,6 +36,10 @@ resolved = {str(p.relative_to(modules)): digest(p) for p in sorted(modules.rglob
 if not resolved:
     raise SystemExit('No resolved Gradle artifacts')
 receipt = {'schema': 1, 'commit': head, 'inputs_sha256': digest(inputs),
+           'lint_receipt_sha256': digest(tmp / 'futox-lint/receipt.json'),
+           'test_receipt_sha256': digest(tmp / 'futox-stages/test.json'),
+           'assembly_receipt_sha256': digest(tmp / 'futox-stages/assemble.json'),
+           'gradle_offline': os.environ.get('FUTOX_GRADLE_OFFLINE') == '1',
            'apks': {p.name: digest(p) for p in apks}, 'gradle_resolved_artifacts': resolved,
            'runner_image_version': os.environ.get('ImageVersion'),
            'sdk_packages': {name: digest(pathlib.Path(os.environ['ANDROID_HOME']) / name / 'source.properties')
