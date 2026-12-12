@@ -19,3 +19,8 @@ Devtool's committed `config/delivery-required-ci.json` binds the qualification w
 ## Tests
 
 Run `python3 -m unittest discover -s futox/tests -v` from the repository root. Android Gradle execution belongs only to hosted CI. Synchronization cannot silently remove the custom branch or authorize a non-fast-forward update.
+
+
+### Lint failure evidence
+
+The hosted build first runs the unit-test and strict lint tasks, then requests native APK assembly only if both succeed. A failed lint gate remains a failed qualification. Both hosted workflows upload `android-lint-diagnostics` (the explicit app and voice-input lint XML/HTML/text reports and the build-input identity, when available) separately from `qualified-debug-apks`, even when the build fails. An early setup failure may have no reports; GitHub Actions reports that absence instead of fabricating evidence. Review the full report before considering any source correction or reviewed lint-policy change. No lint baseline, suppression, `abortOnError=false` setting, or automatic acceptance of upstream debt is introduced.

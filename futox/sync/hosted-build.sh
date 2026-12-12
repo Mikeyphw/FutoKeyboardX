@@ -13,7 +13,9 @@ VERSION_CODE="$(git rev-list --first-parent --count HEAD)" || exit 1
 short_head="$(git rev-parse --short=12 HEAD)" || exit 1
 VERSION_NAME="0.0.0-futox-ci-$short_head"
 export VERSION_CODE VERSION_NAME BRANCH_NAME=custom
-./gradlew --no-daemon --stacktrace testUnstableDebugUnitTest lintUnstableDebug assembleUnstableDebug || exit 1
+# Finish the strict tests/lint gate before requesting expensive native assembly.
+./gradlew --no-daemon --stacktrace testUnstableDebugUnitTest lintUnstableDebug || exit 1
+./gradlew --no-daemon --stacktrace assembleUnstableDebug || exit 1
 python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/post-build-inputs.json" || exit 1
 python3 - <<'PY'
 import hashlib, json, os, pathlib, subprocess

@@ -74,6 +74,24 @@ jobs:
             ${{ runner.temp }}/build-inputs.json
             ${{ runner.temp }}/build-receipt.json
           if-no-files-found: error
+      # Keep the complete reports even when strict lint rejects the build.
+      # Diagnostic artifacts are never treated as qualified APKs.
+      - name: Retain Android lint diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-lint-diagnostics
+          path: |
+            build/reports/lint-results-unstableDebug.xml
+            build/reports/lint-results-unstableDebug.html
+            build/reports/lint-results-unstableDebug.txt
+            build/intermediates/lint_intermediate_text_report/unstableDebug/lintReportUnstableDebug/lint-results-unstableDebug.txt
+            voiceinput-shared/build/reports/lint-results-debug.xml
+            voiceinput-shared/build/reports/lint-results-debug.html
+            voiceinput-shared/build/reports/lint-results-debug.txt
+            voiceinput-shared/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+            ${{ runner.temp }}/build-inputs.json
+          if-no-files-found: warn
   publish:
     needs: [prepare, build]
     if: needs.prepare.outputs.changed == 'true' && needs.build.result == 'success'

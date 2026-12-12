@@ -337,9 +337,38 @@ class ComposeCompatibilityTests(unittest.TestCase):
     def test_hosted_lint_remains_required(self):
         root = Path(__file__).resolve().parents[2]
         build = (root / 'futox/sync/hosted-build.sh').read_text()
-        self.assertIn('testUnstableDebugUnitTest lintUnstableDebug assembleUnstableDebug', build)
+        lint_gate = './gradlew --no-daemon --stacktrace testUnstableDebugUnitTest lintUnstableDebug || exit 1'
+        assembly = './gradlew --no-daemon --stacktrace assembleUnstableDebug || exit 1'
+        self.assertIn(lint_gate, build)
+        self.assertIn(assembly, build)
+        self.assertLess(build.index(lint_gate), build.index(assembly))
         self.assertNotIn('CoroutineCreationDuringComposition',
                          (root / 'voiceinput-shared/build.gradle').read_text())
+
+
+    def test_both_hosted_routes_retain_failed_lint_reports(self):
+        root = Path(__file__).resolve().parents[2]
+        for workflow in ('futox-ci.yml', 'futox-upstream.yml'):
+            with self.subTest(workflow=workflow):
+                body = (root / '.github/workflows' / workflow).read_text()
+                diagnostic = body.split('- name: Retain Android lint diagnostics', 1)[1]
+                diagnostic = diagnostic.split('\n  publish:', 1)[0]
+                self.assertIn('if: ${{ !cancelled() }}', diagnostic)
+                self.assertIn('name: android-lint-diagnostics', diagnostic)
+                self.assertIn('build/reports/lint-results-unstableDebug.xml', diagnostic)
+                self.assertIn('lintReportUnstableDebug/lint-results-unstableDebug.txt', diagnostic)
+                self.assertIn('voiceinput-shared/build/reports/lint-results-debug.xml', diagnostic)
+                self.assertNotIn('qualified-debug-apks', diagnostic)
+                self.assertNotIn('continue-on-error:', body)
+                self.assertNotIn('build/outputs/apk/', diagnostic)
+                self.assertIn('if-no-files-found: warn', diagnostic)
+
+    def test_upstream_publish_still_requires_successful_build(self):
+        root = Path(__file__).resolve().parents[2]
+        body = (root / '.github/workflows/futox-upstream.yml').read_text()
+        publish = body.split('\n  publish:', 1)[1]
+        self.assertIn('needs: [prepare, build]', publish)
+        self.assertIn("needs.build.result == 'success'", publish)
 
 
 if __name__ == '__main__':
