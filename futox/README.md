@@ -12,6 +12,10 @@ The default branch workflow runs daily and supports manual dispatch. It fetches 
 
 This initial gate does not claim reusable complete build fingerprints, production signing, CI24 or physical-device acceptance. Do not treat the source inventory as a cache key. Hosted-only builds and nested submodule resolution must be observed on the first run. The existing FUTO application IDs are unchanged until a separately reviewed signing/installation decision.
 
+## Required CI and SDK preflight
+
+Devtool's committed `config/delivery-required-ci.json` binds the qualification workflow to the fork's registered workflow ID. Source and Android jobs both remain mandatory; no missing policy or failed hosted job qualifies a release. The scheduled workflow is not a pull-request qualification workflow. Both hosted build routes resolve the SDK command-line manager inside the configured SDK root instead of assuming it is on `PATH`, install only missing reviewed SDK packages, and verify package metadata before proceeding. The SDK helper is not a Termux build route. Conflicting SDK roots, missing tools or package mismatches fail closed.
+
 ## Tests
 
 Run `python3 -m unittest discover -s futox/tests -v` from the repository root. Android Gradle execution belongs only to hosted CI. Synchronization cannot silently remove the custom branch or authorize a non-fast-forward update.

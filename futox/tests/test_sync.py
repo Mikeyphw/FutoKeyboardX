@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'sync'))
+import android_sdk as sdk
 import build_inputs as inputs
 import upstream as sync
 
@@ -100,6 +101,14 @@ class SyncTests(unittest.TestCase):
         sync.git('checkout', 'upstream')
         Path('LICENSE.md').write_text('changed')
         latest = self.commit('license changes')
+        with self.assertRaisesRegex(sync.Refusal, 'Protected upstream change'):
+            sync.prepare(self.base, self.mirror, latest, self.output)
+
+    def test_upstream_cannot_change_required_ci_policy(self):
+        sync.git('checkout', 'upstream')
+        Path('config').mkdir()
+        Path('config/delivery-required-ci.json').write_text('{}')
+        latest = self.commit('upstream policy change')
         with self.assertRaisesRegex(sync.Refusal, 'Protected upstream change'):
             sync.prepare(self.base, self.mirror, latest, self.output)
 
@@ -225,6 +234,94 @@ class SyncTests(unittest.TestCase):
         result = subprocess.run(['bash', str(path)], env={'PATH': os.environ['PATH']}, capture_output=True, check=False)
         self.assertEqual(result.returncode, 2)
         self.assertIn(b'Hosted Linux', result.stderr)
+
+
+class AndroidSdkTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+
+    def manager(self, version):
+        path = self.root / 'cmdline-tools' / version / 'bin' / 'sdkmanager'
+        path.parent.mkdir(parents=True)
+        path.write_text('#!/bin/sh\nexit 0\n')
+        path.chmod(0o755)
+        return path
+
+    def installed(self):
+        for directory, key, value in sdk.PACKAGES.values():
+            path = self.root / directory / 'source.properties'
+            path.parent.mkdir(parents=True)
+            path.write_text(f'{key}={value}\n')
+
+    def test_latest_without_path(self):
+        self.manager('12.0')
+        latest = self.manager('latest')
+        self.assertEqual(sdk.sdkmanager(self.root), latest)
+
+    def test_versioned_fallback(self):
+        self.manager('9.0')
+        newer = self.manager('12.0')
+        self.assertEqual(sdk.sdkmanager(self.root), newer)
+
+    def test_missing_manager(self):
+        with self.assertRaisesRegex(ValueError, 'No SDK manager'):
+            sdk.sdkmanager(self.root)
+
+    def test_symlink_escape(self):
+        path = self.manager('latest')
+        path.unlink()
+        path.symlink_to('/bin/sh')
+        with self.assertRaisesRegex(ValueError, 'Unsafe'):
+            sdk.sdkmanager(self.root)
+
+    def test_non_executable(self):
+        path = self.manager('latest')
+        path.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'non-executable'):
+            sdk.sdkmanager(self.root)
+
+    def test_installed_packages_skip_manager(self):
+        self.installed()
+        sdk.ensure(self.root)
+
+    def test_install_exact_missing_packages_without_path_lookup(self):
+        path = self.manager('latest')
+        self.installed()
+        metadata = self.root / 'ndk/28.2.13676358/source.properties'
+        metadata.unlink()
+        path.write_text('#!/bin/sh\n'
+                        '[ "$1" = "--sdk_root=' + str(self.root) + '" ] || exit 4\n'
+                        '[ "$2" = "--install" ] || exit 5\n'
+                        '[ "$3" = "ndk;28.2.13676358" ] || exit 6\n'
+                        '[ "$#" = 3 ] || exit 7\n'
+                        'printf "Pkg.Revision=28.2.13676358\\n" > "' + str(metadata) + '"\n')
+        sdk.ensure(self.root)
+        self.assertEqual(sdk.missing_packages(self.root), [])
+
+    def test_failed_install_preserves_failure(self):
+        self.manager('latest').write_text('#!/bin/sh\nexit 7\n')
+        with self.assertRaises(subprocess.CalledProcessError) as error:
+            sdk.ensure(self.root)
+        self.assertEqual(error.exception.returncode, 7)
+
+    def test_false_success_refused(self):
+        self.manager('latest')
+        with self.assertRaisesRegex(ValueError, 'still missing'):
+            sdk.ensure(self.root)
+
+    def test_package_identity_mismatch(self):
+        self.installed()
+        (self.root / 'ndk/28.2.13676358/source.properties').write_text('Pkg.Revision=27\n')
+        with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+            sdk.ensure(self.root)
+
+    def test_conflicting_roots(self):
+        other = self.root / 'other'
+        other.mkdir()
+        with self.assertRaisesRegex(ValueError, 'Conflicting'):
+            sdk.sdk_root({'ANDROID_HOME': str(self.root), 'ANDROID_SDK_ROOT': str(other)})
 
 
 if __name__ == '__main__':

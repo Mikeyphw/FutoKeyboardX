@@ -4,10 +4,11 @@ if [[ "${GITHUB_ACTIONS:-}" != true || "${RUNNER_OS:-}" != Linux || -n "${TERMUX
     echo 'Hosted Linux Android runner required' >&2
     exit 2
 fi
+export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 [[ -x ./gradlew && -f "${RUNNER_TEMP:?}/build-inputs.json" && -n "${ANDROID_HOME:-}" ]] || exit 2
 # The source currently pins AGP 8.10.1, Gradle 8.14.3, SDK 35 and NDK 28.2.
 # Missing/changing toolchain requirements fail in Gradle rather than silently changing policy.
-sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358' || exit 1
+python3 -B futox/sync/android_sdk.py || exit 1
 VERSION_CODE="$(git rev-list --first-parent --count HEAD)" || exit 1
 short_head="$(git rev-parse --short=12 HEAD)" || exit 1
 VERSION_NAME="0.0.0-futox-ci-$short_head"

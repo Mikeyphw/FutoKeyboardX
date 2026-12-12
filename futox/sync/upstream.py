@@ -15,7 +15,8 @@ MIRROR = "refs/remotes/origin/upstream-mirror"
 NEXT = "refs/futox/upstream"
 CANDIDATE = "refs/heads/futox-sync-candidate"
 LOCK = "futox/upstream-base.txt"
-PROTECTED = ("LICENSE.md", "NOTICE", ".gitmodules", ".github/workflows", "futox")
+PROTECTED = ("LICENSE.md", "NOTICE", ".gitmodules", ".github/workflows", "futox",
+             "config/delivery-required-ci.json")
 OID = re.compile(r"[0-9a-f]{40}\Z")
 
 
