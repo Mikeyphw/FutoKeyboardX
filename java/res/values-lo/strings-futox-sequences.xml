@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ລຳດັບ</string>
+    <string name="futox_seq_collections">ຊຸດສະສົມ</string>
+    <string name="futox_seq_favorites">ລາຍການທີ່ມັກ</string>
+    <string name="futox_seq_all">ທັງໝົດ</string>
+    <string name="futox_seq_new">ໃໝ່</string>
+    <string name="futox_seq_duplicate">ສຳເນົາ</string>
+    <string name="futox_seq_move">ຍ້າຍ</string>
+    <string name="futox_seq_label">ປ້າຍ</string>
+    <string name="futox_seq_text">ຂໍ້ຄວາມ</string>
+    <string name="futox_seq_share">ແບ່ງປັນ</string>
+    <string name="futox_seq_export">ສົ່ງອອກ</string>
+    <string name="futox_seq_manage">ຈັດການ</string>
+</resources>

@@ -38,6 +38,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -114,6 +115,8 @@ import org.futo.inputmethod.latin.uix.PersistentActionState
 import org.futo.inputmethod.latin.uix.SettingsKey
 import org.futo.inputmethod.latin.uix.actions.emoji.EmojiItem
 import org.futo.inputmethod.latin.uix.actions.emoji.EmojiView
+import org.futo.inputmethod.latin.uix.actions.emoji.SequencePanel
+import org.futo.inputmethod.latin.uix.collections.SequenceTarget
 import org.futo.inputmethod.latin.uix.settings.useDataStore
 import org.futo.inputmethod.latin.uix.settings.useDataStoreValue
 import org.futo.inputmethod.latin.uix.theme.LocalCompatEmojiFamily
@@ -1169,6 +1172,10 @@ val EmojiAction = Action(
         object : ActionWindow() {
             private val searchText = mutableStateOf("")
             private val searching = mutableStateOf(false)
+            private val sequences = mutableStateOf(false)
+            private val sequenceSearch = mutableStateOf("")
+            private val sequenceSearchEditing = mutableStateOf(false)
+            private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
 
             @Composable
             override fun windowName(): String {
@@ -1177,6 +1184,10 @@ val EmojiAction = Action(
 
             @Composable
             override fun WindowContents(keyboardShown: Boolean) {
+                if (sequences.value) {
+                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value)
+                    return
+                }
                 val view = LocalView.current
                 PersistentEmojiState.emojis.value?.let { emojis ->
                     EmojiGrid(onClick = {
@@ -1209,31 +1220,35 @@ val EmojiAction = Action(
             @Composable
             override fun WindowTitleBar(rowScope: RowScope) {
                 val resources = LocalResources.current
+                if (sequences.value) {
+                    with(rowScope) {
+                        if (sequenceSearchEditing.value) {
+                            ActionHeaderSearch(sequenceSearch, Modifier.weight(1.0f), privateText = true)
+                            TextButton(onClick = { sequenceSearchEditing.value = false }) { Text(stringResource(R.string.label_done_key)) }
+                        } else {
+                            TextButton(onClick = {
+                                sequences.value = false; sequenceSearch.value = ""; sequenceTarget.value = null
+                            }) { Text(stringResource(R.string.action_emoji_title)) }
+                            TextButton(onClick = { sequenceSearchEditing.value = true }) { Text(stringResource(R.string.label_search_key)) }
+                            if (sequenceSearch.value.isNotEmpty()) TextButton(onClick = { sequenceSearch.value = "" }) {
+                                Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear))
+                            }
+                        }
+                    }
+                    return
+                }
                 if(searching.value) {
                     with(rowScope) {
                         ActionHeaderSearch(searchText, Modifier.weight(1.0f))
                     }
                 } else {
                     super.WindowTitleBar(rowScope)
-                    Surface(
-                        color = LocalKeyboardScheme.current.keyboardContainer,
-                        contentColor = LocalKeyboardScheme.current.onKeyboardContainer,
-                        shape = RoundedCornerShape(24.dp),
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .padding(2.dp)
-                            .width(128.dp),
-                        onClick = { searching.value = true }
-                    ) {
-                        Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.CenterStart) {
-                            Row {
-                                Icon(Icons.Default.Search, contentDescription = null)
-                                Text(
-                                    stringResource(R.string.action_emoji_search_for_emojis), style = Typography.SmallMl, modifier = Modifier
-                                        .alpha(0.75f)
-                                        .align(Alignment.CenterVertically))
-                            }
-                        }
+                    TextButton(onClick = {
+                        sequenceTarget.value = manager.captureSequenceTarget()
+                        sequences.value = true
+                    }) { Text(stringResource(R.string.futox_seq_title)) }
+                    IconButton(onClick = { searching.value = true }) {
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_emoji_search_for_emojis))
                     }
 
                     IconButton(onClick = {

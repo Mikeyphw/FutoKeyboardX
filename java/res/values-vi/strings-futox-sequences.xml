@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Chuỗi</string>
+    <string name="futox_seq_collections">Bộ sưu tập</string>
+    <string name="futox_seq_favorites">Yêu thích</string>
+    <string name="futox_seq_all">Tất cả</string>
+    <string name="futox_seq_new">Mới</string>
+    <string name="futox_seq_duplicate">Nhân bản</string>
+    <string name="futox_seq_move">Di chuyển</string>
+    <string name="futox_seq_label">Nhãn</string>
+    <string name="futox_seq_text">Văn bản</string>
+    <string name="futox_seq_share">Chia sẻ</string>
+    <string name="futox_seq_export">Xuất</string>
+    <string name="futox_seq_manage">Quản lý</string>
+</resources>

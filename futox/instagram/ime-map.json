@@ -1,0 +1,466 @@
+{
+  "apk_sha256": "373badf9a5c4c21968778a233ba590c5e2d240389c97c56de0ae563bc9c44846",
+  "apk_size": 258786583,
+  "classification": {
+    "LX/00aI;": "generic listener then fallback; DM context not established",
+    "LX/060A;": "Exact native single-thread sticker enqueue, session-bound; no claim of recipient delivery.",
+    "LX/06Yb;": "Exact DM composer controller, setup and read-only active thread accessor. Live binding checked by separate observer/bridge.",
+    "LX/06Zw;": "DM media helper delegates through callback; mutable string A00 is not established as active thread key",
+    "LX/07CL;": "Weak references to context, session, and media helper; not a thread key",
+    "LX/07WG;": "Live host invite-limit predicate; true refuses native enqueue independent of feature-toggle state.",
+    "LX/0C7h;": "Original rich-content handler decodes photo, flattens on white and sends JPEG. Native opt-in path does not call it.",
+    "LX/0GMT;": "Exact native lossless static media metadata helper; null metadata path reviewed.",
+    "LX/0J7M;": "native single-thread RestylePlus static bitmap to WebP cutout sender candidate; live session/thread prerequisites unproven",
+    "LX/0JCa;": "native multi-thread forwarding candidate; excluded from automatic dispatch",
+    "LX/0WXF;": "delegates to callback; DM context not established",
+    "LX/0YV5;": "rejects rich content",
+    "LX/0o3H;": "delegates to wrapped input connection",
+    "LX/0o3M;": "rejects rich content",
+    "LX/0o3a;": "rejects rich content",
+    "LX/0oAp;": "delegates when connection exists",
+    "Lcom/instagram/model/direct/DirectThreadKey;": "Mutable key; existing thread only. Capture independent thread ID and secondary value, reject recipient-list keys, create independent key and verify before enqueue.",
+    "Lcom/instagram/ui/widget/textview/ComposerAutoCompleteTextView;": "Legacy DM editor override used for separately advertised native MIME capability; requires live A0A listener identity and current focused composer.",
+    "Lcom/instagram/ui/widget/textview/IgAutoCompleteTextView;": "Exact rich-content listener field A0A set by setInputContentInfoListener; original connection delegates through the standard Android rich-content path."
+  },
+  "dex": {
+    "classes.dex": "7f0045770e903983deda686edffba7956e640f6adf8972d0f41fb13dcdb6a7be",
+    "classes10.dex": "d056abd41b258023ff7f13dbfdc3ccbdbd7bc249bcd3dd579c82dc2e6d3ca6df",
+    "classes15.dex": "c0dc7930530747664872c3aaba1c4d3fd8a8dc60056004cbb8235ba38966e3fc",
+    "classes21.dex": "029c17267a185b1a83d0e71e1a5dacc9901f455d5b8c11e218d6d4502510f147",
+    "classes24.dex": "99cf7ff5dad90d07a4bd61e835a5abdb93046a125418486649d1e43d07e90447",
+    "classes4.dex": "a8f3684326b72aa4b9b7889766f21143f52d4965638b669d1b3e8afd205598f0"
+  },
+  "dispatch_authorized": false,
+  "methods": [
+    {
+      "access": 17,
+      "class": "LX/00aI;",
+      "code_sha256": "cbefd47d2cce15aa4d92bdecf60bc0eedb6ece4095f970e3d5f4b2529d54a249",
+      "dex": "classes.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 25,
+      "class": "LX/060A;",
+      "code_sha256": "bd25273a7222dc6d58ad3fa91b83ee684f26b5b322015a9220b0a16b1f5aeaa6",
+      "dex": "classes4.dex",
+      "name": "A01",
+      "parameters": [
+        "Lcom/instagram/common/session/UserSession;"
+      ],
+      "return": "LX/060A;"
+    },
+    {
+      "access": 17,
+      "class": "LX/060A;",
+      "code_sha256": "39882fa190703daa602f13d12038b16e6ecc86a33a45561dea8563080764e881",
+      "dex": "classes4.dex",
+      "name": "A0V",
+      "parameters": [
+        "LX/04TF;",
+        "LX/0Uys;",
+        "Lcom/instagram/model/direct/DirectThreadKey;",
+        "Ljava/lang/String;",
+        "Lkotlin/jvm/functions/Function1;",
+        "Z"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 25,
+      "class": "LX/06Yb;",
+      "code_sha256": "e35b8057c41afa05518dfdea21aad2a0e9bb0ede5f6e82728d735db42cde2f85",
+      "dex": "classes4.dex",
+      "name": "A07",
+      "parameters": [
+        "LX/06Yb;"
+      ],
+      "return": "Lcom/instagram/model/direct/DirectThreadKey;"
+    },
+    {
+      "access": 25,
+      "class": "LX/06Yb;",
+      "code_sha256": "2f1229dac1a945bb720a682f4f07af0df41c5be527504072fe313bf05f1a66b4",
+      "dex": "classes4.dex",
+      "name": "A0G",
+      "parameters": [
+        "Landroidx/fragment/app/FragmentActivity;",
+        "LX/0Len;",
+        "LX/06Yb;",
+        "Z"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 25,
+      "class": "LX/06Yb;",
+      "code_sha256": "4648accdee31f451bd164b4601cc4878a8ab8b85ac3d4a7e8665e3874f3963de",
+      "dex": "classes4.dex",
+      "name": "A0I",
+      "parameters": [
+        "Landroidx/fragment/app/FragmentActivity;",
+        "LX/06Yb;",
+        "I"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 65537,
+      "class": "LX/06Zw;",
+      "code_sha256": "4f1665b3f4ea37de4c28a22b6554224493200741f346b8082f05eb5234236574",
+      "dex": "classes4.dex",
+      "name": "<init>",
+      "parameters": [
+        "Landroid/content/Context;",
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/0LiK;",
+        "LX/06c8;",
+        "LX/0fQl;",
+        "Z"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 17,
+      "class": "LX/06Zw;",
+      "code_sha256": "6f364c5d5e5c6c346578c09604a4a5169b680f4e726619571c023f58b37c2d23",
+      "dex": "classes4.dex",
+      "name": "A0B",
+      "parameters": [
+        "LX/0HfP;",
+        "LX/0CJs;",
+        "LX/05oZ;",
+        "Lcom/instagram/unifieddatamodel/gallery/MediaUploadMetadata;",
+        "LX/0AWc;",
+        "Ljava/lang/Long;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/util/concurrent/ConcurrentLinkedQueue;",
+        "I",
+        "I",
+        "Z"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 65537,
+      "class": "LX/07CL;",
+      "code_sha256": "7f8cf5007326b9586ed8ce2e8539da4560f0841e3b10bb9d1d756208570937ec",
+      "dex": "classes4.dex",
+      "name": "<init>",
+      "parameters": [
+        "Landroid/content/Context;",
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/06Zw;"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 25,
+      "class": "LX/07WG;",
+      "code_sha256": "bc9e81cf5d5fc321f3b53461a54462920e6f82d3a9b454515d3bdebfb4376227",
+      "dex": "classes4.dex",
+      "name": "A03",
+      "parameters": [
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/0LmO;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 65537,
+      "class": "LX/0C7h;",
+      "code_sha256": "667cddd6e7dd28e9a62e1102b67e33f3537cc554643db65899dcd41e49f42ae2",
+      "dex": "classes15.dex",
+      "name": "<init>",
+      "parameters": [
+        "Landroid/app/Activity;",
+        "Landroid/content/Context;",
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/07CL;",
+        "Ljava/lang/String;",
+        "Z"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 17,
+      "class": "LX/0C7h;",
+      "code_sha256": "a960f34c82653e25465e7da83736509dc6efd3e88bc9d490165ca331b15f7693",
+      "dex": "classes15.dex",
+      "name": "G9h",
+      "parameters": [
+        "LX/00aQ;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 25,
+      "class": "LX/0GMT;",
+      "code_sha256": "7cd61a3f1702817b6655074f35cf189e75392b329746457bb996c49d47962188",
+      "dex": "classes10.dex",
+      "name": "A00",
+      "parameters": [
+        "LX/0EMh;",
+        "Ljava/lang/String;",
+        "I",
+        "I",
+        "Z"
+      ],
+      "return": "LX/0Uys;"
+    },
+    {
+      "access": 25,
+      "class": "LX/0GMT;",
+      "code_sha256": "82fd96c3b7bfb7af96a051ae9cf45445aa97ac215aa6f39613ac21d831d91b0f",
+      "dex": "classes10.dex",
+      "name": "A01",
+      "parameters": [
+        "Landroid/graphics/Bitmap$CompressFormat;",
+        "Landroid/graphics/Bitmap;",
+        "Ljava/io/File;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "I"
+      ],
+      "return": "Ljava/io/File;"
+    },
+    {
+      "access": 65537,
+      "class": "LX/0J7M;",
+      "code_sha256": "ab09f7b90d412e83bb5f02033ffc5f6567794d84ff04fac5b582d90e28fb8729",
+      "dex": "classes10.dex",
+      "name": "<init>",
+      "parameters": [
+        "Landroid/content/Context;",
+        "Landroid/graphics/Bitmap;",
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/0EMh;",
+        "Lcom/instagram/model/direct/DirectThreadKey;",
+        "LX/0GMT;",
+        "LX/0LhE;"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 17,
+      "class": "LX/0J7M;",
+      "code_sha256": "6b0e8bfa6c2ea28ef36a5e4a19a5b9a2887f371f2b6a39d02ec70f4ec838fbb1",
+      "dex": "classes10.dex",
+      "name": "invokeSuspend",
+      "parameters": [
+        "Ljava/lang/Object;"
+      ],
+      "return": "Ljava/lang/Object;"
+    },
+    {
+      "access": 65537,
+      "class": "LX/0JCa;",
+      "code_sha256": "ff0cf60dee2aa03e99ad0d8f0d428ea6fd699f1d041953fd4fe188356c998f69",
+      "dex": "classes10.dex",
+      "name": "<init>",
+      "parameters": [
+        "Landroid/content/Context;",
+        "Landroid/graphics/Bitmap;",
+        "Lcom/instagram/common/session/UserSession;",
+        "LX/0EMh;",
+        "Lcom/instagram/model/direct/DirectThreadKey;",
+        "LX/0GMT;",
+        "Ljava/lang/String;",
+        "Ljava/util/List;",
+        "LX/0LhE;"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 17,
+      "class": "LX/0JCa;",
+      "code_sha256": "ad473a5db29a0518471937018592cfe10601234abc34a145eae3e9e7853a0eb2",
+      "dex": "classes10.dex",
+      "name": "invokeSuspend",
+      "parameters": [
+        "Ljava/lang/Object;"
+      ],
+      "return": "Ljava/lang/Object;"
+    },
+    {
+      "access": 17,
+      "class": "LX/0WXF;",
+      "code_sha256": "7a75e9122c2109be504cff680093f207f2ace7026a4e354b9c859d38a676d7b6",
+      "dex": "classes21.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "LX/0YV5;",
+      "code_sha256": "3eee0b08fa052c50ed72b4ae9486257a113bc9ef48c0d11efbba79dff7458729",
+      "dex": "classes24.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "LX/0o3H;",
+      "code_sha256": "041b666e1f2cd1fbb540984cee081b12d0c380b73c0f5503db7161f4dc156d31",
+      "dex": "classes24.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "LX/0o3M;",
+      "code_sha256": "3f9eb1c81aa65ad00ba3b8f818096d295216f666a162190f406dd51ad7301ec1",
+      "dex": "classes24.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "LX/0o3a;",
+      "code_sha256": "7508bc7e6b3426daab2768a67cd75222424c4073f8cfe4f9788ca83417c2c05b",
+      "dex": "classes24.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "LX/0oAp;",
+      "code_sha256": "3fab75428959d8ab38ef992d1c084cd788d616a2179b7955c6707e572fa01499",
+      "dex": "classes24.dex",
+      "name": "commitContent",
+      "parameters": [
+        "Landroid/view/inputmethod/InputContentInfo;",
+        "I",
+        "Landroid/os/Bundle;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 65537,
+      "class": "Lcom/instagram/model/direct/DirectThreadKey;",
+      "code_sha256": "b82a8850c660b7741667b353f07f92077f311720de36f428de19211020812d51",
+      "dex": "classes4.dex",
+      "name": "<init>",
+      "parameters": [],
+      "return": "V"
+    },
+    {
+      "access": 65537,
+      "class": "Lcom/instagram/model/direct/DirectThreadKey;",
+      "code_sha256": "7991fb337771bc52843f79048dfde57c1b20c52a510bc4c7f36b5acd1b79c119",
+      "dex": "classes4.dex",
+      "name": "<init>",
+      "parameters": [
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/util/List;"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 65537,
+      "class": "Lcom/instagram/model/direct/DirectThreadKey;",
+      "code_sha256": "1c7d5a89311b8103956eae0efab93ec72bf957df5bc58b60e2ee61bad474ecfd",
+      "dex": "classes4.dex",
+      "name": "<init>",
+      "parameters": [
+        "Ljava/lang/String;",
+        "Ljava/util/List;"
+      ],
+      "return": "V"
+    },
+    {
+      "access": 17,
+      "class": "Lcom/instagram/model/direct/DirectThreadKey;",
+      "code_sha256": "22812cf823b76a70b2a5ac13bef341f109cee4f953e3f360614c68e5a352292c",
+      "dex": "classes4.dex",
+      "name": "equals",
+      "parameters": [
+        "Ljava/lang/Object;"
+      ],
+      "return": "Z"
+    },
+    {
+      "access": 17,
+      "class": "Lcom/instagram/model/direct/DirectThreadKey;",
+      "code_sha256": "25b662bdd7d12b8e3aa5873e445a80a8d946eedeab3d78ab864124e84201cfe3",
+      "dex": "classes4.dex",
+      "name": "hashCode",
+      "parameters": [],
+      "return": "I"
+    },
+    {
+      "access": 17,
+      "class": "Lcom/instagram/ui/widget/textview/ComposerAutoCompleteTextView;",
+      "code_sha256": "dd92a114ba77e9f71f8fb05f990d6b7dab3de36075aefbfd05b40139ddb67f5a",
+      "dex": "classes4.dex",
+      "name": "onCreateInputConnection",
+      "parameters": [
+        "Landroid/view/inputmethod/EditorInfo;"
+      ],
+      "return": "Landroid/view/inputmethod/InputConnection;"
+    },
+    {
+      "access": 1,
+      "class": "Lcom/instagram/ui/widget/textview/IgAutoCompleteTextView;",
+      "code_sha256": "627629f69bf436d4346b8bb19a1803f71242fe0a20f239cd9d29191d2cd45b70",
+      "dex": "classes4.dex",
+      "name": "onCreateInputConnection",
+      "parameters": [
+        "Landroid/view/inputmethod/EditorInfo;"
+      ],
+      "return": "Landroid/view/inputmethod/InputConnection;"
+    },
+    {
+      "access": 17,
+      "class": "Lcom/instagram/ui/widget/textview/IgAutoCompleteTextView;",
+      "code_sha256": "fbb49f164638942cfcdf823c137fe40f488a5eedba2269e07b33408550f23120",
+      "dex": "classes4.dex",
+      "name": "setInputContentInfoListener",
+      "parameters": [
+        "[Ljava/lang/String;",
+        "LX/0baL;"
+      ],
+      "return": "V"
+    }
+  ],
+  "package": "com.instagram.android",
+  "runtime_acceptance": "NOT_OBSERVED",
+  "schema": 1,
+  "signer_sha256_android_33_plus": "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+  "version_code": 386505943,
+  "version_name": "459.0.0.0.54"
+}

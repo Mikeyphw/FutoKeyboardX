@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ക്രമങ്ങൾ</string>
+    <string name="futox_seq_collections">ശേഖരങ്ങൾ</string>
+    <string name="futox_seq_favorites">പ്രിയപ്പെട്ടവ</string>
+    <string name="futox_seq_all">എല്ലാം</string>
+    <string name="futox_seq_new">പുതിയത്</string>
+    <string name="futox_seq_duplicate">പകർപ്പെടുക്കുക</string>
+    <string name="futox_seq_move">നീക്കുക</string>
+    <string name="futox_seq_label">ലേബൽ</string>
+    <string name="futox_seq_text">വാചകം</string>
+    <string name="futox_seq_share">പങ്കിടുക</string>
+    <string name="futox_seq_export">കയറ്റുമതി ചെയ്യുക</string>
+    <string name="futox_seq_manage">നിയന്ത്രിക്കുക</string>
+</resources>

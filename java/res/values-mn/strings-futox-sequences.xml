@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Дарааллууд</string>
+    <string name="futox_seq_collections">Цуглуулгууд</string>
+    <string name="futox_seq_favorites">Дуртай</string>
+    <string name="futox_seq_all">Бүгд</string>
+    <string name="futox_seq_new">Шинэ</string>
+    <string name="futox_seq_duplicate">Хуулбарлах</string>
+    <string name="futox_seq_move">Зөөх</string>
+    <string name="futox_seq_label">Шошго</string>
+    <string name="futox_seq_text">Текст</string>
+    <string name="futox_seq_share">Хуваалцах</string>
+    <string name="futox_seq_export">Экспортлох</string>
+    <string name="futox_seq_manage">Удирдах</string>
+</resources>

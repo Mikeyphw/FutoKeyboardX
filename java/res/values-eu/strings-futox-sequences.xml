@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sekuentziak</string>
+    <string name="futox_seq_collections">Bildumak</string>
+    <string name="futox_seq_favorites">Gogokoak</string>
+    <string name="futox_seq_all">Guztiak</string>
+    <string name="futox_seq_new">Berria</string>
+    <string name="futox_seq_duplicate">Bikoiztu</string>
+    <string name="futox_seq_move">Mugitu</string>
+    <string name="futox_seq_label">Etiketa</string>
+    <string name="futox_seq_text">Testua</string>
+    <string name="futox_seq_share">Partekatu</string>
+    <string name="futox_seq_export">Esportatu</string>
+    <string name="futox_seq_manage">Kudeatu</string>
+</resources>

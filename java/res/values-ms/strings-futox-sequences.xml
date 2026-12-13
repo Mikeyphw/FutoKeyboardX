@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Jujukan</string>
+    <string name="futox_seq_collections">Koleksi</string>
+    <string name="futox_seq_favorites">Kegemaran</string>
+    <string name="futox_seq_all">Semua</string>
+    <string name="futox_seq_new">Baharu</string>
+    <string name="futox_seq_duplicate">Duplikasi</string>
+    <string name="futox_seq_move">Alihkan</string>
+    <string name="futox_seq_label">Label</string>
+    <string name="futox_seq_text">Teks</string>
+    <string name="futox_seq_share">Kongsi</string>
+    <string name="futox_seq_export">Eksport</string>
+    <string name="futox_seq_manage">Urus</string>
+</resources>

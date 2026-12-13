@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ಅನುಕ್ರಮಗಳು</string>
+    <string name="futox_seq_collections">ಸಂಗ್ರಹಗಳು</string>
+    <string name="futox_seq_favorites">ಮೆಚ್ಚಿನವುಗಳು</string>
+    <string name="futox_seq_all">ಎಲ್ಲಾ</string>
+    <string name="futox_seq_new">ಹೊಸದು</string>
+    <string name="futox_seq_duplicate">ನಕಲು ಮಾಡಿ</string>
+    <string name="futox_seq_move">ಸರಿಸಿ</string>
+    <string name="futox_seq_label">ಲೇಬಲ್</string>
+    <string name="futox_seq_text">ಪಠ್ಯ</string>
+    <string name="futox_seq_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="futox_seq_export">ರಫ್ತು ಮಾಡಿ</string>
+    <string name="futox_seq_manage">ನಿರ್ವಹಿಸಿ</string>
+</resources>

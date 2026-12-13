@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">序列</string>
+    <string name="futox_seq_collections">集合</string>
+    <string name="futox_seq_favorites">最愛</string>
+    <string name="futox_seq_all">全部</string>
+    <string name="futox_seq_new">新增</string>
+    <string name="futox_seq_duplicate">建立副本</string>
+    <string name="futox_seq_move">移動</string>
+    <string name="futox_seq_label">標籤</string>
+    <string name="futox_seq_text">文字</string>
+    <string name="futox_seq_share">分享</string>
+    <string name="futox_seq_export">匯出</string>
+    <string name="futox_seq_manage">管理</string>
+</resources>

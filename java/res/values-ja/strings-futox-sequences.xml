@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">シーケンス</string>
+    <string name="futox_seq_collections">コレクション</string>
+    <string name="futox_seq_favorites">お気に入り</string>
+    <string name="futox_seq_all">すべて</string>
+    <string name="futox_seq_new">新規</string>
+    <string name="futox_seq_duplicate">複製</string>
+    <string name="futox_seq_move">移動</string>
+    <string name="futox_seq_label">ラベル</string>
+    <string name="futox_seq_text">テキスト</string>
+    <string name="futox_seq_share">共有</string>
+    <string name="futox_seq_export">エクスポート</string>
+    <string name="futox_seq_manage">管理</string>
+</resources>

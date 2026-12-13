@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ક્રમો</string>
+    <string name="futox_seq_collections">સંગ્રહો</string>
+    <string name="futox_seq_favorites">મનપસંદ</string>
+    <string name="futox_seq_all">બધા</string>
+    <string name="futox_seq_new">નવું</string>
+    <string name="futox_seq_duplicate">નકલ કરો</string>
+    <string name="futox_seq_move">ખસેડો</string>
+    <string name="futox_seq_label">લેબલ</string>
+    <string name="futox_seq_text">લખાણ</string>
+    <string name="futox_seq_share">શેર કરો</string>
+    <string name="futox_seq_export">નિકાસ કરો</string>
+    <string name="futox_seq_manage">સંચાલિત કરો</string>
+</resources>

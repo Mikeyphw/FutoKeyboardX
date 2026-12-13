@@ -74,6 +74,75 @@ def metadata_inventory(home):
 def set_offline(value):
     with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as stream:
         stream.write(f'FUTOX_GRADLE_OFFLINE={value}\n')
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+        stream.write(f"state={'warm' if value else 'cold'}\n")
+
+
+def verify_restoration(home, identity, matched_key, *, require_warm=False):
+    manifest = home / 'futox-dependencies.json'
+    prefix = f'futox-downloads-v2-{identity}-ready-'
+    if not manifest.exists():
+        require(not manifest.is_symlink() and not matched_key and not require_warm
+                and not (home / 'caches/modules-2/files-2.1').exists()
+                and not list((home / 'caches/modules-2').glob('metadata-2.*')), 'Missing or unbound restored dependencies')
+        return False
+    require(not manifest.is_symlink() and manifest.is_file(), 'Unsafe dependency manifest')
+    require(re.fullmatch(re.escape(prefix) + r'[0-9]+-[0-9]+', matched_key) is not None,
+            'Dependency cache match identity differs')
+    saved = json.loads(manifest.read_text())
+    require(saved == {'schema': 2, 'key': identity, 'files': inventory(home),
+                      'metadata': metadata_inventory(home)}, 'Dependency cache identity or bytes differ')
+    return True
+
+
+def restoration_receipt(temp, home, identity, matched_key, restored, env):
+    inputs = temp / 'build-inputs.json'
+    git = json.loads(inputs.read_text())['git_inputs'][0]
+    return {'schema': 1, 'state': 'warm' if restored else 'cold',
+            'key': identity, 'matched_key': matched_key,
+            'manifest_sha256': digest(home / 'futox-dependencies.json') if restored else None,
+            'source': git['commit'], 'tree': git['tree'], 'inputs_sha256': digest(inputs),
+            'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT']}
+
+
+def verify_offline_receipt(temp, identity, env):
+    receipt = json.loads((temp / 'build-receipt.json').read_text())
+    inputs = temp / 'build-inputs.json'
+    git = json.loads(inputs.read_text())['git_inputs'][0]
+    restore = json.loads((temp / 'futox-cache-restore.json').read_text())
+    binding = {'source': git['commit'], 'tree': git['tree'],
+               'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT']}
+    require(restore.get('schema') == 1 and restore.get('state') == 'warm'
+            and restore.get('key') == identity and restore.get('inputs_sha256') == digest(inputs)
+            and all(restore.get(k) == v for k, v in binding.items())
+            and re.fullmatch(r'[0-9a-f]{64}', restore.get('manifest_sha256') or '') is not None
+            and re.fullmatch(re.escape(f'futox-downloads-v2-{identity}-ready-') + r'[0-9]+-[0-9]+',
+                             restore.get('matched_key') or '') is not None, 'Warm restoration receipt differs')
+    restored_manifest = temp / 'futox-restored-dependencies.json'
+    require(digest(restored_manifest) == restore['manifest_sha256'], 'Restored inventory digest differs')
+    saved = json.loads(restored_manifest.read_text())
+    require(saved.get('schema') == 2 and saved.get('key') == identity and saved.get('files')
+            and saved.get('metadata') and saved['files'] == receipt.get('gradle_resolved_artifacts'),
+            'Offline resolved dependency bytes differ from the restored inventory')
+    require(receipt.get('gradle_offline') is True and receipt.get('inputs_sha256') == digest(inputs)
+            and receipt.get('commit') == git['commit'],
+            'Exact offline build receipt required')
+    for field, path in (('lint_receipt_sha256', 'futox-lint/receipt.json'),
+                        ('test_receipt_sha256', 'futox-stages/test.json'),
+                        ('assembly_receipt_sha256', 'futox-stages/assemble.json')):
+        file = temp / path
+        stage = json.loads(file.read_text())
+        require(receipt.get(field) == digest(file) and stage.get('offline') is True,
+                f'Offline stage receipt differs: {path}')
+        if field == 'lint_receipt_sha256':
+            require(stage.get('status') == 'PASS_DIFFERENTIAL_LINT'
+                    and stage.get('candidate') == binding['source'] and stage.get('candidate_tree') == binding['tree']
+                    and stage.get('candidate_inputs_sha256') == digest(inputs)
+                    and all(stage.get(k) == binding[k] for k in ('run_id', 'attempt')), 'Offline lint binding differs')
+        else:
+            require(all(stage.get(k) == v for k, v in binding.items())
+                    and stage.get('state') == 'PASS', f'Offline stage binding differs: {path}')
+
 
 
 def main(action):
@@ -88,20 +157,20 @@ def main(action):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
             stream.write(f'prefix=futox-downloads-v2-{identity}-ready-\n')
             stream.write(f'key=futox-downloads-v2-{identity}-ready-{os.environ["GITHUB_RUN_ID"]}-{os.environ["GITHUB_RUN_ATTEMPT"]}\n')
-    elif action == 'verify':
-        if not manifest.exists():
-            require(not (home / 'caches/modules-2/files-2.1').exists()
-                    and not list((home / 'caches/modules-2').glob('metadata-2.*')), 'Unbound restored dependencies')
-            print('Cold dependency cache; online resolution required')
-            set_offline(0)
-            return
-        require(not manifest.is_symlink(), 'Unsafe dependency manifest')
-        saved = json.loads(manifest.read_text())
-        require(saved == {'schema': 2, 'key': identity, 'files': inventory(home),
-                          'metadata': metadata_inventory(home)},
-                'Dependency cache identity or bytes differ')
-        print('Exact-input dependency state verified; real offline Gradle tasks required')
-        set_offline(1)
+    elif action in ('verify', 'require-warm'):
+        restored = verify_restoration(home, identity, os.environ.get('FUTOX_CACHE_MATCH', ''),
+                                      require_warm=action == 'require-warm')
+        print('Exact-input dependency state verified; real offline Gradle tasks required' if restored
+              else 'Cold dependency cache; online resolution required')
+        record = restoration_receipt(temp, home, identity, os.environ.get('FUTOX_CACHE_MATCH', ''),
+                                     restored, os.environ)
+        if restored:
+            (temp / 'futox-restored-dependencies.json').write_bytes(manifest.read_bytes())
+        (temp / 'futox-cache-restore.json').write_text(json.dumps(record, sort_keys=True, indent=2) + '\n')
+        set_offline(int(restored))
+    elif action == 'verify-offline':
+        require(os.environ.get('FUTOX_GRADLE_OFFLINE') == '1', 'Offline selection required')
+        verify_offline_receipt(temp, identity, os.environ)
     elif action == 'snapshot':
         require((temp / 'build-receipt.json').is_file(), 'Complete hosted build receipt required')
         saved = {'schema': 2, 'key': identity, 'files': inventory(home),

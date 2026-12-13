@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Jadad</string>
+    <string name="futox_seq_collections">Kogud</string>
+    <string name="futox_seq_favorites">Lemmikud</string>
+    <string name="futox_seq_all">Kõik</string>
+    <string name="futox_seq_new">Uus</string>
+    <string name="futox_seq_duplicate">Dubleeri</string>
+    <string name="futox_seq_move">Teisalda</string>
+    <string name="futox_seq_label">Silt</string>
+    <string name="futox_seq_text">Tekst</string>
+    <string name="futox_seq_share">Jaga</string>
+    <string name="futox_seq_export">Ekspordi</string>
+    <string name="futox_seq_manage">Halda</string>
+</resources>

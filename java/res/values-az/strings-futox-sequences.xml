@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Ardıcıllıqlar</string>
+    <string name="futox_seq_collections">Kolleksiyalar</string>
+    <string name="futox_seq_favorites">Sevimlilər</string>
+    <string name="futox_seq_all">Hamısı</string>
+    <string name="futox_seq_new">Yeni</string>
+    <string name="futox_seq_duplicate">Dublikat yarat</string>
+    <string name="futox_seq_move">Köçür</string>
+    <string name="futox_seq_label">Etiket</string>
+    <string name="futox_seq_text">Mətn</string>
+    <string name="futox_seq_share">Paylaş</string>
+    <string name="futox_seq_export">İxrac et</string>
+    <string name="futox_seq_manage">İdarə et</string>
+</resources>

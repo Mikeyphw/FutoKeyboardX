@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Reekse</string>
+    <string name="futox_seq_collections">Versamelings</string>
+    <string name="futox_seq_favorites">Gunstelinge</string>
+    <string name="futox_seq_all">Alles</string>
+    <string name="futox_seq_new">Nuut</string>
+    <string name="futox_seq_duplicate">Dupliseer</string>
+    <string name="futox_seq_move">Skuif</string>
+    <string name="futox_seq_label">Etiket</string>
+    <string name="futox_seq_text">Teks</string>
+    <string name="futox_seq_share">Deel</string>
+    <string name="futox_seq_export">Voer uit</string>
+    <string name="futox_seq_manage">Bestuur</string>
+</resources>

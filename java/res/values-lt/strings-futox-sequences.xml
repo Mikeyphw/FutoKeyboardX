@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sekos</string>
+    <string name="futox_seq_collections">Rinkiniai</string>
+    <string name="futox_seq_favorites">Mėgstamiausi</string>
+    <string name="futox_seq_all">Visi</string>
+    <string name="futox_seq_new">Nauja</string>
+    <string name="futox_seq_duplicate">Dubliuoti</string>
+    <string name="futox_seq_move">Perkelti</string>
+    <string name="futox_seq_label">Etiketė</string>
+    <string name="futox_seq_text">Tekstas</string>
+    <string name="futox_seq_share">Bendrinti</string>
+    <string name="futox_seq_export">Eksportuoti</string>
+    <string name="futox_seq_manage">Tvarkyti</string>
+</resources>

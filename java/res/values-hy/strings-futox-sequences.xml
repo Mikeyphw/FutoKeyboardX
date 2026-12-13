@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Հաջորդականություններ</string>
+    <string name="futox_seq_collections">Հավաքածուներ</string>
+    <string name="futox_seq_favorites">Ընտրյալներ</string>
+    <string name="futox_seq_all">Բոլորը</string>
+    <string name="futox_seq_new">Նոր</string>
+    <string name="futox_seq_duplicate">Կրկնօրինակել</string>
+    <string name="futox_seq_move">Տեղափոխել</string>
+    <string name="futox_seq_label">Պիտակ</string>
+    <string name="futox_seq_text">Տեքստ</string>
+    <string name="futox_seq_share">Կիսվել</string>
+    <string name="futox_seq_export">Արտահանել</string>
+    <string name="futox_seq_manage">Կառավարել</string>
+</resources>

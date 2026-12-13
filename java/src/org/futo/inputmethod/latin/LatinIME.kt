@@ -617,7 +617,12 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
         return latinIMELegacy.setCandidatesView(view)
     }
 
+    // Invalidate captured sequence targets even if Android reuses an EditorInfo/connection.
+    private val sequenceEpochState = mutableStateOf(0L)
+    val sequenceEditorEpoch: Long get() = sequenceEpochState.value
+
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
+        sequenceEpochState.value++
         super.onStartInput(attribute, restarting)
         latinIMELegacy.onStartInput(attribute, restarting)
         uixManager.inputStarted(attribute)
@@ -635,6 +640,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
+        sequenceEpochState.value++
         super.onFinishInputView(finishingInput)
         latinIMELegacy.onFinishInputView(finishingInput)
         uixManager.onInputFinishing()
@@ -642,6 +648,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onFinishInput() {
+        sequenceEpochState.value++
         super.onFinishInput()
         latinIMELegacy.onFinishInput()
         uixManager.onInputFinishing()
@@ -658,6 +665,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onWindowHidden() {
+        sequenceEpochState.value++
         super.onWindowHidden()
         latinIMELegacy.onWindowHidden()
         uixManager.onInputFinishing()

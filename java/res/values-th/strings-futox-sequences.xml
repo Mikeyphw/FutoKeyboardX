@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ลำดับ</string>
+    <string name="futox_seq_collections">คอลเล็กชัน</string>
+    <string name="futox_seq_favorites">รายการโปรด</string>
+    <string name="futox_seq_all">ทั้งหมด</string>
+    <string name="futox_seq_new">ใหม่</string>
+    <string name="futox_seq_duplicate">ทำซ้ำ</string>
+    <string name="futox_seq_move">ย้าย</string>
+    <string name="futox_seq_label">ป้ายกำกับ</string>
+    <string name="futox_seq_text">ข้อความ</string>
+    <string name="futox_seq_share">แชร์</string>
+    <string name="futox_seq_export">ส่งออก</string>
+    <string name="futox_seq_manage">จัดการ</string>
+</resources>

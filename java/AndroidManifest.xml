@@ -100,6 +100,22 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".uix.collections.SequenceManagerActivity"
+            android:label="@string/futox_seq_title"
+            android:theme="@android:style/Theme.Material.Light"
+            android:exported="false" />
+        <activity android:name=".uix.collections.SequenceShareActivity"
+            android:label="@string/futox_seq_title"
+            android:theme="@android:style/Theme.Material.Light"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+
         <activity android:name=".uix.ImportResourceActivity"
             android:label="@string/language_settings_import_dictionary_or_model"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"

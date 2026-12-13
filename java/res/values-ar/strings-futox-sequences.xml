@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">تسلسلات</string>
+    <string name="futox_seq_collections">مجموعات</string>
+    <string name="futox_seq_favorites">المفضلة</string>
+    <string name="futox_seq_all">الكل</string>
+    <string name="futox_seq_new">جديد</string>
+    <string name="futox_seq_duplicate">تكرار</string>
+    <string name="futox_seq_move">نقل</string>
+    <string name="futox_seq_label">تسمية</string>
+    <string name="futox_seq_text">نص</string>
+    <string name="futox_seq_share">مشاركة</string>
+    <string name="futox_seq_export">تصدير</string>
+    <string name="futox_seq_manage">إدارة</string>
+</resources>

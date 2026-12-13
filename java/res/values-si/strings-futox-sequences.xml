@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">අනුක්‍රම</string>
+    <string name="futox_seq_collections">එකතු</string>
+    <string name="futox_seq_favorites">ප්‍රියතම</string>
+    <string name="futox_seq_all">සියල්ල</string>
+    <string name="futox_seq_new">නව</string>
+    <string name="futox_seq_duplicate">අනුපිටපතක් සාදන්න</string>
+    <string name="futox_seq_move">ගෙනයන්න</string>
+    <string name="futox_seq_label">ලේබලය</string>
+    <string name="futox_seq_text">පෙළ</string>
+    <string name="futox_seq_share">බෙදාගන්න</string>
+    <string name="futox_seq_export">නිර්යාත කරන්න</string>
+    <string name="futox_seq_manage">කළමනාකරණය කරන්න</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Mga pagkakasunod-sunod</string>
+    <string name="futox_seq_collections">Mga koleksyon</string>
+    <string name="futox_seq_favorites">Mga paborito</string>
+    <string name="futox_seq_all">Lahat</string>
+    <string name="futox_seq_new">Bago</string>
+    <string name="futox_seq_duplicate">Gumawa ng kopya</string>
+    <string name="futox_seq_move">Ilipat</string>
+    <string name="futox_seq_label">Label</string>
+    <string name="futox_seq_text">Teksto</string>
+    <string name="futox_seq_share">Ibahagi</string>
+    <string name="futox_seq_export">I-export</string>
+    <string name="futox_seq_manage">Pamahalaan</string>
+</resources>

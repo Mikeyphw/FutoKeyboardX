@@ -113,6 +113,12 @@ import org.futo.inputmethod.latin.BuildConfig
 import org.futo.inputmethod.latin.FoldingOptions
 import org.futo.inputmethod.latin.LanguageSwitcherDialog
 import org.futo.inputmethod.latin.LatinIME
+import org.futo.inputmethod.latin.uix.collections.LocalCollections
+import org.futo.inputmethod.latin.uix.collections.SequenceTarget
+import org.futo.inputmethod.latin.uix.collections.SequenceInsertResult
+import org.futo.inputmethod.latin.uix.stickers.StickerDelivery
+import org.futo.inputmethod.latin.uix.stickers.StickerDeliveryResult
+import org.futo.inputmethod.latin.uix.stickers.StickerTarget
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.RichInputMethodManager
 import org.futo.inputmethod.latin.SuggestedWords
@@ -279,6 +285,21 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         return latinIME.imeManager.createInputTransaction()
     }
 
+    override fun captureSequenceTarget(): SequenceTarget? {
+        if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null
+        return SequenceTarget.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+    }
+
+    override fun isSequenceTargetCurrent(target: SequenceTarget): Boolean = LocalCollections.unlocked(latinIME) &&
+        target.matches(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+
+    override fun insertSequence(target: SequenceTarget, text: String): SequenceInsertResult {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) return SequenceInsertResult.UNAVAILABLE
+        fun current() = !latinIME.isInputConnectionOverridden && isSequenceTargetCurrent(target)
+        if (!current()) return SequenceInsertResult.STALE
+        return latinIME.imeManager.commitSequenceText(text, target.connection, ::current)
+    }
+
     override fun typeText(v: String) {
         if(latinIME.isInputConnectionOverridden) {
             latinIME.getBaseInputConnection()?.commitText(v, 1)
@@ -294,6 +315,16 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
             latinIME.latinIMELegacy.onTextInputWithSpace(v)
         }
     }
+
+    override fun captureStickerTarget(): StickerTarget? = StickerDelivery.capture(
+        latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection()
+    )
+
+    override fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =
+        StickerDelivery.send(latinIME, target, ::captureStickerTarget, uri, animated)
+
+    override fun deliverNativeSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =
+        StickerDelivery.sendNative(latinIME, target, ::captureStickerTarget, uri, animated)
 
     override fun typeUri(
         uri: Uri,

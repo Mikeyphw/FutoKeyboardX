@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'sync'))
 import hashlib
+import json
 import xml.etree.ElementTree as ET
 
 import android_sdk as sdk
@@ -362,7 +363,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
             with self.subTest(workflow=workflow):
                 body = (root / '.github/workflows' / workflow).read_text()
                 diagnostic = body.split('- name: Retain Android lint diagnostics', 1)[1]
-                diagnostic = diagnostic.split('\n  publish:', 1)[0].split('\n  required:', 1)[0]
+                diagnostic = diagnostic.split('\n  warm:', 1)[0].split('\n  publish:', 1)[0].split('\n  required:', 1)[0]
                 self.assertIn('if: ${{ !cancelled() }}', diagnostic)
                 self.assertIn('name: android-lint-diagnostics', diagnostic)
                 self.assertIn('build/reports/lint-results-unstableDebug.xml', diagnostic)
@@ -375,11 +376,31 @@ class ComposeCompatibilityTests(unittest.TestCase):
                 self.assertIn('runner.temp }}/build-receipt.json', diagnostic)
                 self.assertIn('runner.temp }}/post-build-inputs.json', diagnostic)
 
+    def test_warm_qualification_required_in_both_routes(self):
+        root = Path(__file__).resolve().parents[2]
+        for filename, producer in (('futox-ci.yml', 'android'), ('futox-upstream.yml', 'build')):
+            with self.subTest(filename=filename):
+                body = (root / '.github/workflows' / filename).read_text()
+                primary, warm = body.split('\n  warm:', 1)
+                warm, gate = re.split(r'\n  (?:required|publish):', warm, maxsplit=1)
+                self.assertIn("steps.cache_verification.outputs.state == 'warm'", primary)
+                self.assertIn(f'needs.{producer}.outputs.cache_key', warm)
+                self.assertIn('fail-on-cache-miss: true', warm)
+                self.assertNotIn('restore-keys:', warm)
+                self.assertIn('dependency_cache.py require-warm', warm)
+                self.assertIn('dependency_cache.py verify-offline', warm)
+                self.assertLess(warm.index('dependency_cache.py require-warm'), warm.index('lint_gate.py'))
+                self.assertLess(warm.index('dependency_cache.py verify-offline'), warm.index('name: qualified-debug-apks'))
+                self.assertIn('warm', gate)
+                self.assertIn('cold', gate)
+                self.assertIn('skipped', gate)
+                self.assertIn('success', gate)
+
     def test_upstream_publish_still_requires_successful_build(self):
         root = Path(__file__).resolve().parents[2]
         body = (root / '.github/workflows/futox-upstream.yml').read_text()
         publish = body.split('\n  publish:', 1)[1]
-        self.assertIn('needs: [prepare, build]', publish)
+        self.assertIn('needs: [prepare, build, warm]', publish)
         self.assertIn("needs.build.result == 'success'", publish)
 
 
@@ -548,6 +569,92 @@ class DependencyCacheTests(unittest.TestCase):
                 with self.assertRaises(sync.Refusal):
                     cache.inventory(self.home)
                 path.unlink()
+
+    def test_exact_cache_restore_and_miss(self):
+        identity = 'a' * 64
+        matched = f'futox-downloads-v2-{identity}-ready-123-1'
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp)
+            self.assertFalse(cache.verify_restoration(empty, identity, ''))
+            with self.assertRaises(sync.Refusal):
+                cache.verify_restoration(empty, identity, '', require_warm=True)
+            with self.assertRaises(sync.Refusal):
+                cache.verify_restoration(empty, identity, matched)
+        metadata = self.home / 'caches/modules-2/metadata-2.107'
+        metadata.mkdir()
+        (metadata / 'module.bin').write_bytes(b'metadata')
+        manifest = self.home / 'futox-dependencies.json'
+        manifest.write_text(json.dumps({'schema': 2, 'key': identity,
+                                        'files': cache.inventory(self.home),
+                                        'metadata': cache.metadata_inventory(self.home)}))
+        self.assertTrue(cache.verify_restoration(self.home, identity, matched, require_warm=True))
+        for bad in ('', matched + '-extra', matched.replace(identity, 'b' * 64)):
+            with self.assertRaises(sync.Refusal):
+                cache.verify_restoration(self.home, identity, bad, require_warm=True)
+        (metadata / 'module.bin').write_bytes(b'changed')
+        with self.assertRaises(sync.Refusal):
+            cache.verify_restoration(self.home, identity, matched, require_warm=True)
+
+    def test_offline_receipt_requires_all_stages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, tree, identity = 'a' * 40, 'b' * 40, 'c' * 64
+            env = {'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '2'}
+            binding = {'source': source, 'tree': tree, 'run_id': '123', 'attempt': '2'}
+            inputs = root / 'build-inputs.json'
+            inputs.write_text(json.dumps({'git_inputs': [{'commit': source, 'tree': tree}]}))
+            restored_manifest = root / 'futox-restored-dependencies.json'
+            artifacts = {'one': 'd' * 64}
+            original = json.dumps({'schema': 2, 'key': identity, 'files': artifacts, 'metadata': {'meta': 'e' * 64}})
+            restored_manifest.write_text(original)
+            restore = {'schema': 1, 'state': 'warm', 'key': identity,
+                       'matched_key': f'futox-downloads-v2-{identity}-ready-123-1',
+                       'manifest_sha256': sync.digest(restored_manifest), 'inputs_sha256': sync.digest(inputs), **binding}
+            restore_path = root / 'futox-cache-restore.json'
+            restore_path.write_text(json.dumps(restore))
+            receipt = {'gradle_offline': True, 'commit': source, 'inputs_sha256': sync.digest(inputs),
+                       'gradle_resolved_artifacts': artifacts}
+            for field, name in (('lint_receipt_sha256', 'futox-lint/receipt.json'),
+                                ('test_receipt_sha256', 'futox-stages/test.json'),
+                                ('assembly_receipt_sha256', 'futox-stages/assemble.json')):
+                path = root / name
+                path.parent.mkdir(exist_ok=True)
+                stage = {'offline': True, 'state': 'PASS', **binding}
+                if field == 'lint_receipt_sha256':
+                    stage.update(status='PASS_DIFFERENTIAL_LINT', candidate=source,
+                                 candidate_tree=tree, candidate_inputs_sha256=sync.digest(inputs))
+                path.write_text(json.dumps(stage))
+                receipt[field] = sync.digest(path)
+            target = root / 'build-receipt.json'
+            target.write_text(json.dumps(receipt))
+            cache.verify_offline_receipt(root, identity, env)
+            for key, wrong in (('state', 'cold'), ('attempt', '1'), ('tree', 'f' * 40),
+                               ('manifest_sha256', ''), ('matched_key', 'other')):
+                restore_path.write_text(json.dumps({**restore, key: wrong}))
+                with self.assertRaises(sync.Refusal):
+                    cache.verify_offline_receipt(root, identity, env)
+            restore_path.write_text(json.dumps(restore))
+            restored_manifest.write_text(original + '\n')
+            with self.assertRaises(sync.Refusal):
+                cache.verify_offline_receipt(root, identity, env)
+            restored_manifest.write_text(original)
+            receipt['gradle_resolved_artifacts'] = {'wrong': 'a' * 64}
+            target.write_text(json.dumps(receipt))
+            with self.assertRaises(sync.Refusal):
+                cache.verify_offline_receipt(root, identity, env)
+            receipt['gradle_resolved_artifacts'] = artifacts
+            receipt['gradle_offline'] = False
+            target.write_text(json.dumps(receipt))
+            with self.assertRaises(sync.Refusal):
+                cache.verify_offline_receipt(root, identity, env)
+            receipt['gradle_offline'] = True
+            path = root / 'futox-stages/test.json'
+            for invalid in ({'offline': False}, {'attempt': '1'}, {'state': 'NOT_APPLICABLE_NO_SOURCE'}):
+                path.write_text(json.dumps({'offline': True, 'state': 'PASS', **binding, **invalid}))
+                receipt['test_receipt_sha256'] = sync.digest(path)
+                target.write_text(json.dumps(receipt))
+                with self.assertRaises(sync.Refusal):
+                    cache.verify_offline_receipt(root, identity, env)
 
     def test_mutated_bytes_refused(self):
         self.path.write_bytes(b'changed')

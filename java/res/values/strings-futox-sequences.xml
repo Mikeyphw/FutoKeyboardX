@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sequences</string>
+    <string name="futox_seq_collections">Collections</string>
+    <string name="futox_seq_favorites">Favorites</string>
+    <string name="futox_seq_all">All</string>
+    <string name="futox_seq_new">New</string>
+    <string name="futox_seq_duplicate">Duplicate</string>
+    <string name="futox_seq_move">Move</string>
+    <string name="futox_seq_label">Label</string>
+    <string name="futox_seq_text">Text</string>
+    <string name="futox_seq_share">Share</string>
+    <string name="futox_seq_export">Export</string>
+    <string name="futox_seq_manage">Manage</string>
+</resources>

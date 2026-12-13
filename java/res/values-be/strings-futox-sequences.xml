@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Паслядоўнасці</string>
+    <string name="futox_seq_collections">Калекцыі</string>
+    <string name="futox_seq_favorites">Абранае</string>
+    <string name="futox_seq_all">Усе</string>
+    <string name="futox_seq_new">Новая</string>
+    <string name="futox_seq_duplicate">Дубляваць</string>
+    <string name="futox_seq_move">Перамясціць</string>
+    <string name="futox_seq_label">Назва</string>
+    <string name="futox_seq_text">Тэкст</string>
+    <string name="futox_seq_share">Падзяліцца</string>
+    <string name="futox_seq_export">Экспартаваць</string>
+    <string name="futox_seq_manage">Кіраваць</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">دنباله‌ها</string>
+    <string name="futox_seq_collections">مجموعه‌ها</string>
+    <string name="futox_seq_favorites">موارد دلخواه</string>
+    <string name="futox_seq_all">همه</string>
+    <string name="futox_seq_new">جدید</string>
+    <string name="futox_seq_duplicate">تکثیر</string>
+    <string name="futox_seq_move">انتقال</string>
+    <string name="futox_seq_label">برچسب</string>
+    <string name="futox_seq_text">متن</string>
+    <string name="futox_seq_share">اشتراک‌گذاری</string>
+    <string name="futox_seq_export">برون‌بری</string>
+    <string name="futox_seq_manage">مدیریت</string>
+</resources>

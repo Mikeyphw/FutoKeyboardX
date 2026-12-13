@@ -11,6 +11,7 @@ import android.text.InputFilter
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.KeyEvent
+import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.CompletionInfo
 import android.view.inputmethod.CorrectionInfo
@@ -187,6 +188,7 @@ private fun GenericEditTextCompose(
     forceQwerty: Boolean = false,
     forcedLayout: String? = null,
     inputFilters: Array<InputFilter>? = null,
+    privateText: Boolean = false,
 ) {
     val context = LocalContext.current
 
@@ -211,6 +213,11 @@ private fun GenericEditTextCompose(
     val editText = remember {
         ActionEditText(context, inspection = inspection).apply {
             this.inputType = inputType
+            if (privateText) {
+                imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                isSaveEnabled = false
+                if (Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+            }
 
             setTextChangeCallback { text.value = it }
 
@@ -321,7 +328,8 @@ fun ActionTextEditor(
     onEnter: (() -> Unit)? = null,
     autofocus: Boolean = true,
     inputFilters: Array<InputFilter>? = null,
-    placeholder: String? = null
+    placeholder: String? = null,
+    privateText: Boolean = false
 ) {
     val manager = if(!LocalInspectionMode.current) LocalManager.current else null
     GenericEditTextCompose(
@@ -343,6 +351,7 @@ fun ActionTextEditor(
             afterUnOverride?.invoke(result)
         },
         inputFilters = inputFilters,
+        privateText = privateText,
     )
 }
 
@@ -389,7 +398,7 @@ fun SettingsTextEdit(
 }
 
 @Composable
-fun ActionHeaderSearch(searchText: MutableState<String>, modifier: Modifier = Modifier, placeholder: String? = null) {
+fun ActionHeaderSearch(searchText: MutableState<String>, modifier: Modifier = Modifier, placeholder: String? = null, privateText: Boolean = false) {
     Surface(
         color = LocalKeyboardScheme.current.keyboardContainer,
         contentColor = LocalKeyboardScheme.current.onKeyboardContainer,
@@ -402,7 +411,7 @@ fun ActionHeaderSearch(searchText: MutableState<String>, modifier: Modifier = Mo
             modifier = Modifier.padding(8.dp),
             contentAlignment = Alignment.CenterStart
         ) {
-            ActionTextEditor(text = searchText, placeholder = placeholder)
+            ActionTextEditor(text = searchText, placeholder = placeholder, privateText = privateText)
         }
     }
 }

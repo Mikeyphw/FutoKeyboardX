@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Тізбектер</string>
+    <string name="futox_seq_collections">Жинақтар</string>
+    <string name="futox_seq_favorites">Таңдаулылар</string>
+    <string name="futox_seq_all">Барлығы</string>
+    <string name="futox_seq_new">Жаңа</string>
+    <string name="futox_seq_duplicate">Көшірмелеу</string>
+    <string name="futox_seq_move">Жылжыту</string>
+    <string name="futox_seq_label">Белгі</string>
+    <string name="futox_seq_text">Мәтін</string>
+    <string name="futox_seq_share">Бөлісу</string>
+    <string name="futox_seq_export">Экспорттау</string>
+    <string name="futox_seq_manage">Басқару</string>
+</resources>

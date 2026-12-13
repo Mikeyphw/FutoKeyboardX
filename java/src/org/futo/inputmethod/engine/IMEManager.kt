@@ -21,6 +21,9 @@ import org.futo.inputmethod.engine.general.JapaneseIME
 import org.futo.inputmethod.latin.LatinIME
 import org.futo.inputmethod.latin.settings.Settings
 import org.futo.inputmethod.latin.settings.SettingsValues
+import android.view.inputmethod.InputConnection
+import org.futo.inputmethod.latin.uix.collections.SequenceInsertion
+import org.futo.inputmethod.latin.uix.collections.SequenceInsertResult
 import org.futo.inputmethod.latin.uix.ActionInputTransaction
 import org.futo.inputmethod.latin.uix.SettingsKey
 import org.futo.inputmethod.latin.uix.actions.throwIfDebug
@@ -204,6 +207,32 @@ class IMEManager(
         existingIme.onFinishInput()
 
         return ime
+    }
+
+    /** Finish the engine's composition and use the same captured editor for one exact commit.
+     * The legacy text-event path can insert phantom spaces or rewrite TLDs; do not use it here. */
+    fun commitSequenceText(text: String, connection: InputConnection, current: () -> Boolean): SequenceInsertResult {
+        if (!inInput || currentActionInputTransactionIME != null || !current()) return SequenceInsertResult.STALE
+        val existing = getActiveIME(settings.current)
+        var finished = false
+        var result = SequenceInsertion.insert(text, current, {
+            finished = true
+            existing.onFinishInput()
+            current() && connection.finishComposingText()
+        }, { connection.commitText(it, 1) })
+        if (finished && inInput && current()) {
+            try {
+                // Selection observed before commit must not seed a new engine composition.
+                prevSelection = null
+                startIme(existing)
+                helper.requestCursorUpdate()
+            } catch (_: RuntimeException) {
+                // Do not retry an accepted commit or claim it was rejected after engine restart failure.
+                if (result != SequenceInsertResult.ACCEPTED) result = SequenceInsertResult.UNKNOWN
+                android.util.Log.w("IMEManager", "Sequence input engine restart failed")
+            }
+        }
+        return result
     }
 
     private fun startIme(ime: IMEInterface) {
