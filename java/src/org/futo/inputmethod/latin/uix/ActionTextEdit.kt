@@ -200,7 +200,7 @@ private fun GenericEditTextCompose(
         EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_MULTI_LINE
     } else {
         EditorInfo.TYPE_CLASS_TEXT
-    } or if(autocorrect) {
+    } or if(autocorrect && !privateText) {
         EditorInfo.TYPE_TEXT_FLAG_AUTO_CORRECT
     } else {
         EditorInfo.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -214,9 +214,11 @@ private fun GenericEditTextCompose(
         ActionEditText(context, inspection = inspection).apply {
             this.inputType = inputType
             if (privateText) {
-                imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
                 isSaveEnabled = false
-                if (Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                if (Build.VERSION.SDK_INT >= 26) {
+                    imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                    importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                }
             }
 
             setTextChangeCallback { text.value = it }

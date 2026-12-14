@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -618,11 +619,11 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     // Invalidate captured sequence targets even if Android reuses an EditorInfo/connection.
-    private val sequenceEpochState = mutableStateOf(0L)
-    val sequenceEditorEpoch: Long get() = sequenceEpochState.value
+    private val sequenceEpochState = mutableLongStateOf(0L)
+    val sequenceEditorEpoch: Long get() = sequenceEpochState.longValue
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
-        sequenceEpochState.value++
+        sequenceEpochState.longValue++
         super.onStartInput(attribute, restarting)
         latinIMELegacy.onStartInput(attribute, restarting)
         uixManager.inputStarted(attribute)
@@ -640,7 +641,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
-        sequenceEpochState.value++
+        sequenceEpochState.longValue++
         super.onFinishInputView(finishingInput)
         latinIMELegacy.onFinishInputView(finishingInput)
         uixManager.onInputFinishing()
@@ -648,7 +649,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onFinishInput() {
-        sequenceEpochState.value++
+        sequenceEpochState.longValue++
         super.onFinishInput()
         latinIMELegacy.onFinishInput()
         uixManager.onInputFinishing()
@@ -665,7 +666,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     override fun onWindowHidden() {
-        sequenceEpochState.value++
+        sequenceEpochState.longValue++
         super.onWindowHidden()
         latinIMELegacy.onWindowHidden()
         uixManager.onInputFinishing()

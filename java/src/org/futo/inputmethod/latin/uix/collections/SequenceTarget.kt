@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.collections
 
+import android.os.Build
 import android.os.Looper
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
@@ -11,7 +12,9 @@ class SequenceTarget private constructor(
     internal val connection: InputConnection,
     private val epoch: Long
 ) {
-    val recordRecent: Boolean = editor.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING == 0
+    // Older editors cannot advertise the platform privacy flag. Fail closed for recents.
+    val recordRecent: Boolean = if (Build.VERSION.SDK_INT >= 26)
+        editor.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING == 0 else false
 
     fun matches(editor: EditorInfo?, connection: InputConnection?, epoch: Long): Boolean =
         this.epoch == epoch && this.editor === editor && this.connection === connection && eligible(editor)

@@ -18,7 +18,7 @@ class StickerTarget internal constructor(internal val editor: EditorInfo, intern
     val packageName: String = editor.packageName.orEmpty()
     internal val nativeToken: String? = try { editor.extras?.getString(StickerDeliveryPolicy.NATIVE_TOKEN) } catch (_: RuntimeException) { null }
     val nativeStickerAvailable: Boolean = StickerDeliveryPolicy.nativeAvailable(packageName, Build.VERSION.SDK_INT,
-        editor.contentMimeTypes?.toList().orEmpty(), nativeToken)
+        if (Build.VERSION.SDK_INT >= 25) editor.contentMimeTypes?.toList().orEmpty() else emptyList(), nativeToken)
     private var consumed = false
     internal fun consume(): Boolean {
         if (consumed) return false
