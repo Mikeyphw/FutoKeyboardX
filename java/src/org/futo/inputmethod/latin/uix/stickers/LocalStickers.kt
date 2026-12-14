@@ -22,7 +22,11 @@ object LocalStickers {
             { LocalCollections.unlocked(app) },
             { file, media -> decode(file, media, StickerLimits.THUMBNAIL_EDGE).recycle() },
             { directory ->
-                val fd = Os.open(directory.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW or OsConstants.O_CLOEXEC, 0)
+                // O_CLOEXEC is public in the Java SDK from API 27, but the Android
+                // native ABI has supported the atomic open flag (octal 02000000) earlier.
+                // Preserve close-on-exec on API 24–26 without a post-open fcntl race.
+                val closeOnExec = if (Build.VERSION.SDK_INT >= 27) OsConstants.O_CLOEXEC else 0x80000
+                val fd = Os.open(directory.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW or closeOnExec, 0)
                 try {
                     check(OsConstants.S_ISDIR(Os.fstat(fd).st_mode))
                     Os.fsync(fd)

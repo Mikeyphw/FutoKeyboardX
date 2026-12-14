@@ -28,6 +28,15 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertLess(delivery.index('Build.VERSION.SDK_INT < 25'), delivery.index('val advertised = target.editor.contentMimeTypes'))
         self.assertNotIn('SuppressLint', f'{editor}\n{activity}\n{target}\n{delivery}')
 
+    def test_hf02_directory_sync_close_on_exec_api_boundary(self):
+        local = (UIX / 'stickers/LocalStickers.kt').read_text()
+        self.assertRegex(local, r'val closeOnExec = if \(Build.VERSION.SDK_INT >= 27\) OsConstants.O_CLOEXEC else 0x80000')
+        self.assertEqual(local.count('OsConstants.O_CLOEXEC'), 1)
+        self.assertIn('Os.open(directory.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW or closeOnExec, 0)', local)
+        self.assertRegex(local, r'try \{\s+check\(OsConstants.S_ISDIR\(Os.fstat\(fd\).st_mode\)\)\s+Os.fsync\(fd\)\s+\} finally \{ Os.close\(fd\) \}')
+        self.assertNotIn('SuppressLint', local)
+        self.assertNotIn('Os.fcntlInt', local)
+
     def test_registered_private_browse_and_import_route(self):
         registry = (UIX / 'actions/Registry.kt').read_text()
         entries = re.findall(r'"([^"]+)" to \w+Action,', registry.split('val ActionToId', 1)[0])
