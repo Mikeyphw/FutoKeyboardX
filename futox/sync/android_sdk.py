@@ -1,13 +1,18 @@
 """Resolve the hosted SDK manager independently of PATH and verify required packages."""
+import hashlib
 import os
 import re
 import subprocess
 from pathlib import Path
 
+CMAKE_VERSION = "3.22.1"
+CMAKE_DIRECTORY = f"cmake/{CMAKE_VERSION}"
+
 PACKAGES = {
     "platforms;android-35": ("platforms/android-35", "AndroidVersion.ApiLevel", "35"),
     "build-tools;35.0.0": ("build-tools/35.0.0", "Pkg.Revision", "35.0.0"),
     "ndk;28.2.13676358": ("ndk/28.2.13676358", "Pkg.Revision", "28.2.13676358"),
+    f"cmake;{CMAKE_VERSION}": (CMAKE_DIRECTORY, "Pkg.Revision", CMAKE_VERSION),
 }
 
 
@@ -75,11 +80,43 @@ def ensure(root):
     print("Required Android SDK package identities verified", flush=True)
 
 
+def native_toolchain(root):
+    """Verify and fingerprint the exact SDK-native tools, never PATH fallbacks."""
+    root = root.resolve(strict=True)
+    missing = missing_packages(root)
+    if missing:
+        raise ValueError(f"SDK package identity incomplete: {', '.join(missing)}")
+    package = (root / CMAKE_DIRECTORY).resolve(strict=True)
+    if not package.is_relative_to(root):
+        raise ValueError("CMake package escapes SDK root")
+    evidence = {}
+    for name in ("cmake", "ninja"):
+        path = package / "bin" / name
+        if not path.is_file():
+            raise ValueError(f"Required SDK native executable missing: {name}")
+        resolved = path.resolve(strict=True)
+        if not resolved.is_relative_to(package) or not os.access(resolved, os.X_OK):
+            raise ValueError(f"Unsafe or non-executable SDK native tool: {name}")
+        output = subprocess.run([str(resolved), "--version"], check=True,
+                                capture_output=True, text=True, timeout=30).stdout.splitlines()
+        version = output[0].strip() if output else ""
+        if name == "cmake" and version != f"cmake version {CMAKE_VERSION}":
+            raise ValueError(f"CMake executable version mismatch: expected {CMAKE_VERSION}")
+        if name == "ninja" and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+(?:[A-Za-z0-9.+_-]*)", version):
+            raise ValueError("Ninja executable version unavailable")
+        with resolved.open("rb") as stream:
+            evidence[name] = {"version": version, "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+    return evidence
+
+
 def main():
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_OS") != "Linux" or os.environ.get("TERMUX_VERSION"):
         raise SystemExit("Hosted Linux Android runner required")
     try:
-        ensure(sdk_root(os.environ))
+        root = sdk_root(os.environ)
+        ensure(root)
+        native_toolchain(root)
+        print("Pinned SDK CMake and Ninja executables verified", flush=True)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         raise SystemExit(f"ANDROID SDK REFUSED: {error}") from error
 

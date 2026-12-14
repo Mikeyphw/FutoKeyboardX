@@ -43,7 +43,8 @@ receipt = {'schema': 1, 'commit': head, 'inputs_sha256': digest(inputs),
            'apks': {p.name: digest(p) for p in apks}, 'gradle_resolved_artifacts': resolved,
            'runner_image_version': os.environ.get('ImageVersion'),
            'sdk_packages': {name: digest(pathlib.Path(os.environ['ANDROID_HOME']) / name / 'source.properties')
-                            for name in ('platforms/android-35', 'build-tools/35.0.0', 'ndk/28.2.13676358')},
+                            for name in ('platforms/android-35', 'build-tools/35.0.0', 'ndk/28.2.13676358', 'cmake/3.22.1')},
+           'native_toolchain': before['native_toolchain'],
            'signing': 'upstream debug key; not a release', 'reuse_eligible': False}
 (tmp / 'build-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2)+'\n')
 print(json.dumps(receipt, sort_keys=True))

@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
+from android_sdk import native_toolchain, sdk_root
 from upstream import Refusal, digest, git, out, require
 
 HOSTS = {"github.com", "gitlab.futo.org", "huggingface.co"}
@@ -86,17 +87,18 @@ def main():
     args = parser.parse_args()
     root = Path.cwd().resolve()
     rows = inventory(root, args.initialize)
-    # No cache equivalence claim: this inventory is source provenance only.
+    # Record source and exact SDK-native tool identity; no qualification reuse claim.
     data = {"schema": 1, "git_inputs": rows,
             "gradle_wrapper_sha256": digest(root / "gradle/wrapper/gradle-wrapper.jar"),
             "gradle_properties_sha256": digest(root / "gradle/wrapper/gradle-wrapper.properties"),
             "java_version": subprocess.run(["java", "-version"], check=True, capture_output=True, text=True).stderr,
-            "runner_os": os.environ.get("RUNNER_OS"), "runner_arch": os.environ.get("RUNNER_ARCH")}
+            "runner_os": os.environ.get("RUNNER_OS"), "runner_arch": os.environ.get("RUNNER_ARCH"),
+            "native_toolchain": native_toolchain(sdk_root(os.environ))}
     args.output.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (Refusal, OSError, ValueError) as error:
+    except (Refusal, OSError, ValueError, subprocess.SubprocessError) as error:
         raise SystemExit(f"BUILD INPUT REFUSED: {error}") from error
