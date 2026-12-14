@@ -61,6 +61,19 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
                 self.assertTrue(text, str(path))
                 self.assertEqual(sorted(re.findall(r'%\d+\$[ds]', text)), sorted(re.findall(r'%\d+\$[ds]', expected[key])), str(path))
 
+    def test_bokmal_backup_strings_are_consistent(self):
+        res = ROOT/'java/res'
+        base = res/'values/strings-futox-backup.xml'
+        generic = res/'values-nb/strings-futox-backup.xml'
+        regional = res/'values-nb-rNO/strings-futox-backup.xml'
+        self.assertEqual(generic.read_bytes(), regional.read_bytes())
+        english = {x.get('name'): x.text for x in ET.parse(base).getroot().findall('string')}
+        for entry in ET.parse(generic).getroot().findall('string'):
+            name = entry.get('name')
+            self.assertNotEqual(entry.text, english[name], name)
+            self.assertNotRegex(entry.text, r'\\bmedia\\b', name)
+        self.assertNotIn('English fallback', generic.read_text())
+
     def test_optimized_catalog_and_behavior_registration(self):
         panel = (UIX/'actions/StickerAction.kt').read_text()
         self.assertIn('remember(data, filter, collection, term, sort)', panel)
