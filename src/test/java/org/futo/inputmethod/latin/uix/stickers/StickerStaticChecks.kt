@@ -3,12 +3,13 @@ package org.futo.inputmethod.latin.uix.stickers
 import org.futo.inputmethod.latin.uix.collections.*
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.IOException
 import java.nio.file.Files
 import java.security.MessageDigest
 import java.util.Base64
-import javax.imageio.ImageIO
+import java.util.zip.InflaterInputStream
 
 /** Real JVM storage, codec, selection and capability checks; no Android acceptance claim. */
 class StickerStaticChecks {
@@ -125,6 +126,53 @@ class StickerStaticChecks {
         check(table.lookup(lease.token,123,"example.editor",false) == null)
         check(table.lookup(next.token,123,"example.editor",false) == null)
     }
+    /** Decode only the bounded RGBA PNG fixture (single IDAT, Sub/Up filters).
+     * Android unit-test compilation does not expose desktop-only javax.imageio.
+     * Use java.base APIs and assert independently known pixels, not a decoder round trip.
+     */
+    private fun checkTransparentPngFixture(bytes: ByteArray) {
+        val input = DataInputStream(ByteArrayInputStream(bytes))
+        fun tag() = String(ByteArray(4).also(input::readFully), Charsets.US_ASCII)
+        val signature = ByteArray(8).also(input::readFully)
+        check(signature.contentEquals(byteArrayOf(0x89.toByte(), 80, 78, 71, 13, 10, 26, 10)))
+        check(input.readInt() == 13 && tag() == "IHDR")
+        check(input.readInt() == 32 && input.readInt() == 16)
+        // 8-bit RGBA, standard compression/filter, no interlace.
+        check(ByteArray(5).also(input::readFully).contentEquals(byteArrayOf(8, 6, 0, 0, 0)))
+        input.readInt() // IHDR CRC: independently validated by StickerMedia.inspect.
+        val compressedSize = input.readInt()
+        check(compressedSize in 1..1024 && tag() == "IDAT")
+        val compressed = ByteArray(compressedSize).also(input::readFully)
+        input.readInt()
+        check(input.readInt() == 0 && tag() == "IEND")
+        input.readInt()
+        check(input.read() == -1)
+        val stride = 32 * 4
+        val scanlines = ByteArray(16 * (stride + 1))
+        DataInputStream(InflaterInputStream(ByteArrayInputStream(compressed))).use { decoded ->
+            decoded.readFully(scanlines)
+            check(decoded.read() == -1)
+        }
+        var previous = IntArray(stride)
+        repeat(16) { y ->
+            val offset = y * (stride + 1)
+            val filter = scanlines[offset].toInt() and 255
+            check(filter == 1 || filter == 2) // Fixture uses Sub or Up only.
+            val row = IntArray(stride)
+            for (i in row.indices) {
+                val predictor = if (filter == 1) { if (i >= 4) row[i - 4] else 0 } else previous[i]
+                row[i] = ((scanlines[offset + 1 + i].toInt() and 255) + predictor) and 255
+            }
+            repeat(32) { x ->
+                val i = 4 * x
+                val transparent = x == 0 && y == 0
+                check(row[i] == 0 && row[i + 1] == (if (transparent) 0 else 255) &&
+                    row[i + 2] == 0 && row[i + 3] == (if (transparent) 0 else 128))
+            }
+            previous = row
+        }
+    }
+
     fun transparentOriginalFidelity() {
         val root = Files.createTempDirectory("futox-static").toFile()
         try {
@@ -135,9 +183,13 @@ class StickerStaticChecks {
                 val record = repo.importSticker(ByteArrayInputStream(bytes),mime).record
                 check(record.media.format.mime == mime && !record.media.animated)
                 val original = repo.read(record) { it.readBytes() }; check(original.contentEquals(bytes))
+                check(record.media.width == 32 && record.media.height == 16)
                 if (mime == "image/png") {
-                    val decoded = ImageIO.read(ByteArrayInputStream(original)); val expected = ImageIO.read(ByteArrayInputStream(bytes))
-                    check(decoded.colorModel.hasAlpha() && decoded.getRGB(0,0,32,16,null,0,32).contentEquals(expected.getRGB(0,0,32,16,null,0,32)))
+                    checkTransparentPngFixture(original)
+                } else {
+                    // The unchanged lossless WebP fixture advertises alpha in its VP8L header.
+                    check(String(original, 12, 4, Charsets.US_ASCII) == "VP8L")
+                    check(original[20] == 0x2f.toByte() && (original[24].toInt() and 0x10) != 0)
                 }
             }
         } finally { check(root.deleteRecursively()) }

@@ -49,6 +49,17 @@ class StaticStickerIntegrationTests(unittest.TestCase):
         for route in ['it.create(name)', 'it.rename(', 'it.delete(', 'it.reorder(', 'it.reorderEntry(', 'it.assignSticker(', 'it.createCollectionForSticker(', 'it.labelSticker(', 'it.tagSticker(', 'it.favoriteSticker(', 'it.clearStickerRecents()', 'StickerLibrary.delete', 'FLAG_SECURE']:
             self.assertIn(route, manager)
 
+    def test_hf02_android_unit_test_classpath_and_fidelity(self):
+        checks = (ROOT / 'src/test/java/org/futo/inputmethod/latin/uix/stickers/StickerStaticChecks.kt').read_text()
+        self.assertNotRegex(checks, r'(?m)^import\s+(?:javax\.imageio|java\.awt)\.')
+        self.assertIn('import java.util.zip.InflaterInputStream', checks)
+        self.assertIn('checkTransparentPngFixture(original)', checks)
+        self.assertIn('original.contentEquals(bytes)', checks)
+        self.assertIn('row[i + 3] == (if (transparent) 0 else 128)', checks)
+        self.assertIn('original[24].toInt() and 0x10', checks)
+        wrapper = (ROOT / 'src/test/java/org/futo/inputmethod/latin/uix/stickers/StickerStaticTest.kt').read_text()
+        self.assertIn('@Test fun transparentOriginalFidelity() = StickerStaticChecks().transparentOriginalFidelity()', wrapper)
+
     def test_static_locale_roster(self):
         resources = ROOT / 'java/res'
         expected = {p.parent for p in resources.glob('values*/strings-futox-stickers.xml')}
