@@ -155,6 +155,12 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
     @Synchronized fun library(): SequenceLibrary = storage.read()?.let(CollectionCodec::decode) ?: SequenceLibrary()
     @Synchronized fun snapshot(): List<KeyboardCollection> = library().collections
 
+    /** The backup engine holds the repository and store locks in that order. */
+    @Synchronized internal fun commitBackupMerge(expected: SequenceLibrary, merged: SequenceLibrary) {
+        check(library() == expected) { "Collection changed during restore" }
+        if (merged != expected) storage.replace(CollectionCodec.encode(merged))
+    }
+
     @Synchronized private fun mutate(change: (SequenceLibrary) -> SequenceLibrary) {
         val before = library()
         val after = change(before)
@@ -331,6 +337,16 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
         state.copy(stickers = StickerShelf(state.stickers.details.filterKeys { it in live }, state.stickers.recents.filter { it in live }),
             collections = state.collections.map { group -> group.copy(entries = group.entries.filter {
                 it.kind != CollectionKind.STICKER || !validStickerId(it.id) || it.id in live
+            }) })
+    }
+
+    /** Explicit maintenance only: remove dangling references, not any live media or sequence. */
+    fun cleanDanglingEntries(live: Set<String>) = mutate { state ->
+        require(live.size <= StickerShelf.MAX_ITEMS && live.all(::validStickerId))
+        val sequences = state.sequences.map { it.id }.toSet()
+        state.copy(stickers = StickerShelf(state.stickers.details.filterKeys { it in live }, state.stickers.recents.filter { it in live }),
+            collections = state.collections.map { group -> group.copy(entries = group.entries.filter {
+                if (it.kind == CollectionKind.STICKER) it.id in live else it.id in sequences
             }) })
     }
 

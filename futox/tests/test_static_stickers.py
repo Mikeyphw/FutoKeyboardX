@@ -30,14 +30,16 @@ class StaticStickerIntegrationTests(unittest.TestCase):
         self.assertEqual(panel.count('manager.deliverSticker('), 1)
         for guard in ['target.accepts(', 'manager.isStickerTargetCurrent(target)', 'StickerShareProvider.prepare(', 'StickerShareProvider.revoke(', 'target.recordRecent', 'it.recordRecent', 'privateText = true', 'onClick = { send(record) }']:
             self.assertIn(guard, panel)
-        self.assertNotIn('deliverNativeSticker(', panel)
+        self.assertEqual(panel.count('manager.deliverNativeSticker('), 1)
+        self.assertIn('if (native) manager.deliverNativeSticker', panel)
+        self.assertIn('onClick = { send(record, native = true) }', panel)
         delivery = (UIX/'stickers/StickerDelivery.kt').read_text()
         self.assertEqual(delivery.count('.commitContent('), 1)
         self.assertIn('INPUT_CONTENT_GRANT_READ_URI_PERMISSION', delivery)
         self.assertIn('epoch == latest.epoch', delivery)
         self.assertIn('TYPE_TEXT_VARIATION_PASSWORD', delivery)
         manager = (UIX/'UixManager.kt').read_text()
-        self.assertIn('latinIME.sequenceEditorEpoch)', manager)
+        self.assertIn('latinIME.sequenceEditorEpoch, latinIME)', manager)
         self.assertIn('latinIME.isInputConnectionOverridden) return null', manager)
 
     def test_batch_confirmation_and_pack_routes(self):

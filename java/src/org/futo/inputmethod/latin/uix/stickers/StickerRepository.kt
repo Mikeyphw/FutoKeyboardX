@@ -82,13 +82,13 @@ class StickerRepository(
     }
     @Synchronized fun list(): List<StickerRecord> { checkAccess(); return records().also { checkAccess() } }
 
-    private fun digest(file: File): String {
+    private fun digest(file: File, authorized: () -> Boolean = { true }): String {
         val hash = MessageDigest.getInstance("SHA-256")
         file.inputStream().buffered().use { input ->
             val bytes = ByteArray(8192)
             var total = 0L
             while (true) {
-                checkAccess()
+                checkAccess(); check(authorized() && !Thread.currentThread().isInterrupted)
                 val n = input.read(bytes)
                 if (n < 0) break
                 total += n; check(total <= StickerLimits.MAX_FILE_BYTES)
@@ -112,6 +112,23 @@ class StickerRepository(
         val result = block(verify(record))
         checkAccess()
         return result
+    }
+
+    /** Validate complete restore capacity, staged bytes and decoder support before publication. */
+    @Synchronized internal fun preflightRestore(items: List<Pair<StickerRecord, File>>, authorized: () -> Boolean) {
+        checkAccess(); check(authorized())
+        val old = records().associateBy { it.id }
+        require(items.map { it.first.id }.distinct().size == items.size)
+        val added = items.map { it.first }.filter { it.id !in old }
+        require(old.size + added.size <= maxItems && old.values.sumOf { it.size } + added.sumOf { it.size } <= maxLibraryBytes)
+        items.forEach { (record, file) ->
+            checkAccess(); check(authorized() && !Thread.currentThread().isInterrupted)
+            require(file.isFile && file.length() == record.size && digest(file, authorized) == record.id && StickerMedia.inspect(file) == record.media)
+            val prior = old[record.id]
+            if (prior != null) { require(prior == record); verify(prior) }
+            else validateDecode(file, record.media)
+        }
+        checkAccess(); check(authorized())
     }
 
     /** Caller owns and closes the external stream. The original is never rewritten or moved. */

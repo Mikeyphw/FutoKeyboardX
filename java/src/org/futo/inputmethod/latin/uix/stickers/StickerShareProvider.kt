@@ -100,16 +100,16 @@ class StickerShareProvider : ContentProvider() {
         }
 
         /** Called off-main only after an explicit Send tap, then editor identity is rechecked on main. */
-        internal fun prepare(context: Context, record: StickerRecord, capability: StickerEditorCapability, authorized: () -> Boolean): Uri {
+        internal fun prepare(context: Context, record: StickerRecord, capability: StickerEditorCapability, authorized: () -> Boolean, native: Boolean = false): Uri {
             val app = context.applicationContext
             check(ready && authorized() && LocalCollections.unlocked(app))
-            check(capability.accepts(record.media.format.mime, record.media.animated))
+            check(if (native) capability.acceptsNative(record) else capability.accepts(record.media.format.mime, record.media.animated))
             val uid = app.packageManager.getPackageUid(capability.packageName, 0)
             var issued: Uri? = null
             try {
                 return LocalStickers.get(app).read(record) {
                     check(authorized() && LocalCollections.unlocked(app))
-                    val lease = leases.issue(record, capability, uid)
+                    val lease = leases.issue(record, capability, uid, native)
                     val result = uri(app, lease.token)
                     issued = result
                     check(Handler(Looper.getMainLooper()).postDelayed({ revoke(app, result) }, 120_000))
@@ -121,14 +121,14 @@ class StickerShareProvider : ContentProvider() {
                 throw failure
             }
         }
-        /** Main-thread send admission; resolve the existing lease only, never mint a new grant. */
-        internal fun preparedMedia(context: Context, uri: Uri, recipient: String): StickerMediaInfo? {
+        /** Main-thread send admission; atomically claim the existing route-bound lease exactly once. */
+        internal fun preparedMedia(context: Context, uri: Uri, recipient: String, nativeEditorToken: String? = null): StickerMediaInfo? {
             val app = context.applicationContext
             if (!ready || !LocalCollections.unlocked(app)) return null
             val value = token(app, uri) ?: return null
             return try {
                 val uid = app.packageManager.getPackageUid(recipient, 0)
-                leases.lookup(value, uid, recipient, false)?.record?.media
+                leases.claim(value, uid, recipient, nativeEditorToken)?.record?.media
             } catch (_: PackageManager.NameNotFoundException) { null }
         }
         fun revoke(context: Context, uri: Uri) {

@@ -121,6 +121,11 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".uix.stickers.CollectionBackupActivity"
+            android:label="@string/futox_backup_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+
         <activity android:name=".uix.stickers.StickerManagerActivity"
             android:label="@string/futox_sticker_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
@@ -268,8 +273,9 @@
             android:grantUriPermissions="true" />
     </application>
 
-    <!-- To query enabled input methods for voice IME detection -->
+    <!-- Voice IME detection and exact Instagram native-sticker compatibility. -->
     <queries>
+        <package android:name="com.instagram.android" />
         <intent>
             <action android:name="android.view.InputMethod" />
         </intent>

@@ -318,7 +318,7 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
 
     override fun captureStickerTarget(): StickerTarget? {
         if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null
-        return StickerDelivery.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+        return StickerDelivery.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch, latinIME)
     }
 
     override fun isStickerTargetCurrent(target: StickerTarget): Boolean = captureStickerTarget()?.let(target::matches) == true

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Backup de coleções</string>
+    <string name="futox_backup_warning">Os backups contêm figurinhas privadas e sequências salvas em um arquivo sem criptografia. Histórico de uso, permissões de destinatários e credenciais não são incluídos. Escolha um destino confiável.</string>
+    <string name="futox_backup_cleanup">Limpar referências ausentes</string>
+    <string name="futox_backup_cleanup_confirm">Remover referências a itens ausentes e arquivos temporários de backup abandonados? As mídias e sequências existentes não serão excluídas.</string>
+    <string name="futox_backup_done">Operação concluída</string>
+    <string name="futox_backup_working">Verificando ou transferindo coleções…</string>
+    <string name="futox_backup_failed">Operação não concluída. Os dados existentes foram preservados; uma restauração com falha pode deixar figurinhas sem coleção. Verifique o arquivo e tente novamente.</string>
+    <string name="futox_backup_counts">Coleções: %1$d · Sequências: %2$d · Figurinhas: %3$d · Bytes de mídia original: %4$d</string>
+    <string name="futox_backup_restore_confirm">Mesclar estas coleções verificadas com a biblioteca? Registros existentes nunca são sobrescritos; conflitos são recusados.</string>
+</resources>

@@ -50,10 +50,10 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
 
     def test_capability_snapshot_and_actual_original_binding(self):
         provider = (STICKERS / 'StickerShareProvider.kt').read_text()
-        self.assertIn('leases.issue(record, capability, uid)', provider)
-        self.assertIn('leases.lookup(value, uid, recipient, false)?.record?.media', provider)
+        self.assertIn('leases.issue(record, capability, uid, native)', provider)
+        self.assertIn('leases.claim(value, uid, recipient, nativeEditorToken)?.record?.media', provider)
         delivery = (STICKERS / 'StickerDelivery.kt').read_text()
-        self.assertIn('StickerShareProvider.preparedMedia(context, uri, target.packageName)', delivery)
+        self.assertIn('StickerShareProvider.preparedMedia(context, uri, target.packageName,', delivery)
         self.assertIn('prepared.animated != animated', delivery)
         self.assertIn('!latest.accepts(mime, animated)', delivery)
         self.assertIn('target.matches(latest)', delivery)
@@ -61,7 +61,8 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
         panel = (UIX / 'actions/StickerAction.kt').read_text()
         self.assertIn('StickerShareProvider.prepare(context, record, target.capability', panel)
         self.assertEqual(panel.count('manager.deliverSticker('), 1)
-        self.assertNotIn('deliverNativeSticker(', panel)
+        self.assertEqual(panel.count('manager.deliverNativeSticker('), 1)
+        self.assertIn('!record.media.animated', (STICKERS / 'StickerDeliveryPolicy.kt').read_text())
         self.assertIn('StickerShareProvider.revoke(', panel)
 
     def test_behavior_checks_registered_for_hosted_and_standalone(self):

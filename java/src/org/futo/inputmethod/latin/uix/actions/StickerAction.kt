@@ -53,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.CancellationException
@@ -73,7 +74,7 @@ import org.futo.inputmethod.latin.uix.stickers.StickerLimits
 import org.futo.inputmethod.latin.uix.stickers.StickerRecord
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Stable registry entry; explicit original-media delivery, not an automatic native-sticker send. */
+/** Stable registry entry; explicit original-media or separately selected native-sticker delivery. */
 val StickerAction = Action(
     icon = R.drawable.image,
     name = R.string.futox_sticker_title,
@@ -131,21 +132,24 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         try { StickerManagerActivity.launch(context, record, collection); manager.closeActionWindow() }
         catch (_: Exception) { error = true }
     }
-    fun send(record: StickerRecord) {
-        if (target == null || busy || editingSearch || !sessionOpen.get() || !manager.isStickerTargetCurrent(target) ||
-            !target.accepts(record.media.format.mime, record.media.animated)) return
+    fun send(record: StickerRecord, native: Boolean = false) {
+        if (target == null || busy || editingSearch || !sessionOpen.get() || !manager.isStickerTargetCurrent(target)) return
+        if (native) {
+            if (!target.acceptsNative(record) || manager.captureStickerTarget()?.let(target::matchesNative) != true) return
+        } else if (!target.accepts(record.media.format.mime, record.media.animated)) return
         busy = true
         scope.launch {
             val capability = AtomicReference<Uri?>(null)
             var accepted = false
             try {
                 val uri = withContext(Dispatchers.IO) {
-                    StickerShareProvider.prepare(context, record, target.capability, sessionOpen::get).also(capability::set)
+                    StickerShareProvider.prepare(context, record, target.capability, sessionOpen::get, native).also(capability::set)
                 }
                 if (!sessionOpen.get() || !manager.isStickerTargetCurrent(target)) { error = true; return@launch }
-                val result = manager.deliverSticker(target, uri, record.media.animated)
+                val result = if (native) manager.deliverNativeSticker(target, uri, record.media.animated)
+                    else manager.deliverSticker(target, uri, record.media.animated)
                 accepted = result == StickerDeliveryResult.ACCEPTED_BY_EDITOR
-                if (accepted && target.recordRecent && manager.captureStickerTarget()?.let { target.matches(it) && it.recordRecent } == true) {
+                if (accepted && !native && target.recordRecent && manager.captureStickerTarget()?.let { target.matches(it) && it.recordRecent } == true) {
                     // History is optional; failure after editor acceptance must not trigger another send.
                     try {
                         withContext(Dispatchers.IO) { StickerLibrary.edit(context, record, sessionOpen::get) { it.recordStickerUse(record.id) } }
@@ -154,7 +158,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 }
                 if (sessionOpen.get()) {
                     val message = if (accepted) R.string.futox_sticker_editor_accepted else R.string.futox_sticker_editor_unconfirmed
-                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                    // Native acceptance is processing only; the companion owns queue/refusal feedback.
+                    val feedback = if (native) "Instagram · ${context.getString(R.string.futox_sticker_title)}: ${context.getString(message)}"
+                        else context.getString(message)
+                    Toast.makeText(context, feedback, Toast.LENGTH_LONG).show()
                     manager.closeActionWindow()
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -213,7 +220,17 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 }
                 Text(message, Modifier.padding(horizontal = 8.dp))
             }
+            val instagram = target?.packageName == StickerDeliveryPolicy.INSTAGRAM_PACKAGE
+            val nativeSupported = instagram && !editingSearch && target != null && target.acceptsNative(record) &&
+                manager.captureStickerTarget()?.let(target::matchesNative) == true
+            if (instagram && !nativeSupported) {
+                Text("Instagram · ${stringResource(R.string.futox_sticker_title)} · ${stringResource(R.string.language_settings_resource_unsupported_indicator)}",
+                    Modifier.padding(horizontal = 8.dp))
+            }
             Row(Modifier.horizontalScroll(rememberScrollState())) {
+                if (instagram) TextButton(enabled = nativeSupported && !busy, onClick = { send(record, native = true) }) {
+                    Text("${stringResource(R.string.label_send_key)} · Instagram · ${stringResource(R.string.futox_sticker_title)}")
+                }
                 TextButton(enabled = supported && !busy, onClick = { send(record) }) {
                     Text(stringResource(R.string.futox_sticker_send) + if (record.media.animated || record.media.format.mime == "image/gif")
                         " · ${record.media.format.name}" else "")
@@ -237,7 +254,8 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 }) { Text(stringResource(R.string.user_dict_settings_context_menu_delete_title)) }
             }
         } else {
-            val records = data?.query(filter, collection, search.value, sort).orEmpty()
+            val term = search.value
+            val records = remember(data, filter, collection, term, sort) { data?.query(filter, collection, term, sort).orEmpty() }
             if (!busy && records.isEmpty()) Text(stringResource(R.string.action_emoji_search_no_results_found), Modifier.padding(8.dp))
             LazyVerticalGrid(columns = GridCells.Adaptive(76.dp), modifier = Modifier.fillMaxWidth().weight(1f)) {
                 items(records, key = { it.id }) { item ->
@@ -245,7 +263,8 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         Column {
                             StickerPreview(manager, item, StickerLimits.THUMBNAIL_EDGE, Modifier.fillMaxWidth().heightIn(min = 76.dp, max = 96.dp))
                             val detail = data?.details(item.id)
-                            Text((if (detail?.favorite == true) "★ " else "") + detail?.label.orEmpty(), maxLines = 1)
+                            Text((if (detail?.favorite == true) "★ " else "") + detail?.label.orEmpty().ifBlank { stickerDescription(item) },
+                                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp))
                         }
                     }
                 }

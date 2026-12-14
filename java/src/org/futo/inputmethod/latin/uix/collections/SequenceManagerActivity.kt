@@ -155,6 +155,7 @@ open class SequenceManagerActivity : Activity() {
         button(root, R.string.futox_seq_collections) { collectionMenu() }
         button(root, R.string.resource_importer_import_button) { importMenu() }
         button(root, R.string.futox_seq_export) { exportMenu(list) }.isEnabled = list.isNotEmpty()
+        if (!incomingShare) button(root, R.string.futox_backup_title) { org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity.launch(this) }
         val rows = ListView(this).apply {
             isSaveEnabled = false
             adapter = ArrayAdapter(this@SequenceManagerActivity, android.R.layout.simple_list_item_1,

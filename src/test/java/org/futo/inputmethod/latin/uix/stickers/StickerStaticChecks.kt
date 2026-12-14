@@ -126,6 +126,87 @@ class StickerStaticChecks {
         check(table.lookup(lease.token,123,"example.editor",false) == null)
         check(table.lookup(next.token,123,"example.editor",false) == null)
     }
+    fun reviewedNativeStickerAdmission() {
+        val p = StickerDeliveryPolicy
+        val token = "01234567-89ab-4cde-8fab-0123456789ab"
+        val advertised = listOf(p.NATIVE_MIME, "image/*")
+        fun review(pkg: String = p.INSTAGRAM_PACKAGE, version: Long = p.INSTAGRAM_VERSION_CODE,
+                   name: String? = p.INSTAGRAM_VERSION_NAME, signers: List<String> = listOf(p.INSTAGRAM_SIGNER),
+                   split: Boolean = false, size: Long = p.INSTAGRAM_APK_SIZE) =
+            p.reviewedInstagramBuild(pkg, version, name, signers, split, size)
+        check(review())
+        check(!review(pkg = "com.instagram.lite"))
+        check(!review(version = p.INSTAGRAM_VERSION_CODE + 1))
+        check(!review(name = "459.0.0.0.55"))
+        check(!review(name = null))
+        check(!review(signers = emptyList()))
+        check(!review(signers = listOf("0".repeat(64))))
+        check(!review(signers = listOf(p.INSTAGRAM_SIGNER, p.INSTAGRAM_SIGNER)))
+        check(!review(split = true))
+        check(!review(size = p.INSTAGRAM_APK_SIZE + 1))
+        val good = StickerEditorCapability(p.INSTAGRAM_PACKAGE, 33, advertised, token, review())
+        check(good.nativeAvailable && good.acceptsNative(a) && good.acceptsNative(b))
+        check(!good.acceptsNative(c))
+        check(!good.acceptsNative(media(4, StickerFormat.WEBP, 2)))
+        check(!good.acceptsNative(media(5, StickerFormat.GIF)))
+        check(good.acceptsNative(StickerRecord(id(9), p.NATIVE_MAX_BYTES,
+            StickerMediaInfo(StickerFormat.PNG, p.NATIVE_MAX_EDGE, p.NATIVE_MAX_EDGE))))
+        check(!good.acceptsNative(StickerRecord(id(9), p.NATIVE_MAX_BYTES + 1,
+            StickerMediaInfo(StickerFormat.PNG, 16, 16))))
+        check(!good.acceptsNative(StickerRecord(id(9), 12, StickerMediaInfo(StickerFormat.PNG, p.NATIVE_MAX_EDGE + 1, 16))))
+        for (bad in listOf(
+            StickerEditorCapability(p.INSTAGRAM_PACKAGE, 32, advertised, token, true),
+            StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, listOf("image/*"), token, true),
+            StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, null, true),
+            StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, "not-a-token", true),
+            StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, token, false),
+            StickerEditorCapability("other.editor", 35, advertised, token, true))) {
+            check(!bad.nativeAvailable && !bad.acceptsNative(a) && bad.nativeEditorToken == null)
+        }
+        // An unavailable native route must not disable the independently advertised standard path.
+        check(StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, token, false).accepts("image/png", false))
+    }
+
+    fun nativeLeaseRouteAndSingleDispatch() {
+        val p = StickerDeliveryPolicy
+        val token = "01234567-89ab-4cde-8fab-0123456789ab"
+        val otherToken = "01234567-89ab-4cde-8fab-0123456789ac"
+        val advertised = listOf(p.NATIVE_MIME, "image/*")
+        val editor = StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, token, true)
+        val unreviewed = StickerEditorCapability(p.INSTAGRAM_PACKAGE, 35, advertised, token, false)
+        var now = 10L
+        val table = StickerLeaseTable({ now }, ttl = 20)
+        val native = table.issue(a, editor, 123, native = true)
+        val standard = table.issue(a, editor, 123)
+        refuses { table.issue(a, unreviewed, 123, native = true) }
+        refuses { table.issue(c, editor, 123, native = true) }
+        check(table.claim(native.token, 123, p.INSTAGRAM_PACKAGE, null) == null)
+        check(table.claim(native.token, 123, p.INSTAGRAM_PACKAGE, otherToken) == null)
+        check(table.claim(native.token, 234, p.INSTAGRAM_PACKAGE, token) == null)
+        check(table.claim(native.token, 123, "other.editor", token) == null)
+        check(table.claim(standard.token, 123, p.INSTAGRAM_PACKAGE, token) == null)
+        check(table.claim(native.token, 123, p.INSTAGRAM_PACKAGE, token) == native)
+        check(table.claim(native.token, 123, p.INSTAGRAM_PACKAGE, token) == null)
+        check(table.lookup(native.token, 123, p.INSTAGRAM_PACKAGE, false) == native)
+        check(table.claim(standard.token, 123, p.INSTAGRAM_PACKAGE, null) == standard)
+        check(table.claim(standard.token, 123, p.INSTAGRAM_PACKAGE, null) == null)
+        val racing = table.issue(a, editor, 123, native = true)
+        val claims = java.util.concurrent.atomic.AtomicInteger()
+        val threads = List(8) {
+            Thread { if (table.claim(racing.token, 123, p.INSTAGRAM_PACKAGE, token) != null) claims.incrementAndGet() }
+        }
+        threads.forEach(Thread::start); threads.forEach(Thread::join)
+        check(claims.get() == 1)
+        table.revoke(native.token)
+        check(table.lookup(native.token, 123, p.INSTAGRAM_PACKAGE, false) == null)
+        now = 30
+        check(table.claim(standard.token, 123, p.INSTAGRAM_PACKAGE, null) == null)
+        check(table.lookup(standard.token, 123, p.INSTAGRAM_PACKAGE, false) == null)
+        val fresh = table.issue(a, editor, 123, native = true)
+        check(table.clear() == listOf(fresh.token))
+        check(table.claim(fresh.token, 123, p.INSTAGRAM_PACKAGE, token) == null)
+    }
+
     /** Decode only the bounded RGBA PNG fixture (single IDAT, Sub/Up filters).
      * Android unit-test compilation does not expose desktop-only javax.imageio.
      * Use java.base APIs and assert independently known pixels, not a decoder round trip.

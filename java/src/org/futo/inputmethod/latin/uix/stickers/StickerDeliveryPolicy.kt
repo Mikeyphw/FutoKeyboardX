@@ -11,6 +11,13 @@ object StickerDeliveryPolicy {
     const val NATIVE_TOKEN = "org.futo.inputmethod.latin.futox.native_sticker.v1"
     const val NATIVE_REQUEST = "$NATIVE_TOKEN.request"
     const val NATIVE_LABEL = "FutoKeyboardX native sticker v1"
+    const val INSTAGRAM_PACKAGE = "com.instagram.android"
+    const val INSTAGRAM_VERSION_NAME = "459.0.0.0.54"
+    const val INSTAGRAM_VERSION_CODE = 386505943L
+    const val INSTAGRAM_APK_SIZE = 258786583L
+    const val INSTAGRAM_SIGNER = "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014"
+    const val NATIVE_MAX_BYTES = 8L * 1024 * 1024
+    const val NATIVE_MAX_EDGE = 2048
     private val nativeTypes = setOf("image/png", "image/webp")
     private val tokenPattern = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
     private val staticTypes = setOf("image/png", "image/webp", "image/jpeg")
@@ -19,17 +26,29 @@ object StickerDeliveryPolicy {
     enum class Profile { STANDARD, INSTAGRAM_STANDARD_ONLY }
 
     fun profile(packageName: String): Profile = when (packageName) {
-        "com.instagram.android" -> Profile.INSTAGRAM_STANDARD_ONLY
+        INSTAGRAM_PACKAGE -> Profile.INSTAGRAM_STANDARD_ONLY
         else -> Profile.STANDARD
     }
 
     fun nativeAvailable(packageName: String, api: Int, advertised: List<String>, token: String?): Boolean =
-        packageName == "com.instagram.android" && api >= 33 && advertised.contains(NATIVE_MIME) &&
+        packageName == INSTAGRAM_PACKAGE && api >= 33 && advertised.contains(NATIVE_MIME) &&
             token != null && tokenPattern.matches(token)
 
     fun acceptsNative(packageName: String, api: Int, advertised: List<String>, token: String?, mime: String,
                       animated: Boolean): Boolean =
         !animated && mime in nativeTypes && nativeAvailable(packageName, api, advertised, token)
+
+    /** The keyboard independently checks the installed build metadata. The opt-in HookLab
+     * companion additionally verifies the complete APK digest before advertising its token. */
+    fun reviewedInstagramBuild(packageName: String, versionCode: Long, versionName: String?,
+                               signers: List<String>, split: Boolean, apkSize: Long): Boolean =
+        packageName == INSTAGRAM_PACKAGE && versionCode == INSTAGRAM_VERSION_CODE &&
+            versionName == INSTAGRAM_VERSION_NAME && signers == listOf(INSTAGRAM_SIGNER) &&
+            !split && apkSize == INSTAGRAM_APK_SIZE
+
+    fun nativeMediaWithinLimits(record: StickerRecord): Boolean =
+        !record.media.animated && record.media.format.mime in nativeTypes &&
+            record.size <= NATIVE_MAX_BYTES && record.media.width <= NATIVE_MAX_EDGE && record.media.height <= NATIVE_MAX_EDGE
 
     enum class Compatibility {
         SUPPORTED, NO_EDITOR, API_UNSUPPORTED, FORMAT_UNSUPPORTED,
@@ -58,8 +77,14 @@ object StickerDeliveryPolicy {
 }
 
 /** Copy the editor advertisement on the main thread before asynchronous URI preparation. */
-internal class StickerEditorCapability(val packageName: String, private val api: Int, advertised: List<String>) {
+internal class StickerEditorCapability(val packageName: String, private val api: Int, advertised: List<String>,
+                                       private val nativeToken: String? = null, reviewedInstagram: Boolean = false) {
     private val mimeTypes = advertised.toList()
+    val nativeAvailable = reviewedInstagram && StickerDeliveryPolicy.nativeAvailable(packageName, api, mimeTypes, nativeToken)
+    val nativeEditorToken: String? get() = nativeToken.takeIf { nativeAvailable }
+    fun acceptsNative(record: StickerRecord): Boolean = nativeAvailable && StickerDeliveryPolicy.nativeMediaWithinLimits(record)
+    fun acceptsNative(mime: String, animated: Boolean): Boolean = nativeAvailable &&
+        StickerDeliveryPolicy.acceptsNative(packageName, api, mimeTypes, nativeToken, mime, animated)
     fun compatibility(mime: String, animated: Boolean) =
         StickerDeliveryPolicy.compatibility(packageName, api, mimeTypes, mime, animated)
     fun accepts(mime: String, animated: Boolean) = compatibility(mime, animated) == StickerDeliveryPolicy.Compatibility.SUPPORTED

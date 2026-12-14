@@ -121,6 +121,7 @@ class StickerManagerActivity : Activity() {
         if (group != null && data.library.collections.none { it.id == group }) { group = null; filter = StickerFilter.ALL }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; isSaveEnabled = false }
         content = root; setContentView(ScrollView(this).apply { isSaveEnabled = false; addView(root) })
+        button(root, R.string.futox_backup_title) { CollectionBackupActivity.launch(this) }
         button(root, R.string.settings_search_menu_title) { textDialog(R.string.settings_search_menu_title, search, 120) { search = it; render() } }
         button(root, R.string.futox_seq_all) { filter = StickerFilter.ALL; group = null; render() }
         button(root, R.string.futox_seq_favorites) { filter = StickerFilter.FAVORITES; group = null; render() }

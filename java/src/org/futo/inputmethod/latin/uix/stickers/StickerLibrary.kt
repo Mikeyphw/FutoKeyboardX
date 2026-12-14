@@ -7,7 +7,7 @@ import java.io.InputStream
 
 /** Lock order is repository -> collection store. Shared pack metadata is never a second media store. */
 object StickerLibrary {
-    private fun <T> locked(context: Context, operation: (StickerRepository, CollectionStore) -> T): T {
+    internal fun <T> locked(context: Context, operation: (StickerRepository, CollectionStore) -> T): T {
         val repo = LocalStickers.get(context)
         return synchronized(repo) {
             check(LocalCollections.unlocked(context))

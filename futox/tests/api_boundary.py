@@ -28,7 +28,7 @@ def main():
     )]
     run('kotlinc', *paths, root / 'futox/tests/kotlin/ApiBoundaryChecks.kt',
         '-cp', sdk, '-Werror', '-include-runtime', '-d', jar)
-    for api in (24, 25, 26):
+    for api in (24, 25, 26, 33, 35):
         work = out / str(api)
         src = work / 'src'
         classes = work / 'classes'
@@ -38,6 +38,7 @@ def main():
         # These fixtures cannot establish real Android behavior or replace hosted lint.
         definitions = {
             'android/os/Build.java': f'package android.os; public class Build {{ public static class VERSION {{ public static final int SDK_INT = {api}; }} }}',
+            'android/os/Bundle.java': 'package android.os; public class Bundle { private final java.util.Map<String,String> strings = new java.util.HashMap<>(); public void putString(String k,String v) { strings.put(k,v); } public String getString(String k) { return strings.get(k); } }',
             'android/os/Looper.java': 'package android.os; public class Looper { private static final Looper MAIN = new Looper(); public static Looper myLooper() { return MAIN; } public static Looper getMainLooper() { return MAIN; } }',
             'android/view/inputmethod/EditorInfo.java': f'package android.view.inputmethod; public class EditorInfo {{ public String packageName; public int inputType, imeOptions; public android.os.Bundle extras; {fields} }}',
             'android/view/inputmethod/InputConnection.java': 'package android.view.inputmethod; public interface InputConnection {}',

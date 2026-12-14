@@ -9,5 +9,7 @@ class StickerStaticTest {
     @Test fun pruneAndCorruption() = StickerStaticChecks().pruneAndCorruption()
     @Test fun animatedCapabilityBoundToEditor() = StickerStaticChecks().animatedCapabilityBoundToEditor()
     @Test fun capabilityScopeAndExpiry() = StickerStaticChecks().capabilityScopeAndExpiry()
+    @Test fun reviewedNativeStickerAdmission() = StickerStaticChecks().reviewedNativeStickerAdmission()
+    @Test fun nativeLeaseRouteAndSingleDispatch() = StickerStaticChecks().nativeLeaseRouteAndSingleDispatch()
     @Test fun transparentOriginalFidelity() = StickerStaticChecks().transparentOriginalFidelity()
 }

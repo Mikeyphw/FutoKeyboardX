@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Sauvegarde des collections</string>
+    <string name="futox_backup_warning">Les sauvegardes contiennent les stickers privés et les séquences enregistrées dans un fichier non chiffré. Historique, autorisations de destinataires et identifiants sont exclus. Choisissez une destination de confiance.</string>
+    <string name="futox_backup_cleanup">Nettoyer les références manquantes</string>
+    <string name="futox_backup_cleanup_confirm">Supprimer les références aux éléments manquants et les fichiers temporaires de sauvegarde abandonnés ? Les médias et séquences existants ne seront pas supprimés.</string>
+    <string name="futox_backup_done">Opération terminée</string>
+    <string name="futox_backup_working">Vérification ou transfert des collections…</string>
+    <string name="futox_backup_failed">Opération incomplète. Les données existantes sont conservées ; une restauration échouée peut laisser des stickers hors collection. Vérifiez le fichier et réessayez.</string>
+    <string name="futox_backup_counts">Collections : %1$d · Séquences : %2$d · Stickers : %3$d · Octets des médias originaux : %4$d</string>
+    <string name="futox_backup_restore_confirm">Fusionner ces collections vérifiées avec la bibliothèque ? Aucun enregistrement existant ne sera écrasé ; les conflits sont refusés.</string>
+</resources>

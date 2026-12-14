@@ -49,9 +49,11 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertIn('SequenceLockObserver(context)', panel)
         self.assertIn('onDispose { sessionOpen.set(false)', panel)
         self.assertIn('withContext(Dispatchers.IO)', panel)
-        # O05 permits only the explicit standard delivery route.
-        for forbidden in ('deliverNativeSticker(', 'typeUri(', 'commitContent(', 'grantUriPermission('):
+        # O07 adds a separate explicit native route, never generic or raw sends.
+        for forbidden in ('typeUri(', 'commitContent(', 'grantUriPermission('):
             self.assertNotIn(forbidden, panel)
+        self.assertEqual(panel.count('manager.deliverNativeSticker('), 1)
+        self.assertIn('onClick = { send(record, native = true) }', panel)
         manifest = ET.parse(ROOT / 'java/AndroidManifest.xml').getroot()
         activity = next(a for a in manifest.findall('application/activity') if a.get(ANDROID + 'name') == '.uix.stickers.StickerImportActivity')
         self.assertEqual(activity.get(ANDROID + 'exported'), 'false')
