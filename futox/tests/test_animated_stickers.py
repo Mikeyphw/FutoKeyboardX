@@ -28,6 +28,26 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
                       'if (started || !isAttachedToWindow'):
             self.assertIn(token, view)
 
+    def test_hf01_preview_uses_appcompat(self):
+        view = (STICKERS / 'StickerAnimationView.kt').read_text()
+        self.assertIn('import androidx.appcompat.widget.AppCompatImageView', view)
+        self.assertIn('class StickerAnimationView(context: Context) : AppCompatImageView(context)', view)
+        self.assertNotIn('import android.widget.ImageView', view)
+        self.assertNotIn('SuppressLint', view)
+        self.assertIn('androidx.appcompat:appcompat:', (ROOT / 'build.gradle').read_text())
+
+    def test_hf01_static_compatibility_message(self):
+        panel = (UIX / 'actions/StickerAction.kt').read_text()
+        self.assertIn('target?.takeIf { !editingSearch && manager.isStickerTargetCurrent(it) }', panel)
+        self.assertRegex(panel, r'(?s)Compatibility\.API_UNSUPPORTED,\s*'
+                         r'StickerDeliveryPolicy\.Compatibility\.FORMAT_UNSUPPORTED,\s*'
+                         r'StickerDeliveryPolicy\.Compatibility\.MIME_UNSUPPORTED ->\s*'
+                         r'if \(!record\.media\.animated && record\.media\.format\.mime != "image/gif"\)\s*'
+                         r'stringResource\(R\.string\.futox_sticker_unsupported\)\s*else stringResource')
+        self.assertEqual(panel.count('stringResource(R.string.futox_sticker_unsupported)'), 1)
+        self.assertIn('Compatibility.EXACT_MIME_REQUIRED ->', panel)
+        self.assertIn('TextButton(enabled = supported && !busy, onClick = { send(record) })', panel)
+
     def test_capability_snapshot_and_actual_original_binding(self):
         provider = (STICKERS / 'StickerShareProvider.kt').read_text()
         self.assertIn('leases.issue(record, capability, uid)', provider)

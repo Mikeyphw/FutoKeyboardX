@@ -197,11 +197,20 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             Text(data?.details(record.id)?.label.orEmpty().ifBlank { stickerDescription(record) }, Modifier.padding(horizontal = 8.dp))
             val supported = !editingSearch && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)
             if (!supported) {
-                val compatibility = target?.compatibility(record.media.format.mime, record.media.animated)
-                val message = if (compatibility == StickerDeliveryPolicy.Compatibility.PROFILE_UNSUPPORTED ||
-                    compatibility == StickerDeliveryPolicy.Compatibility.EXACT_MIME_REQUIRED)
-                    stringResource(R.string.action_clipboard_manager_error_app_image_insertion_unsupported) + " · " + record.media.format.mime
-                    else stringResource(R.string.action_clipboard_manager_error_app_image_insertion_unsupported)
+                val compatibility = target?.takeIf { !editingSearch && manager.isStickerTargetCurrent(it) }
+                    ?.compatibility(record.media.format.mime, record.media.animated)
+                val message = when (compatibility) {
+                    StickerDeliveryPolicy.Compatibility.PROFILE_UNSUPPORTED,
+                    StickerDeliveryPolicy.Compatibility.EXACT_MIME_REQUIRED ->
+                        stringResource(R.string.action_clipboard_manager_error_app_image_insertion_unsupported) + " · " + record.media.format.mime
+                    StickerDeliveryPolicy.Compatibility.API_UNSUPPORTED,
+                    StickerDeliveryPolicy.Compatibility.FORMAT_UNSUPPORTED,
+                    StickerDeliveryPolicy.Compatibility.MIME_UNSUPPORTED ->
+                        if (!record.media.animated && record.media.format.mime != "image/gif")
+                            stringResource(R.string.futox_sticker_unsupported)
+                        else stringResource(R.string.action_clipboard_manager_error_app_image_insertion_unsupported)
+                    else -> stringResource(R.string.action_clipboard_manager_error_app_image_insertion_unsupported)
+                }
                 Text(message, Modifier.padding(horizontal = 8.dp))
             }
             Row(Modifier.horizontalScroll(rememberScrollState())) {

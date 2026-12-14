@@ -6,13 +6,13 @@ import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import android.widget.ImageView
+import androidx.appcompat.widget.AppCompatImageView
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import java.lang.ref.WeakReference
 
 /** One explicitly chosen preview. No animation runs in the grid or survives detach/lock. */
-internal class StickerAnimationView(context: Context) : ImageView(context) {
+internal class StickerAnimationView(context: Context) : AppCompatImageView(context) {
     private var last: WeakReference<Drawable>? = null
     private var started = false
     private var observer: SequenceLockObserver? = null
