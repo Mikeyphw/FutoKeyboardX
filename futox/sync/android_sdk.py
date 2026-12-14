@@ -106,7 +106,7 @@ def native_toolchain(root):
         if name == "cmake" and not re.fullmatch(
                 rf"cmake version {re.escape(CMAKE_VERSION)}(?:-g[0-9a-fA-F]{{7,40}}(?:-dirty)?)?", version):
             raise ValueError(f"CMake executable version mismatch: expected {CMAKE_VERSION}; "
-                             f"observed {ascii(version[:160])}")
+                             f"observed {version[:160]!a}")
         if name == "ninja" and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+(?:[A-Za-z0-9.+_-]*)", version):
             raise ValueError("Ninja executable version unavailable")
         with resolved.open("rb") as stream:

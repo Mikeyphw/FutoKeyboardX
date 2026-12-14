@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etiquetas (separadas por comas)</string>
+    <string name="futox_sticker_sort">Ordenar</string>
+    <string name="futox_sticker_order_default">Orde orixinal</string>
+    <string name="futox_sticker_order_size">Tamaño do ficheiro</string>
+    <string name="futox_sticker_order_format">Formato</string>
+    <string name="futox_sticker_send">Enviar imaxe</string>
+    <string name="futox_sticker_editor_accepted">O editor aceptou a imaxe; a entrega non está confirmada.</string>
+    <string name="futox_sticker_editor_unconfirmed">O editor non confirmou a entrega.</string>
+    <string name="futox_sticker_unsupported">Este editor ou formato non admite imaxes estáticas.</string>
+    <string name="futox_sticker_pack_delete">Eliminar a colección? Conservaranse os adhesivos e secuencias orixinais.</string>
+</resources>

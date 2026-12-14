@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">টেগ (কমাৰে পৃথক)</string>
+    <string name="futox_sticker_sort">সজাওক</string>
+    <string name="futox_sticker_order_default">মূল ক্ৰম</string>
+    <string name="futox_sticker_order_size">ফাইলৰ আকাৰ</string>
+    <string name="futox_sticker_order_format">বিন্যাস</string>
+    <string name="futox_sticker_send">ছবি পঠাওক</string>
+    <string name="futox_sticker_editor_accepted">সম্পাদকে ছবিখন গ্ৰহণ কৰিছে; প্ৰাপ্তি নিশ্চিত হোৱা নাই।</string>
+    <string name="futox_sticker_editor_unconfirmed">সম্পাদকে প্ৰাপ্তি নিশ্চিত কৰা নাই।</string>
+    <string name="futox_sticker_unsupported">এই সম্পাদক বা বিন্যাসে স্থিৰ ছবি সমৰ্থন নকৰে।</string>
+    <string name="futox_sticker_pack_delete">সংগ্ৰহ আঁতৰাবনে? মূল ষ্টিকাৰ আৰু ক্ৰম থাকিব।</string>
+</resources>

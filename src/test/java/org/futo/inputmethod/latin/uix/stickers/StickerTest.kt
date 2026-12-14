@@ -3,6 +3,8 @@ package org.futo.inputmethod.latin.uix.stickers
 import org.junit.Test
 
 class StickerTest {
+    @Test fun animatedOriginalFidelity() = StickerChecks().animatedOriginalFidelity()
+    @Test fun animationPreviewBounds() = StickerChecks().animationPreviewBounds()
     @Test fun allFormats() = StickerChecks().allFormats()
     @Test fun invalidContainersAndMime() = StickerChecks().invalidContainersAndMime()
     @Test fun exactBytesAndDedup() = StickerChecks().exactBytesAndDedup()

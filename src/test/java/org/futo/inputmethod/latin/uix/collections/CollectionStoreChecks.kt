@@ -121,6 +121,20 @@ class CollectionStoreChecks {
         }
         check(!policy.accepts("", 35, listOf("image/*"), "image/png", false))
     }
+    fun animatedEditorCompatibility() {
+        val policy = org.futo.inputmethod.latin.uix.stickers.StickerDeliveryPolicy
+        val generic = "com.example.editor"
+        for (mime in listOf("image/gif", "image/webp")) {
+            check(policy.accepts(generic, 25, listOf(mime), mime, true))
+            check(!policy.accepts(generic, 24, listOf(mime), mime, true))
+            check(!policy.accepts(generic, 35, listOf("image/*", "*/*"), mime, true))
+            check(!policy.accepts("com.instagram.android",35,listOf(mime),mime,true))
+        }
+        check(policy.accepts(generic,35,listOf("image/gif"),"image/gif",false))
+        check(!policy.accepts("com.instagram.android",35,listOf("image/gif"),"image/gif",false))
+        check(!policy.accepts(generic,35,listOf("image/png"),"image/png",true))
+        check(!policy.accepts(generic,35,listOf("image/jpeg"),"image/jpeg",true))
+    }
     fun explicitNativeStickerCapabilityPolicy() {
         val policy = org.futo.inputmethod.latin.uix.stickers.StickerDeliveryPolicy
         val token = "01234567-89ab-4cde-8fab-0123456789ab"

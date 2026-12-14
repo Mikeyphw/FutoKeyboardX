@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ਟੈਗ (ਕਾਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੇ)</string>
+    <string name="futox_sticker_sort">ਕ੍ਰਮਬੱਧ ਕਰੋ</string>
+    <string name="futox_sticker_order_default">ਮੂਲ ਕ੍ਰਮ</string>
+    <string name="futox_sticker_order_size">ਫਾਈਲ ਦਾ ਆਕਾਰ</string>
+    <string name="futox_sticker_order_format">ਫਾਰਮੈਟ</string>
+    <string name="futox_sticker_send">ਤਸਵੀਰ ਭੇਜੋ</string>
+    <string name="futox_sticker_editor_accepted">ਸੰਪਾਦਕ ਨੇ ਤਸਵੀਰ ਸਵੀਕਾਰ ਕੀਤੀ; ਪਹੁੰਚ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ।</string>
+    <string name="futox_sticker_editor_unconfirmed">ਸੰਪਾਦਕ ਨੇ ਪਹੁੰਚ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ।</string>
+    <string name="futox_sticker_unsupported">ਇਹ ਸੰਪਾਦਕ ਜਾਂ ਫਾਰਮੈਟ ਸਥਿਰ ਤਸਵੀਰਾਂ ਦਾ ਸਮਰਥਨ ਨਹੀਂ ਕਰਦਾ।</string>
+    <string name="futox_sticker_pack_delete">ਸੰਗ੍ਰਹਿ ਹਟਾਉਣਾ ਹੈ? ਮੂਲ ਸਟਿੱਕਰ ਅਤੇ ਕ੍ਰਮ ਰਹਿਣਗੇ।</string>
+</resources>

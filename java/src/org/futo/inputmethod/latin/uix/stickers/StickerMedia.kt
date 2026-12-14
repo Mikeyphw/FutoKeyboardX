@@ -289,3 +289,24 @@ object StickerMedia {
         return StickerMediaInfo(StickerFormat.WEBP, bounds.first, bounds.second)
     }
 }
+
+/** Preview resource budget, independent from the immutable encoded media and send capability. */
+internal data class StickerAnimationPlan(val width: Int, val height: Int) {
+    companion object {
+        const val MAX_PLAYBACK_MS = 15_000L
+        const val MAX_PREVIEW_FRAME_PIXELS = 16L * 1024 * 1024
+        fun available(api: Int, media: StickerMediaInfo) = api >= 28 && media.animated &&
+            media.format in setOf(StickerFormat.GIF, StickerFormat.WEBP)
+        fun forMedia(media: StickerMediaInfo, edge: Int): StickerAnimationPlan {
+            require(available(28, media) && edge in 1..StickerLimits.PREVIEW_EDGE)
+            var sample = 1
+            while (true) {
+                val width = (media.width + sample - 1) / sample
+                val height = (media.height + sample - 1) / sample
+                if (maxOf(width, height) <= edge && width.toLong() * height * media.frames <= MAX_PREVIEW_FRAME_PIXELS)
+                    return StickerAnimationPlan(width, height)
+                sample *= 2
+            }
+        }
+    }
+}

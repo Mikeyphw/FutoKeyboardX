@@ -25,10 +25,11 @@ internal fun validId(id: String): Boolean = id.length in 1..128 &&
     id.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it in "-_." } && id != "." && id != ".."
 
 /** Bounded versioned record. Version 1 is read without rewriting; the first
- * successful mutation atomically upgrades to version 2, including sequence data. */
+ * successful mutation atomically upgrades to version 3, retaining sequence data and sticker presentation. */
 internal object CollectionCodec {
     private const val V1 = 0x46584331
     private const val V2 = 0x46584332
+    private const val V3 = 0x46584333
     private const val MAX_BYTES = 8 * 1024 * 1024
     private const val MAX_COLLECTIONS = 128
 
@@ -42,6 +43,7 @@ internal object CollectionCodec {
         require(ids.size == state.sequences.size)
         require(state.recents.size <= SequenceRecord.MAX_RECENTS && state.recents.distinct().size == state.recents.size)
         require(state.recents.all { it in ids })
+        StickerShelf(state.stickers.details, state.stickers.recents)
     }
 
     fun encode(state: SequenceLibrary): ByteArray {
@@ -49,11 +51,13 @@ internal object CollectionCodec {
         // Bound allocation before building the byte array (modified UTF uses at most three bytes per UTF-16 unit).
         val upper = state.collections.sumOf { c -> 16L + 3L * (c.id.length + c.name.length) + c.entries.sumOf { 4L + 3L * (it.kind.name.length + it.id.length) } } +
             state.sequences.sumOf { 7L + 3L * (it.id.length + it.label.length + it.text.length) } +
-            state.recents.sumOf { 2L + 3L * it.length } + 48L
+            state.recents.sumOf { 2L + 3L * it.length } +
+            state.stickers.details.entries.sumOf { 11L + 3L * (it.key.length + it.value.label.length) + it.value.tags.sumOf { tag -> 2L + 3L * tag.length } } +
+            state.stickers.recents.sumOf { 2L + 3L * it.length } + 56L
         require(upper <= MAX_BYTES) { "Collection and sequence storage limit reached" }
         val output = ByteArrayOutputStream()
         DataOutputStream(output).use { stream ->
-            stream.writeInt(V2)
+            stream.writeInt(V3)
             stream.writeInt(state.collections.size)
             state.collections.forEach { collection ->
                 stream.writeUTF(collection.id)
@@ -73,6 +77,13 @@ internal object CollectionCodec {
             }
             stream.writeInt(state.recents.size)
             state.recents.forEach(stream::writeUTF)
+            stream.writeInt(state.stickers.details.size)
+            state.stickers.details.toSortedMap().forEach { (id, details) ->
+                stream.writeUTF(id); stream.writeUTF(details.label); stream.writeBoolean(details.favorite)
+                stream.writeInt(details.tags.size); details.tags.forEach(stream::writeUTF)
+            }
+            stream.writeInt(state.stickers.recents.size)
+            state.stickers.recents.forEach(stream::writeUTF)
         }
         val bytes = output.toByteArray()
         return (bytes + java.security.MessageDigest.getInstance("SHA-256").digest(bytes)).also { require(it.size <= MAX_BYTES) }
@@ -81,8 +92,8 @@ internal object CollectionCodec {
     fun decode(bytes: ByteArray): SequenceLibrary {
         require(bytes.size in 8..MAX_BYTES)
         val magic = java.nio.ByteBuffer.wrap(bytes).int
-        require(magic == V1 || magic == V2) { "Unsupported collection format" }
-        val data = if (magic == V2) {
+        require(magic == V1 || magic == V2 || magic == V3) { "Unsupported collection format" }
+        val data = if (magic != V1) {
             require(bytes.size >= 48)
             val body = bytes.copyOf(bytes.size - 32)
             require(java.security.MessageDigest.isEqual(java.security.MessageDigest.getInstance("SHA-256").digest(body), bytes.copyOfRange(bytes.size - 32, bytes.size))) { "Collection integrity check failed" }
@@ -101,7 +112,7 @@ internal object CollectionCodec {
                     CollectionEntry(CollectionKind.valueOf(stream.readUTF()), stream.readUTF())
                 })
             }
-            val sequences = if (magic == V2) {
+            val sequences = if (magic != V1) {
                 val size = stream.readInt()
                 require(size in 0..SequenceRecord.MAX_ITEMS)
                 List(size) {
@@ -111,12 +122,24 @@ internal object CollectionCodec {
                     SequenceRecord(id, label, text, favorite == 1)
                 }
             } else emptyList()
-            val recents = if (magic == V2) {
+            val recents = if (magic != V1) {
                 val size = stream.readInt()
                 require(size in 0..SequenceRecord.MAX_RECENTS)
                 List(size) { stream.readUTF() }
             } else emptyList()
-            SequenceLibrary(collections, sequences, recents).also { validate(it); require(stream.read() == -1) }
+            val stickers = if (magic == V3) {
+                val size = stream.readInt(); require(size in 0..StickerShelf.MAX_ITEMS)
+                val details = linkedMapOf<String, StickerDetails>()
+                repeat(size) {
+                    val id = stream.readUTF(); val label = stream.readUTF(); val favorite = stream.readUnsignedByte()
+                    require(favorite in 0..1 && id !in details)
+                    val tagCount = stream.readInt(); require(tagCount in 0..16)
+                    details[id] = StickerDetails(label, favorite == 1, List(tagCount) { stream.readUTF() })
+                }
+                val recentSize = stream.readInt(); require(recentSize in 0..StickerShelf.MAX_RECENTS)
+                StickerShelf(details, List(recentSize) { stream.readUTF() })
+            } else StickerShelf()
+            SequenceLibrary(collections, sequences, recents, stickers).also { validate(it); require(stream.read() == -1) }
         }
     }
 }
@@ -274,4 +297,67 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
         return id
     }
 
+
+    /** The sticker repository verifies the immutable media before calling these methods. */
+    private fun updateSticker(id: String, change: (StickerDetails) -> StickerDetails) = mutate { state ->
+        require(validStickerId(id))
+        val details = change(state.stickers.details[id] ?: StickerDetails())
+        val next = if (details == StickerDetails()) state.stickers.details - id else state.stickers.details + (id to details)
+        state.copy(stickers = state.stickers.copy(details = next))
+    }
+
+    fun labelSticker(id: String, label: String) {
+        require(label.length <= 120 && label.none { it.isISOControl() } && validSequenceUnicode(label))
+        updateSticker(id) { it.copy(label = label.trim()) }
+    }
+    fun tagSticker(id: String, tags: List<String>) = updateSticker(id) { it.copy(tags = tags.map(String::trim)) }
+    fun favoriteSticker(id: String, favorite: Boolean) = updateSticker(id) { it.copy(favorite = favorite) }
+    fun recordStickerUse(id: String) = mutate { state ->
+        require(validStickerId(id))
+        state.copy(stickers = state.stickers.copy(recents = (listOf(id) + (state.stickers.recents - id)).take(StickerShelf.MAX_RECENTS)))
+    }
+    fun clearStickerRecents() = mutate { it.copy(stickers = it.stickers.copy(recents = emptyList())) }
+
+    fun forgetSticker(id: String) = mutate { state ->
+        require(validStickerId(id))
+        val entry = CollectionEntry(CollectionKind.STICKER, id)
+        state.copy(stickers = StickerShelf(state.stickers.details - id, state.stickers.recents - id),
+            collections = state.collections.map { it.copy(entries = it.entries - entry) })
+    }
+
+    /** Reconcile only actual content-addressed sticker IDs, never legacy references of another kind. */
+    fun pruneMissingStickers(live: Set<String>) = mutate { state ->
+        require(live.size <= StickerShelf.MAX_ITEMS && live.all(::validStickerId))
+        state.copy(stickers = StickerShelf(state.stickers.details.filterKeys { it in live }, state.stickers.recents.filter { it in live }),
+            collections = state.collections.map { group -> group.copy(entries = group.entries.filter {
+                it.kind != CollectionKind.STICKER || !validStickerId(it.id) || it.id in live
+            }) })
+    }
+
+    /** Move or add membership without creating a second media copy. */
+    fun assignSticker(id: String, from: String?, to: String?) = mutate { state ->
+        require(validStickerId(id) && from != to)
+        val entry = CollectionEntry(CollectionKind.STICKER, id)
+        require(from == null || state.collections.any { it.id == from && entry in it.entries })
+        require(to == null || state.collections.any { it.id == to && entry !in it.entries })
+        state.copy(collections = state.collections.map { group -> when (group.id) {
+            from -> group.copy(entries = group.entries - entry)
+            to -> group.copy(entries = group.entries + entry)
+            else -> group
+        } })
+    }
+
+    @Synchronized fun createCollectionForSticker(id: String, from: String?, name: String): String {
+        require(validStickerId(id))
+        val groupId = newId()
+        val entry = CollectionEntry(CollectionKind.STICKER, id)
+        mutate { state ->
+            require(groupId !in state.collections.map { it.id })
+            require(from == null || state.collections.any { it.id == from && entry in it.entries })
+            state.copy(collections = state.collections.map { group ->
+                if (group.id == from) group.copy(entries = group.entries - entry) else group
+            } + KeyboardCollection(groupId, name.trim(), listOf(entry)))
+        }
+        return groupId
+    }
 }

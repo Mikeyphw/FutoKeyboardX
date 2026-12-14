@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tags (adskilt med kommaer)</string>
+    <string name="futox_sticker_sort">Sortér</string>
+    <string name="futox_sticker_order_default">Oprindelig rækkefølge</string>
+    <string name="futox_sticker_order_size">Filstørrelse</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Send billede</string>
+    <string name="futox_sticker_editor_accepted">Editoren accepterede billedet; levering er ikke bekræftet.</string>
+    <string name="futox_sticker_editor_unconfirmed">Editoren bekræftede ikke levering.</string>
+    <string name="futox_sticker_unsupported">Denne editor eller dette format understøtter ikke statiske billeder.</string>
+    <string name="futox_sticker_pack_delete">Fjern samlingen? Originale klistermærker og sekvenser bevares.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ແທັກ (ແຍກດ້ວຍຈຸດຈຸດ)</string>
+    <string name="futox_sticker_sort">ຈັດລຽງ</string>
+    <string name="futox_sticker_order_default">ລຳດັບເດີມ</string>
+    <string name="futox_sticker_order_size">ຂະໜາດໄຟລ໌</string>
+    <string name="futox_sticker_order_format">ຮູບແບບ</string>
+    <string name="futox_sticker_send">ສົ່ງຮູບ</string>
+    <string name="futox_sticker_editor_accepted">ຕົວແກ້ໄຂຮັບຮູບແລ້ວ; ຍັງບໍ່ຢືນຢັນການສົ່ງເຖິງ.</string>
+    <string name="futox_sticker_editor_unconfirmed">ຕົວແກ້ໄຂບໍ່ຢືນຢັນການສົ່ງເຖິງ.</string>
+    <string name="futox_sticker_unsupported">ຕົວແກ້ໄຂ ຫຼື ຮູບແບບນີ້ບໍ່ຮອງຮັບຮູບນິ່ງ.</string>
+    <string name="futox_sticker_pack_delete">ລຶບຊຸດນີ້ບໍ? ສະຕິກເກີ ແລະລຳດັບເດີມຈະຍັງຢູ່.</string>
+</resources>

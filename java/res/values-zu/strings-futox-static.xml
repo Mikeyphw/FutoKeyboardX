@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Amathegi (ahlukaniswe ngokhefana)</string>
+    <string name="futox_sticker_sort">Hlela</string>
+    <string name="futox_sticker_order_default">Ukuhleleka kwasekuqaleni</string>
+    <string name="futox_sticker_order_size">Usayizi wefayela</string>
+    <string name="futox_sticker_order_format">Ifomethi</string>
+    <string name="futox_sticker_send">Thumela isithombe</string>
+    <string name="futox_sticker_editor_accepted">Umhleli wamukele isithombe; ukulethwa akuqinisekisiwe.</string>
+    <string name="futox_sticker_editor_unconfirmed">Umhleli akakuqinisekisanga ukulethwa.</string>
+    <string name="futox_sticker_unsupported">Lo mhleli noma ifomethi ayisekeli izithombe ezimile.</string>
+    <string name="futox_sticker_pack_delete">Susa iqoqo? Izitika nokulandelana kwasekuqaleni kuzohlala.</string>
+</resources>

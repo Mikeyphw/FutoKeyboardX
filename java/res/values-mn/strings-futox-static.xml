@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Шошго (таслалаар тусгаарлана)</string>
+    <string name="futox_sticker_sort">Эрэмбэлэх</string>
+    <string name="futox_sticker_order_default">Анхны дараалал</string>
+    <string name="futox_sticker_order_size">Файлын хэмжээ</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Зураг илгээх</string>
+    <string name="futox_sticker_editor_accepted">Засварлагч зургийг хүлээн авсан; хүргэлт баталгаажаагүй.</string>
+    <string name="futox_sticker_editor_unconfirmed">Засварлагч хүргэлтийг баталгаажуулаагүй.</string>
+    <string name="futox_sticker_unsupported">Энэ засварлагч эсвэл формат хөдөлгөөнгүй зургийг дэмжихгүй.</string>
+    <string name="futox_sticker_pack_delete">Цуглуулгыг устгах уу? Анхны наалт болон дараалал үлдэнэ.</string>
+</resources>

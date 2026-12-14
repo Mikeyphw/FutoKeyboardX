@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Taggar (separerade med kommatecken)</string>
+    <string name="futox_sticker_sort">Sortera</string>
+    <string name="futox_sticker_order_default">Ursprunglig ordning</string>
+    <string name="futox_sticker_order_size">Filstorlek</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Skicka bild</string>
+    <string name="futox_sticker_editor_accepted">Redigeraren accepterade bilden; leveransen är inte bekräftad.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redigeraren bekräftade inte leveransen.</string>
+    <string name="futox_sticker_unsupported">Den här redigeraren eller formatet stöder inte statiska bilder.</string>
+    <string name="futox_sticker_pack_delete">Ta bort samlingen? Ursprungliga dekaler och sekvenser finns kvar.</string>
+</resources>

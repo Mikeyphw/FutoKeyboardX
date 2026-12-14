@@ -32,10 +32,31 @@ data class SequenceRecord(val id: String, val label: String, val text: String, v
     }
 }
 
+/** Sticker presentation data is separate from immutable original media, but shares the
+ * collection transaction so favorites, recents and memberships cannot diverge. */
+internal fun validStickerId(id: String) = id.length == 64 && id.all { it in '0'..'9' || it in 'a'..'f' }
+
+data class StickerDetails(val label: String = "", val favorite: Boolean = false, val tags: List<String> = emptyList()) {
+    init {
+        require(label.length <= 120 && label == label.trim() && label.none { it.isISOControl() } && validSequenceUnicode(label))
+        require(tags.size <= 16 && tags.distinctBy { it.lowercase(Locale.ROOT) }.size == tags.size)
+        require(tags.all { it.length in 1..40 && it == it.trim() && ',' !in it && it.none(Char::isISOControl) && validSequenceUnicode(it) })
+    }
+}
+
+data class StickerShelf(val details: Map<String, StickerDetails> = emptyMap(), val recents: List<String> = emptyList()) {
+    init {
+        require(details.size <= MAX_ITEMS && details.keys.all(::validStickerId))
+        require(recents.size <= MAX_RECENTS && recents.distinct().size == recents.size && recents.all(::validStickerId))
+    }
+    companion object { const val MAX_ITEMS = 256; const val MAX_RECENTS = 64 }
+}
+
 data class SequenceLibrary(
     val collections: List<KeyboardCollection> = emptyList(),
     val sequences: List<SequenceRecord> = emptyList(),
-    val recents: List<String> = emptyList()
+    val recents: List<String> = emptyList(),
+    val stickers: StickerShelf = StickerShelf()
 ) {
     fun query(filter: SequenceFilter = SequenceFilter.ALL, collection: String? = null, search: String = ""): List<SequenceRecord> {
         val byId = sequences.associateBy { it.id }

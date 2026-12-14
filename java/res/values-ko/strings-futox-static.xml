@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">태그(쉼표로 구분)</string>
+    <string name="futox_sticker_sort">정렬</string>
+    <string name="futox_sticker_order_default">원래 순서</string>
+    <string name="futox_sticker_order_size">파일 크기</string>
+    <string name="futox_sticker_order_format">형식</string>
+    <string name="futox_sticker_send">이미지 보내기</string>
+    <string name="futox_sticker_editor_accepted">편집기가 이미지를 수락했습니다. 전달은 확인되지 않았습니다.</string>
+    <string name="futox_sticker_editor_unconfirmed">편집기가 전달을 확인하지 않았습니다.</string>
+    <string name="futox_sticker_unsupported">이 편집기 또는 형식은 정적 이미지를 지원하지 않습니다.</string>
+    <string name="futox_sticker_pack_delete">컬렉션을 삭제할까요? 원본 스티커와 시퀀스는 유지됩니다.</string>
+</resources>

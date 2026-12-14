@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">الوسوم (مفصولة بفواصل)</string>
+    <string name="futox_sticker_sort">فرز</string>
+    <string name="futox_sticker_order_default">الترتيب الأصلي</string>
+    <string name="futox_sticker_order_size">حجم الملف</string>
+    <string name="futox_sticker_order_format">التنسيق</string>
+    <string name="futox_sticker_send">إرسال الصورة</string>
+    <string name="futox_sticker_editor_accepted">قبل المحرر الصورة، ولم يتم تأكيد وصولها.</string>
+    <string name="futox_sticker_editor_unconfirmed">لم يؤكد المحرر وصول الصورة.</string>
+    <string name="futox_sticker_unsupported">لا يدعم هذا المحرر أو التنسيق إدراج الصور الثابتة.</string>
+    <string name="futox_sticker_pack_delete">إزالة المجموعة؟ ستبقى الملصقات وتسلسلات الرموز الأصلية.</string>
+</resources>

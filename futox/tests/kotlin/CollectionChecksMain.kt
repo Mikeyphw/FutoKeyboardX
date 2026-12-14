@@ -11,6 +11,7 @@ fun main() {
         CollectionStoreChecks::concurrentWritesPreserveMembership,
         CollectionStoreChecks::invalidAndUnsupportedBytesAreNotRewritten,
         CollectionStoreChecks::standardStickerCapabilityPolicy,
+        CollectionStoreChecks::animatedEditorCompatibility,
         CollectionStoreChecks::explicitNativeStickerCapabilityPolicy,
     )
     cases.forEach { test ->

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ٹیگز (کوما سے الگ)</string>
+    <string name="futox_sticker_sort">ترتیب دیں</string>
+    <string name="futox_sticker_order_default">اصل ترتیب</string>
+    <string name="futox_sticker_order_size">فائل کا سائز</string>
+    <string name="futox_sticker_order_format">فارمیٹ</string>
+    <string name="futox_sticker_send">تصویر بھیجیں</string>
+    <string name="futox_sticker_editor_accepted">ایڈیٹر نے تصویر قبول کر لی؛ ترسیل کی تصدیق نہیں ہوئی۔</string>
+    <string name="futox_sticker_editor_unconfirmed">ایڈیٹر نے ترسیل کی تصدیق نہیں کی۔</string>
+    <string name="futox_sticker_unsupported">یہ ایڈیٹر یا فارمیٹ جامد تصاویر کی حمایت نہیں کرتا۔</string>
+    <string name="futox_sticker_pack_delete">مجموعہ ہٹائیں؟ اصل اسٹیکرز اور سلسلے باقی رہیں گے۔</string>
+</resources>

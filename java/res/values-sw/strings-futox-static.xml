@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Lebo (zinazotenganishwa kwa koma)</string>
+    <string name="futox_sticker_sort">Panga</string>
+    <string name="futox_sticker_order_default">Mpangilio wa awali</string>
+    <string name="futox_sticker_order_size">Ukubwa wa faili</string>
+    <string name="futox_sticker_order_format">Umbizo</string>
+    <string name="futox_sticker_send">Tuma picha</string>
+    <string name="futox_sticker_editor_accepted">Kihariri kimekubali picha; uwasilishaji haujathibitishwa.</string>
+    <string name="futox_sticker_editor_unconfirmed">Kihariri hakijathibitisha uwasilishaji.</string>
+    <string name="futox_sticker_unsupported">Kihariri au umbizo hili halitumii picha tuli.</string>
+    <string name="futox_sticker_pack_delete">Ondoa mkusanyiko? Vibandiko na mifuatano ya awali itabaki.</string>
+</resources>

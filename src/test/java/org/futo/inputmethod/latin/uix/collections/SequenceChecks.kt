@@ -37,7 +37,7 @@ class SequenceChecks {
         val saved = CollectionStore(memory).library()
         check(saved.sequences.single() == row); check(saved.collections.single().entries.size == 3)
         check(saved.collections.single().entries.first() == CollectionEntry(CollectionKind.STICKER, "image-1"))
-        check(java.nio.ByteBuffer.wrap(memory.bytes!!).int == 0x46584332)
+        check(java.nio.ByteBuffer.wrap(memory.bytes!!).int == 0x46584333)
     }
     fun exactRoundTrip() {
         val one = store.createSequence("Mixed", exact)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etiquetes (separades per comes)</string>
+    <string name="futox_sticker_sort">Ordena</string>
+    <string name="futox_sticker_order_default">Ordre original</string>
+    <string name="futox_sticker_order_size">Mida del fitxer</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Envia la imatge</string>
+    <string name="futox_sticker_editor_accepted">L’editor ha acceptat la imatge; el lliurament no està confirmat.</string>
+    <string name="futox_sticker_editor_unconfirmed">L’editor no ha confirmat el lliurament.</string>
+    <string name="futox_sticker_unsupported">Aquest editor o format no admet imatges estàtiques.</string>
+    <string name="futox_sticker_pack_delete">Voleu suprimir la col·lecció? Els adhesius i les seqüències originals es conservaran.</string>
+</resources>

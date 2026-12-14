@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tag (dipisahkan koma)</string>
+    <string name="futox_sticker_sort">Isih</string>
+    <string name="futox_sticker_order_default">Susunan asal</string>
+    <string name="futox_sticker_order_size">Saiz fail</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Hantar imej</string>
+    <string name="futox_sticker_editor_accepted">Editor menerima imej; penghantaran belum disahkan.</string>
+    <string name="futox_sticker_editor_unconfirmed">Editor tidak mengesahkan penghantaran.</string>
+    <string name="futox_sticker_unsupported">Editor atau format ini tidak menyokong imej statik.</string>
+    <string name="futox_sticker_pack_delete">Alih keluar koleksi? Pelekat dan jujukan asal kekal.</string>
+</resources>

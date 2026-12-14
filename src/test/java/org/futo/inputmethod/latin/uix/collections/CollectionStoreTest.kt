@@ -11,5 +11,6 @@ class CollectionStoreTest {
     @Test fun concurrentWritesPreserveMembership() = CollectionStoreChecks().concurrentWritesPreserveMembership()
     @Test fun invalidAndUnsupportedBytesAreNotRewritten() = CollectionStoreChecks().invalidAndUnsupportedBytesAreNotRewritten()
     @Test fun explicitNativeStickerCapabilityPolicy() = CollectionStoreChecks().explicitNativeStickerCapabilityPolicy()
+    @Test fun animatedEditorCompatibility() = CollectionStoreChecks().animatedEditorCompatibility()
     @Test fun standardStickerCapabilityPolicy() = CollectionStoreChecks().standardStickerCapabilityPolicy()
 }

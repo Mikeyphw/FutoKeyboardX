@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">標籤（以逗號分隔）</string>
+    <string name="futox_sticker_sort">排序</string>
+    <string name="futox_sticker_order_default">原始順序</string>
+    <string name="futox_sticker_order_size">檔案大小</string>
+    <string name="futox_sticker_order_format">格式</string>
+    <string name="futox_sticker_send">傳送圖片</string>
+    <string name="futox_sticker_editor_accepted">編輯器已接受圖片；尚未確認送達。</string>
+    <string name="futox_sticker_editor_unconfirmed">編輯器未確認送達。</string>
+    <string name="futox_sticker_unsupported">此編輯器或格式不支援靜態圖片。</string>
+    <string name="futox_sticker_pack_delete">移除收藏集？原始貼圖和序列將保留。</string>
+</resources>

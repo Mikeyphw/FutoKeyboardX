@@ -134,6 +134,6 @@ class NativeToolchainTests(unittest.TestCase):
         self.ninja.unlink()
         with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'RUNNER_OS': 'Linux',
                                     'ANDROID_HOME': str(self.root), 'ANDROID_SDK_ROOT': str(self.root),
-                                    'TERMUX_VERSION': ''}):
-            with self.assertRaisesRegex(SystemExit, 'ANDROID SDK REFUSED:.*ninja'):
-                sdk.main()
+                                    'TERMUX_VERSION': ''}), self.assertRaisesRegex(
+                SystemExit, 'ANDROID SDK REFUSED:.*ninja'):
+            sdk.main()

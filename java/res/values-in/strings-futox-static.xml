@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tag (dipisahkan koma)</string>
+    <string name="futox_sticker_sort">Urutkan</string>
+    <string name="futox_sticker_order_default">Urutan asli</string>
+    <string name="futox_sticker_order_size">Ukuran berkas</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Kirim gambar</string>
+    <string name="futox_sticker_editor_accepted">Editor menerima gambar; pengiriman belum dikonfirmasi.</string>
+    <string name="futox_sticker_editor_unconfirmed">Editor tidak mengonfirmasi pengiriman.</string>
+    <string name="futox_sticker_unsupported">Editor atau format ini tidak mendukung gambar statis.</string>
+    <string name="futox_sticker_pack_delete">Hapus koleksi? Stiker dan rangkaian asli tetap tersimpan.</string>
+</resources>

@@ -4,11 +4,14 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
+import android.graphics.drawable.AnimatedImageDrawable
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import java.io.File
+import java.nio.ByteBuffer
 
 /** App-owned original bytes are excluded from backup and never registered as public content. */
 object LocalStickers {
@@ -39,6 +42,31 @@ object LocalStickers {
     fun preview(context: Context, record: StickerRecord, edge: Int): Bitmap {
         require(edge in 1..StickerLimits.PREVIEW_EDGE)
         return get(context).read(record) { decode(it, record.media, edge) }
+    }
+
+    /** Explicit selected-item playback only. The decoder retains a bounded copy, not an open
+     * repository file or external URI; import, preview and send never rewrite the original. */
+    internal fun animatedPreview(context: Context, record: StickerRecord, edge: Int): Drawable {
+        require(StickerAnimationPlan.available(Build.VERSION.SDK_INT, record.media))
+        val plan = StickerAnimationPlan.forMedia(record.media, edge)
+        if (Build.VERSION.SDK_INT >= 28) {
+            return get(context).read(record) { file ->
+                val bytes = file.readBytes()
+                require(bytes.size.toLong() == record.size && bytes.size <= StickerLimits.MAX_FILE_BYTES)
+                val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                    require(info.isAnimated && info.size.width == record.media.width && info.size.height == record.media.height &&
+                        info.mimeType == record.media.format.mime)
+                    decoder.setTargetSize(plan.width, plan.height)
+                    decoder.setOnPartialImageListener { false }
+                }
+                require(drawable is AnimatedImageDrawable && drawable.intrinsicWidth in 1..plan.width &&
+                    drawable.intrinsicHeight in 1..plan.height)
+                // Respect frame timing, but one play request never starts an unbounded loop.
+                drawable.repeatCount = 0
+                drawable
+            }
+        }
+        throw IllegalArgumentException("Animated preview requires Android 9 or later")
     }
 
     private fun decode(file: File, media: StickerMediaInfo, edge: Int): Bitmap {

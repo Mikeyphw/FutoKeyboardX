@@ -3,6 +3,8 @@ package org.futo.inputmethod.latin.uix.stickers
 fun main() {
     val cases = listOf(
         StickerChecks::allFormats,
+        StickerChecks::animatedOriginalFidelity,
+        StickerChecks::animationPreviewBounds,
         StickerChecks::invalidContainersAndMime,
         StickerChecks::exactBytesAndDedup,
         StickerChecks::decoderAndSyncFailure,

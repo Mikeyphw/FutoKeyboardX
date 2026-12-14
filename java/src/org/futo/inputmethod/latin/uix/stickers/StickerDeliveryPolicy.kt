@@ -14,6 +14,7 @@ object StickerDeliveryPolicy {
     private val nativeTypes = setOf("image/png", "image/webp")
     private val tokenPattern = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
     private val staticTypes = setOf("image/png", "image/webp", "image/jpeg")
+    private val animationTypes = setOf("image/gif", "image/webp")
 
     enum class Profile { STANDARD, INSTAGRAM_STANDARD_ONLY }
 
@@ -30,12 +31,36 @@ object StickerDeliveryPolicy {
                       animated: Boolean): Boolean =
         !animated && mime in nativeTypes && nativeAvailable(packageName, api, advertised, token)
 
-    fun accepts(packageName: String, api: Int, advertised: List<String>, mime: String, animated: Boolean): Boolean {
-        if (packageName.isBlank() || api < 25 || animated || mime !in staticTypes) return false
-        return when (profile(packageName)) {
-            Profile.STANDARD, Profile.INSTAGRAM_STANDARD_ONLY -> advertised.any {
-                it == mime || it == "image/*" || it == "*/*"
-            }
-        }
+    enum class Compatibility {
+        SUPPORTED, NO_EDITOR, API_UNSUPPORTED, FORMAT_UNSUPPORTED,
+        PROFILE_UNSUPPORTED, EXACT_MIME_REQUIRED, MIME_UNSUPPORTED
     }
+
+    /** Wildcards describe image insertion, not preservation of animation. Unknown editors
+     * must advertise the original GIF/WebP MIME explicitly. Instagram animation/native
+     * server acceptance is not established and remains outside this standard route. */
+    fun compatibility(packageName: String, api: Int, advertised: List<String>, mime: String,
+                      animated: Boolean): Compatibility {
+        if (packageName.isBlank()) return Compatibility.NO_EDITOR
+        if (api < 25) return Compatibility.API_UNSUPPORTED
+        if (animated && mime !in animationTypes || !animated && mime !in staticTypes && mime != "image/gif")
+            return Compatibility.FORMAT_UNSUPPORTED
+        if (profile(packageName) == Profile.INSTAGRAM_STANDARD_ONLY && (animated || mime == "image/gif"))
+            return Compatibility.PROFILE_UNSUPPORTED
+        if (animated || mime == "image/gif") return if (mime in advertised) Compatibility.SUPPORTED
+            else Compatibility.EXACT_MIME_REQUIRED
+        return if (advertised.any { it == mime || it == "image/*" || it == "*/*" }) Compatibility.SUPPORTED
+            else Compatibility.MIME_UNSUPPORTED
+    }
+
+    fun accepts(packageName: String, api: Int, advertised: List<String>, mime: String, animated: Boolean): Boolean =
+        compatibility(packageName, api, advertised, mime, animated) == Compatibility.SUPPORTED
+}
+
+/** Copy the editor advertisement on the main thread before asynchronous URI preparation. */
+internal class StickerEditorCapability(val packageName: String, private val api: Int, advertised: List<String>) {
+    private val mimeTypes = advertised.toList()
+    fun compatibility(mime: String, animated: Boolean) =
+        StickerDeliveryPolicy.compatibility(packageName, api, mimeTypes, mime, animated)
+    fun accepts(mime: String, animated: Boolean) = compatibility(mime, animated) == StickerDeliveryPolicy.Compatibility.SUPPORTED
 }

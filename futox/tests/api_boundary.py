@@ -19,8 +19,14 @@ def main():
     sdk = args.android_jar.resolve(strict=True)
     source = root / 'java/src/org/futo/inputmethod/latin/uix'
     jar = out / 'boundary.jar'
-    run('kotlinc', source / 'stickers/StickerDeliveryPolicy.kt', source / 'stickers/StickerDelivery.kt',
-        source / 'collections/SequenceTarget.kt', root / 'futox/tests/kotlin/ApiBoundaryChecks.kt',
+    # Compile the production provider dependency graph, not a replacement provider stub.
+    paths = [source / 'stickers' / name for name in (
+        'StickerDeliveryPolicy.kt', 'StickerDelivery.kt', 'StickerShareProvider.kt',
+        'StickerLeaseTable.kt', 'StickerMedia.kt', 'StickerRepository.kt', 'LocalStickers.kt',
+    )] + [source / 'collections' / name for name in (
+        'SequenceTarget.kt', 'CollectionStore.kt', 'SequenceRecord.kt', 'LocalCollections.kt', 'SequenceLockObserver.kt',
+    )]
+    run('kotlinc', *paths, root / 'futox/tests/kotlin/ApiBoundaryChecks.kt',
         '-cp', sdk, '-Werror', '-include-runtime', '-d', jar)
     for api in (24, 25, 26):
         work = out / str(api)

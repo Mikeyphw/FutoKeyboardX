@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Ознаки (одделени со запирки)</string>
+    <string name="futox_sticker_sort">Подреди</string>
+    <string name="futox_sticker_order_default">Првобитен редослед</string>
+    <string name="futox_sticker_order_size">Големина на датотека</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Испрати слика</string>
+    <string name="futox_sticker_editor_accepted">Уредувачот ја прифати сликата; доставата не е потврдена.</string>
+    <string name="futox_sticker_editor_unconfirmed">Уредувачот не ја потврди доставата.</string>
+    <string name="futox_sticker_unsupported">Овој уредувач или формат не поддржува статични слики.</string>
+    <string name="futox_sticker_pack_delete">Да се отстрани збирката? Оригиналните налепници и низи ќе останат.</string>
+</resources>

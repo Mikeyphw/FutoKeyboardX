@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etiketler (virgülle ayrılmış)</string>
+    <string name="futox_sticker_sort">Sırala</string>
+    <string name="futox_sticker_order_default">Orijinal sıra</string>
+    <string name="futox_sticker_order_size">Dosya boyutu</string>
+    <string name="futox_sticker_order_format">Biçim</string>
+    <string name="futox_sticker_send">Görsel gönder</string>
+    <string name="futox_sticker_editor_accepted">Düzenleyici görseli kabul etti; teslimat doğrulanmadı.</string>
+    <string name="futox_sticker_editor_unconfirmed">Düzenleyici teslimatı doğrulamadı.</string>
+    <string name="futox_sticker_unsupported">Bu düzenleyici veya biçim statik görselleri desteklemiyor.</string>
+    <string name="futox_sticker_pack_delete">Koleksiyon kaldırılsın mı? Orijinal çıkartmalar ve diziler kalacak.</string>
+</resources>

@@ -316,9 +316,12 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         }
     }
 
-    override fun captureStickerTarget(): StickerTarget? = StickerDelivery.capture(
-        latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection()
-    )
+    override fun captureStickerTarget(): StickerTarget? {
+        if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null
+        return StickerDelivery.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+    }
+
+    override fun isStickerTargetCurrent(target: StickerTarget): Boolean = captureStickerTarget()?.let(target::matches) == true
 
     override fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =
         StickerDelivery.send(latinIME, target, ::captureStickerTarget, uri, animated)

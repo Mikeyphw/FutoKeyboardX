@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Теги (через кому)</string>
+    <string name="futox_sticker_sort">Сортувати</string>
+    <string name="futox_sticker_order_default">Початковий порядок</string>
+    <string name="futox_sticker_order_size">Розмір файлу</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Надіслати зображення</string>
+    <string name="futox_sticker_editor_accepted">Редактор прийняв зображення; доставку не підтверджено.</string>
+    <string name="futox_sticker_editor_unconfirmed">Редактор не підтвердив доставку.</string>
+    <string name="futox_sticker_unsupported">Цей редактор або формат не підтримує статичні зображення.</string>
+    <string name="futox_sticker_pack_delete">Видалити колекцію? Оригінальні наліпки й послідовності залишаться.</string>
+</resources>

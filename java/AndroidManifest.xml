@@ -105,6 +105,27 @@
             android:theme="@android:style/Theme.Material.Light"
             android:exported="false" />
 
+        <activity android:name=".uix.stickers.StickerShareActivity"
+            android:label="@string/futox_sticker_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/png" />
+                <data android:mimeType="image/webp" />
+                <data android:mimeType="image/jpeg" />
+                <data android:mimeType="image/gif" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".uix.stickers.StickerManagerActivity"
+            android:label="@string/futox_sticker_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+
         <activity android:name=".uix.collections.SequenceManagerActivity"
             android:label="@string/futox_seq_title"
             android:theme="@android:style/Theme.Material.Light"
@@ -231,6 +252,12 @@
         <provider
             android:authorities="${applicationId}.font"
             android:name=".content.KbContentProvider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
+            android:authorities="${applicationId}.futox.stickers"
+            android:name=".uix.stickers.StickerShareProvider"
             android:exported="false"
             android:grantUriPermissions="true" />
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ტეგები (მძიმით გამოყოფილი)</string>
+    <string name="futox_sticker_sort">დალაგება</string>
+    <string name="futox_sticker_order_default">საწყისი რიგი</string>
+    <string name="futox_sticker_order_size">ფაილის ზომა</string>
+    <string name="futox_sticker_order_format">ფორმატი</string>
+    <string name="futox_sticker_send">სურათის გაგზავნა</string>
+    <string name="futox_sticker_editor_accepted">რედაქტორმა სურათი მიიღო; მიწოდება არ დადასტურებულა.</string>
+    <string name="futox_sticker_editor_unconfirmed">რედაქტორმა მიწოდება არ დაადასტურა.</string>
+    <string name="futox_sticker_unsupported">ეს რედაქტორი ან ფორმატი სტატიკურ სურათებს არ უჭერს მხარს.</string>
+    <string name="futox_sticker_pack_delete">წაიშალოს კოლექცია? ორიგინალი სტიკერები და მიმდევრობები დარჩება.</string>
+</resources>

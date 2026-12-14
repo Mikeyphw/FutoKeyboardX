@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Thẻ (phân cách bằng dấu phẩy)</string>
+    <string name="futox_sticker_sort">Sắp xếp</string>
+    <string name="futox_sticker_order_default">Thứ tự ban đầu</string>
+    <string name="futox_sticker_order_size">Kích thước tệp</string>
+    <string name="futox_sticker_order_format">Định dạng</string>
+    <string name="futox_sticker_send">Gửi ảnh</string>
+    <string name="futox_sticker_editor_accepted">Trình soạn thảo đã nhận ảnh; chưa xác nhận gửi đến người nhận.</string>
+    <string name="futox_sticker_editor_unconfirmed">Trình soạn thảo chưa xác nhận việc gửi đến người nhận.</string>
+    <string name="futox_sticker_unsupported">Trình soạn thảo hoặc định dạng này không hỗ trợ ảnh tĩnh.</string>
+    <string name="futox_sticker_pack_delete">Xóa bộ sưu tập? Nhãn dán và chuỗi gốc sẽ được giữ lại.</string>
+</resources>

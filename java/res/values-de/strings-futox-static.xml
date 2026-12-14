@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tags (durch Kommas getrennt)</string>
+    <string name="futox_sticker_sort">Sortieren</string>
+    <string name="futox_sticker_order_default">Ursprüngliche Reihenfolge</string>
+    <string name="futox_sticker_order_size">Dateigröße</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Bild senden</string>
+    <string name="futox_sticker_editor_accepted">Der Editor hat das Bild angenommen; die Zustellung ist nicht bestätigt.</string>
+    <string name="futox_sticker_editor_unconfirmed">Der Editor hat die Zustellung nicht bestätigt.</string>
+    <string name="futox_sticker_unsupported">Dieser Editor oder dieses Format unterstützt keine statischen Bilder.</string>
+    <string name="futox_sticker_pack_delete">Sammlung entfernen? Originale Sticker und Sequenzen bleiben erhalten.</string>
+</resources>

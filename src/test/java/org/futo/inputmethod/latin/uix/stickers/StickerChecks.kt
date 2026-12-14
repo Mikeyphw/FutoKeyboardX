@@ -41,6 +41,29 @@ class StickerChecks {
     private fun inspect(root: File, bytes: ByteArray, mime: String? = null): StickerMediaInfo =
         File(root, "sample").also { it.writeBytes(bytes) }.let { StickerMedia.inspect(it, mime) }
 
+    fun animatedOriginalFidelity() = temporary { root ->
+        val repo = store(root)
+        for (sample in samples.filter { it.frames > 1 }) {
+            val first = put(repo, sample.bytes, sample.format.mime)
+            check(first.record.media.animated && first.record.media.frames == sample.frames)
+            check(!first.duplicate && put(repo, sample.bytes).duplicate)
+            check(store(root).read(first.record) { it.readBytes() }.contentEquals(sample.bytes))
+            val plan = StickerAnimationPlan.forMedia(first.record.media, 16)
+            check(plan.width == 16 && plan.height == 8)
+            check(repo.read(first.record) { it.readBytes() }.contentEquals(sample.bytes))
+        }
+    }
+    fun animationPreviewBounds() {
+        val media = StickerMediaInfo(StickerFormat.WEBP,1024,512,256)
+        val plan = StickerAnimationPlan.forMedia(media,512)
+        check(plan.width == 256 && plan.height == 128)
+        check(plan.width.toLong() * plan.height * media.frames <= StickerAnimationPlan.MAX_PREVIEW_FRAME_PIXELS)
+        check(!StickerAnimationPlan.available(27,media) && StickerAnimationPlan.available(28,media))
+        check(!StickerAnimationPlan.available(35,StickerMediaInfo(StickerFormat.GIF,32,16)))
+        refuses { StickerAnimationPlan.forMedia(media,513) }
+        refuses { StickerAnimationPlan.forMedia(StickerMediaInfo(StickerFormat.PNG,32,16),512) }
+        check(StickerAnimationPlan.MAX_PLAYBACK_MS == 15000L)
+    }
     fun allFormats() = temporary { root ->
         for (sample in samples) {
             val info = inspect(root, sample.bytes, sample.format.mime)

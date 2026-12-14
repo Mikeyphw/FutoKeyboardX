@@ -43,14 +43,14 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertEqual(entries[-2:], ['font_typer', 'stickers'])
         panel = (UIX / 'actions/StickerAction.kt').read_text()
         self.assertIn('LazyVerticalGrid', panel)
-        self.assertIn('StickerImportActivity.launch(context)', panel)
+        self.assertIn('StickerImportActivity.launch(context, collection)', panel)
         self.assertIn('manager.requestDialog', panel)
-        self.assertIn('LocalStickers.get(context).delete(record, sessionOpen::get)', panel)
+        self.assertIn('StickerLibrary.delete(context, record, sessionOpen::get)', panel)
         self.assertIn('SequenceLockObserver(context)', panel)
         self.assertIn('onDispose { sessionOpen.set(false)', panel)
         self.assertIn('withContext(Dispatchers.IO)', panel)
-        # Delivery and provider publication remain separate O05 scope.
-        for forbidden in ('deliverSticker(', 'deliverNativeSticker(', 'typeUri(', 'commitContent(', 'grantUriPermission('):
+        # O05 permits only the explicit standard delivery route.
+        for forbidden in ('deliverNativeSticker(', 'typeUri(', 'commitContent(', 'grantUriPermission('):
             self.assertNotIn(forbidden, panel)
         manifest = ET.parse(ROOT / 'java/AndroidManifest.xml').getroot()
         activity = next(a for a in manifest.findall('application/activity') if a.get(ANDROID + 'name') == '.uix.stickers.StickerImportActivity')
@@ -58,9 +58,9 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertEqual(activity.findall('intent-filter'), [])
         importer = (UIX / 'stickers/StickerImportActivity.kt').read_text()
         self.assertIn('Intent.ACTION_OPEN_DOCUMENT', importer)
-        self.assertIn('uri?.scheme != "content"', importer)
+        self.assertIn('uri.scheme == "content"', importer)
         self.assertIn('contentResolver.openInputStream(uri)', importer)
-        self.assertIn('importSticker(input, type, ::authorized)', importer)
+        self.assertIn('importSticker(this, input, type, ::authorized, collection)', importer)
         self.assertIn('FLAG_SECURE', importer)
         self.assertNotIn('takePersistableUriPermission', importer)
         local = (UIX / 'stickers/LocalStickers.kt').read_text()

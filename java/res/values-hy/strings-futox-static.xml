@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Պիտակներ (ստորակետով բաժանված)</string>
+    <string name="futox_sticker_sort">Դասավորել</string>
+    <string name="futox_sticker_order_default">Սկզբնական հերթականություն</string>
+    <string name="futox_sticker_order_size">Ֆայլի չափ</string>
+    <string name="futox_sticker_order_format">Ձևաչափ</string>
+    <string name="futox_sticker_send">Ուղարկել պատկեր</string>
+    <string name="futox_sticker_editor_accepted">Խմբագրիչն ընդունել է պատկերը, առաքումը հաստատված չէ։</string>
+    <string name="futox_sticker_editor_unconfirmed">Խմբագրիչը չի հաստատել առաքումը։</string>
+    <string name="futox_sticker_unsupported">Այս խմբագրիչը կամ ձևաչափը չի աջակցում անշարժ պատկերներ։</string>
+    <string name="futox_sticker_pack_delete">Հեռացնե՞լ հավաքածուն։ Սկզբնական սթիքերներն ու հաջորդականությունները կմնան։</string>
+</resources>

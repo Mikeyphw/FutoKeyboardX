@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etichete (separate prin virgule)</string>
+    <string name="futox_sticker_sort">Sortare</string>
+    <string name="futox_sticker_order_default">Ordine inițială</string>
+    <string name="futox_sticker_order_size">Dimensiunea fișierului</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Trimite imaginea</string>
+    <string name="futox_sticker_editor_accepted">Editorul a acceptat imaginea; livrarea nu este confirmată.</string>
+    <string name="futox_sticker_editor_unconfirmed">Editorul nu a confirmat livrarea.</string>
+    <string name="futox_sticker_unsupported">Acest editor sau format nu acceptă imagini statice.</string>
+    <string name="futox_sticker_pack_delete">Elimini colecția? Stickerele și secvențele originale vor rămâne.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tunnisteet (pilkuin erotettuina)</string>
+    <string name="futox_sticker_sort">Lajittele</string>
+    <string name="futox_sticker_order_default">Alkuperäinen järjestys</string>
+    <string name="futox_sticker_order_size">Tiedoston koko</string>
+    <string name="futox_sticker_order_format">Muoto</string>
+    <string name="futox_sticker_send">Lähetä kuva</string>
+    <string name="futox_sticker_editor_accepted">Muokkain hyväksyi kuvan; toimitusta ei ole vahvistettu.</string>
+    <string name="futox_sticker_editor_unconfirmed">Muokkain ei vahvistanut toimitusta.</string>
+    <string name="futox_sticker_unsupported">Tämä muokkain tai muoto ei tue staattisia kuvia.</string>
+    <string name="futox_sticker_pack_delete">Poistetaanko kokoelma? Alkuperäiset tarrat ja sarjat säilyvät.</string>
+</resources>

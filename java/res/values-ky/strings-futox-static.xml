@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Тегдер (үтүр менен бөлүнгөн)</string>
+    <string name="futox_sticker_sort">Иреттөө</string>
+    <string name="futox_sticker_order_default">Баштапкы тартип</string>
+    <string name="futox_sticker_order_size">Файлдын өлчөмү</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Сүрөт жөнөтүү</string>
+    <string name="futox_sticker_editor_accepted">Редактор сүрөттү кабыл алды; жеткирүү ырасталган жок.</string>
+    <string name="futox_sticker_editor_unconfirmed">Редактор жеткирүүнү ырастаган жок.</string>
+    <string name="futox_sticker_unsupported">Бул редактор же формат статикалык сүрөттөрдү колдобойт.</string>
+    <string name="futox_sticker_pack_delete">Жыйнакты өчүрөсүзбү? Түпнуска чаптамалар жана тизмектер калат.</string>
+</resources>

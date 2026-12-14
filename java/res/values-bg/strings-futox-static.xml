@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Етикети (разделени със запетаи)</string>
+    <string name="futox_sticker_sort">Сортиране</string>
+    <string name="futox_sticker_order_default">Първоначален ред</string>
+    <string name="futox_sticker_order_size">Размер на файла</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Изпращане на изображение</string>
+    <string name="futox_sticker_editor_accepted">Редакторът прие изображението; доставката не е потвърдена.</string>
+    <string name="futox_sticker_editor_unconfirmed">Редакторът не потвърди доставката.</string>
+    <string name="futox_sticker_unsupported">Този редактор или формат не поддържа статични изображения.</string>
+    <string name="futox_sticker_pack_delete">Премахване на колекцията? Оригиналните стикери и поредици остават.</string>
+</resources>

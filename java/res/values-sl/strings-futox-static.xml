@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Oznake (ločene z vejicami)</string>
+    <string name="futox_sticker_sort">Razvrsti</string>
+    <string name="futox_sticker_order_default">Prvotni vrstni red</string>
+    <string name="futox_sticker_order_size">Velikost datoteke</string>
+    <string name="futox_sticker_order_format">Oblika</string>
+    <string name="futox_sticker_send">Pošlji sliko</string>
+    <string name="futox_sticker_editor_accepted">Urejevalnik je sprejel sliko; dostava ni potrjena.</string>
+    <string name="futox_sticker_editor_unconfirmed">Urejevalnik ni potrdil dostave.</string>
+    <string name="futox_sticker_unsupported">Ta urejevalnik ali oblika ne podpira statičnih slik.</string>
+    <string name="futox_sticker_pack_delete">Odstranite zbirko? Izvirne nalepke in zaporedja ostanejo.</string>
+</resources>

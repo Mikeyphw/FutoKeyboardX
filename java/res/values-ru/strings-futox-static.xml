@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Теги (через запятую)</string>
+    <string name="futox_sticker_sort">Сортировать</string>
+    <string name="futox_sticker_order_default">Исходный порядок</string>
+    <string name="futox_sticker_order_size">Размер файла</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Отправить изображение</string>
+    <string name="futox_sticker_editor_accepted">Редактор принял изображение; доставка не подтверждена.</string>
+    <string name="futox_sticker_editor_unconfirmed">Редактор не подтвердил доставку.</string>
+    <string name="futox_sticker_unsupported">Этот редактор или формат не поддерживает статические изображения.</string>
+    <string name="futox_sticker_pack_delete">Удалить коллекцию? Исходные стикеры и последовательности останутся.</string>
+</resources>

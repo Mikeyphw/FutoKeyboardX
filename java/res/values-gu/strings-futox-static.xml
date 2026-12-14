@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ટૅગ્સ (અલ્પવિરામથી અલગ)</string>
+    <string name="futox_sticker_sort">ક્રમમાં ગોઠવો</string>
+    <string name="futox_sticker_order_default">મૂળ ક્રમ</string>
+    <string name="futox_sticker_order_size">ફાઇલનું કદ</string>
+    <string name="futox_sticker_order_format">ફોર્મેટ</string>
+    <string name="futox_sticker_send">છબી મોકલો</string>
+    <string name="futox_sticker_editor_accepted">સંપાદકે છબી સ્વીકારી; પહોંચની પુષ્ટિ નથી.</string>
+    <string name="futox_sticker_editor_unconfirmed">સંપાદકે પહોંચની પુષ્ટિ કરી નથી.</string>
+    <string name="futox_sticker_unsupported">આ સંપાદક અથવા ફોર્મેટ સ્થિર છબીઓને સમર્થન આપતું નથી.</string>
+    <string name="futox_sticker_pack_delete">સંગ્રહ દૂર કરવો? મૂળ સ્ટિકરો અને ક્રમો રહેશે.</string>
+</resources>

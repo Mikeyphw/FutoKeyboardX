@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">መለያዎች (በኮማ የተለዩ)</string>
+    <string name="futox_sticker_sort">ደርድር</string>
+    <string name="futox_sticker_order_default">የመጀመሪያ ቅደም ተከተል</string>
+    <string name="futox_sticker_order_size">የፋይል መጠን</string>
+    <string name="futox_sticker_order_format">ቅርጸት</string>
+    <string name="futox_sticker_send">ምስል ላክ</string>
+    <string name="futox_sticker_editor_accepted">አርታዒው ምስሉን ተቀብሏል፤ መድረሱ አልተረጋገጠም።</string>
+    <string name="futox_sticker_editor_unconfirmed">አርታዒው መድረሱን አላረጋገጠም።</string>
+    <string name="futox_sticker_unsupported">ይህ አርታዒ ወይም ቅርጸት ቋሚ ምስልን አይደግፍም።</string>
+    <string name="futox_sticker_pack_delete">ስብስቡ ይወገድ? ተለጣፊዎችና ቅደም ተከተሎች ይቀራሉ።</string>
+</resources>
