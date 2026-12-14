@@ -67,6 +67,43 @@ class NativeToolchainTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'version mismatch'):
             sdk.native_toolchain(self.root)
 
+    def test_hf04_sdk_revision_suffix_is_preserved(self):
+        for version in ('cmake version 3.22.1-gc5272a5',
+                        'cmake version 3.22.1-g37088a8-dirty',
+                        'cmake version 3.22.1-g' + 'a' * 40):
+            with self.subTest(version=version):
+                self.executable('cmake', version)
+                evidence = sdk.native_toolchain(self.root)['cmake']
+                self.assertEqual(evidence['version'], version)
+                self.assertEqual(evidence['sha256'], hashlib.sha256(self.cmake.read_bytes()).hexdigest())
+
+    def test_hf04_wrong_or_malformed_release_is_refused(self):
+        for version in ('cmake version 3.22.10-gc5272a5',
+                        'cmake version 3.22.0-gc5272a5',
+                        'cmake version 3.22.1.0',
+                        'cmake version 3.22.1-rc1',
+                        'cmake version 3.22.1-gnothex',
+                        'cmake version 3.22.1-gabc',
+                        'cmake version 3.22.1-g' + 'a' * 41,
+                        'cmake version 3.22.1 unexpected',
+                        '', 'not cmake version 3.22.1'):
+            with self.subTest(version=version):
+                self.executable('cmake', version)
+                with self.assertRaisesRegex(ValueError, 'version mismatch:.*observed'):
+                    sdk.native_toolchain(self.root)
+
+    def test_hf04_package_pin_still_required_for_suffix(self):
+        self.executable('cmake', 'cmake version 3.22.1-gc5272a5')
+        (self.package / 'source.properties').write_text('Pkg.Revision=3.22.0\n')
+        with self.assertRaisesRegex(ValueError, 'package identity mismatch'):
+            sdk.native_toolchain(self.root)
+
+    def test_hf04_revision_change_changes_identity(self):
+        self.executable('cmake', 'cmake version 3.22.1-gc5272a5')
+        before = sdk.native_toolchain(self.root)
+        self.executable('cmake', 'cmake version 3.22.1-g37088a8')
+        self.assertNotEqual(before, sdk.native_toolchain(self.root))
+
     def test_wrong_package_revision_refused(self):
         (self.package / 'source.properties').write_text('Pkg.Revision=3.31.6\n')
         with self.assertRaisesRegex(ValueError, 'package identity mismatch'):

@@ -100,8 +100,13 @@ def native_toolchain(root):
         output = subprocess.run([str(resolved), "--version"], check=True,
                                 capture_output=True, text=True, timeout=30).stdout.splitlines()
         version = output[0].strip() if output else ""
-        if name == "cmake" and version != f"cmake version {CMAKE_VERSION}":
-            raise ValueError(f"CMake executable version mismatch: expected {CMAKE_VERSION}")
+        # SDK builds may append their source revision (e.g. -gc5272a5).
+        # Compare the complete numeric release, not a string prefix. Preserve
+        # the raw banner and executable digest for exact cross-run identity.
+        if name == "cmake" and not re.fullmatch(
+                rf"cmake version {re.escape(CMAKE_VERSION)}(?:-g[0-9a-fA-F]{{7,40}}(?:-dirty)?)?", version):
+            raise ValueError(f"CMake executable version mismatch: expected {CMAKE_VERSION}; "
+                             f"observed {ascii(version[:160])}")
         if name == "ninja" and not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+(?:[A-Za-z0-9.+_-]*)", version):
             raise ValueError("Ninja executable version unavailable")
         with resolved.open("rb") as stream:
@@ -115,8 +120,9 @@ def main():
     try:
         root = sdk_root(os.environ)
         ensure(root)
-        native_toolchain(root)
-        print("Pinned SDK CMake and Ninja executables verified", flush=True)
+        evidence = native_toolchain(root)
+        print("Pinned SDK CMake and Ninja executables verified: "
+              f"{evidence['cmake']['version']}; ninja {evidence['ninja']['version']}", flush=True)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         raise SystemExit(f"ANDROID SDK REFUSED: {error}") from error
 
