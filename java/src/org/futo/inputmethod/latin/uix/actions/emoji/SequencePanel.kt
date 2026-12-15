@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
@@ -62,14 +63,19 @@ import org.futo.inputmethod.latin.uix.collections.SequenceManagerActivity
 import org.futo.inputmethod.latin.uix.collections.SequenceRecord
 import org.futo.inputmethod.latin.uix.collections.SequenceTarget
 
+internal class SequencePanelBrowseState {
+    val selection = mutableStateOf(SequencePanelSelection())
+    val grid = LazyGridState()
+}
+
 /** Embedded emoji category. No saved private state and no insertion from a management action. */
 @Composable
-fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
-                  sessionOpen: () -> Boolean, onRevoked: () -> Unit) {
+internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
+                  sessionOpen: () -> Boolean, onRevoked: () -> Unit, browse: SequencePanelBrowseState) {
     val context = manager.getContext()
     val view = LocalView.current
     var library by remember(target) { mutableStateOf<SequenceLibrary?>(null) }
-    var selection by remember(target) { mutableStateOf(SequencePanelSelection()) }
+    var selection by browse.selection
     var error by remember(target) { mutableStateOf<Int?>(null) }
     var revoked by remember(context) { mutableStateOf(false) }
     var recentWarning by remember(target) { mutableStateOf(false) }
@@ -130,7 +136,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                     runCatching { manager.performHapticAndAudioFeedback(Constants.CODE_EMOJI, view) }
                     if (target.recordRecent) {
                         try {
-                            if (manager.isSequenceTargetCurrent(target)) store.recordSequenceUse(record)
+                            if (manager.isSequenceTargetCurrent(target)) store.withAuthorization({ childAuthorized() && manager.isSequenceTargetCurrent(target) }) { it.recordSequenceUse(record) }
                         } catch (_: Exception) { recentWarning = true }
                     }
                     refresh()
@@ -147,7 +153,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         confirmClear = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
-            LocalCollections.get(context).clearSequenceRecents(); refresh()
+            LocalCollections.get(context).withAuthorization({ childAuthorized() && manager.isSequenceTargetCurrent(target) }) { it.clearSequenceRecents() }; refresh()
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
     LaunchedEffect(target, current) {
@@ -174,7 +180,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     val enabled = !editingSearch
     // All header content participates in the vertical scroll, including in short landscape IME windows.
     CollectionViewport { geometry ->
-        LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(160f).dp), modifier = Modifier.fillMaxSize(),
+        LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(160f).dp), state = browse.grid, modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
             verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
             item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {

@@ -41,6 +41,15 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         data class Export(val bytes: ByteArray) : DocumentRequest
     }
     private val documents = PrivateDocumentRequests<DocumentRequest>()
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
+
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugDeliverDocumentResult(code: Int, result: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        onActivityResult(code, result, data)
+    }
+
     private var documentPending by mutableStateOf(false)
     private var busy by mutableStateOf(false)
     private var prompt: SequencePrompt? by mutableStateOf(null)
@@ -51,10 +60,10 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         if (!available()) { revoke(); return }
         Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show()
     }
-    private inline fun safely(action: () -> Unit) {
+    private fun safely(action: () -> Unit) {
         if (!available()) { revoke(); return }
         if (busy || documents.hasPending()) return
-        try { action() } catch (_: Exception) { error() }
+        try { store.withAuthorization(::available) { action() } } catch (_: Exception) { error() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -131,7 +140,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         if (busy || documentPending) return
         if (!retainOnFailure) prompt = null
         try {
-            action()
+            store.withAuthorization(::available) { action() }
         } catch (failure: Exception) {
             if (prompt === expected && !(retainOnFailure && failure is IllegalArgumentException)) prompt = null
             error()
@@ -142,7 +151,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         if (retainOnFailure) safely { showLibrary() }
     }
 
-    private inline fun managerAction(action: () -> Unit) {
+    private fun managerAction(action: () -> Unit) {
         if (prompt != null) return
         safely(action)
     }
@@ -416,6 +425,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
                 output.write(buffer, 0, n)
             }
         }
+        check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
         return SequenceTransfer.decodeUtf8(output.toByteArray())
     }
     private fun writeDocument(uri: Uri, bytes: ByteArray) {
@@ -426,6 +436,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
                 check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
                 stream.write(bytes, offset, minOf(8192, bytes.size - offset))
             }
+            check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
             stream.flush()
         }
     }

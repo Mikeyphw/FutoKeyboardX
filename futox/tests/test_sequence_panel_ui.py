@@ -31,9 +31,9 @@ class SequencePanelUiTests(unittest.TestCase):
         for guard in ('if (!childAuthorized() || editingSearch || target == null || revoked) return',
                       'if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }',
                       'if (record !in store.library().sequences)', 'SequenceInsertResult.ACCEPTED', 'if (target.recordRecent)',
-                      'if (manager.isSequenceTargetCurrent(target)) store.recordSequenceUse(record)'):
+                      'if (manager.isSequenceTargetCurrent(target)) store.withAuthorization({ childAuthorized() && manager.isSequenceTargetCurrent(target) }) { it.recordSequenceUse(record) }'):
             self.assertIn(guard, insert)
-        self.assertLess(insert.index('SequenceInsertResult.ACCEPTED'), insert.index('store.recordSequenceUse(record)'))
+        self.assertLess(insert.index('SequenceInsertResult.ACCEPTED'), insert.index('it.recordSequenceUse(record)'))
         for forbidden in ('commitText(', 'typeText(', 'sendKeyEvent(', 'performEditorAction(', 'ClipboardManager'):
             self.assertNotIn(forbidden, self.panel)
 
@@ -52,7 +52,7 @@ class SequencePanelUiTests(unittest.TestCase):
         for token in ('sequences.value = false', 'sequenceSearch.value = ""', 'sequenceSearchEditing.value = false',
                       'sequenceTarget.value = null'):
             self.assertIn(token, clear)
-        self.assertIn('::clearSequenceState)', self.host)
+        self.assertIn('::clearSequenceState, browse)', self.host)
 
     def test_recent_confirmation_and_privacy_feedback(self):
         self.assertIn('onClick = { if (childAuthorized()) confirmClear = true }', self.panel)

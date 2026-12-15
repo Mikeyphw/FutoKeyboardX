@@ -54,5 +54,5 @@ class CollectionVisualTests(unittest.TestCase):
                       'setColor(palette.background)', 'android.R.attr.state_focused', 'editText.setPadding(pad, pad, pad, pad)'):
             self.assertIn(token, native)
         emoji = (UIX / 'actions/EmojiAction.kt').read_text()
-        self.assertIn('CollectionTextButton(onClick = { if (generation == sequenceSearchGeneration)', emoji)
+        self.assertIn('CollectionTextButton(onClick = { if (mounted() && generation == sequenceSearchGeneration)', emoji)
         self.assertIn('IconButton(onClick = { searching.value = true })', emoji)

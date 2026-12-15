@@ -53,7 +53,7 @@ class GeometryIntegrationTests(unittest.TestCase):
         self.assertIn('if (!privateEditor || !connectionGate.revoke()) return false', editor)
         host = (UIX / 'actions/EmojiAction.kt').read_text()
         self.assertIn('sequenceSearchEditing.value || sequenceSearchReleasing.value', host)
-        self.assertIn('afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false }', host)
+        self.assertIn('afterUnOverride = { if (mounted() && generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false }', host)
 
     def test_scrollable_primary_actions_and_independent_private_grids(self):
         manager = (UIX / 'collections/ui/SequenceManagerScreen.kt').read_text()

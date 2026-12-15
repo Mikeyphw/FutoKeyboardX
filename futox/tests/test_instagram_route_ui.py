@@ -41,7 +41,9 @@ class InstagramRouteUiTests(unittest.TestCase):
 
     def test_outcomes_and_fail_closed_dispatch(self):
         self.assertLess(self.panel.index('dispatchAttempted = true'), self.panel.index('val result = if (native)'))
-        self.assertIn('if (dispatchAttempted && sessionAuthorized()) revoke()', self.panel)
+        self.assertIn('if (sessionAuthorized()) revoke()', self.panel)
+        self.assertIn('if (!searchState.mounts.beginOperation(mount)) return', self.panel)
+        self.assertIn('searchState.mounts.finishOperation(mount)', self.panel)
         self.assertIn('} else if (authorized()) preparationFailed = true', self.panel)
         self.assertIn('if (!accepted) capability.get()?.let { StickerShareProvider.revoke', self.panel)
         self.assertIn('deliveryFeedback(result, native)', self.panel)

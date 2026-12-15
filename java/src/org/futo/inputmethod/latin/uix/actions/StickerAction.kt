@@ -100,6 +100,7 @@ import org.futo.inputmethod.latin.uix.ActionWindow
 import org.futo.inputmethod.latin.uix.CloseResult
 import org.futo.inputmethod.latin.uix.DialogRequestItem
 import org.futo.inputmethod.latin.uix.KeyboardManagerForAction
+import org.futo.inputmethod.latin.uix.collections.PrivatePanelMounts
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import org.futo.inputmethod.latin.uix.stickers.stickerPlaybackVisibility
@@ -135,12 +136,22 @@ val StickerAction = Action(
 /** Only the action window owns the query. A geometry-only recomposition may retain it;
  * replacing or closing the recipient destroys it, not a saved-state bundle. */
 private class StickerSearchState {
+    val mounts = PrivatePanelMounts()
+    val selected = mutableStateOf<StickerRecord?>(null)
+    val filter = mutableStateOf(StickerFilter.ALL)
+    val collection = mutableStateOf<String?>(null)
+    val sort = mutableStateOf(StickerSort.DEFAULT)
+    var browseGrid by mutableStateOf(LazyGridState())
+    val detailGrid = mutableStateOf(LazyGridState())
     val search = mutableStateOf("")
     val editing = mutableStateOf(false)
     val releasing = mutableStateOf(false)
     val generation = mutableStateOf(0L)
     val connection = mutableStateOf<android.view.inputmethod.InputConnection?>(null)
     fun clear() {
+        mounts.close(); selected.value = null; collection.value = null
+        filter.value = StickerFilter.ALL; sort.value = StickerSort.DEFAULT
+        browseGrid = LazyGridState(); detailGrid.value = LazyGridState()
         generation.value++
         search.value = ""
         editing.value = false
@@ -155,22 +166,28 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     val context = manager.getContext()
     val scope = rememberCoroutineScope()
     var catalog by remember { mutableStateOf<StickerCatalog?>(null) }
-    var selected by remember { mutableStateOf<StickerRecord?>(null) }
-    var filter by remember { mutableStateOf(StickerFilter.ALL) }
-    var collection by remember { mutableStateOf<String?>(null) }
-    var sort by remember { mutableStateOf(StickerSort.DEFAULT) }
+    val mount = remember(searchState) { searchState.mounts.attach() }
+    if (mount == null) {
+        LaunchedEffect(searchState) { if (parentOpen.get()) manager.closeActionWindow() }
+        return
+    }
+    var selected by searchState.selected
+    var filter by searchState.filter
+    var collection by searchState.collection
+    var sort by searchState.sort
     val search = searchState.search
     var editingSearch by searchState.editing
     var searchReleasing by searchState.releasing
     var searchGeneration by searchState.generation
     var searchConnection by searchState.connection
     val sessionOpen = remember { AtomicBoolean(true) }
-    fun sessionAuthorized() = parentOpen.get() && sessionOpen.get() && LocalCollections.unlocked(context)
+    fun sessionAuthorized() = parentOpen.get() && sessionOpen.get() && searchState.mounts.isCurrent(mount) && LocalCollections.unlocked(context)
     fun finishSearch() {
         if (!sessionAuthorized() || !editingSearch) return
         searchReleasing = true; editingSearch = false
         searchConnection?.let { manager.unsetInputConnection(it) }
         searchConnection = null
+        searchReleasing = false
     }
     fun searchActive() = editingSearch || searchReleasing
     val restoration = remember { CollectionRestoration() }
@@ -180,10 +197,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     var revision by remember { mutableIntStateOf(0) }
     var showIntegration by remember { mutableStateOf(false) }
     var preparationFailed by remember { mutableStateOf(false) }
-    val allowed = parentOpen.get() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
+    val allowed = sessionAuthorized() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
 
     fun revoke() {
-        if (revoked || !parentOpen.get() || !sessionOpen.get()) return
+        if (revoked || !parentOpen.get() || !searchState.mounts.isCurrent(mount)) return
         restoration.clear(); sessionOpen.set(false); revoked = true; catalog = null; selected = null
         searchGeneration++
         search.value = ""; editingSearch = false; searchReleasing = false; collection = null; filter = StickerFilter.ALL
@@ -201,10 +218,14 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         val observer = try {
             SequenceLockObserver(context) { revoke() }
         } catch (_: RuntimeException) { revoke(); null }
-        onDispose { restoration.clear(); sessionOpen.set(false); observer?.close() }
+        onDispose {
+            restoration.clear(); sessionOpen.set(false)
+            searchState.mounts.detach(mount)
+            observer?.close()
+        }
     }
     LaunchedEffect(allowed, revision) {
-        if (!allowed) { catalog = null; selected = null; return@LaunchedEffect }
+        if (!allowed) { catalog = null; return@LaunchedEffect }
         busy = true
         try {
             val loaded = withContext(Dispatchers.IO) { StickerLibrary.catalog(context, ::sessionAuthorized) }
@@ -236,6 +257,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             }
         } else if (!target.accepts(record.media.format.mime, record.media.animated)) return
         LocalStickers.playbackRequests.stopOwner(parentOpen)
+        if (!searchState.mounts.beginOperation(mount)) return
         restoration.clear(); busy = true; preparationFailed = false
         scope.launch {
             val capability = AtomicReference<Uri?>(null)
@@ -271,7 +293,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 }
                 revoke()
             } catch (cancelled: CancellationException) {
-                if (dispatchAttempted && sessionAuthorized()) revoke()
+                if (sessionAuthorized()) revoke()
                 throw cancelled
             }
             catch (_: Exception) {
@@ -281,7 +303,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     revoke()
                 } else if (authorized()) preparationFailed = true
             }
-            finally { if (!accepted) capability.get()?.let { StickerShareProvider.revoke(context, it) }; if (sessionAuthorized()) busy = false }
+            finally {
+                try { if (!accepted) capability.get()?.let { StickerShareProvider.revoke(context, it) } }
+                finally { searchState.mounts.finishOperation(mount); if (sessionAuthorized()) busy = false }
+            }
         }
     }
     if (!allowed || (!searchActive() && target != null && !current) || !baseCurrent) return
@@ -289,7 +314,8 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     val term = search.value
     val records = remember(data, filter, collection, term, sort) { data?.query(filter, collection, term, sort).orEmpty() }
     val enabled = !busy && !searchActive()
-    val record = selected
+    // Do not display a retained selection until this child has verified the catalog.
+    val record = selected?.takeIf { data?.records?.contains(it) == true }
     val nativeEditorStatus = target?.takeIf { it.packageName == StickerDeliveryPolicy.INSTAGRAM_PACKAGE }?.let { captured ->
         val initial = captured.capability.nativeEditorStatus()
         // Recheck only for an eligible, visible, non-searching editor. Never replace the captured identity.
@@ -297,8 +323,8 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             manager.captureStickerTarget()?.let(captured::matchesNative) == true
         reviewNativeEditor(initial, searchActive(), current, matches)
     }
-    val browseGridState = remember { LazyGridState() }
-    val detailGridState = remember(record?.id) { LazyGridState() }
+    val browseGridState = searchState.browseGrid
+    val detailGridState = searchState.detailGrid.value
     val gridState = if (record == null) browseGridState else detailGridState
     fun canRestore() = authorized() && (target == null || manager.isStickerTargetCurrent(target))
     val hasStatus = busy || error || preparationFailed || searchActive() || target == null
@@ -314,17 +340,25 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                     ActionTextEditor(text = search, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == searchGeneration) finishSearch() },
+                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (sessionAuthorized() && generation == searchGeneration) finishSearch() },
                         mayAcquirePrivateConnection = { authorized() && generation == searchGeneration && editingSearch && (target == null || manager.isStickerSearchTargetCurrent(target)) },
-                        onConnectionAcquired = { searchConnection = it },
+                        onConnectionAcquired = { if (sessionAuthorized() && generation == searchGeneration) searchConnection = it },
                         afterUnOverride = { if (sessionAuthorized() && generation == searchGeneration) searchReleasing = false })
                     FlowRow {
                         CollectionTextButton(onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
-                        CollectionTextButton(onClick = { if (generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
+                        CollectionTextButton(onClick = { if (sessionAuthorized() && generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
                     }
                 }
             }
-            LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f),
+            // An empty provisional catalog would clamp a retained lazy position to the headers.
+            if (data == null) {
+                Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(8.dp)) {
+                    if (error) {
+                        Text(stringResource(R.string.settings_unknown_error_title), color = MaterialTheme.colorScheme.error)
+                        CollectionTextButton(onClick = { if (authorized()) revision++ }, enabled = !busy) { Text(stringResource(R.string.futox_panel_retry)) }
+                    } else CircularProgressIndicator(Modifier.size(20.dp))
+                }
+            } else LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f),
                 contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
                 verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
                 item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {
@@ -343,7 +377,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Text(stringResource(R.string.settings_search_menu_title)) } }
                         if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
-                        if (error) item { CollectionTextButton(enabled = enabled, onClick = { revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
+                        if (error) item { CollectionTextButton(enabled = enabled, onClick = { if (authorized()) revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
                 }
                 if (nativeEditorStatus != null) item(key = "instagram-status", span = { GridItemSpan(maxLineSpan) }) {
@@ -352,7 +386,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Text(stringResource(R.string.futox_ig_status_title), style = MaterialTheme.typography.titleSmall)
                             Text(stringResource(nativeEditorStatus.label()), style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                            CollectionTextButton(onClick = { showIntegration = !showIntegration }) {
+                            CollectionTextButton(onClick = { if (authorized()) showIntegration = !showIntegration }) {
                                 Text(stringResource(if (showIntegration) R.string.futox_ig_status_hide else R.string.futox_ig_status_details))
                             }
                             if (showIntegration) {
@@ -379,12 +413,12 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
                                 StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                                CollectionFilterChip(selected = filter == next, enabled = !busy, onClick = { restoration.clear(); filter = next; collection = null },
+                                CollectionFilterChip(selected = filter == next, enabled = !busy, onClick = { if (authorized()) { restoration.clear(); filter = next; collection = null } },
                                     label = { Text(stringResource(label)) })
                             }
                             items(data?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { group ->
                                 CollectionFilterChip(selected = filter == StickerFilter.COLLECTION && collection == group.id, enabled = !busy,
-                                    onClick = { restoration.clear(); filter = StickerFilter.COLLECTION; collection = group.id }, label = {
+                                    onClick = { if (authorized()) { restoration.clear(); filter = StickerFilter.COLLECTION; collection = group.id } }, label = {
                                         Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp)) })
                             }
                         }
@@ -394,7 +428,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp).semantics { heading(); liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.labelMedium) }
                             items(StickerSort.entries, key = { it.name }) { next ->
-                                CollectionFilterChip(selected = sort == next, enabled = !busy, onClick = { restoration.clear(); sort = next },
+                                CollectionFilterChip(selected = sort == next, enabled = !busy, onClick = { if (authorized()) { restoration.clear(); sort = next } },
                                     label = { Text(stringResource(next.label())) })
                             }
                         }
@@ -410,7 +444,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                             onClickLabel = stringResource(R.string.futox_sticker_panel_preview),
                             onLongClickLabel = stringResource(R.string.futox_seq_manage),
-                            onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); selected = item } }, onLongClick = { manage(item) })) {
+                            onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); searchState.detailGrid.value = LazyGridState(); selected = item } }, onLongClick = { manage(item) })) {
                             Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 StickerPreview(manager, item, StickerLimits.THUMBNAIL_EDGE, Modifier.fillMaxWidth(),
                                     previewHeight = geometry.previewEdge(104f, geometry.gridCell(104f)).dp, authorized = ::sessionAuthorized)
@@ -471,13 +505,13 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                             listOf(DialogRequestItem(context.getString(android.R.string.cancel)) {},
                                                 DialogRequestItem(context.getString(R.string.user_dict_settings_context_menu_delete_title)) {
                                                     if (authorized() && !busy && !searchActive() && selected == record &&
-                                                        (target == null || manager.isStickerTargetCurrent(target))) {
+                                                        (target == null || manager.isStickerTargetCurrent(target)) && searchState.mounts.beginOperation(mount)) {
                                                         busy = true
                                                         scope.launch {
                                                             try { withContext(Dispatchers.IO) { StickerLibrary.delete(context, record, ::sessionAuthorized) }; if (authorized()) { selected = null; revision++ } }
-                                                            catch (cancelled: CancellationException) { throw cancelled }
+                                                            catch (cancelled: CancellationException) { if (sessionAuthorized()) revoke(); throw cancelled }
                                                             catch (_: Exception) { if (authorized()) { selected = null; revision++; error = true } }
-                                                            finally { if (sessionAuthorized()) busy = false }
+                                                            finally { searchState.mounts.finishOperation(mount); if (sessionAuthorized()) busy = false }
                                                         }
                                                     }
                                                 }), {})

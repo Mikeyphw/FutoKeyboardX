@@ -13,7 +13,7 @@ class StickerPanelUiTests(unittest.TestCase):
         self.ui = PANEL.read_text()
 
     def test_scrollable_cards_and_filters(self):
-        for token in ('GridCells.Adaptive(geometry.gridCell(104f).dp)', 'GridItemSpan(maxLineSpan)', 'val browseGridState = remember { LazyGridState() }', 'val detailGridState = remember(record?.id) { LazyGridState() }',
+        for token in ('GridCells.Adaptive(geometry.gridCell(104f).dp)', 'GridItemSpan(maxLineSpan)', 'val browseGridState = searchState.browseGrid', 'val detailGridState = searchState.detailGrid.value',
                       'FilterChip(selected =', 'OutlinedCard(', 'onLongClick = { manage(item) }',
                       'remember(data, filter, collection, term, sort)', 'normalizeStickerPanelCollection('):
             self.assertIn(token, self.ui)

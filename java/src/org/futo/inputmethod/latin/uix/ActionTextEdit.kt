@@ -268,7 +268,7 @@ private fun GenericEditTextCompose(
                 }
             }
 
-            setTextChangeCallback { text.value = it }
+            setTextChangeCallback { if (!privateText || ownsOverride?.invoke() == true) text.value = it }
 
             if(inputFilters != null) filters = inputFilters
 
@@ -468,7 +468,8 @@ fun ActionTextEditor(
             val result = connection?.let { manager!!.unsetInputConnection(it) } ?: false
             afterUnOverride?.invoke(result)
         },
-        ownsOverride = { owned[0]?.let { manager?.ownsInputConnection(it) } == true },
+        ownsOverride = { owned[0]?.let { manager?.ownsInputConnection(it) } == true &&
+            (!privateText || mayAcquirePrivateConnection?.invoke() != false) },
         inputFilters = inputFilters,
         privateText = privateText,
     )

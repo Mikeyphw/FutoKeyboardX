@@ -41,6 +41,32 @@ class PrivateDocumentLifecycleTests(unittest.TestCase):
         self.assertIn('childOpen.get() && sessionOpen()', sequence)
         self.assertIn('onDispose { childOpen.set(false); observer?.close() }', sequence)
 
+    def test_remount_state_and_nonrepeatable_operation_guard(self):
+        sticker = (UIX / 'actions/StickerAction.kt').read_text()
+        holder = sticker.split('private class StickerSearchState', 1)[1].split('@OptIn', 1)[0]
+        for token in ('val selected = mutableStateOf', 'val filter = mutableStateOf', 'val sort = mutableStateOf',
+                      'var browseGrid by mutableStateOf', 'val detailGrid = mutableStateOf', 'mounts.close()'):
+            self.assertIn(token, holder)
+        self.assertIn('selected?.takeIf { data?.records?.contains(it) == true }', sticker)
+        self.assertIn('if (data == null)', sticker)
+        self.assertIn('} else LazyVerticalGrid', sticker)
+        self.assertIn('searchState.mounts.isCurrent(mount)', sticker)
+        self.assertEqual(sticker.count('searchState.mounts.beginOperation(mount)'), 2)
+        self.assertEqual(sticker.count('searchState.mounts.finishOperation(mount)'), 2)
+        self.assertIn('searchState.mounts.detach(mount)', sticker)
+        sequence = (UIX / 'actions/emoji/SequencePanel.kt').read_text()
+        self.assertIn('var selection by browse.selection', sequence)
+        self.assertIn('state = browse.grid', sequence)
+        emoji = (UIX / 'actions/EmojiAction.kt').read_text()
+        self.assertIn('val mounts = sequenceMounts', emoji)
+        self.assertIn('mounts.isCurrent(mount)', emoji)
+        self.assertIn('titleCurrent()', emoji)
+        editor = (UIX / 'ActionTextEdit.kt').read_text()
+        self.assertIn('setTextChangeCallback { if (!privateText || ownsOverride?.invoke() == true) text.value = it }', editor)
+        self.assertIn('(!privateText || mayAcquirePrivateConnection?.invoke() != false)', editor)
+        sequence_manager = (UIX / 'collections/SequenceManagerActivity.kt').read_text()
+        self.assertEqual(sequence_manager.count('store.withAuthorization(::available) { action() }'), 2)
+
     def test_metadata_publication_and_backup_worker_revocation(self):
         storage = (UIX / 'collections/LocalCollections.kt').read_text()
         staged = storage.split('override fun replaceAuthorized(', 1)[1]

@@ -32,6 +32,15 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     private data class Prompt(val message: String, val confirmLabel: Int, val accept: () -> Unit)
     private var prompt by mutableStateOf<Prompt?>(null)
     private val documents = PrivateDocumentRequests<Int>()
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
+
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugDeliverDocumentResult(code: Int, result: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        onActivityResult(code, result, data)
+    }
+
     private var pending by mutableIntStateOf(0)
     private var phase by mutableStateOf<BackupPhase?>(null)
     private var transfer by mutableStateOf<BackupTransfer?>(null)

@@ -395,6 +395,93 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    private fun awaitDocumentPicker() {
+        repeat(50) {
+            device.waitForIdle()
+            val foreground = device.currentPackageName
+            if (foreground != null && foreground != context.packageName) return
+            Thread.sleep(100)
+        }
+        error("External picker did not appear")
+    }
+
+    @OptIn(DebugOnly::class)
+    @Test fun sequenceDocumentPickerCancellationAndStaleResults() {
+        val fixture = store.createSequence("Picker fixture", "Picker " + UUID.randomUUID(), null)
+        val before = store.library()
+        try {
+            ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)).use { scenario ->
+                fun code(): Int {
+                    repeat(40) {
+                        var value: Int? = null
+                        scenario.onActivity { value = it.debugPendingDocumentCode() }
+                        value?.let { return it }; Thread.sleep(100)
+                    }
+                    error("Sequence picker not admitted")
+                }
+                fun openMenu() { node(By.desc(context.getString(R.string.futox_seq_manage)).enabled(true)).click() }
+                openMenu()
+                node(By.text(context.getString(R.string.resource_importer_import_button))).click()
+                node(By.text("TXT · " + context.getString(R.string.language_settings_import_resource_from_file))).click()
+                val first = code(); awaitDocumentPicker(); device.pressBack()
+                openMenu()
+                node(By.textStartsWith(context.getString(R.string.futox_seq_export) + " (")).click()
+                node(By.text("JSON")).click()
+                val second = code(); check(first != second); awaitDocumentPicker()
+                scenario.onActivity {
+                    it.debugDeliverDocumentResult(first, android.app.Activity.RESULT_OK,
+                        Intent().setData(android.net.Uri.parse("content://obsolete.invalid/never-read")))
+                    check(it.debugPendingDocumentCode() == second)
+                }
+                device.pressBack()
+                node(By.desc(context.getString(R.string.futox_seq_manage)))
+                scenario.onActivity { check(it.debugPendingDocumentCode() == null) }
+                check(store.library() == before)
+            }
+        } finally {
+            store.library().sequences.firstOrNull { it.id == fixture.id }?.let { store.deleteSequence(it) }
+        }
+    }
+
+    @OptIn(DebugOnly::class)
+    @Test fun backupDocumentPickerCancellationAndStaleResults() {
+        val before = store.library()
+        ActivityScenario.launch<org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity>(
+            Intent(context, org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity::class.java)).use { scenario ->
+            fun code(): Int {
+                repeat(40) {
+                    var value: Int? = null
+                    scenario.onActivity { value = it.debugPendingDocumentCode() }
+                    value?.let { return it }; Thread.sleep(100)
+                }
+                error("Backup picker not admitted")
+            }
+            fun enabledAction(resource: Int): UiObject2 {
+                val text = context.getString(resource)
+                visibleCard(text) // bring the action into the viewport before waiting for admission
+                return node(By.textContains(text).clickable(true).enabled(true))
+            }
+            enabledAction(R.string.futox_backup_restore_action).click()
+            val first = code(); awaitDocumentPicker(); device.pressBack()
+            enabledAction(R.string.futox_seq_export).click()
+            withInteractiveWindows {
+                val app = AccessibilityWindowInfo.TYPE_APPLICATION
+                val confirm = windowNode(app) { it.isClickable && label(it) == context.getString(R.string.futox_seq_export) && it.isEnabled }
+                check(confirm.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            }
+            val second = code(); check(first != second); awaitDocumentPicker()
+            scenario.onActivity {
+                it.debugDeliverDocumentResult(first, android.app.Activity.RESULT_OK,
+                    Intent().setData(android.net.Uri.parse("content://obsolete.invalid/never-read")))
+                check(it.debugPendingDocumentCode() == second)
+            }
+            device.pressBack()
+            visibleCard(context.getString(R.string.futox_backup_restore_action))
+            scenario.onActivity { check(it.debugPendingDocumentCode() == null) }
+            check(store.library() == before)
+        }
+    }
+
     @Test fun sequenceDraftSurvivesLiveRotation() {
         val marker = "Rotation fixture " + UUID.randomUUID().toString().take(8)
         val before = store.library().sequences.map { it.id }.toSet()
@@ -1320,6 +1407,79 @@ class CollectionReturnNavigationTest {
             assertTrue("Released editor must not expose its query", connection.getTextBeforeCursor(100, 0) == null)
             assertTrue(connection.getExtractedText(android.view.inputmethod.ExtractedTextRequest(), 0) == null)
         }
+    }
+
+    /** Deliberate composition-remount fault injection on the actual installed IME.
+     * This is not a substitute for Android's configuration-change lifecycle. */
+    @OptIn(DebugOnly::class)
+    private fun remountImeComposition() {
+        instrumentation.runOnMainSync {
+            val view = requireNotNull(requireNotNull(UixManagerInstanceForDebug).composeView)
+            check(view.isAttachedToWindow)
+            view.disposeComposition()
+            view.createComposition()
+        }
+    }
+
+    @Test fun sequenceImeRemountRetainsFilterAndQuery() {
+        val token = "remount" + UUID.randomUUID().toString().take(8)
+        val record = store.createSequence(token + "a", "retained sequence")
+        try {
+            store.favoriteSequence(record, true)
+            withImeEditor {
+                openAction(R.string.action_emoji_title)
+                tap(imeAction(R.string.futox_seq_title))
+                tap(imeAction(R.string.futox_seq_favorites))
+                imeNode { it.isSelected && label(it).contains(context.getString(R.string.futox_seq_favorites)) }
+                tap(imeAction(R.string.label_search_key))
+                searchWithRealKey(token)
+                val before = awaitEditor { it.privateConnection != null }
+                remountImeComposition()
+                val after = awaitEditor { it.privateConnection != null && it.privateConnection !== before.privateConnection }
+                check(after.epoch == before.epoch && after.base === before.base)
+                assertRevoked(requireNotNull(before.privateConnection))
+                imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
+                tap(imeAction(R.string.label_done_key))
+                imeNode { it.isSelected && label(it).contains(context.getString(R.string.futox_seq_favorites)) }
+                imeNode { it.isClickable && label(it).contains(record.label) }
+                check(hostText() == "recipient sentinel ")
+            }
+        } finally { store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
+    }
+
+    @Test fun stickerImeRemountRetainsFilterAndPreview() {
+        val token = "remount" + UUID.randomUUID().toString().take(8)
+        val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+        val bytes = try {
+            val random = SecureRandom()
+            bitmap.setPixels(IntArray(1024) { random.nextInt() or 0xff000000.toInt() }, 0, 32, 0, 0, 32, 32)
+            ByteArrayOutputStream().use { output -> check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); output.toByteArray() }
+        } finally { bitmap.recycle() }
+        val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+        check(!imported.duplicate)
+        val record = imported.record
+        try {
+            StickerLibrary.edit(context, record, { true }) { it.labelSticker(record.id, token + "a"); it.favoriteSticker(record.id, true) }
+            withImeEditor {
+                openAction(R.string.futox_sticker_title)
+                tap(imeAction(R.string.futox_seq_favorites))
+                tap(imeAction(R.string.settings_search_menu_title))
+                searchWithRealKey(token)
+                tap(imeAction(R.string.futox_sticker_panel_done))
+                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
+                imeNode { it.isHeading && label(it).contains(token + "a") }
+                val before = awaitEditor { it.privateConnection == null }
+                remountImeComposition()
+                imeNode { it.isHeading && label(it).contains(token + "a") }
+                val after = awaitEditor { it.privateConnection == null }
+                check(after.epoch == before.epoch && after.base === before.base)
+                tap(imeAction(R.string.futox_sticker_panel_back))
+                imeNode { it.isSelected && label(it).contains(context.getString(R.string.futox_seq_favorites)) }
+                tap(imeAction(R.string.settings_search_menu_title))
+                imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
+                check(hostText() == "recipient sentinel ")
+            }
+        } finally { StickerLibrary.delete(context, record, { true }) }
     }
 
     @Test fun privateSearchReleaseRejectsStaleConnections() {
