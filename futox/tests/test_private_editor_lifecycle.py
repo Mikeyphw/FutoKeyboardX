@@ -38,7 +38,7 @@ class PrivateEditorLifecycleTests(unittest.TestCase):
     def test_parent_authority_and_configuration_continuity(self):
         sticker = (UIX / 'actions/StickerAction.kt').read_text()
         self.assertIn('private val searchState = StickerSearchState()', sticker)
-        self.assertIn('open.set(false); searchState.clear()', sticker)
+        self.assertIn('open.set(false); LocalStickers.playbackRequests.stopOwner(open); searchState.clear()', sticker)
         self.assertIn('fun sessionAuthorized() = parentOpen.get() && sessionOpen.get()', sticker)
         for operation in ('StickerShareProvider.prepare(context, record, target.capability, ::sessionAuthorized',
                           'StickerLibrary.edit(context, record, ::sessionAuthorized)',

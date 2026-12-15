@@ -28,7 +28,7 @@ class StickerPreviewCacheTests(unittest.TestCase):
         for source in (manager, panel):
             self.assertIn('rememberStickerPreview(context, record, edge, authorized)', source)
         self.assertIn('StickerLimits.PREVIEW_EDGE, authorized)', details)
-        animation = local.split('internal fun animatedPreview(', 1)[1].split('private fun decode', 1)[0]
+        animation = local.split('internal suspend fun animatedPreview(', 1)[1].split('private fun decode(file:', 1)[0]
         self.assertNotIn('previews.', animation)
         self.assertNotIn('previewLoader', animation)
 
@@ -36,12 +36,12 @@ class StickerPreviewCacheTests(unittest.TestCase):
         local = (STICKERS / 'LocalStickers.kt').read_text()
         repo = (STICKERS / 'StickerRepository.kt').read_text()
         cache = (STICKERS / 'StickerPreviewCache.kt').read_text()
-        self.assertIn('SequenceLockObserver(app) { previews.clear() }', local)
+        self.assertIn('SequenceLockObserver(app) { previews.clear(); playbackRequests.stopAll() }', local)
         self.assertIn('override fun onTrimMemory(level: Int)', local)
-        self.assertIn('if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) previews.clear()', local)
-        self.assertIn('override fun onLowMemory() { previews.clear() }', local)
+        self.assertIn('if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) { previews.clear(); playbackRequests.stopAll() }', local)
+        self.assertIn('override fun onLowMemory() { previews.clear(); playbackRequests.stopAll() }', local)
         self.assertIn('?.isInteractive == true', local)
-        self.assertIn('onDeleted = { id -> previews.invalidate { it.record.id == id } }', local)
+        self.assertIn('onDeleted = { id -> previews.invalidate { it.record.id == id }; playbackRequests.stopRecord(id) }', local)
         deletion = repo.split('fun delete(record:', 1)[1]
         self.assertLess(deletion.index('check(dir.renameTo(deleted))'), deletion.index('onDeleted(record.id)'))
         self.assertLess(deletion.index('onDeleted(record.id)'), deletion.index('syncDirectory(root)'))

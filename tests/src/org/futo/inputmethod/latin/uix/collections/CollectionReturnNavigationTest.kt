@@ -34,6 +34,12 @@ import org.futo.inputmethod.latin.uix.stickers.StickerManagerActivity
 import org.futo.inputmethod.latin.uix.stickers.StickerRecord
 import org.futo.inputmethod.latin.uix.stickers.LocalStickers
 import org.futo.inputmethod.latin.uix.stickers.StickerLimits
+import org.futo.inputmethod.latin.uix.stickers.StickerAnimationView
+import org.futo.inputmethod.latin.uix.stickers.StickerAnimationPlan
+import android.graphics.drawable.Animatable
+import android.view.View
+import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -212,6 +218,135 @@ class CollectionReturnNavigationTest {
             store.delete(group)
             LocalStickers.clearPreviewCache()
         }
+    }
+
+    // Existing two-frame GIF fixture with unique comment and explicit frame timing.
+    private fun animationFixture(delayCs: Int): ByteArray {
+        val raw = android.util.Base64.decode("R0lGODlhIAAQAIEAAAD/AAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQBBQABACwAAAAAIAAQAAAIKAADABhIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyAhBgQAIfkEAQoAAQAsAAAAACAAEACB/wAAAAAAAAAAAAAACCcAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48QAwIAOw==", android.util.Base64.DEFAULT)
+        var frames = 0
+        for (i in 0 until raw.size - 7) if (raw[i] == 0x21.toByte() && raw[i+1] == 0xf9.toByte() && raw[i+2] == 4.toByte()) {
+            raw[i+4] = delayCs.toByte(); raw[i+5] = (delayCs shr 8).toByte(); frames++
+        }
+        check(frames == 2 && raw.last() == 0x3b.toByte())
+        val comment = UUID.randomUUID().toString().toByteArray(Charsets.US_ASCII)
+        return raw.copyOf(raw.size - 1) + byteArrayOf(0x21, 0xfe.toByte(), comment.size.toByte()) + comment + byteArrayOf(0, 0x3b)
+    }
+
+    private fun waitPlayback(timeout: Long = 10_000L, condition: () -> Boolean) {
+        val deadline = android.os.SystemClock.uptimeMillis() + timeout
+        do {
+            if (condition()) return
+            android.os.SystemClock.sleep(50)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        error("Playback condition did not become true")
+    }
+
+    private fun findAnimation(view: View): Animatable? {
+        if (view is StickerAnimationView) return view.drawable as? Animatable
+        if (view is ViewGroup) for (index in 0 until view.childCount) findAnimation(view.getChildAt(index))?.let { return it }
+        return null
+    }
+
+    @Test fun stickerManagerAnimationLifecycle() {
+        val short = animationFixture(100)
+        val long = animationFixture(1200) // longer than the hard playback deadline
+        val records = mutableListOf<StickerRecord>()
+        fun import(bytes: ByteArray): StickerRecord = StickerLibrary.importSticker(context, bytes.inputStream(), "image/gif", { true }).also {
+            check(!it.duplicate); records.add(it.record)
+        }.record
+        fun play() = node(By.text(context.getString(R.string.futox_sticker_play)).enabled(true)).click()
+        fun running(scenario: ActivityScenario<StickerManagerActivity>): Animatable {
+            var found: Animatable? = null
+            waitPlayback { scenario.onActivity { activity -> found = findAnimation(activity.window.decorView)?.takeIf { it.isRunning } }; found != null }
+            return requireNotNull(found)
+        }
+        fun stopped(scenario: ActivityScenario<StickerManagerActivity>, record: StickerRecord, previous: Animatable, timeout: Long = 10_000L) {
+            waitPlayback(timeout) {
+                var released = false
+                scenario.onActivity { activity -> released = !previous.isRunning && findAnimation(activity.window.decorView) == null }
+                released && !LocalStickers.playbackRequests.hasRequest(record.id)
+            }
+        }
+        try {
+            val fast = import(short)
+            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java).putExtra("sticker_record", fast.id)).use { scenario ->
+                play(); val animation = running(scenario)
+                stopped(scenario, fast, animation, 7000L) // natural completion, not the 15-second timer
+                check(LocalStickers.get(context).read(fast) { it.readBytes() }.contentEquals(short))
+            }
+            val slow = import(long)
+            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java).putExtra("sticker_record", slow.id)).use { scenario ->
+                play(); val first = running(scenario)
+                node(By.text(context.getString(R.string.futox_sticker_stop)).enabled(true)).click()
+                stopped(scenario, slow, first)
+                play(); val second = running(scenario); check(first !== second)
+                scenario.moveToState(Lifecycle.State.STARTED)
+                stopped(scenario, slow, second)
+                scenario.moveToState(Lifecycle.State.RESUMED)
+                val started = android.os.SystemClock.uptimeMillis()
+                play(); val timed = running(scenario)
+                stopped(scenario, slow, timed, StickerAnimationPlan.MAX_PLAYBACK_MS + 4000L)
+                check(android.os.SystemClock.uptimeMillis() - started in 13_000L..19_000L)
+                check(LocalStickers.get(context).read(slow) { it.readBytes() }.contentEquals(long))
+            }
+        } finally { records.forEach { StickerLibrary.delete(context, it, { true }) } }
+    }
+
+    @OptIn(DebugOnly::class)
+    @Test fun stickerImeAnimationLifecycle() {
+        val token = "animate" + UUID.randomUUID().toString().replace("-", "").take(8)
+        val bytes = animationFixture(1200)
+        val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/gif", { true })
+        check(!imported.duplicate)
+        val record = imported.record
+        try {
+            StickerLibrary.edit(context, record, { true }) { it.labelSticker(record.id, token + "a") }
+            withImeEditor {
+                openCollectionSearch(true)
+                searchWithRealKey(token)
+                tap(imeAction(R.string.futox_sticker_panel_done))
+                fun openPreview() { tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }) }
+                fun currentAnimation(): Animatable? {
+                    var found: Animatable? = null
+                    instrumentation.runOnMainSync {
+                        UixManagerInstanceForDebug?.debugLatinIME()?.window?.window?.decorView?.let { found = findAnimation(it) }
+                    }
+                    return found
+                }
+                fun play(): Animatable {
+                    tap(imeAction(R.string.futox_sticker_panel_play))
+                    imeAction(R.string.futox_sticker_panel_stop)
+                    var found: Animatable? = null
+                    waitPlayback {
+                        instrumentation.runOnMainSync {
+                            found = UixManagerInstanceForDebug?.debugLatinIME()?.window?.window?.decorView?.let(::findAnimation)?.takeIf { it.isRunning }
+                        }
+                        found != null
+                    }
+                    check(LocalStickers.playbackRequests.hasRequest(record.id))
+                    return requireNotNull(found)
+                }
+                fun stopped(previous: Animatable) {
+                    waitPlayback {
+                        var running = true
+                        instrumentation.runOnMainSync { running = previous.isRunning }
+                        !running && currentAnimation() == null && !LocalStickers.playbackRequests.hasRequest(record.id)
+                    }
+                    check(hostText() == "recipient sentinel ")
+                }
+                openPreview(); val first = play()
+                tap(imeAction(R.string.futox_sticker_panel_stop)); stopped(first)
+                val second = play(); check(first !== second)
+                tap(imeAction(R.string.futox_sticker_panel_back)); stopped(second)
+                openPreview(); val third = play()
+                // Switching the actual recipient terminates the private action before a successor can play.
+                tap(windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
+                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") })
+                stopped(third)
+                check(windowNodes(AccessibilityWindowInfo.TYPE_APPLICATION).any { it.isEditable && it.text?.toString() == "recipient sentinel " })
+                check(LocalStickers.get(context).read(record) { it.readBytes() }.contentEquals(bytes))
+            }
+        } finally { StickerLibrary.delete(context, record, { true }) }
     }
 
     @Test fun collectionFilterSelectionSemantics() {

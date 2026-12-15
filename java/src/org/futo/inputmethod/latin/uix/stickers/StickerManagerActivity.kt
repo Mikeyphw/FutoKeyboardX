@@ -44,6 +44,8 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     private var selectedIds by mutableStateOf<Set<String>>(emptySet())
     private var managingPacks by mutableStateOf(false)
     private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
+    private val playbackForeground = AtomicBoolean(false)
+    private fun playbackAuthorized() = playbackForeground.get() && available()
     private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun clearPrivateState() {
         restoration.clear()
@@ -52,6 +54,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     }
     private fun revoke() {
         if (!revoked.compareAndSet(false, true)) return
+        LocalStickers.playbackRequests.stopOwner(this)
         worker.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
     }
 
@@ -74,7 +77,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                     { managerAction { favorite(detail) } }, { managerAction { recordMenu(detail) } },
                     { managerAction { membership(detail, null) } },
                     { managerAction { editLabel(detail) } }, { managerAction { editTags(detail) } },
-                    { pack -> managerAction { removeFromPack(detail, pack) } }, ::available)
+                    { pack -> managerAction { removeFromPack(detail, pack) } }, ::available, this, ::playbackAuthorized)
             } else if (detailId != null && data == null) {
                 CollectionScreen(stringResource(R.string.futox_sticker_details), { navigateBack() }) {
                     CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
@@ -126,8 +129,10 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         }
         refresh(intent.getStringExtra(EXTRA_RECORD))
     }
-    override fun onResume() { super.onResume(); if (!available()) revoke() else if (!busy && prompt == null && catalog != null) refresh() }
-    override fun onDestroy() { revoked.set(true); observer?.close(); worker.shutdownNow(); clearPrivateState(); super.onDestroy() }
+    override fun onResume() { super.onResume(); playbackForeground.set(true); if (!available()) revoke() else if (!busy && prompt == null && catalog != null) refresh() }
+    override fun onPause() { playbackForeground.set(false); LocalStickers.playbackRequests.stopOwner(this); super.onPause() }
+    override fun onStop() { playbackForeground.set(false); LocalStickers.playbackRequests.stopOwner(this); super.onStop() }
+    override fun onDestroy() { playbackForeground.set(false); LocalStickers.playbackRequests.stopOwner(this); revoked.set(true); observer?.close(); worker.shutdownNow(); clearPrivateState(); super.onDestroy() }
 
     private fun error() { if (!available()) revoke() else Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show() }
     private fun runChange(change: () -> Unit = {}, selected: String? = null) {
@@ -149,6 +154,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     }
     private fun refresh(selected: String? = null) = runChange(selected = selected)
     private inline fun managerAction(action: () -> Unit) {
+        LocalStickers.playbackRequests.stopOwner(this)
         if (!available()) { revoke(); return }
         if (busy || prompt != null) return
         try { action() } catch (_: Exception) { error() }
@@ -179,6 +185,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         }
     }
     private fun navigateBack() {
+        LocalStickers.playbackRequests.stopOwner(this)
         if (!available()) { revoke(); return }
         if (prompt != null) { prompt = null; return }
         when {

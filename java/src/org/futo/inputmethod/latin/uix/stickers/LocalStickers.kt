@@ -24,6 +24,8 @@ object LocalStickers {
     private data class PreviewKey(val record: StickerRecord, val edge: Int)
     private val previews = StickerPreviewCache<PreviewKey, Bitmap>(8L * 1024 * 1024, 128) { it.allocationByteCount.toLong() }
     // Suspended waiters do not occupy decoder threads. Only one preview can verify/decode at once.
+    internal val playbackRequests = StickerPlaybackRequests()
+    private val animationDecoder = StickerPlaybackDecoder()
     private val previewLoader = StickerPreviewLoader<PreviewKey, File, Bitmap>(previews)
 
     private fun previewAllowed(context: Context): Boolean =
@@ -31,15 +33,15 @@ object LocalStickers {
 
     @Synchronized private fun installPreviewObservers(app: Context) {
         if (lockObserver != null) return
-        val observer = SequenceLockObserver(app) { previews.clear() }
+        val observer = SequenceLockObserver(app) { previews.clear(); playbackRequests.stopAll() }
         try {
             app.registerComponentCallbacks(object : ComponentCallbacks2 {
                 override fun onConfigurationChanged(newConfig: Configuration) = Unit
-                override fun onLowMemory() { previews.clear() }
+                override fun onLowMemory() { previews.clear(); playbackRequests.stopAll() }
                 override fun onTrimMemory(level: Int) {
                     // A hidden activity is not itself memory pressure: the IME can still use
                     // these previews. All actual trim-pressure levels drop retained references.
-                    if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) previews.clear()
+                    if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) { previews.clear(); playbackRequests.stopAll() }
                 }
             })
             lockObserver = observer
@@ -68,7 +70,7 @@ object LocalStickers {
                     Os.fsync(fd)
                 } finally { Os.close(fd) }
             },
-            onDeleted = { id -> previews.invalidate { it.record.id == id } }
+            onDeleted = { id -> previews.invalidate { it.record.id == id }; playbackRequests.stopRecord(id) }
         ).also { instance = it }
     }
 
@@ -90,14 +92,24 @@ object LocalStickers {
 
     /** Explicit selected-item playback only. The decoder retains a bounded copy, not an open
      * repository file or external URI; import, preview and send never rewrite the original. */
-    internal fun animatedPreview(context: Context, record: StickerRecord, edge: Int): Drawable {
+    internal suspend fun animatedPreview(context: Context, record: StickerRecord, edge: Int, authorized: () -> Boolean): Drawable {
+        val app = context.applicationContext
+        return animationDecoder.load({ authorized() && previewAllowed(app) }) { permitted ->
+            decodeAnimation(app, record, edge, permitted)
+        }
+    }
+
+    private fun decodeAnimation(context: Context, record: StickerRecord, edge: Int, permitted: () -> Boolean): Drawable {
         require(StickerAnimationPlan.available(Build.VERSION.SDK_INT, record.media))
         val plan = StickerAnimationPlan.forMedia(record.media, edge)
         if (Build.VERSION.SDK_INT >= 28) {
-            return get(context).read(record) { file ->
+            return get(context).read(record, permitted) { file ->
+                check(permitted())
                 val bytes = file.readBytes()
                 require(bytes.size.toLong() == record.size && bytes.size <= StickerLimits.MAX_FILE_BYTES)
+                check(permitted())
                 val drawable = ImageDecoder.decodeDrawable(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                    check(permitted())
                     require(info.isAnimated && info.size.width == record.media.width && info.size.height == record.media.height &&
                         info.mimeType == record.media.format.mime)
                     decoder.setTargetSize(plan.width, plan.height)
@@ -107,6 +119,7 @@ object LocalStickers {
                     drawable.intrinsicHeight in 1..plan.height)
                 // Respect frame timing, but one play request never starts an unbounded loop.
                 drawable.repeatCount = 0
+                check(permitted())
                 drawable
             }
         }

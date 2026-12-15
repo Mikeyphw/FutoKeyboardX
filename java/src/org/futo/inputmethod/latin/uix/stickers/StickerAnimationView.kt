@@ -1,7 +1,9 @@
 package org.futo.inputmethod.latin.uix.stickers
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.drawable.Animatable
+import android.graphics.drawable.Animatable2
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
@@ -9,62 +11,96 @@ import android.view.View
 import androidx.appcompat.widget.AppCompatImageView
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
-import java.lang.ref.WeakReference
 
-/** One explicitly chosen preview. No animation runs in the grid or survives detach/lock. */
+/** Only an explicitly requested, attached preview can play. Completion and visibility loss
+ * terminate the original request; release never calls a successor's completion callback. */
 internal class StickerAnimationView(context: Context) : AppCompatImageView(context) {
-    private var last: WeakReference<Drawable>? = null
     private var started = false
     private var observer: SequenceLockObserver? = null
     private val timer = Handler(Looper.getMainLooper())
-    private val expire = Runnable { stopPlayback() }
+    private val expire = Runnable { finish() }
+    private var completion: (() -> Unit)? = null
+    private var permitted: (() -> Boolean)? = null
+    private var endCallback: Animatable2.AnimationCallback? = null
     private var revoked = false
 
     init { scaleType = ScaleType.FIT_CENTER; isSaveEnabled = false }
 
-    fun show(next: Drawable) {
-        if (revoked || last?.get() === next) return
-        stopPlayback()
-        last = WeakReference(next)
-        started = false
-        if (!LocalCollections.unlocked(context)) { revoked = true; return }
+    fun show(next: Drawable, authorized: () -> Boolean, onEnd: () -> Unit) {
+        if (revoked) { onEnd(); return }
+        if (drawable === next) return
+        releasePlayback()
+        completion = onEnd; permitted = authorized
+        if (!authorized() || !LocalCollections.unlocked(context)) { finish(); return }
         require(next is Animatable)
         setImageDrawable(next)
         startIfVisible()
     }
 
     private fun startIfVisible() {
-        if (started || !isAttachedToWindow || windowVisibility != View.VISIBLE || revoked || observer == null || !LocalCollections.unlocked(context)) return
+        if (started || !isAttachedToWindow || windowVisibility != View.VISIBLE || !isShown || revoked || observer == null) return
         val animation = drawable as? Animatable ?: return
+        if (permitted?.invoke() != true || !LocalCollections.unlocked(context)) { finish(); return }
+        if (animation is Animatable2) {
+            val callback = object : Animatable2.AnimationCallback() {
+                override fun onAnimationEnd(drawable: Drawable) {
+                    if (this@StickerAnimationView.drawable === drawable) finish()
+                }
+            }
+            endCallback = callback
+            animation.registerAnimationCallback(callback)
+        }
         started = true
-        animation.start()
+        try { animation.start() } catch (_: RuntimeException) { finish(); return }
+        if (!started || drawable !== animation) return
         timer.removeCallbacks(expire)
-        if (!timer.postDelayed(expire, StickerAnimationPlan.MAX_PLAYBACK_MS)) stopPlayback()
+        if (!timer.postDelayed(expire, StickerAnimationPlan.MAX_PLAYBACK_MS)) finish()
     }
 
-    private fun stopPlayback() {
+    private fun finish() {
+        val notify = completion
+        revoked = true
+        releasePlayback()
+        notify?.invoke()
+    }
+
+    fun releasePlayback() {
         timer.removeCallbacks(expire)
-        (drawable as? Animatable)?.stop()
-        setImageDrawable(null)
+        completion = null; permitted = null
+        val animation = drawable
+        try {
+            endCallback?.let { (animation as? Animatable2)?.unregisterAnimationCallback(it) }
+        } finally {
+            endCallback = null
+            try { (animation as? Animatable)?.stop() }
+            finally { setImageDrawable(null); started = false }
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        if (drawable != null && permitted?.invoke() != true) finish()
+        super.onDraw(canvas)
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         try {
-            observer = SequenceLockObserver(context) { revoked = true; stopPlayback() }
-            if (!LocalCollections.unlocked(context)) { revoked = true; stopPlayback() }
-            else startIfVisible()
-        } catch (_: RuntimeException) { revoked = true; stopPlayback() }
+            observer = SequenceLockObserver(context) { finish() }
+            if (!LocalCollections.unlocked(context)) finish() else startIfVisible()
+        } catch (_: RuntimeException) { finish() }
     }
     override fun onWindowVisibilityChanged(visibility: Int) {
         super.onWindowVisibilityChanged(visibility)
         if (!isAttachedToWindow) return
-        if (visibility != View.VISIBLE) {
-            if (started) { revoked = true; stopPlayback() }
-        } else startIfVisible()
+        if (visibility != View.VISIBLE) finish() else startIfVisible()
+    }
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        if (!isAttachedToWindow) return
+        if (!isVisible) finish() else startIfVisible()
     }
     override fun onDetachedFromWindow() {
-        revoked = true; stopPlayback(); last = null
+        finish()
         try { observer?.close() }
         finally { observer = null; super.onDetachedFromWindow() }
     }

@@ -44,10 +44,12 @@ class StickerPanelUiTests(unittest.TestCase):
         self.assertIn('StickerLimits.PREVIEW_EDGE', self.ui)
         self.assertIn('animationControls = enabled', self.ui)
         self.assertIn('animationControls: Boolean = false', self.ui)
-        self.assertIn('if (!canPlay) { playing = false; animation = null; return@LaunchedEffect }', self.ui)
-        self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', self.ui)
+        playback = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/stickers/RememberStickerPlayback.kt').read_text()
+        self.assertIn('if (!canPlay) playback.stop()', playback)
+        self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', playback)
+        self.assertIn('if (playbackOwner != null) rememberStickerPlayback', self.ui)
         self.assertIn('rememberStickerPreview(context, record, edge, authorized)', self.ui)
-        self.assertEqual(self.ui.count('authorized = ::sessionAuthorized)'), 2)
+        self.assertEqual(self.ui.count('authorized = ::sessionAuthorized'), 2)
         self.assertNotIn('pending?.recycle()', self.ui)
 
     def test_delete_requires_selected_and_current_session(self):

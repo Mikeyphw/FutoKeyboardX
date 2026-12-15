@@ -7,7 +7,6 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionPreviewSurface
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,28 +23,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.CollectionEntry
 import org.futo.inputmethod.latin.uix.collections.CollectionKind
 import org.futo.inputmethod.latin.uix.collections.KeyboardCollection
-import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionAction
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionNotice
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionScreen
@@ -55,7 +44,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionStatus
 internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog, busy: Boolean,
                                   onBack: () -> Unit, onFavorite: () -> Unit, onManage: () -> Unit,
                                   onMembership: () -> Unit, onEditLabel: () -> Unit, onEditTags: () -> Unit,
-                                  onRemovePack: (KeyboardCollection) -> Unit, authorized: () -> Boolean) {
+                                  onRemovePack: (KeyboardCollection) -> Unit, authorized: () -> Boolean, playbackOwner: Any, playbackAuthorized: () -> Boolean) {
     val info = catalog.details(record.id)
     val mediaDescription = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
         record.media.height, record.size, record.media.frames)
@@ -63,49 +52,30 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
     val entry = CollectionEntry(CollectionKind.STICKER, record.id)
     val packs = catalog.library.collections.filter { entry in it.entries }
     val context = LocalContext.current
-    var playing by remember(record) { mutableStateOf(false) }
-    var animation by remember(record) { mutableStateOf<Drawable?>(null) }
-    var failed by remember(record) { mutableStateOf(false) }
     val canPlay = StickerAnimationPlan.available(Build.VERSION.SDK_INT, record.media)
-    LaunchedEffect(record, playing, busy) {
-        animation = null
-        if (!playing || busy) { playing = false; return@LaunchedEffect }
-        try {
-            val next = withContext(Dispatchers.IO) { LocalStickers.animatedPreview(context, record, StickerLimits.PREVIEW_EDGE) }
-            if (LocalCollections.unlocked(context)) {
-                animation = next
-                delay(StickerAnimationPlan.MAX_PLAYBACK_MS)
-            }
-        } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { failed = true }
-        finally { animation = null }
-        playing = false
-    }
+    val playback = rememberStickerPlayback(context, playbackOwner, record, StickerLimits.PREVIEW_EDGE, canPlay && !busy, playbackAuthorized)
     CollectionScreen(stringResource(R.string.futox_sticker_details), onBack) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
             CollectionViewport(Modifier.widthIn(max = 640.dp).fillMaxSize().padding(12.dp)) { geometry ->
                 LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            CollectionPreviewSurface(Modifier.size(geometry.previewEdge(360f).dp)) {
+                            CollectionPreviewSurface(Modifier.size(geometry.previewEdge(360f).dp).stickerPlaybackVisibility(playback)) {
                                 Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
-                                    val drawable = animation
-                                    if (playing && drawable != null && !busy) key(drawable) {
-                                        DisposableEffect(drawable) {
-                                            onDispose { if (animation === drawable) playing = false }
-                                        }
+                                    val drawable = playback.drawable
+                                    if (playback.playing && drawable != null && !busy) key(drawable) {
                                         AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = previewDescription } },
-                                            update = { it.contentDescription = previewDescription; it.show(drawable) }, modifier = Modifier.fillMaxSize())
+                                            update = { it.contentDescription = previewDescription; playback.bind(it, drawable) }, modifier = Modifier.fillMaxSize())
                                     } else ManagerThumbnail(record, previewDescription, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE, authorized)
                                 }
                             }
                         }
                     }
                     if (record.media.animated) item {
-                        if (canPlay) CollectionAction(stringResource(if (playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
-                            enabled = !busy, onClick = { failed = false; playing = !playing })
+                        if (canPlay) CollectionAction(stringResource(if (playback.playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
+                            enabled = !busy && playback.previewVisible, onClick = playback::toggle)
                         else CollectionNotice(stringResource(R.string.futox_sticker_animation_unavailable))
-                        if (failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
+                        if (playback.failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
                     }
                     item {
                         Text(info.label.ifBlank { record.media.format.name }, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)

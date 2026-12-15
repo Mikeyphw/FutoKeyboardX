@@ -17,8 +17,12 @@ class StickerDetailsUiTests(unittest.TestCase):
     def test_playback_is_explicit_and_bounded(self):
         detail = (UIX / 'stickers/StickerDetailsScreen.kt').read_text()
         grid = (UIX / 'stickers/StickerManagerScreen.kt').read_text()
-        for token in ('StickerAnimationPlan.available', 'LocalStickers.animatedPreview', 'StickerLimits.PREVIEW_EDGE', 'delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', 'StickerAnimationView(', 'if (!playing || busy)', 'LocalCollections.unlocked(context)', 'CancellationException'):
+        for token in ('StickerAnimationPlan.available', 'rememberStickerPlayback(context, playbackOwner', 'StickerLimits.PREVIEW_EDGE', 'StickerAnimationView(', 'canPlay && !busy', 'playback.bind(it, drawable)', 'onClick = playback::toggle', 'stickerPlaybackVisibility(playback)'):
             self.assertIn(token, detail)
+        playback = (UIX / 'stickers/RememberStickerPlayback.kt').read_text()
+        self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', playback)
+        self.assertIn('if (request !== ticket) return', playback)
+        self.assertIn('catch (cancelled: CancellationException)', playback)
         self.assertNotIn('animatedPreview(', grid)
         self.assertNotIn('rememberSaveable', detail)
 
