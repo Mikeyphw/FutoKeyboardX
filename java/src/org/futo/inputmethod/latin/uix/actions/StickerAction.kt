@@ -211,6 +211,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     val message = deliveryFeedback(result, native)
                     // Native acceptance is processing only; the companion owns queue/refusal feedback.
                     val feedback = if (native) "Instagram · ${context.getString(R.string.futox_sticker_title)}: ${context.getString(message)}"
+                        else if (result == StickerDeliveryResult.ERROR) context.getString(R.string.futox_sticker_editor_unconfirmed) + "\n" + context.getString(message)
                         else context.getString(message)
                     Toast.makeText(context, feedback, Toast.LENGTH_LONG).show()
                 }
@@ -368,6 +369,12 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             if (compatibility != StickerDeliveryPolicy.Compatibility.SUPPORTED) {
                                 val message = stringResource(standardCompatibilityLabel(compatibility))
                                 Text(message, style = MaterialTheme.typography.bodySmall)
+                                if (!record.media.animated && record.media.format.mime != "image/gif" &&
+                                    compatibility in setOf(StickerDeliveryPolicy.Compatibility.API_UNSUPPORTED,
+                                        StickerDeliveryPolicy.Compatibility.FORMAT_UNSUPPORTED,
+                                        StickerDeliveryPolicy.Compatibility.MIME_UNSUPPORTED)) {
+                                    Text(stringResource(R.string.futox_sticker_unsupported), style = MaterialTheme.typography.bodySmall)
+                                }
                             }
                             Button(enabled = supported, onClick = { send(record) }, modifier = Modifier.fillMaxWidth()) {
                                 Text(stringResource(R.string.futox_sticker_send) + " · ${record.media.format.name}")

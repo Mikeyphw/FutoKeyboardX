@@ -58,7 +58,8 @@ internal fun CollectionBackupScreen(
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         BackupHeading(stringResource(R.string.futox_backup_archive_contents))
-                        SummaryCounts(review.incoming)
+                        Text(stringResource(R.string.futox_backup_counts, review.incoming.packs, review.incoming.sequences,
+                            review.incoming.stickers, review.incoming.bytes))
                         Text(stringResource(R.string.futox_backup_review_new, review.newPacks, review.newSequences, review.newStickers))
                         Text(stringResource(R.string.futox_backup_review_existing, review.existingStickers))
                         Text(stringResource(R.string.futox_backup_review_bytes, sizeLabel(review.newBytes)))
