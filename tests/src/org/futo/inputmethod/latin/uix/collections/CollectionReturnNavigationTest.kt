@@ -38,11 +38,16 @@ class CollectionReturnNavigationTest {
 
     private fun visibleCard(label: String): UiObject2 {
         val selector = By.textContains(label).clickable(true)
-        repeat(5) {
-            device.wait(Until.findObject(selector), 700L)?.let { return it }
+        // Start from the current viewport, then search both directions. The previous
+        // anchor may have been removed while the viewport is at the end of the list.
+        for (forward in listOf(false, true)) repeat(12) {
+            device.wait(Until.findObject(selector), 300L)?.let { return it }
             val width = device.displayWidth
             val height = device.displayHeight
-            device.swipe(width / 2, height * 4 / 5, width / 2, height / 3, 20)
+            val low = height * 4 / 5
+            val high = height / 3
+            device.swipe(width / 2, if (forward) low else high,
+                width / 2, if (forward) high else low, 20)
         }
         return node(selector)
     }
@@ -63,6 +68,10 @@ class CollectionReturnNavigationTest {
         try {
             val first = store.createSequence("First $token", "first value", group).also { created.add(it) }
             val second = store.createSequence("Second $token", "second value", group).also { created.add(it) }
+            // Move the original anchor beyond one viewport, not just to its neighbor.
+            repeat(12) { i ->
+                created.add(store.createSequence("Extra $token $i", "fixture $i", group))
+            }
             val intent = Intent(context, SequenceManagerActivity::class.java)
                 .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)
             ActivityScenario.launch<SequenceManagerActivity>(intent).use {
@@ -71,7 +80,8 @@ class CollectionReturnNavigationTest {
                 assertTouchTarget(node(By.descContains("${context.getString(R.string.futox_seq_manage)}: ${first.label}")))
                 action.click()
                 node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
-                store.reorderEntry(group, first.entry, 1)
+                store.reorderEntry(group, first.entry, created.lastIndex)
+                check(store.library().query(SequenceFilter.COLLECTION, group).last().id == first.id)
                 device.pressBack()
                 node(By.textContains(first.label).clickable(true).focused(true))
                 visibleCard(first.label).click()
@@ -80,6 +90,7 @@ class CollectionReturnNavigationTest {
                 device.pressBack()
                 visibleCard(second.label)
                 assertFalse(device.hasObject(By.textContains(first.label)))
+                assertFalse(store.library().query(SequenceFilter.COLLECTION, group).any { it.id == first.id })
             }
         } finally {
             created.forEach { record -> store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
@@ -120,7 +131,17 @@ class CollectionReturnNavigationTest {
                 assertTouchTarget(favorite)
                 val manage = node(By.descContains("${context.getString(R.string.futox_seq_manage)}: $label"))
                 assertTouchTarget(manage)
-                primary.click()
+                // Independent actions must not accidentally invoke the primary preview.
+                favorite.click()
+                val unfavorite = node(By.descContains("${context.getString(R.string.futox_sticker_batch_unfavorite)}: $label"))
+                assertTrue("Favorite state is exposed", unfavorite.isCheckable && unfavorite.isChecked)
+                unfavorite.click()
+                node(By.descContains("${context.getString(R.string.futox_sticker_batch_favorite)}: $label"))
+                val checkbox = node(By.descContains("${context.getString(R.string.futox_sticker_select)}: $label"))
+                assertTrue("Selection is independently checkable", checkbox.isCheckable && !checkbox.isChecked)
+                checkbox.click()
+                node(By.descContains("${context.getString(R.string.futox_sticker_select)}: $label").checked(true)).click()
+                visibleCard(label).click()
                 node(By.text(context.getString(R.string.futox_sticker_details)))
                 device.pressBack()
                 node(By.textContains(label).clickable(true).focused(true))

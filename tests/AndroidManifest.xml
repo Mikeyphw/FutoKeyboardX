@@ -26,8 +26,5 @@
         <!-- meta-data android:name="com.android.contacts.iconset" android:resource="@xml/iconset" /-->
     </application>
 
-    <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner"
-        android:targetPackage="org.futo.inputmethod.latin.tests"
-        android:label="LatinIME tests">
-    </instrumentation>
+    <!-- AGP generates the runner and target package for the selected build variant. -->
 </manifest>

@@ -246,10 +246,49 @@ jobs:
             ${{ runner.temp }}/futox-cache-restore.json
             ${{ runner.temp }}/futox-dependency-receipt.json
           if-no-files-found: warn
+  collection-instrumentation:
+    needs: [source, android]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Compile and execute collection return navigation on Android
+        run: bash futox/sync/collection-instrumentation.sh
+      - name: Retain collection instrumentation reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-instrumentation-diagnostics
+          path: |
+            build/outputs/androidTest-results/connected/
+            build/reports/androidTests/connected/
+            ${{ runner.temp }}/collection-emulator.log
+            ${{ runner.temp }}/collection-device.txt
+            ${{ runner.temp }}/collection-inputs.json
+            ${{ runner.temp }}/collection-post-inputs.json
+          if-no-files-found: warn
   required:
     name: FutoKeyboardX required CI
     if: always()
-    needs: [source, android, warm]
+    needs: [source, android, warm, collection-instrumentation]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -257,10 +296,11 @@ jobs:
       ANDROID_RESULT: ${{ needs.android.result }}
       CACHE_STATE: ${{ needs.android.outputs.cache_state }}
       WARM_RESULT: ${{ needs.warm.result }}
+      COLLECTION_RESULT: ${{ needs.collection-instrumentation.result }}
     steps:
       - name: Require every declared gate
         run: |
-          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success || exit 1
+          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success || exit 1
           case "$CACHE_STATE:$WARM_RESULT" in
             warm:skipped|cold:success) exit 0 ;;
             *) exit 1 ;;

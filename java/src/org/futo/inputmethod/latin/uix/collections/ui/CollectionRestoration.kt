@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** Caller owns lifetime and authorization. Never save this state to a Bundle or SaveableStateRegistry. */
@@ -47,6 +48,11 @@ internal fun restoreCollectionRecord(state: CollectionRestoration, ids: List<Str
         withTimeoutOrNull(1500L) {
             if (!isVisible(request.recordId, index)) scroll(index)
             if (state.pending !== request || !canRestore()) return@withTimeoutOrNull
+            // A scroll request is not evidence that the correct lazy child has been laid out.
+            while (!isVisible(request.recordId, index)) {
+                withFrameNanos { }
+                if (state.pending !== request || !canRestore()) return@withTimeoutOrNull
+            }
             ready = request
             while (state.pending === request && canRestore()) withFrameNanos { }
         }
@@ -64,6 +70,7 @@ internal fun collectionRecordFocus(state: CollectionRestoration, ready: RecordRe
     val canRestore by rememberUpdatedState(authorized)
     val requester = remember { FocusRequester() }
     val view = LocalView.current
+    var focused by remember { mutableStateOf(false) }
     LaunchedEffect(request) {
         if (request == null) return@LaunchedEffect
         // Give a just-dismissed dialog time to hand the window back. Never force accessibility focus.
@@ -72,13 +79,15 @@ internal fun collectionRecordFocus(state: CollectionRestoration, ready: RecordRe
                 withFrameNanos { }
                 if (state.pending !== request || !canRestore()) break
                 if (view.isAttachedToWindow && (!requireWindowFocus || view.hasWindowFocus())) {
-                    try { requester.requestFocus() } catch (_: IllegalStateException) { /* target detached */ }
-                    break
+                    if (focused) break
+                    try { requester.requestFocus() } catch (_: IllegalStateException) { /* retry until attached or timed out */ }
+                    if (focused) break
                 }
             }
         }
         state.consume(request)
     }
     // Keep the focus target stable after consuming a return ticket, including in touch mode.
-    return Modifier.focusRequester(requester).focusProperties { canFocus = enabled }
+    return Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }
+        .focusProperties { canFocus = enabled }
 }
