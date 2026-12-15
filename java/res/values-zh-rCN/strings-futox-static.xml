@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">文件大小</string>
     <string name="futox_sticker_order_format">格式</string>
     <string name="futox_sticker_send">发送图片</string>
-    <string name="futox_sticker_editor_accepted">编辑器已接受图片；尚未确认送达。</string>
-    <string name="futox_sticker_editor_unconfirmed">编辑器未确认送达。</string>
-    <string name="futox_sticker_unsupported">此编辑器或格式不支持静态图片。</string>
-    <string name="futox_sticker_pack_delete">移除收藏集？原始贴纸和序列将保留。</string>
+    <string name="futox_sticker_editor_accepted">编辑器已接受。尚未确认送达接收方。</string>
+    <string name="futox_sticker_editor_unconfirmed">编辑器未确认图片发送结果。</string>
+    <string name="futox_sticker_unsupported">此编辑器或图片格式不支持静态图片插入。</string>
+    <string name="futox_sticker_pack_delete">移除此收藏集？原始贴纸和表情符号序列将保留。</string>
 </resources>

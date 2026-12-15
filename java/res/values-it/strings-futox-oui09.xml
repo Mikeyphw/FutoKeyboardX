@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">Cancella ricerca</string>
+    <string name="futox_sticker_panel_done">Fine</string>
+    <string name="futox_sticker_panel_back">Torna agli sticker</string>
+    <string name="futox_sticker_panel_finish_search">Termina la ricerca per visualizzare, inviare o gestire gli sticker.</string>
+    <string name="futox_sticker_panel_no_editor">Sfoglia gli sticker. Nessun campo di testo idoneo è disponibile per l’invio.</string>
+    <string name="futox_sticker_panel_count">Sticker: %1$d</string>
+    <string name="futox_sticker_panel_empty">Non ci sono ancora sticker. Importa un’immagine per iniziare.</string>
+    <string name="futox_sticker_panel_preview">Visualizza sticker</string>
+    <string name="futox_sticker_panel_animated">Animato</string>
+    <string name="futox_sticker_panel_standard_ready">Inserimento standard di immagini disponibile</string>
+    <string name="futox_sticker_panel_standard_unavailable">Inserimento standard di immagini non disponibile</string>
+    <string name="futox_sticker_panel_native_ready">Invio nativo Instagram disponibile</string>
+    <string name="futox_sticker_panel_native_unavailable">Invio nativo Instagram non disponibile</string>
+    <string name="futox_sticker_panel_native_note">L’accettazione da parte del campo di testo indica soltanto l’elaborazione, non la consegna confermata al destinatario.</string>
+    <string name="futox_sticker_panel_native_send">Invia tramite modalità nativa Instagram</string>
+    <string name="futox_sticker_panel_stop">Interrompi animazione</string>
+    <string name="futox_sticker_panel_play">Riproduci animazione</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="futox_sticker_panel_back">Back to stickers</string>
     <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
     <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
+    <string name="futox_sticker_panel_count">%1$d klistremerker</string>
     <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
     <string name="futox_sticker_panel_preview">Preview sticker</string>
     <string name="futox_sticker_panel_animated">Animated</string>
@@ -17,5 +17,5 @@
     <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
     <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
     <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_play">Spill av animasjon</string>
 </resources>

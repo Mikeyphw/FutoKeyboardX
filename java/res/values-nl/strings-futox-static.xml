@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_tags">Tags (gescheiden door komma’s)</string>
+    <string name="futox_sticker_tags">Tags (door komma’s gescheiden)</string>
     <string name="futox_sticker_sort">Sorteren</string>
     <string name="futox_sticker_order_default">Oorspronkelijke volgorde</string>
     <string name="futox_sticker_order_size">Bestandsgrootte</string>
-    <string name="futox_sticker_order_format">Formaat</string>
+    <string name="futox_sticker_order_format">Indeling</string>
     <string name="futox_sticker_send">Afbeelding verzenden</string>
-    <string name="futox_sticker_editor_accepted">De editor heeft de afbeelding geaccepteerd; bezorging is niet bevestigd.</string>
-    <string name="futox_sticker_editor_unconfirmed">De editor heeft de bezorging niet bevestigd.</string>
-    <string name="futox_sticker_unsupported">Deze editor of dit formaat ondersteunt geen statische afbeeldingen.</string>
-    <string name="futox_sticker_pack_delete">Verzameling verwijderen? De originele stickers en reeksen blijven behouden.</string>
+    <string name="futox_sticker_editor_accepted">Geaccepteerd door het invoerveld. Bezorging bij de ontvanger is niet bevestigd.</string>
+    <string name="futox_sticker_editor_unconfirmed">De verzending van de afbeelding is niet bevestigd door het invoerveld.</string>
+    <string name="futox_sticker_unsupported">Dit invoerveld of afbeeldingsformaat ondersteunt geen invoeging van statische afbeeldingen.</string>
+    <string name="futox_sticker_pack_delete">Deze verzameling verwijderen? De originele stickers en emojireeksen blijven behouden.</string>
 </resources>

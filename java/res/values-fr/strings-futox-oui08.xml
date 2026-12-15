@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Les séquences sont indisponibles pour ce champ de saisie.</string>
+    <string name="futox_panel_retry">Réessayer</string>
+    <string name="futox_panel_results">Séquences : %1$d</string>
+    <string name="futox_panel_finish_search">Terminez la recherche pour insérer ou gérer les séquences.</string>
+    <string name="futox_panel_no_history">L’utilisation de nouvelles séquences n’est pas enregistrée dans ce champ de saisie.</string>
+    <string name="futox_panel_history_failed">Insertion effectuée, mais l’historique récent n’a pas pu être mis à jour.</string>
+    <string name="futox_panel_empty">Aucune séquence enregistrée. Créez-en une pour commencer.</string>
+    <string name="futox_panel_insert">Insérer la séquence</string>
+    <string name="futox_panel_clear_confirm">Effacer l’historique récent des séquences ? Les séquences enregistrées et les favoris sont conservés.</string>
+    <string name="futox_panel_clear_search">Effacer la recherche de séquences</string>
 </resources>

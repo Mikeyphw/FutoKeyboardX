@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
+    <string name="futox_sticker_panel_clear">Zoekopdracht wissen</string>
+    <string name="futox_sticker_panel_done">Gereed</string>
+    <string name="futox_sticker_panel_back">Terug naar stickers</string>
+    <string name="futox_sticker_panel_finish_search">Beëindig het zoeken om stickers te bekijken, te verzenden of te beheren.</string>
+    <string name="futox_sticker_panel_no_editor">Blader door stickers. Er is geen geschikt invoerveld beschikbaar voor verzending.</string>
     <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_empty">Nog geen stickers. Importeer een afbeelding om te beginnen.</string>
+    <string name="futox_sticker_panel_preview">Sticker bekijken</string>
+    <string name="futox_sticker_panel_animated">Geanimeerd</string>
+    <string name="futox_sticker_panel_standard_ready">Standaardinvoeging van afbeeldingen beschikbaar</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standaardinvoeging van afbeeldingen niet beschikbaar</string>
+    <string name="futox_sticker_panel_native_ready">Native verzendmethode voor Instagram beschikbaar</string>
+    <string name="futox_sticker_panel_native_unavailable">Native verzendmethode voor Instagram niet beschikbaar</string>
+    <string name="futox_sticker_panel_native_note">Acceptatie door het invoerveld geeft alleen aan dat het verzoek wordt verwerkt, niet dat bezorging bij de ontvanger is bevestigd.</string>
+    <string name="futox_sticker_panel_native_send">Verzenden via native Instagram-methode</string>
+    <string name="futox_sticker_panel_stop">Animatie stoppen</string>
+    <string name="futox_sticker_panel_play">Animatie afspelen</string>
 </resources>

@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -10,11 +11,93 @@ FILES = 'strings-futox-*.xml'
 # Reject unsupported conversions instead of silently ignoring them.
 FORMAT = re.compile(r'%(?:%|([1-9][0-9]*)\$([ds]))')
 DIRECTION = re.compile(r'\\u(?:200[eEfF]|202[a-eA-E]|206[6-9])|[\u200e\u200f\u202a-\u202e\u2066-\u2069]')
-DRAFT_LOCALES = frozenset({'values-ar', 'values-iw', 'values-fa', 'values-ur',
-    'values-pt', 'values-pt-rBR', 'values-pt-rPT', 'values-es', 'values-es-rAR', 'values-es-rES', 'values-es-rMX', 'values-es-rUS'})
-# Spanish uses the established borrowed product term Sticker; these exact matches
-# are intentional, not evidence of English fallback. Do not generalize this to other keys.
-SPANISH_SHARED = frozenset({'futox_sticker_title', 'futox_sticker_pack_count', 'futox_sticker_panel_count'})
+DRAFT_LOCALES = frozenset('values-' + locale for locale in (
+    'ar iw fa ur pt pt-rBR pt-rPT es es-rAR es-rES es-rMX es-rUS '
+    'fr fr-rCA de zh-rCN zh-rHK zh-rTW it nl sv sv-rSE ru ja ko in ms tr pl vi uk'
+).split())
+
+# Exact locale + resource ID + expected literal; no sentence/locale-wide exemptions.
+# Borrowed or shared words are legitimate translations in these languages. A change
+# to either the source or translation invalidates the declaration and needs review.
+STICKER_TERMS = {'futox_sticker_title': 'Stickers',
+                 'futox_sticker_pack_count': 'Stickers: %1$d',
+                 'futox_sticker_panel_count': 'Stickers: %1$d'}
+SHARED_TERMS = {
+    **{'values-' + loc: dict(STICKER_TERMS) for loc in 'es es-rAR es-rES es-rMX es-rUS'.split()},
+    **{'values-' + loc: {'futox_seq_collections': 'Collections', 'futox_sticker_order_format': 'Format'}
+       for loc in ('fr', 'fr-rCA')},
+    'values-de': {'futox_seq_text': 'Text', 'futox_sticker_order_format': 'Format'},
+    'values-nl': {**STICKER_TERMS, 'futox_seq_label': 'Label'},
+    **{'values-' + loc: {'futox_import_destination': 'Destination: %1$s',
+                        'futox_seq_text': 'Text', 'futox_sticker_order_format': 'Format'}
+       for loc in ('sv', 'sv-rSE')},
+    **{'values-' + loc: {'futox_seq_label': 'Label', 'futox_sticker_order_format': 'Format'}
+       for loc in ('in', 'ms')},
+    'values-pl': {'futox_sticker_order_format': 'Format'},
+}
+LIMITS = {'futox_import_choose_notice': ('16',),
+          'futox_ig_status_requirements': ('13',),
+          'futox_ig_status_api': ('13',),
+          'futox_ig_status_media_size': ('8',),
+          'futox_ig_status_media_dimensions': ('2048',),
+          'futox_ig_status_standard_api': ('7.1',)}
+TECHNICAL_TERMS = ('PNG', 'WebP', 'JPEG', 'GIF', 'MIME', 'HookLab')
+# Binary mebibyte, not decimal MB. Localized abbreviations used by the drafts.
+BINARY_UNITS = ('MiB', 'Mio', 'МиБ', 'МіБ')
+REPEATED_LABELS = (('futox_sticker_play', 'futox_sticker_panel_play'),
+                   ('futox_sticker_pack_count', 'futox_sticker_panel_count'))
+CRITICAL_WARNINGS = frozenset(('futox_backup_warning', 'futox_backup_cleanup_confirm',
+    'futox_backup_failed', 'futox_backup_restore_confirm', 'futox_backup_review_notice',
+    'futox_backup_busy_notice', 'futox_backup_export_uncertain', 'futox_backup_restore_uncertain',
+    'futox_sticker_batch_remove_confirm', 'futox_sticker_batch_delete_confirm',
+    'futox_sticker_batch_partial', 'futox_import_share_notice', 'futox_import_review_notice',
+    'futox_import_uncertain_notice', 'futox_panel_no_history', 'futox_panel_clear_confirm',
+    'futox_sticker_panel_native_note', 'futox_ig_status_requirements', 'futox_ig_status_no_fallback',
+    'futox_ig_status_result_native_accepted', 'futox_ig_status_result_rejected',
+    'futox_ig_status_result_invalid', 'futox_ig_status_result_error', 'futox_ig_status_prepare_failed',
+    'futox_sticker_editor_accepted', 'futox_sticker_editor_unconfirmed', 'futox_sticker_pack_delete'))
+ANDROID_ESCAPE = re.compile(r"""\\(?:[nt\\'"@?]|u[0-9a-fA-F]{4})""")
+
+
+def validate_resource_text(text):
+    """Conservative syntax subset for this roster (not a replacement for AAPT2)."""
+    i = 0
+    while i < len(text):
+        if text[i] == '\\':
+            match = ANDROID_ESCAPE.match(text, i)
+            if not match:
+                raise ValueError(f'Unsupported Android resource escape in {text!r}')
+            i = match.end()
+            continue
+        if text[i] in "'\"" or unicodedata.category(text[i]) == 'Cc':
+            raise ValueError(f'Unescaped quote or control in Android resource {text!r}')
+        i += 1
+
+
+def literal_numbers(text):
+    """Handle Unicode decimal digits, localized decimal marks, and grouped thousands."""
+    text = DIRECTION.sub('', FORMAT.sub('', text))
+    text = ''.join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in text)
+    text = re.sub(r'(?<![0-9])([0-9]{1,3})[ \u00a0\u202f](?=[0-9]{3}(?![0-9]))', r'\1', text)
+    return tuple(re.findall(r'[0-9]+(?:[.,٫][0-9]+)?', text.replace('٫', '.').replace(',', '.')))
+
+
+def validate_technical_text(name, source, text):
+    if name in LIMITS and literal_numbers(text) != LIMITS[name]:
+        raise ValueError(f'Numeric compatibility limit mismatch: {name}: {text!r}')
+    if name == 'futox_ig_status_media_size' and not any(
+            re.search(r'(?<!\w)' + re.escape(unit) + r'(?!\w)', text) for unit in BINARY_UNITS):
+        raise ValueError(f'Binary media unit mismatch: {text!r}')
+    for token in TECHNICAL_TERMS:
+        if token in source and token not in text:
+            raise ValueError(f'Missing technical literal {token}: {name}: {text!r}')
+    if name == 'futox_sticker_media_info':
+        decoded = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m[1], 16)), text)
+        # Exactly one LTR isolate for dimensions, not a bidi override or duplicated marks.
+        if ('\u2066%2$d × %3$d\u2069' not in decoded or
+                decoded.count('\u2066') != 1 or decoded.count('\u2069') != 1 or
+                any(c in decoded for c in '\u202a\u202b\u202c\u202d\u202e\u2067\u2068')):
+            raise ValueError(f'Invalid dimension isolation: {text!r}')
 
 
 def signature(text):
@@ -47,6 +130,7 @@ def resources(directory):
                 raise ValueError(f'Empty or suppressed resource: {file}:{name}')
             # Explicit argument signature validated even in English.
             signature(text)
+            validate_resource_text(text)
             rows[name] = (file.name, text)
     return rows
 
@@ -66,28 +150,40 @@ def audit(root):
             actual_file, text = actual[name]
             if file != actual_file or signature(text) != signature(expected):
                 raise ValueError(f'{directory.name}:{name}: resource group or argument mismatch')
-            if DIRECTION.sub('', text) == DIRECTION.sub('', expected):
-                if directory.name.startswith('values-es') and name in SPANISH_SHARED:
-                    accepted.append(name)
-                else:
-                    identical.append(name)
+            validate_technical_text(name, expected, text)
+            declared = SHARED_TERMS.get(directory.name, {}).get(name)
+            if declared is not None:
+                if text != declared or expected != declared or name in CRITICAL_WARNINGS:
+                    raise ValueError(f'Stale or unsafe shared term: {directory.name}:{name}')
+                accepted.append(name)
+            elif DIRECTION.sub('', text) == DIRECTION.sub('', expected):
+                identical.append(name)
         english = directory.name == 'values' or directory.name.startswith('values-en')
         results[directory.name] = {
             'english_resource_set': english,
             'draft_translation_authored': directory.name in DRAFT_LOCALES,
             'identical_candidates': [] if english else identical,
             'intentional_shared_terms': accepted,
+            'critical_warning_candidates': [] if english else sorted(CRITICAL_WARNINGS.intersection(identical)),
+            'repeated_label_findings': [[a, b] for a, b in REPEATED_LABELS if actual[a][1] != actual[b][1]],
+            'independent_linguistic_review_required': not english,
         }
+    for locale, declarations in SHARED_TERMS.items():
+        if locale not in DRAFT_LOCALES or not declarations.keys() <= base.keys():
+            raise ValueError(f'Stale shared-term declaration: {locale}')
     missing_drafts = DRAFT_LOCALES - results.keys()
     if missing_drafts:
         raise ValueError(f'Missing draft locale sets: {sorted(missing_drafts)}')
-    if any(results[locale]['identical_candidates'] for locale in DRAFT_LOCALES):
-        raise ValueError('Unexpected English-identical candidates in newly translated drafts')
+    if any(results[locale]['identical_candidates'] or results[locale]['repeated_label_findings'] for locale in DRAFT_LOCALES):
+        raise ValueError('Unexpected English-identical candidates or inconsistent repeated labels in translated drafts')
     return {'resource_sets': len(results), 'keys_per_set': len(base),
             'non_english_sets': sum(not r['english_resource_set'] for r in results.values()),
             'sets_with_english_identical_candidates': sum(bool(r['identical_candidates']) for r in results.values()),
             'english_identical_candidates': sum(len(r['identical_candidates']) for r in results.values()),
             'intentional_shared_terms': sum(len(r['intentional_shared_terms']) for r in results.values()),
+            'draft_sets': len(DRAFT_LOCALES),
+            'critical_warning_candidates': sum(len(r['critical_warning_candidates']) for r in results.values()),
+            'repeated_label_findings': sum(len(r['repeated_label_findings']) for r in results.values()),
             'locale_sets': results}
 
 
@@ -98,7 +194,8 @@ def main():
     args = parser.parse_args()
     report = audit(args.res)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return int(args.require_no_fallback_candidates and report['english_identical_candidates'] != 0)
+    return int(args.require_no_fallback_candidates and (
+        report['english_identical_candidates'] != 0 or report['repeated_label_findings'] != 0))
 
 
 if __name__ == '__main__':

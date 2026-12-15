@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">Dimensione file</string>
     <string name="futox_sticker_order_format">Formato</string>
     <string name="futox_sticker_send">Invia immagine</string>
-    <string name="futox_sticker_editor_accepted">L’editor ha accettato l’immagine; la consegna non è confermata.</string>
-    <string name="futox_sticker_editor_unconfirmed">L’editor non ha confermato la consegna.</string>
-    <string name="futox_sticker_unsupported">Questo editor o formato non supporta immagini statiche.</string>
-    <string name="futox_sticker_pack_delete">Rimuovere la raccolta? Gli adesivi e le sequenze originali rimarranno.</string>
+    <string name="futox_sticker_editor_accepted">Accettato dal campo di testo. La consegna al destinatario non è confermata.</string>
+    <string name="futox_sticker_editor_unconfirmed">L’invio dell’immagine non è stato confermato dal campo di testo.</string>
+    <string name="futox_sticker_unsupported">Questo campo di testo o formato immagine non supporta l’inserimento di immagini statiche.</string>
+    <string name="futox_sticker_pack_delete">Rimuovere questa raccolta? Gli sticker originali e le sequenze di emoji saranno conservati.</string>
 </resources>

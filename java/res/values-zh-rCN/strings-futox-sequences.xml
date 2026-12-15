@@ -2,12 +2,12 @@
 <resources>
     <string name="futox_seq_title">序列</string>
     <string name="futox_seq_collections">收藏集</string>
-    <string name="futox_seq_favorites">收藏</string>
+    <string name="futox_seq_favorites">收藏夹</string>
     <string name="futox_seq_all">全部</string>
     <string name="futox_seq_new">新建</string>
-    <string name="futox_seq_duplicate">创建副本</string>
+    <string name="futox_seq_duplicate">复制</string>
     <string name="futox_seq_move">移动</string>
-    <string name="futox_seq_label">标签</string>
+    <string name="futox_seq_label">标签名称</string>
     <string name="futox_seq_text">文本</string>
     <string name="futox_seq_share">分享</string>
     <string name="futox_seq_export">导出</string>

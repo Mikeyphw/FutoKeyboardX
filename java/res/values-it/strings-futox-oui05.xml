@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_details">Dettagli sticker</string>
+    <string name="futox_sticker_selected">Selezionati: %1$d</string>
+    <string name="futox_sticker_select">Seleziona sticker</string>
+    <string name="futox_sticker_select_all">Seleziona elementi visibili</string>
+    <string name="futox_sticker_batch_actions">Azioni sulla selezione</string>
+    <string name="futox_sticker_batch_favorite">Aggiungi ai preferiti</string>
+    <string name="futox_sticker_batch_unfavorite">Rimuovi dai preferiti</string>
+    <string name="futox_sticker_batch_add">Aggiungi a una raccolta</string>
+    <string name="futox_sticker_batch_remove">Rimuovi da questa raccolta</string>
+    <string name="futox_sticker_batch_remove_confirm">Rimuovere la selezione da questa raccolta? Gli originali vengono conservati. Selezionati: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Eliminare definitivamente gli originali selezionati e i relativi metadati? Gli sticker vengono eliminati uno alla volta e non è possibile annullare. Selezionati: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Avanzamento eliminazione: %1$d / %2$d. Riapri la libreria per verificare gli sticker rimasti.</string>
+    <string name="futox_sticker_play">Riproduci animazione</string>
+    <string name="futox_sticker_stop">Interrompi anteprima</string>
+    <string name="futox_sticker_animation_unavailable">L’anteprima animata non è disponibile su questo dispositivo.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Fotogrammi: %5$d</string>
+    <string name="futox_sticker_pack_count">Sticker: %1$d</string>
 </resources>

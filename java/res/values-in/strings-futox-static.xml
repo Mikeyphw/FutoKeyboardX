@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">Ukuran berkas</string>
     <string name="futox_sticker_order_format">Format</string>
     <string name="futox_sticker_send">Kirim gambar</string>
-    <string name="futox_sticker_editor_accepted">Editor menerima gambar; pengiriman belum dikonfirmasi.</string>
-    <string name="futox_sticker_editor_unconfirmed">Editor tidak mengonfirmasi pengiriman.</string>
-    <string name="futox_sticker_unsupported">Editor atau format ini tidak mendukung gambar statis.</string>
-    <string name="futox_sticker_pack_delete">Hapus koleksi? Stiker dan rangkaian asli tetap tersimpan.</string>
+    <string name="futox_sticker_editor_accepted">Diterima oleh kolom masukan. Pengiriman ke penerima belum dikonfirmasi.</string>
+    <string name="futox_sticker_editor_unconfirmed">Pengiriman gambar tidak dikonfirmasi oleh kolom masukan.</string>
+    <string name="futox_sticker_unsupported">Kolom masukan atau format gambar ini tidak mendukung penyisipan gambar statis.</string>
+    <string name="futox_sticker_pack_delete">Hapus koleksi ini? Stiker asli dan urutan emoji tetap dipertahankan.</string>
 </resources>

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_title">Резервная копия коллекций</string>
+    <string name="futox_backup_warning">Резервные копии содержат личные стикеры и сохранённые последовательности в незашифрованном файле. История использования, разрешения получателей и учётные данные не включаются. Выберите надёжное место хранения.</string>
+    <string name="futox_backup_cleanup">Очистить отсутствующие ссылки</string>
+    <string name="futox_backup_cleanup_confirm">Удалить ссылки на отсутствующие элементы и оставшиеся временные файлы резервных копий? Существующие медиафайлы и последовательности не будут удалены.</string>
+    <string name="futox_backup_done">Операция завершена</string>
+    <string name="futox_backup_working">Проверка или перенос коллекций…</string>
+    <string name="futox_backup_failed">Операция не завершена. Существующие данные сохранены; после неудачного восстановления могут остаться стикеры без коллекций. Проверьте файл и явно повторите попытку.</string>
+    <string name="futox_backup_counts">Коллекции: %1$d · Последовательности: %2$d · Стикеры: %3$d · Байты исходных медиафайлов: %4$d</string>
+    <string name="futox_backup_restore_confirm">Объединить проверенные коллекции с библиотекой? Существующие записи никогда не перезаписываются; конфликтующие записи отклоняются.</string>
 </resources>

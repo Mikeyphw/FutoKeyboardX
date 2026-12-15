@@ -4,7 +4,7 @@
     <string name="futox_seq_collections">Коллекции</string>
     <string name="futox_seq_favorites">Избранное</string>
     <string name="futox_seq_all">Все</string>
-    <string name="futox_seq_new">Новая</string>
+    <string name="futox_seq_new">Создать</string>
     <string name="futox_seq_duplicate">Дублировать</string>
     <string name="futox_seq_move">Переместить</string>
     <string name="futox_seq_label">Метка</string>

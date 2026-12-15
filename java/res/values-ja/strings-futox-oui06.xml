@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">ステッカーをインポート</string>
+    <string name="futox_import_share_title">共有された画像をインポート</string>
+    <string name="futox_import_choose">画像を選択</string>
+    <string name="futox_import_choose_notice">PNG、WebP、JPEG、GIF 画像を最大16枚選択してください。インポート前に保存先を確認できます。</string>
+    <string name="futox_import_review">確認（件数：%1$d）</string>
+    <string name="futox_import_share_notice">別のアプリから画像が共有されました。下で確認するまで画像は開かれず、インポートもされません。</string>
+    <string name="futox_import_review_notice">画像の元のバイト列は保持されます。コレクションを選択するか、コレクションに追加せずにインポートしてください。</string>
+    <string name="futox_import_missing_pack">指定されたコレクションは利用できません。保存先を明示的に選択してください。</string>
+    <string name="futox_import_no_pack">コレクションなし</string>
+    <string name="futox_import_destination">保存先：%1$s</string>
+    <string name="futox_import_confirm">インポート（件数：%1$d）</string>
+    <string name="futox_import_running">画像をインポートしています…</string>
+    <string name="futox_import_stopping">現在の画像の処理後に停止します…</string>
+    <string name="futox_import_stop">現在の画像の処理後に停止</string>
+    <string name="futox_import_progress">処理済み：%1$d / %2$d</string>
+    <string name="futox_import_result">インポート結果</string>
+    <string name="futox_import_existing">ライブラリに存在します</string>
+    <string name="futox_import_unconfirmed">未確認</string>
+    <string name="futox_import_remaining">残り</string>
+    <string name="futox_import_not_attempted">未試行</string>
+    <string name="futox_import_uncertain_notice">一部のインポート結果を確認できませんでした。元ファイルやコレクションの変更がすでに存在する場合があります。再試行する前にステッカーライブラリを確認してください。</string>
 </resources>

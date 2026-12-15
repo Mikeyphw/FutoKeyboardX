@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_details">Відомості про наліпку</string>
+    <string name="futox_sticker_selected">Вибрано: %1$d</string>
+    <string name="futox_sticker_select">Вибрати наліпку</string>
+    <string name="futox_sticker_select_all">Вибрати видимі елементи</string>
+    <string name="futox_sticker_batch_actions">Дії з вибраним</string>
+    <string name="futox_sticker_batch_favorite">Додати до вибраного</string>
+    <string name="futox_sticker_batch_unfavorite">Вилучити з вибраного</string>
+    <string name="futox_sticker_batch_add">Додати до колекції</string>
+    <string name="futox_sticker_batch_remove">Вилучити з цієї колекції</string>
+    <string name="futox_sticker_batch_remove_confirm">Вилучити вибране з цієї колекції? Оригінали залишаться. Вибрано: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Безповоротно видалити вибрані оригінали та їхні метадані? Наліпки видаляються по одній; скасувати видалення неможливо. Вибрано: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Перебіг видалення: %1$d / %2$d. Відкрийте бібліотеку знову, щоб перевірити решту наліпок.</string>
+    <string name="futox_sticker_play">Відтворити анімацію</string>
+    <string name="futox_sticker_stop">Зупинити перегляд</string>
+    <string name="futox_sticker_animation_unavailable">Анімований попередній перегляд недоступний на цьому пристрої.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байти: %4$d · Кадри: %5$d</string>
+    <string name="futox_sticker_pack_count">Наліпки: %1$d</string>
 </resources>

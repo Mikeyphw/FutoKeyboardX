@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_title">收藏集備份</string>
+    <string name="futox_backup_warning">備份檔案未加密，包含私人貼圖和已儲存的序列，不包含使用歷史、接收方權限或憑證。請選擇可信的儲存位置。</string>
+    <string name="futox_backup_cleanup">清理遺失的參照</string>
+    <string name="futox_backup_cleanup_confirm">移除指向遺失項目的參照和遺留的備份暫存檔案？不會刪除現有媒體或序列。</string>
+    <string name="futox_backup_done">操作已完成</string>
+    <string name="futox_backup_working">正在檢查或傳輸收藏集…</string>
+    <string name="futox_backup_failed">操作未完成。現有資料已保留；還原失敗可能留下未分組的貼圖。請檢查檔案並主動重試。</string>
+    <string name="futox_backup_counts">收藏集：%1$d · 序列：%2$d · 貼圖：%3$d · 原始媒體位元組數：%4$d</string>
+    <string name="futox_backup_restore_confirm">將這些已驗證的收藏集合併到庫中？絕不覆蓋現有記錄，並拒絕衝突項。</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">Impor stiker</string>
+    <string name="futox_import_share_title">Impor gambar yang dibagikan</string>
+    <string name="futox_import_choose">Pilih gambar</string>
+    <string name="futox_import_choose_notice">Pilih hingga 16 gambar PNG, WebP, JPEG, atau GIF. Anda dapat meninjau tujuan sebelum mengimpor.</string>
+    <string name="futox_import_review">Tinjau (jumlah: %1$d)</string>
+    <string name="futox_import_share_notice">Aplikasi lain membagikan gambar ini. Tidak ada gambar yang dibuka atau diimpor hingga Anda mengonfirmasi di bawah.</string>
+    <string name="futox_import_review_notice">Bita gambar asli dipertahankan. Pilih koleksi atau impor tanpa menambahkan ke koleksi.</string>
+    <string name="futox_import_missing_pack">Koleksi yang diminta tidak tersedia. Pilih tujuan secara eksplisit.</string>
+    <string name="futox_import_no_pack">Tanpa koleksi</string>
+    <string name="futox_import_destination">Tujuan: %1$s</string>
+    <string name="futox_import_confirm">Impor (jumlah: %1$d)</string>
+    <string name="futox_import_running">Mengimpor gambar…</string>
+    <string name="futox_import_stopping">Berhenti setelah gambar saat ini…</string>
+    <string name="futox_import_stop">Berhenti setelah gambar saat ini</string>
+    <string name="futox_import_progress">Diproses: %1$d / %2$d</string>
+    <string name="futox_import_result">Hasil impor</string>
+    <string name="futox_import_existing">Sudah ada di pustaka</string>
+    <string name="futox_import_unconfirmed">Belum dikonfirmasi</string>
+    <string name="futox_import_remaining">Tersisa</string>
+    <string name="futox_import_not_attempted">Belum dicoba</string>
+    <string name="futox_import_uncertain_notice">Beberapa impor tidak dapat dikonfirmasi. Berkas asli atau perubahan koleksi mungkin sudah ada. Periksa pustaka stiker sebelum mencoba lagi.</string>
 </resources>

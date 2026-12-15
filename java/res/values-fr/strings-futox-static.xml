@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">Taille du fichier</string>
     <string name="futox_sticker_order_format">Format</string>
     <string name="futox_sticker_send">Envoyer l’image</string>
-    <string name="futox_sticker_editor_accepted">L’éditeur a accepté l’image ; la livraison n’est pas confirmée.</string>
-    <string name="futox_sticker_editor_unconfirmed">L’éditeur n’a pas confirmé la livraison.</string>
-    <string name="futox_sticker_unsupported">Cet éditeur ou format ne prend pas en charge les images statiques.</string>
-    <string name="futox_sticker_pack_delete">Supprimer la collection ? Les autocollants et séquences d’origine seront conservés.</string>
+    <string name="futox_sticker_editor_accepted">Accepté par le champ de saisie. La remise au destinataire n’est pas confirmée.</string>
+    <string name="futox_sticker_editor_unconfirmed">L’envoi de l’image n’a pas été confirmé par le champ de saisie.</string>
+    <string name="futox_sticker_unsupported">Ce champ de saisie ou ce format d’image ne permet pas l’insertion d’images statiques.</string>
+    <string name="futox_sticker_pack_delete">Supprimer cette collection ? Les autocollants originaux et les séquences d’émojis seront conservés.</string>
 </resources>

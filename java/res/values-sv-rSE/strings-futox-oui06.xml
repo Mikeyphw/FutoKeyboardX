@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
+    <string name="futox_import_title">Importera klistermärken</string>
+    <string name="futox_import_share_title">Importera delade bilder</string>
+    <string name="futox_import_choose">Välj bilder</string>
+    <string name="futox_import_choose_notice">Välj upp till 16 PNG-, WebP-, JPEG- eller GIF-bilder. Du kan granska destinationen före import.</string>
+    <string name="futox_import_review">Granska (antal: %1$d)</string>
+    <string name="futox_import_share_notice">En annan app har delat dessa bilder. Ingen bild öppnas eller importeras förrän du bekräftar nedan.</string>
+    <string name="futox_import_review_notice">Originalbildernas byte bevaras. Välj en samling eller importera utan att lägga till i en samling.</string>
+    <string name="futox_import_missing_pack">Den begärda samlingen är inte tillgänglig. Välj uttryckligen en destination.</string>
+    <string name="futox_import_no_pack">Ingen samling</string>
     <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_confirm">Importera (antal: %1$d)</string>
+    <string name="futox_import_running">Importerar bilder…</string>
+    <string name="futox_import_stopping">Stoppar efter aktuell bild…</string>
+    <string name="futox_import_stop">Stoppa efter aktuell bild</string>
+    <string name="futox_import_progress">Bearbetade: %1$d / %2$d</string>
+    <string name="futox_import_result">Importresultat</string>
+    <string name="futox_import_existing">Finns redan i biblioteket</string>
+    <string name="futox_import_unconfirmed">Ej bekräftat</string>
+    <string name="futox_import_remaining">Återstående</string>
+    <string name="futox_import_not_attempted">Ej försökt</string>
+    <string name="futox_import_uncertain_notice">Vissa importer kunde inte bekräftas. Ett original eller en ändring av en samling kan redan finnas. Kontrollera klistermärkesbiblioteket innan du försöker igen.</string>
 </resources>

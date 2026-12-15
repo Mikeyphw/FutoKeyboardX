@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">Hapus pencarian</string>
+    <string name="futox_sticker_panel_done">Selesai</string>
+    <string name="futox_sticker_panel_back">Kembali ke stiker</string>
+    <string name="futox_sticker_panel_finish_search">Selesaikan pencarian untuk melihat pratinjau, mengirim, atau mengelola stiker.</string>
+    <string name="futox_sticker_panel_no_editor">Jelajahi stiker. Tidak ada kolom masukan yang memenuhi syarat untuk pengiriman.</string>
+    <string name="futox_sticker_panel_count">Stiker: %1$d</string>
+    <string name="futox_sticker_panel_empty">Belum ada stiker. Impor gambar untuk memulai.</string>
+    <string name="futox_sticker_panel_preview">Pratinjau stiker</string>
+    <string name="futox_sticker_panel_animated">Beranimasi</string>
+    <string name="futox_sticker_panel_standard_ready">Penyisipan gambar standar tersedia</string>
+    <string name="futox_sticker_panel_standard_unavailable">Penyisipan gambar standar tidak tersedia</string>
+    <string name="futox_sticker_panel_native_ready">Jalur pengiriman native Instagram tersedia</string>
+    <string name="futox_sticker_panel_native_unavailable">Jalur pengiriman native Instagram tidak tersedia</string>
+    <string name="futox_sticker_panel_native_note">Penerimaan oleh kolom masukan hanya menunjukkan permintaan diterima untuk diproses, bukan konfirmasi bahwa gambar telah sampai ke penerima.</string>
+    <string name="futox_sticker_panel_native_send">Kirim melalui jalur native Instagram</string>
+    <string name="futox_sticker_panel_stop">Hentikan animasi</string>
+    <string name="futox_sticker_panel_play">Putar animasi</string>
 </resources>

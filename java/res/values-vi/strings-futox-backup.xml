@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_title">Sao lưu bộ sưu tập</string>
+    <string name="futox_backup_warning">Bản sao lưu chứa nhãn dán riêng tư và chuỗi đã lưu trong một tệp không được mã hóa. Không bao gồm lịch sử sử dụng, quyền của người nhận và thông tin xác thực. Hãy chọn nơi lưu đáng tin cậy.</string>
+    <string name="futox_backup_cleanup">Dọn các tham chiếu bị thiếu</string>
+    <string name="futox_backup_cleanup_confirm">Xóa tham chiếu đến mục bị thiếu và các tệp tạm sao lưu bị bỏ lại? Nội dung đa phương tiện và chuỗi hiện có sẽ không bị xóa.</string>
+    <string name="futox_backup_done">Thao tác đã hoàn tất</string>
+    <string name="futox_backup_working">Đang kiểm tra hoặc chuyển bộ sưu tập…</string>
+    <string name="futox_backup_failed">Thao tác chưa hoàn tất. Dữ liệu hiện có được giữ nguyên; khôi phục thất bại có thể để lại nhãn dán không thuộc bộ sưu tập. Kiểm tra tệp và chủ động thử lại.</string>
+    <string name="futox_backup_counts">Bộ sưu tập: %1$d · Chuỗi: %2$d · Nhãn dán: %3$d · Số byte nội dung gốc: %4$d</string>
+    <string name="futox_backup_restore_confirm">Hợp nhất các bộ sưu tập đã xác minh này vào thư viện? Không bao giờ ghi đè mục hiện có; các mục xung đột sẽ bị từ chối.</string>
 </resources>

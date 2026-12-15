@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_title">Резервна копія колекцій</string>
+    <string name="futox_backup_warning">Резервні копії містять приватні наліпки та збережені послідовності в незашифрованому файлі. Історія використання, дозволи одержувачів і облікові дані не включаються. Виберіть надійне місце збереження.</string>
+    <string name="futox_backup_cleanup">Очистити відсутні посилання</string>
+    <string name="futox_backup_cleanup_confirm">Видалити посилання на відсутні елементи та залишені тимчасові файли резервних копій? Наявні медіафайли й послідовності не буде видалено.</string>
+    <string name="futox_backup_done">Операцію завершено</string>
+    <string name="futox_backup_working">Перевірка або передавання колекцій…</string>
+    <string name="futox_backup_failed">Операцію не завершено. Наявні дані збережено; невдале відновлення може залишити наліпки без колекції. Перевірте файл і явно повторіть спробу.</string>
+    <string name="futox_backup_counts">Колекції: %1$d · Послідовності: %2$d · Наліпки: %3$d · Байти оригінальних медіафайлів: %4$d</string>
+    <string name="futox_backup_restore_confirm">Об’єднати перевірені колекції з бібліотекою? Наявні записи ніколи не перезаписуються; конфлікти відхиляються.</string>
 </resources>

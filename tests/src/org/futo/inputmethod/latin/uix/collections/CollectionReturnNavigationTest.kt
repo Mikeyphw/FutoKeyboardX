@@ -419,7 +419,8 @@ class CollectionReturnNavigationTest {
 
     @OptIn(DebugOnly::class)
     @Test fun collectionLocalizedResourceFormatting() {
-        val tags = listOf("ar", "he", "fa", "ur", "pt", "pt-BR", "pt-PT", "es", "es-AR", "es-ES", "es-MX", "es-US")
+        val tags = listOf("ar", "he", "fa", "ur", "pt", "pt-BR", "pt-PT", "es", "es-AR", "es-ES", "es-MX", "es-US",
+            "fr", "fr-CA", "de", "zh-CN", "zh-HK", "zh-TW", "it", "nl", "sv", "sv-SE", "ru", "ja", "ko", "id", "ms", "tr", "pl", "vi", "uk")
         val english = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply {
             setLocale(java.util.Locale.ENGLISH)
         })

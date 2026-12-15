@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Jujukan tidak tersedia untuk medan input ini.</string>
+    <string name="futox_panel_retry">Cuba lagi</string>
+    <string name="futox_panel_results">Jujukan: %1$d</string>
+    <string name="futox_panel_finish_search">Tamatkan carian untuk menyisipkan atau mengurus jujukan.</string>
+    <string name="futox_panel_no_history">Penggunaan jujukan baharu tidak direkodkan dalam medan input ini.</string>
+    <string name="futox_panel_history_failed">Disisipkan, tetapi sejarah terkini tidak dapat dikemas kini.</string>
+    <string name="futox_panel_empty">Tiada jujukan tersimpan. Cipta satu untuk bermula.</string>
+    <string name="futox_panel_insert">Sisipkan jujukan</string>
+    <string name="futox_panel_clear_confirm">Kosongkan sejarah jujukan terkini? Jujukan tersimpan dan kegemaran dikekalkan.</string>
+    <string name="futox_panel_clear_search">Kosongkan carian jujukan</string>
 </resources>

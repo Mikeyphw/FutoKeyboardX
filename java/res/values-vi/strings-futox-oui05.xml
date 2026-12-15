@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_details">Chi tiết nhãn dán</string>
+    <string name="futox_sticker_selected">Đã chọn: %1$d</string>
+    <string name="futox_sticker_select">Chọn nhãn dán</string>
+    <string name="futox_sticker_select_all">Chọn các mục đang hiển thị</string>
+    <string name="futox_sticker_batch_actions">Thao tác với mục đã chọn</string>
+    <string name="futox_sticker_batch_favorite">Thêm vào mục yêu thích</string>
+    <string name="futox_sticker_batch_unfavorite">Bỏ khỏi mục yêu thích</string>
+    <string name="futox_sticker_batch_add">Thêm vào bộ sưu tập</string>
+    <string name="futox_sticker_batch_remove">Bỏ khỏi bộ sưu tập này</string>
+    <string name="futox_sticker_batch_remove_confirm">Bỏ mục đã chọn khỏi bộ sưu tập này? Bản gốc vẫn được giữ lại. Đã chọn: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Xóa vĩnh viễn bản gốc đã chọn và siêu dữ liệu của chúng? Nhãn dán được xóa từng mục và không thể hoàn tác. Đã chọn: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Tiến độ xóa: %1$d / %2$d. Mở lại thư viện để kiểm tra nhãn dán còn lại.</string>
+    <string name="futox_sticker_play">Phát ảnh động</string>
+    <string name="futox_sticker_stop">Dừng xem trước</string>
+    <string name="futox_sticker_animation_unavailable">Không thể xem trước ảnh động trên thiết bị này.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Khung hình: %5$d</string>
+    <string name="futox_sticker_pack_count">Nhãn dán: %1$d</string>
 </resources>

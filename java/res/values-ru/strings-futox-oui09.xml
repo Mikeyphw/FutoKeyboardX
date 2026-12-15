@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">Очистить поиск</string>
+    <string name="futox_sticker_panel_done">Готово</string>
+    <string name="futox_sticker_panel_back">Назад к стикерам</string>
+    <string name="futox_sticker_panel_finish_search">Завершите поиск для просмотра, отправки или управления стикерами.</string>
+    <string name="futox_sticker_panel_no_editor">Просматривайте стикеры. Нет подходящего поля ввода для отправки.</string>
+    <string name="futox_sticker_panel_count">Стикеры: %1$d</string>
+    <string name="futox_sticker_panel_empty">Стикеров пока нет. Для начала импортируйте изображение.</string>
+    <string name="futox_sticker_panel_preview">Предпросмотр стикера</string>
+    <string name="futox_sticker_panel_animated">Анимированный</string>
+    <string name="futox_sticker_panel_standard_ready">Стандартная вставка изображения доступна</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандартная вставка изображения недоступна</string>
+    <string name="futox_sticker_panel_native_ready">Нативная отправка Instagram доступна</string>
+    <string name="futox_sticker_panel_native_unavailable">Нативная отправка Instagram недоступна</string>
+    <string name="futox_sticker_panel_native_note">Принятие запроса полем ввода означает лишь обработку, а не подтверждённую доставку получателю.</string>
+    <string name="futox_sticker_panel_native_send">Отправить нативным способом Instagram</string>
+    <string name="futox_sticker_panel_stop">Остановить анимацию</string>
+    <string name="futox_sticker_panel_play">Воспроизвести анимацию</string>
 </resources>

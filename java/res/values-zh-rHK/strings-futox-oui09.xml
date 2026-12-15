@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">清除搜尋</string>
+    <string name="futox_sticker_panel_done">完成</string>
+    <string name="futox_sticker_panel_back">返回貼圖</string>
+    <string name="futox_sticker_panel_finish_search">請結束搜尋後再預覽、發送或管理貼圖。</string>
+    <string name="futox_sticker_panel_no_editor">瀏覽貼圖。目前沒有符合發送條件的編輯器。</string>
+    <string name="futox_sticker_panel_count">貼圖：%1$d</string>
+    <string name="futox_sticker_panel_empty">尚無貼圖。請先匯入一張圖片。</string>
+    <string name="futox_sticker_panel_preview">預覽貼圖</string>
+    <string name="futox_sticker_panel_animated">動態</string>
+    <string name="futox_sticker_panel_standard_ready">可使用標準圖片插入</string>
+    <string name="futox_sticker_panel_standard_unavailable">無法使用標準圖片插入</string>
+    <string name="futox_sticker_panel_native_ready">可使用 Instagram 原生發送途徑</string>
+    <string name="futox_sticker_panel_native_unavailable">無法使用 Instagram 原生發送途徑</string>
+    <string name="futox_sticker_panel_native_note">編輯器接受請求僅表示開始處理，並不代表已確認送達接收方。</string>
+    <string name="futox_sticker_panel_native_send">通過 Instagram 原生途徑發送</string>
+    <string name="futox_sticker_panel_stop">停止動畫</string>
+    <string name="futox_sticker_panel_play">播放動畫</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">匯入貼圖</string>
+    <string name="futox_import_share_title">匯入分享圖片</string>
+    <string name="futox_import_choose">選擇圖片</string>
+    <string name="futox_import_choose_notice">最多選擇 16 張 PNG、WebP、JPEG 或 GIF 圖片。匯入前可檢查目標位置。</string>
+    <string name="futox_import_review">檢查（數量：%1$d）</string>
+    <string name="futox_import_share_notice">另一個應用程式分享了這些圖片。在您下方確認前，不會開啟或匯入任何圖片。</string>
+    <string name="futox_import_review_notice">保留圖片的原始位元組。請選擇收藏集，或直接匯入而不加入收藏集。</string>
+    <string name="futox_import_missing_pack">請求的收藏集不可用。請明確選擇目標位置。</string>
+    <string name="futox_import_no_pack">無收藏集</string>
+    <string name="futox_import_destination">目標位置：%1$s</string>
+    <string name="futox_import_confirm">匯入（數量：%1$d）</string>
+    <string name="futox_import_running">正在匯入圖片…</string>
+    <string name="futox_import_stopping">處理完目前圖片後停止…</string>
+    <string name="futox_import_stop">處理完目前圖片後停止</string>
+    <string name="futox_import_progress">已處理：%1$d / %2$d</string>
+    <string name="futox_import_result">匯入結果</string>
+    <string name="futox_import_existing">已在庫中</string>
+    <string name="futox_import_unconfirmed">未確認</string>
+    <string name="futox_import_remaining">剩餘</string>
+    <string name="futox_import_not_attempted">未嘗試</string>
+    <string name="futox_import_uncertain_notice">部分匯入無法確認。原始檔案或收藏集更改可能已經存在。請先檢查貼圖庫，再再試一次。</string>
 </resources>

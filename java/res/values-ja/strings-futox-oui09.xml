@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">検索をクリア</string>
+    <string name="futox_sticker_panel_done">完了</string>
+    <string name="futox_sticker_panel_back">ステッカーに戻る</string>
+    <string name="futox_sticker_panel_finish_search">ステッカーのプレビュー、送信、管理を行うには検索を終了してください。</string>
+    <string name="futox_sticker_panel_no_editor">ステッカーを閲覧できます。送信に対応する入力欄がありません。</string>
+    <string name="futox_sticker_panel_count">ステッカー：%1$d</string>
+    <string name="futox_sticker_panel_empty">ステッカーがありません。まず画像をインポートしてください。</string>
+    <string name="futox_sticker_panel_preview">ステッカーをプレビュー</string>
+    <string name="futox_sticker_panel_animated">アニメーションあり</string>
+    <string name="futox_sticker_panel_standard_ready">標準の画像挿入を利用可能</string>
+    <string name="futox_sticker_panel_standard_unavailable">標準の画像挿入を利用不可</string>
+    <string name="futox_sticker_panel_native_ready">Instagram のネイティブ送信経路を利用可能</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram のネイティブ送信経路を利用不可</string>
+    <string name="futox_sticker_panel_native_note">入力欄による受理は処理の受付のみを意味し、受信者への配信が確認されたことを意味しません。</string>
+    <string name="futox_sticker_panel_native_send">Instagram のネイティブ経路で送信</string>
+    <string name="futox_sticker_panel_stop">アニメーションを停止</string>
+    <string name="futox_sticker_panel_play">アニメーションを再生</string>
 </resources>

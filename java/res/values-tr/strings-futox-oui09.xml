@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">Aramayı temizle</string>
+    <string name="futox_sticker_panel_done">Bitti</string>
+    <string name="futox_sticker_panel_back">Çıkartmalara dön</string>
+    <string name="futox_sticker_panel_finish_search">Çıkartmaları önizlemek, göndermek veya yönetmek için aramayı bitirin.</string>
+    <string name="futox_sticker_panel_no_editor">Çıkartmalara göz atın. Gönderim için uygun giriş alanı yok.</string>
+    <string name="futox_sticker_panel_count">Çıkartmalar: %1$d</string>
+    <string name="futox_sticker_panel_empty">Henüz çıkartma yok. Başlamak için bir görsel içe aktarın.</string>
+    <string name="futox_sticker_panel_preview">Çıkartmayı önizle</string>
+    <string name="futox_sticker_panel_animated">Animasyonlu</string>
+    <string name="futox_sticker_panel_standard_ready">Standart görsel ekleme kullanılabilir</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standart görsel ekleme kullanılamıyor</string>
+    <string name="futox_sticker_panel_native_ready">Instagram yerel gönderim yolu kullanılabilir</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram yerel gönderim yolu kullanılamıyor</string>
+    <string name="futox_sticker_panel_native_note">Giriş alanının kabulü yalnızca işleme alındığını belirtir, alıcıya teslimatın doğrulandığını göstermez.</string>
+    <string name="futox_sticker_panel_native_send">Instagram yerel yoluyla gönder</string>
+    <string name="futox_sticker_panel_stop">Animasyonu durdur</string>
+    <string name="futox_sticker_panel_play">Animasyonu oynat</string>
 </resources>

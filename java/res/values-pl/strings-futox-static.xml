@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">Rozmiar pliku</string>
     <string name="futox_sticker_order_format">Format</string>
     <string name="futox_sticker_send">Wyślij obraz</string>
-    <string name="futox_sticker_editor_accepted">Edytor przyjął obraz; dostarczenie nie zostało potwierdzone.</string>
-    <string name="futox_sticker_editor_unconfirmed">Edytor nie potwierdził dostarczenia.</string>
-    <string name="futox_sticker_unsupported">Ten edytor lub format nie obsługuje obrazów statycznych.</string>
-    <string name="futox_sticker_pack_delete">Usunąć kolekcję? Oryginalne naklejki i sekwencje pozostaną.</string>
+    <string name="futox_sticker_editor_accepted">Zaakceptowano przez pole wprowadzania. Dostarczenie do odbiorcy nie jest potwierdzone.</string>
+    <string name="futox_sticker_editor_unconfirmed">Pole wprowadzania nie potwierdziło wysłania obrazu.</string>
+    <string name="futox_sticker_unsupported">To pole wprowadzania lub format obrazu nie obsługuje wstawiania obrazów statycznych.</string>
+    <string name="futox_sticker_pack_delete">Usunąć tę kolekcję? Oryginalne naklejki i sekwencje emoji pozostaną.</string>
 </resources>

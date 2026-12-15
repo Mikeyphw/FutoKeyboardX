@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">Размер файла</string>
     <string name="futox_sticker_order_format">Формат</string>
     <string name="futox_sticker_send">Отправить изображение</string>
-    <string name="futox_sticker_editor_accepted">Редактор принял изображение; доставка не подтверждена.</string>
-    <string name="futox_sticker_editor_unconfirmed">Редактор не подтвердил доставку.</string>
-    <string name="futox_sticker_unsupported">Этот редактор или формат не поддерживает статические изображения.</string>
-    <string name="futox_sticker_pack_delete">Удалить коллекцию? Исходные стикеры и последовательности останутся.</string>
+    <string name="futox_sticker_editor_accepted">Принято полем ввода. Доставка получателю не подтверждена.</string>
+    <string name="futox_sticker_editor_unconfirmed">Поле ввода не подтвердило отправку изображения.</string>
+    <string name="futox_sticker_unsupported">Это поле ввода или формат изображения не поддерживает вставку статических изображений.</string>
+    <string name="futox_sticker_pack_delete">Удалить эту коллекцию? Исходные стикеры и последовательности эмодзи сохранятся.</string>
 </resources>

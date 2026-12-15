@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_title">Sandaran koleksi</string>
+    <string name="futox_backup_warning">Sandaran mengandungi pelekat peribadi dan jujukan tersimpan dalam fail yang tidak disulitkan. Sejarah penggunaan, kebenaran penerima dan bukti kelayakan tidak disertakan. Pilih destinasi yang dipercayai.</string>
+    <string name="futox_backup_cleanup">Bersihkan rujukan yang hilang</string>
+    <string name="futox_backup_cleanup_confirm">Alih keluar rujukan kepada item yang hilang dan fail sementara sandaran yang ditinggalkan? Media dan jujukan sedia ada tidak akan dipadamkan.</string>
+    <string name="futox_backup_done">Operasi selesai</string>
+    <string name="futox_backup_working">Menyemak atau memindahkan koleksi…</string>
+    <string name="futox_backup_failed">Operasi belum selesai. Data sedia ada dikekalkan; pemulihan yang gagal mungkin meninggalkan pelekat tanpa koleksi. Semak fail dan cuba lagi secara nyata.</string>
+    <string name="futox_backup_counts">Koleksi: %1$d · Jujukan: %2$d · Pelekat: %3$d · Bait media asal: %4$d</string>
+    <string name="futox_backup_restore_confirm">Gabungkan koleksi yang disahkan ini dengan pustaka? Rekod sedia ada tidak pernah ditulis ganti; konflik ditolak.</string>
 </resources>
