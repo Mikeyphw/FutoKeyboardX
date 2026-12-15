@@ -20,7 +20,7 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
         for guard in ('FLAG_SECURE', 'SequenceLockObserver', 'revoked.set(true)', 'Intent.ACTION_OPEN_DOCUMENT',
                       'Intent.ACTION_CREATE_DOCUMENT', 'uri.scheme != "content"', 'CollectionBackup.preflight',
                       'CollectionConfirmation(', 'resolvePrompt(current, true)', 'CollectionBackup.restore', 'BackupStaging.open(cacheDir)',
-                      'CollectionBackupScreen(', 'store.cleanDanglingEntries'):
+                      'CollectionBackupScreen(', 'store.withAuthorization(::authorized) { it.cleanDanglingEntries'):
             self.assertIn(guard, ui)
         self.assertIn('CollectionStatus(', (STICKERS/'CollectionBackupScreen.kt').read_text())
         shared_ui = (UIX/'collections/ui/CollectionUi.kt').read_text()
@@ -41,7 +41,7 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
         for guard in ('stream.readInt() == MAGIC && stream.readInt() == VERSION', 'MAX_METADATA', 'MAX_LIBRARY_BYTES',
                       'MAX_FILE_BYTES', 'ids.add(id)', 'MessageDigest.isEqual', 'stream.read() == -1', 'validate(library, ids)',
                       'recents = emptyList()', 'synchronized(repo)', 'synchronized(store)', 'repo.preflightRestore',
-                      'repo.list() == expected', 'store.commitBackupMerge(before, after)'):
+                      'repo.list() == expected', 'store.commitBackupMerge(before, after, authorized)'):
             self.assertIn(guard, source)
         self.assertLess(source.index('preflight(snapshot, repo, store, authorized)', source.index('fun restore(')),
                         source.index('repo.importSticker', source.index('fun restore(')))

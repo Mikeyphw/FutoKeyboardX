@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.collections.ui
 
+import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
 import android.os.Build
 import android.text.InputType
@@ -54,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.settings.DataStoreCacheProvider
 import org.futo.inputmethod.latin.uix.settings.SharedPrefsCacheProvider
 import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
@@ -61,6 +63,17 @@ import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
 /** Shared host for private collection screens. Authorization and revocation remain with each caller. */
 abstract class PrivateCollectionActivity : ComponentActivity() {
     private var uiRevoked = false
+
+    protected abstract fun onPrivateConfigurationInvalidated()
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        // Geometry-only changes are handled in this live instance. Do not restore or
+        // serialize private state. Lock/finish invalidation precedes UI configuration dispatch.
+        if (!uiRevoked && (!LocalCollections.unlocked(this) || isFinishing || isDestroyed)) {
+            onPrivateConfigurationInvalidated()
+        }
+        super.onConfigurationChanged(newConfig)
+    }
 
     protected fun setCollectionContent(content: @Composable () -> Unit) {
         check(!uiRevoked && !isFinishing && !isDestroyed)

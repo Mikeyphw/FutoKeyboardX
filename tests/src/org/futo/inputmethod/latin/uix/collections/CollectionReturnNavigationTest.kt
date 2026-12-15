@@ -349,6 +349,87 @@ class CollectionReturnNavigationTest {
         } finally { StickerLibrary.delete(context, record, { true }) }
     }
 
+    @OptIn(DebugOnly::class)
+    @Test fun stickerDocumentPickerRejectsObsoleteResult() {
+        val choose = By.text(context.getString(R.string.futox_import_choose)).clickable(true)
+        val before = StickerLibrary.catalog(context).records.map { it.id }
+        ActivityScenario.launch<org.futo.inputmethod.latin.uix.stickers.StickerImportActivity>(
+            Intent(context, org.futo.inputmethod.latin.uix.stickers.StickerImportActivity::class.java)).use { scenario ->
+            fun pendingCode(): Int {
+                var code: Int? = null
+                repeat(40) {
+                    scenario.onActivity { code = it.debugPendingDocumentCode() }
+                    code?.let { return it }
+                    Thread.sleep(100)
+                }
+                error("Real picker request was not admitted")
+            }
+            node(choose).click()
+            val first = pendingCode()
+            fun awaitExternalPicker() {
+                repeat(50) {
+                    device.waitForIdle()
+                    val foreground = device.currentPackageName
+                    if (foreground != null && foreground != context.packageName) return
+                    Thread.sleep(100)
+                }
+                error("External picker did not appear")
+            }
+            awaitExternalPicker()
+            device.pressBack() // actual framework cancellation, not an injected result
+            node(choose).click()
+            val second = pendingCode()
+            check(first != second)
+            awaitExternalPicker()
+            scenario.onActivity { activity ->
+                // Explicit fault injection: simulate a stale successful callback while the
+                // second real picker is pending. No URI must be read or review opened.
+                activity.debugDeliverDocumentResult(first, android.app.Activity.RESULT_OK,
+                    Intent().setData(android.net.Uri.parse("content://obsolete.invalid/never-read")))
+                check(activity.debugPendingDocumentCode() == second)
+            }
+            device.pressBack()
+            node(choose)
+            scenario.onActivity { check(it.debugPendingDocumentCode() == null) }
+            assertTrue(StickerLibrary.catalog(context).records.map { it.id } == before)
+        }
+    }
+
+    @Test fun sequenceDraftSurvivesLiveRotation() {
+        val marker = "Rotation fixture " + UUID.randomUUID().toString().take(8)
+        val before = store.library().sequences.map { it.id }.toSet()
+        val intent = Intent(context, SequenceManagerActivity::class.java)
+            .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
+        try {
+            device.setOrientationNatural()
+            ActivityScenario.launch<SequenceManagerActivity>(intent).use { scenario ->
+                var original: SequenceManagerActivity? = null
+                var orientation = 0
+                scenario.onActivity { original = it; orientation = it.resources.configuration.orientation }
+                withInteractiveWindows {
+                    val app = AccessibilityWindowInfo.TYPE_APPLICATION
+                    val editor = windowNode(app) { it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
+                        it.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
+                    setNodeText(editor, marker)
+                    windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
+                    device.setOrientationLeft()
+                    var changed = false
+                    for (attempt in 0 until 50) {
+                        scenario.onActivity {
+                            check(it === original) { "Geometry-only rotation recreated private activity" }
+                            changed = it.resources.configuration.orientation != orientation
+                        }
+                        if (changed) break
+                        Thread.sleep(100)
+                    }
+                    check(changed) { "Rotation did not change the actual activity configuration" }
+                    windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
+                    assertTrue(store.library().sequences.map { it.id }.toSet() == before)
+                }
+            }
+        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+    }
+
     @Test fun collectionFilterSelectionSemantics() {
         val app = AccessibilityWindowInfo.TYPE_APPLICATION
         ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)).use {

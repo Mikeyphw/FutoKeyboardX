@@ -28,7 +28,7 @@ class SequencePanelUiTests(unittest.TestCase):
         self.assertIn('IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f })', self.panel)
         self.assertIn('SequenceManagerActivity.MODE_MENU', self.panel)
         insert = self.panel.split('fun insert(record:', 1)[1].split('fun clearRecents()', 1)[0]
-        for guard in ('if (!sessionOpen() || editingSearch || target == null || revoked) return',
+        for guard in ('if (!childAuthorized() || editingSearch || target == null || revoked) return',
                       'if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }',
                       'if (record !in store.library().sequences)', 'SequenceInsertResult.ACCEPTED', 'if (target.recordRecent)',
                       'if (manager.isSequenceTargetCurrent(target)) store.recordSequenceUse(record)'):
@@ -46,7 +46,7 @@ class SequencePanelUiTests(unittest.TestCase):
                       'onRevoked()', 'manager.closeActionWindow()'):
             self.assertIn(token, revoke)
         self.assertIn('SequenceLockObserver(context) { revoke() }', self.panel)
-        self.assertIn('onDispose { observer?.close() }', self.panel)
+        self.assertIn('onDispose { childOpen.set(false); observer?.close() }', self.panel)
         self.assertIn('LaunchedEffect(target, current)', self.panel)
         clear = self.host.split('private fun clearSequenceState()', 1)[1].split('@Composable', 1)[0]
         for token in ('sequences.value = false', 'sequenceSearch.value = ""', 'sequenceSearchEditing.value = false',
@@ -55,8 +55,8 @@ class SequencePanelUiTests(unittest.TestCase):
         self.assertIn('::clearSequenceState)', self.host)
 
     def test_recent_confirmation_and_privacy_feedback(self):
-        self.assertIn('onClick = { confirmClear = true }', self.panel)
-        self.assertIn('if (!sessionOpen() || !confirmClear || editingSearch || target == null || revoked', self.panel)
+        self.assertIn('onClick = { if (childAuthorized()) confirmClear = true }', self.panel)
+        self.assertIn('if (!childAuthorized() || !confirmClear || editingSearch || target == null || revoked', self.panel)
         self.assertEqual(self.panel.count('clearSequenceRecents()'), 1)
         self.assertIn('if (target?.recordRecent == false)', self.panel)
         self.assertIn('futox_panel_history_failed', self.panel)

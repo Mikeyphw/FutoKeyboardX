@@ -75,7 +75,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
             'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',
             'privateSearchLargeFontConfiguration', 'stickerImeAutomaticAccessibilityFocusReturn',
             'sequenceManagerHardwareNavigationAfterReturn', 'sequenceManagerAutomaticAccessibilityFocusReturn',
-            'stickerManagerAutomaticAccessibilityFocusReturn'})
+            'stickerManagerAutomaticAccessibilityFocusReturn', 'stickerDocumentPickerRejectsObsoleteResult', 'sequenceDraftSurvivesLiveRotation'})
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         for name in EXPECTED:
             self.assertIn('@Test fun ' + name + '()', test)

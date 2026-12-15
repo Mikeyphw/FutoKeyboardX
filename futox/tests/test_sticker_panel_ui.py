@@ -33,7 +33,7 @@ class StickerPanelUiTests(unittest.TestCase):
 
     def test_search_and_revocation(self):
         for token in ('privateText = true', 'searchReleasing = true; editingSearch = false',
-                      'afterUnOverride = { if (generation == searchGeneration) searchReleasing = false }', 'fun searchActive()',
+                      'afterUnOverride = { if (sessionAuthorized() && generation == searchGeneration) searchReleasing = false }', 'fun searchActive()',
                       'val enabled = !busy && !searchActive()', 'busy || searchActive() || !authorized()',
                       'SequenceLockObserver(context) { revoke() }', 'sessionOpen.set(false); revoked = true; catalog = null; selected = null',
                       'search.value = ""; editingSearch = false; searchReleasing = false'):

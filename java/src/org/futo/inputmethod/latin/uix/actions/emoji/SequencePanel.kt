@@ -75,16 +75,19 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     var recentWarning by remember(target) { mutableStateOf(false) }
     var confirmClear by remember(target, editingSearch) { mutableStateOf(false) }
 
-    val current = sessionOpen() && target?.let(manager::isSequenceTargetCurrent) == true
+    // Old composition callbacks must not mutate a successor after geometry remount.
+    val childOpen = remember(context, target) { java.util.concurrent.atomic.AtomicBoolean(true) }
+    fun childAuthorized() = childOpen.get() && sessionOpen()
+    val current = childAuthorized() && target?.let(manager::isSequenceTargetCurrent) == true
     fun revoke() {
-        if (revoked || !sessionOpen()) return
+        if (revoked || !childAuthorized()) return
         revoked = true; library = null; selection = SequencePanelSelection()
         confirmClear = false; error = null; recentWarning = false
         onRevoked()
         manager.closeActionWindow()
     }
     fun refresh() {
-        if (!sessionOpen()) return
+        if (!childAuthorized()) return
         if (target != null && !revoked && !manager.isSequenceTargetCurrent(target)) { revoke(); return }
         if (target == null || revoked) {
             library = null
@@ -103,7 +106,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         }
     }
     fun launch(mode: String? = null, record: SequenceRecord? = null) {
-        if (!sessionOpen() || editingSearch || target == null || revoked) return
+        if (!childAuthorized() || editingSearch || target == null || revoked) return
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
             val state = LocalCollections.get(context).library()
@@ -116,7 +119,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     }
     fun insert(record: SequenceRecord) {
         // Search owns a temporary input connection. Finish search before any insertion.
-        if (!sessionOpen() || editingSearch || target == null || revoked) return
+        if (!childAuthorized() || editingSearch || target == null || revoked) return
         recentWarning = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
@@ -140,7 +143,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
     fun clearRecents() {
-        if (!sessionOpen() || !confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
+        if (!childAuthorized() || !confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
         confirmClear = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
@@ -153,7 +156,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     DisposableEffect(context, target) {
         val observer = try { SequenceLockObserver(context) { revoke() } }
         catch (_: RuntimeException) { revoke(); null }
-        onDispose { observer?.close() }
+        onDispose { childOpen.set(false); observer?.close() }
     }
     val state = library
     if (state == null || revoked || !current) {
@@ -179,7 +182,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                     item { CollectionTextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
                     item { CollectionTextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
                     if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
-                        CollectionTextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+                        CollectionTextButton(onClick = { if (childAuthorized()) confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                     }
                 }
             }
@@ -188,12 +191,12 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                     items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
                         SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
                         CollectionFilterChip(selected = presentation.selection.filter == filter, onClick = {
-                            selection = SequencePanelSelection(filter); confirmClear = false
+                            if (childAuthorized()) { selection = SequencePanelSelection(filter); confirmClear = false }
                         }, label = { Text(stringResource(label), maxLines = 1) })
                     }
                     items(presentation.collections, key = { "collection-${it.id}" }) { group ->
                         CollectionFilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
-                            onClick = { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false },
+                            onClick = { if (childAuthorized()) { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false } },
                             label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
                     }
                 }
@@ -203,7 +206,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                     Column(Modifier.padding(CollectionSpacing.medium)) {
                         Text(stringResource(R.string.futox_panel_clear_confirm))
                         Row {
-                            CollectionTextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
+                            CollectionTextButton(onClick = { if (childAuthorized()) confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
                             CollectionTextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                         }
                     }

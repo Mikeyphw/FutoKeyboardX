@@ -28,6 +28,53 @@ class CollectionStoreChecks {
     private val emoji = CollectionEntry(CollectionKind.EMOJI_SEQUENCE, "emoji-1")
     private val sticker = CollectionEntry(CollectionKind.STICKER, "sticker-1")
 
+    fun revokedMetadataWriteAndNestedScopeIsolation() {
+        val live = java.util.concurrent.atomic.AtomicBoolean(true)
+        var committed: ByteArray? = null
+        var stageRevokes = false
+        val stagingStorage = object : CollectionStorage {
+            override fun read() = committed?.copyOf()
+            override fun replace(bytes: ByteArray) { committed = bytes.copyOf() }
+            override fun replaceAuthorized(bytes: ByteArray, permitted: () -> Boolean) {
+                check(permitted())
+                if (stageRevokes) live.set(false)
+                check(permitted()) // staging completed; publication has not started
+                replace(bytes)
+            }
+        }
+        val scoped = CollectionStore(stagingStorage) { "scoped" }
+        val id = scoped.create("Original")
+        val before = committed!!.copyOf()
+        stageRevokes = true
+        refuses<IllegalStateException> { scoped.withAuthorization(live::get) { it.rename(id, "Revoked") } }
+        equalBytes(before, committed)
+        stageRevokes = false
+        live.set(true)
+        scoped.withAuthorization(live::get) { outer ->
+            refuses<IllegalStateException> { outer.withAuthorization({ false }) { it.rename(id, "Forbidden") } }
+            outer.rename(id, "Authorized")
+        }
+        equal("Authorized", scoped.snapshot().single().name)
+        live.set(false)
+        // A failed scope must not poison an independent successor.
+        scoped.rename(id, "Successor")
+        equal("Successor", scoped.snapshot().single().name)
+    }
+
+    fun revokedBackupAndBatchCannotPublish() {
+        val id = store.create("Original")
+        val before = store.library()
+        val old = storage.bytes!!.copyOf()
+        val merged = before.copy(collections = before.collections.map { it.copy(name = "Restored") })
+        refuses<IllegalStateException> { store.commitBackupMerge(before, merged) { false } }
+        equalBytes(old, storage.bytes)
+        val stickerId = "a".repeat(64)
+        refuses<IllegalStateException> { store.applyStickerBatch(before, listOf(stickerId), StickerBatchChange.Favorite(true)) { false } }
+        equalBytes(old, storage.bytes)
+        store.rename(id, "Successor")
+        equal("Successor", store.snapshot().single().name)
+    }
+
     fun createRenameReorderPersist() {
         val a = store.create("First")
         val b = store.create(" Second ")

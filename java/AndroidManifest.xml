@@ -101,11 +101,13 @@
         </activity>
 
         <activity android:name=".uix.stickers.StickerImportActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_sticker_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
 
         <activity android:name=".uix.stickers.StickerShareActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_sticker_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="true">
@@ -122,20 +124,24 @@
         </activity>
 
         <activity android:name=".uix.stickers.CollectionBackupActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_backup_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
 
         <activity android:name=".uix.stickers.StickerManagerActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_sticker_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
 
         <activity android:name=".uix.collections.SequenceManagerActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_seq_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
         <activity android:name=".uix.collections.SequenceShareActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
             android:label="@string/futox_seq_title"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="true">

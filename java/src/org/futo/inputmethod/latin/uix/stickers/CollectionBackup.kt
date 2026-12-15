@@ -170,7 +170,7 @@ internal object CollectionBackup {
             guard(authorized)
             val expected = (existing + added.map { it.record }).sortedBy { it.id }
             check(repo.list() == expected) { "Restore publication mismatch" }
-            store.commitBackupMerge(before, after)
+            store.commitBackupMerge(before, after, authorized)
         }
     }
 }

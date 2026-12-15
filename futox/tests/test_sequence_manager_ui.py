@@ -57,7 +57,7 @@ class SequenceManagerUiTests(unittest.TestCase):
         self.assertIn('DialogProperties(securePolicy = SecureFlagPolicy.SecureOn)', (COLLECTIONS / 'ui/SequenceDialogs.kt').read_text())
         self.assertIn('private fun available() = !revoked', activity)
         revoke = activity[activity.index('private fun revoke()'):activity.index('override fun onDestroy()')]
-        for step in ('revoked = true', 'io.shutdownNow()', 'pendingExport = null; pendingImport = null',
+        for step in ('revoked = true', 'io.shutdownNow()', 'documents.revoke()',
                      'clearPrivateState()', 'revokeCollectionContent()', 'finish()'):
             self.assertIn(step, revoke)
         state = activity[activity.index('private fun clearPrivateState()'):activity.index('private fun showLibrary()')]
@@ -75,7 +75,7 @@ class SequenceManagerUiTests(unittest.TestCase):
         self.assertIn('View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS', host)
         self.assertNotIn('rememberSaveable(', screen)
         self.assertNotIn('KeyboardType.Password', screen)
-        self.assertIn('if (busy) return', activity)
+        self.assertIn('if (busy || documentPending) return', activity)
         self.assertIn('check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)', activity)
 
     def test_manifest_and_share_boundaries(self):

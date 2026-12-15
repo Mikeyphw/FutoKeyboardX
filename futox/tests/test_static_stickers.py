@@ -83,9 +83,9 @@ class StaticStickerIntegrationTests(unittest.TestCase):
 
     def test_static_pack_import_preserves_originals(self):
         library = (UIX/'stickers/StickerLibrary.kt').read_text()
-        self.assertLess(library.index('require(store.snapshot().any { it.id == collection })'), library.index('repo.importSticker(input, mime, authorized)'))
+        self.assertLess(library.index('require(scoped.snapshot().any { it.id == collection })'), library.index('repo.importSticker(input, mime, authorized)'))
         self.assertIn('imported.record.id', library)
-        self.assertIn('store.add(collection,', library)
+        self.assertIn('scoped.add(collection,', library)
         self.assertNotIn('compress(', library)
         self.assertNotIn('delete(record', library[library.index('fun importSticker'):library.index('fun delete')])
 

@@ -30,7 +30,9 @@ class BackupUiChecks(unittest.TestCase):
 
     def test_revocation_and_cleanup(self):
         self.assertIn('SequenceLockObserver(this) { revoke() }', ACTIVITY)
-        self.assertIn('revoked.set(true); clearUi(); revokeCollectionContent(); finish()', ACTIVITY)
+        self.assertIn('revoked.compareAndSet(false, true)', ACTIVITY)
+        self.assertIn('activeWork?.cancel(true)', ACTIVITY)
+        self.assertIn('clearUi(); revokeCollectionContent(); finish()', ACTIVITY)
         self.assertIn('snapshot = null; reviewedInventory = null', ACTIVITY)
         self.assertIn('worker.execute { runCatching { cleanup() } }', ACTIVITY)
         self.assertIn('worker.shutdown()', ACTIVITY)
@@ -53,7 +55,7 @@ class BackupUiChecks(unittest.TestCase):
             self.assertIn(marker, SCREEN)
         visuals = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/collections/ui/CollectionVisuals.kt').read_text()
         self.assertIn('modifier.semantics { heading() }', visuals)
-        self.assertIn('store.cleanDanglingEntries(', ACTIVITY)
+        self.assertIn('store.withAuthorization(::authorized) { it.cleanDanglingEntries(', ACTIVITY)
         self.assertIn('BackupStaging.open(cacheDir).use { guard() }', ACTIVITY)
 
     def test_locale_coverage(self):

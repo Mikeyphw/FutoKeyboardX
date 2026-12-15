@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.PrivateDocumentRequests
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionConfirmation
@@ -19,15 +20,18 @@ import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
 import java.io.File
 import java.io.FileOutputStream
 import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Only user-selected document URIs; no exported entry point, broad grants or automatic backup. */
 class CollectionBackupActivity : PrivateCollectionActivity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val revoked = AtomicBoolean(false)
+    private var activeWork: Future<*>? = null
     private var lockObserver: SequenceLockObserver? = null
     private data class Prompt(val message: String, val confirmLabel: Int, val accept: () -> Unit)
     private var prompt by mutableStateOf<Prompt?>(null)
+    private val documents = PrivateDocumentRequests<Int>()
     private var pending by mutableIntStateOf(0)
     private var phase by mutableStateOf<BackupPhase?>(null)
     private var transfer by mutableStateOf<BackupTransfer?>(null)
@@ -39,13 +43,17 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     private var reviewedInventory: BackupInventory? = null // accessed only on the worker
     private val busy get() = phase != null
 
-    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this)
+    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
     private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun guard() { check(authorized() && !Thread.currentThread().isInterrupted) }
     private fun idle() = available() && !busy && pending == 0 && prompt == null && review == null
-    private fun clearUi() { prompt = null; review = null; overview = null; result = null; transfer = null; phase = null; pending = 0 }
+    private fun clearUi() { documents.revoke(); prompt = null; review = null; overview = null; result = null; transfer = null; phase = null; pending = 0 }
+    override fun onPrivateConfigurationInvalidated() = revoke()
+
     private fun revoke() {
-        revoked.set(true); clearUi(); revokeCollectionContent(); finish()
+        if (!revoked.compareAndSet(false, true)) return
+        activeWork?.cancel(true); activeWork = null
+        clearUi(); revokeCollectionContent(); finish()
     }
     private fun cleanup() {
         snapshot = null; reviewedInventory = null
@@ -62,9 +70,11 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         showContent()
         refresh()
     }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); revoke() }
     override fun onResume() { super.onResume(); if (!available()) revoke() else if (idle()) refresh() }
     override fun onDestroy() {
-        revoked.set(true); clearUi(); lockObserver?.close()
+        revoked.set(true); activeWork?.cancel(true); activeWork = null
+        clearUi(); lockObserver?.close()
         // Queued cleanup cannot race an in-flight read or publication.
         worker.execute { runCatching { cleanup() } }
         worker.shutdown()
@@ -119,7 +129,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         prompt = Prompt(getString(R.string.futox_backup_cleanup_confirm), R.string.futox_backup_cleanup) {
             work(BackupPhase.CLEANING, {
                 StickerLibrary.locked(this) { repo, store ->
-                    guard(); store.cleanDanglingEntries(repo.list().map { it.id }.toSet())
+                    guard(); store.withAuthorization(::authorized) { it.cleanDanglingEntries(repo.list().map { record -> record.id }.toSet()) }
                 }
                 // Opening and closing performs the same confined orphan cleanup as transfers.
                 BackupStaging.open(cacheDir).use { guard() }
@@ -132,17 +142,18 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         if (!idle()) return
         result = null
         try {
-            pending = kind
+            pending = documents.begin(kind)
             val action = if (kind == IMPORT) Intent.ACTION_OPEN_DOCUMENT else Intent.ACTION_CREATE_DOCUMENT
             val request = Intent(action).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
             if (kind == EXPORT) request.putExtra(Intent.EXTRA_TITLE, "futox-collections.fxb")
-            startActivityForResult(request, kind)
-        } catch (_: Exception) { pending = 0; result = R.string.settings_unknown_error_title }
+            startActivityForResult(request, pending)
+        } catch (_: Exception) { documents.take(pending); pending = 0; result = R.string.settings_unknown_error_title }
     }
     @Deprecated("Framework document result; transient grants only")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != pending || requestCode !in listOf(IMPORT, EXPORT)) return
+        if (requestCode != pending) return
+        val kind = documents.take(requestCode) ?: return
         pending = 0
         if (!available()) { revoke(); return }
         if (resultCode != RESULT_OK) return
@@ -150,7 +161,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         if (uri == null || uri.scheme != "content" || uri.authority.isNullOrBlank()) {
             result = R.string.settings_unknown_error_title; return
         }
-        if (requestCode == EXPORT) work(BackupPhase.STAGING_EXPORT, { export(uri) }) { completed(R.string.futox_backup_export_done) }
+        if (kind == EXPORT) work(BackupPhase.STAGING_EXPORT, { export(uri) }) { completed(R.string.futox_backup_export_done) }
         else work(BackupPhase.VERIFYING, { read(uri) }) { counts -> preview(counts) }
     }
 
@@ -158,12 +169,12 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         if (!available() || busy) return
         phase = operation; transfer = null
         if (operation != BackupPhase.OVERVIEW) result = null
-        worker.execute {
+        activeWork = worker.submit {
             val outcome = runCatching { guard(); action() }
             if (outcome.isFailure) runCatching { cleanup() }
             runOnUiThread {
                 if (!available()) { revoke(); return@runOnUiThread }
-                phase = null; transfer = null
+                activeWork = null; phase = null; transfer = null
                 outcome.fold(done, {
                     // A provider can leave a partial external document; never claim rollback or delete it.
                     if (operation in setOf(BackupPhase.OVERVIEW, BackupPhase.RESTORING, BackupPhase.CLEANING)) overview = null
@@ -223,6 +234,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     private fun read(uri: Uri): BackupReview {
         cleanup()
         val stage = BackupStaging.open(cacheDir).also { staging = it }
+        guard()
         val verified = requireNotNull(contentResolver.openInputStream(uri)).use { input ->
             CollectionBackup.read(input.buffered(), stage.directory, ::authorized)
         }

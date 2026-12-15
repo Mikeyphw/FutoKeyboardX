@@ -45,13 +45,15 @@ object LocalCollections {
                 }
             }
 
-            override fun replace(bytes: ByteArray) {
-                checkUnlocked()
+            override fun replace(bytes: ByteArray) = replaceAuthorized(bytes) { true }
+
+            override fun replaceAuthorized(bytes: ByteArray, permitted: () -> Boolean) {
+                checkUnlocked(); check(permitted())
                 val stream = file.startWrite()
                 try {
                     stream.write(bytes)
                     stream.fd.sync()
-                    checkUnlocked()
+                    checkUnlocked(); check(permitted())
                 } catch (failure: Exception) {
                     file.failWrite(stream)
                     throw failure

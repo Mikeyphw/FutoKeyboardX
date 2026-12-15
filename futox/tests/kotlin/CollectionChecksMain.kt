@@ -3,6 +3,8 @@ package org.futo.inputmethod.latin.uix.collections
 // Same behavior checks as the hosted JUnit wrappers, without requiring local Gradle.
 fun main() {
     val cases = listOf(
+        CollectionStoreChecks::revokedMetadataWriteAndNestedScopeIsolation,
+        CollectionStoreChecks::revokedBackupAndBatchCannotPublish,
         CollectionStoreChecks::createRenameReorderPersist,
         CollectionStoreChecks::membershipAndMove,
         CollectionStoreChecks::duplicateNamesAndMovesAreAtomic,

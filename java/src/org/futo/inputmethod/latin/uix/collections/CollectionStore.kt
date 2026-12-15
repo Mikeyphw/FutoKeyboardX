@@ -148,23 +148,50 @@ internal object CollectionCodec {
 interface CollectionStorage {
     fun read(): ByteArray?
     fun replace(bytes: ByteArray)
+    // Production storage checks the permit again after staging and before atomic publication.
+    fun replaceAuthorized(bytes: ByteArray, permitted: () -> Boolean) {
+        check(permitted()); replace(bytes)
+    }
 }
 
 /** Use a single instance per storage location. All changes read and commit under one lock. */
 class CollectionStore(private val storage: CollectionStorage, private val newId: () -> String = { UUID.randomUUID().toString() }) {
-    @Synchronized fun library(): SequenceLibrary = storage.read()?.let(CollectionCodec::decode) ?: SequenceLibrary()
+    private var permit: () -> Boolean = { true }
+
+    /** Scope a worker's authorization to operations performed while holding the store lock.
+     * Nested scopes can only narrow authority, and exceptions cannot leak it to a successor. */
+    @Synchronized internal fun <T> withAuthorization(authorized: () -> Boolean, action: (CollectionStore) -> T): T {
+        val previous = permit
+        permit = { previous() && authorized() }
+        try { check(permit()); return action(this) } finally { permit = previous }
+    }
+
+    @Synchronized fun library(): SequenceLibrary {
+        check(permit())
+        val state = storage.read()?.let(CollectionCodec::decode) ?: SequenceLibrary()
+        check(permit())
+        return state
+    }
+
+    private fun replace(state: SequenceLibrary, authorized: () -> Boolean = { true }) {
+        val encoded = CollectionCodec.encode(state)
+        val current = { permit() && authorized() }
+        check(current())
+        storage.replaceAuthorized(encoded, current)
+    }
     @Synchronized fun snapshot(): List<KeyboardCollection> = library().collections
 
     /** The backup engine holds the repository and store locks in that order. */
-    @Synchronized internal fun commitBackupMerge(expected: SequenceLibrary, merged: SequenceLibrary) {
+    @Synchronized internal fun commitBackupMerge(expected: SequenceLibrary, merged: SequenceLibrary, authorized: () -> Boolean) {
         check(library() == expected) { "Collection changed during restore" }
-        if (merged != expected) storage.replace(CollectionCodec.encode(merged))
+        if (merged != expected) replace(merged, authorized)
     }
 
     @Synchronized private fun mutate(change: (SequenceLibrary) -> SequenceLibrary) {
         val before = library()
         val after = change(before)
-        if (after != before) storage.replace(CollectionCodec.encode(after))
+        check(permit())
+        if (after != before) replace(after)
     }
 
     @Synchronized private fun update(change: (MutableList<KeyboardCollection>) -> Unit) {
@@ -358,9 +385,7 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
         check(authorized())
         val next = stickerBatchPostimage(state, ids, change, newId)
         if (next != state) {
-            val encoded = CollectionCodec.encode(next)
-            check(authorized())
-            storage.replace(encoded)
+            replace(next, authorized)
         }
     }
 

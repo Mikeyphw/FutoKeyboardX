@@ -36,8 +36,12 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     @Volatile private var revoked = false
     private var lockObserver: SequenceLockObserver? = null
     private val io = Executors.newSingleThreadExecutor()
-    private var pendingImport: String? = null
-    private var pendingExport: ByteArray? = null
+    private sealed interface DocumentRequest {
+        data class Import(val type: String) : DocumentRequest
+        data class Export(val bytes: ByteArray) : DocumentRequest
+    }
+    private val documents = PrivateDocumentRequests<DocumentRequest>()
+    private var documentPending by mutableStateOf(false)
     private var busy by mutableStateOf(false)
     private var prompt: SequencePrompt? by mutableStateOf(null)
 
@@ -49,14 +53,14 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
     private inline fun safely(action: () -> Unit) {
         if (!available()) { revoke(); return }
-        if (busy) return
+        if (busy || documents.hasPending()) return
         try { action() } catch (_: Exception) { error() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (!available()) { revoke(); return }
+        if (!available() || savedInstanceState != null) { revoke(); return }
         title = getString(R.string.futox_seq_title)
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
@@ -87,12 +91,19 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        revoke()
+    }
+
+    override fun onPrivateConfigurationInvalidated() = revoke()
+
     private fun revoke() {
         if (revoked) return
         revoked = true
         io.shutdownNow()
         prompt = null
-        pendingExport = null; pendingImport = null
+        documents.revoke(); documentPending = false
         clearPrivateState()
         revokeCollectionContent()
         finish()
@@ -101,7 +112,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         revoked = true
         lockObserver?.close(); lockObserver = null
         prompt = null
-        pendingExport = null; pendingImport = null
+        documents.revoke(); documentPending = false
         clearPrivateState()
         io.shutdownNow()
         super.onDestroy()
@@ -109,7 +120,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     override fun onResume() {
         super.onResume()
         if (!available()) revoke()
-        else if (!busy && prompt == null && mounted) safely { showLibrary() }
+        else if (!busy && !documents.hasPending() && prompt == null && mounted) safely { showLibrary() }
     }
 
     /** Consume non-form actions before dispatch. Only definite validation failures retain a form.
@@ -117,7 +128,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun resolvePrompt(expected: SequencePrompt, action: () -> Unit, retainOnFailure: Boolean) {
         if (prompt !== expected) return
         if (!available()) { revoke(); return }
-        if (busy) return
+        if (busy || documentPending) return
         if (!retainOnFailure) prompt = null
         try {
             action()
@@ -181,8 +192,8 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             val current = prompt
             if (current !is SequencePrompt.Editor) SequenceManagerScreen(
                 library = library, filter = filter, collection = selectedCollection, query = query,
-                busy = busy, allowBackup = !incomingShare, browseState = browseState, restoration = restoration,
-                restoreEnabled = current == null && !busy, authorized = ::available,
+                busy = busy || documentPending, allowBackup = !incomingShare, browseState = browseState, restoration = restoration,
+                restoreEnabled = current == null && !busy && !documentPending, authorized = ::available,
                 onBack = { revoke() },
                 onQuery = { value -> managerAction { if (value.length <= 512) { restoration.clear(); query = value } } },
                 onFilter = { next, group -> managerAction {
@@ -349,32 +360,34 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
     @Suppress("DEPRECATION")
     private fun selectImport(type: String) {
-        require(!busy && pendingImport == null && pendingExport == null)
-        pendingImport = type
-        try { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type), IMPORT_REQUEST) }
-        catch (failure: RuntimeException) { pendingImport = null; throw failure }
+        require(!busy && !documents.hasPending())
+        val code = documents.begin(DocumentRequest.Import(type))
+        documentPending = true
+        try { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type), code) }
+        catch (failure: RuntimeException) { documents.take(code); documentPending = false; throw failure }
     }
     @Suppress("DEPRECATION")
     private fun selectExport(type: String, raw: String) {
-        require(!busy && pendingImport == null && pendingExport == null)
+        require(!busy && !documents.hasPending())
         val bytes = raw.toByteArray(Charsets.UTF_8); require(bytes.size <= SequenceTransfer.MAX_BYTES)
-        pendingExport = bytes
+        val code = documents.begin(DocumentRequest.Export(bytes))
+        documentPending = true
         try { startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(type)
-            .putExtra(Intent.EXTRA_TITLE, if (type == SequenceTransfer.MIME_JSON) "emoji-sequences.json" else "emoji-sequence.txt"), EXPORT_REQUEST) }
-        catch (failure: RuntimeException) { pendingExport = null; throw failure }
+            .putExtra(Intent.EXTRA_TITLE, if (type == SequenceTransfer.MIME_JSON) "emoji-sequences.json" else "emoji-sequence.txt"), code) }
+        catch (failure: RuntimeException) { documents.take(code); documentPending = false; throw failure }
     }
     @Deprecated("Framework activity-result callback; no persistent URI permissions are retained")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode !in listOf(IMPORT_REQUEST, EXPORT_REQUEST)) return
-        val importType = pendingImport; val exportBytes = pendingExport
-        pendingImport = null; pendingExport = null
+        val request = documents.take(requestCode) ?: return
+        documentPending = false
+        if (!available()) { revoke(); return }
         if (resultCode != RESULT_OK) return
         safely {
-            val uri = requireNotNull(data?.data); require(uri.scheme == "content")
-            when (requestCode) {
-                IMPORT_REQUEST -> { val type = requireNotNull(importType); documentWork({ parse(readDocument(uri), type) }) { preview(it) } }
-                EXPORT_REQUEST -> { val bytes = requireNotNull(exportBytes); documentWork({ writeDocument(uri, bytes) }) { showLibrary() } }
+            val uri = requireNotNull(data?.data); require(uri.scheme == "content" && !uri.authority.isNullOrBlank())
+            when (request) {
+                is DocumentRequest.Import -> documentWork({ parse(readDocument(uri), request.type) }) { preview(it) }
+                is DocumentRequest.Export -> documentWork({ writeDocument(uri, request.bytes) }) { showLibrary() }
             }
         }
     }
@@ -418,8 +431,6 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
 
     companion object {
-        private const val IMPORT_REQUEST = 4201
-        private const val EXPORT_REQUEST = 4202
         const val EXTRA_SEQUENCE = "futox.sequence.id"
         const val EXTRA_COLLECTION = "futox.sequence.collection"
         const val EXTRA_MODE = "futox.sequence.mode"

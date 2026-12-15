@@ -52,6 +52,8 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         prompt = null; catalog = null; group = null; search = ""
         detailId = null; selectedIds = emptySet(); managingPacks = false
     }
+    override fun onPrivateConfigurationInvalidated() = revoke()
+
     private fun revoke() {
         if (!revoked.compareAndSet(false, true)) return
         LocalStickers.playbackRequests.stopOwner(this)
@@ -134,12 +136,14 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     override fun onStop() { playbackForeground.set(false); LocalStickers.playbackRequests.stopOwner(this); super.onStop() }
     override fun onDestroy() { playbackForeground.set(false); LocalStickers.playbackRequests.stopOwner(this); revoked.set(true); observer?.close(); worker.shutdownNow(); clearPrivateState(); super.onDestroy() }
 
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); revoke() }
+
     private fun error() { if (!available()) revoke() else Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show() }
     private fun runChange(change: () -> Unit = {}, selected: String? = null) {
         if (!available() || busy) return
         busy = true; prompt = null; catalog = null; selectedIds = emptySet()
         worker.execute {
-            val next = runCatching { check(authorized()); change(); StickerLibrary.catalog(this) }
+            val next = runCatching { check(authorized()); change(); StickerLibrary.catalog(this, ::authorized) }
             runOnUiThread {
                 busy = false
                 if (!available()) { revoke(); return@runOnUiThread }
@@ -173,7 +177,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         StickerLibrary.edit(this, record, ::authorized, action)
     })
     private fun packs(action: (org.futo.inputmethod.latin.uix.collections.CollectionStore) -> Unit) = runChange({
-        check(authorized()); action(LocalCollections.get(this))
+        check(authorized()); LocalCollections.get(this).withAuthorization(::authorized, action)
     })
     private fun favorite(record: StickerRecord) {
         val data = requireNotNull(catalog)

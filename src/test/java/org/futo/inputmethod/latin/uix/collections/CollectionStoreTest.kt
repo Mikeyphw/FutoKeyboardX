@@ -3,6 +3,8 @@ package org.futo.inputmethod.latin.uix.collections
 import org.junit.Test
 
 class CollectionStoreTest {
+    @Test fun revokedMetadataWriteAndNestedScopeIsolation() = CollectionStoreChecks().revokedMetadataWriteAndNestedScopeIsolation()
+    @Test fun revokedBackupAndBatchCannotPublish() = CollectionStoreChecks().revokedBackupAndBatchCannotPublish()
     @Test fun createRenameReorderPersist() = CollectionStoreChecks().createRenameReorderPersist()
     @Test fun membershipAndMove() = CollectionStoreChecks().membershipAndMove()
     @Test fun duplicateNamesAndMovesAreAtomic() = CollectionStoreChecks().duplicateNamesAndMovesAreAtomic()

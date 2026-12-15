@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.PrivateDocumentRequests
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
@@ -23,6 +24,16 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     protected open val externalShare = false
     private val io = Executors.newSingleThreadExecutor()
     private val revoked = AtomicBoolean(false)
+    private val documents = PrivateDocumentRequests<Unit>()
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
+
+    @org.futo.inputmethod.latin.uix.DebugOnly
+    internal fun debugDeliverDocumentResult(code: Int, result: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        onActivityResult(code, result, data)
+    }
+
     private val stopAfterCurrent = AtomicBoolean(false)
     private var screen by mutableStateOf<StickerImportScreenState>(StickerImportScreenState.Choose)
     private var sources: List<Uri> = emptyList()
@@ -32,8 +43,11 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
     private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun clearPrivateState() {
+        documents.revoke()
         sources = emptyList(); selectedPack = null; screen = StickerImportScreenState.Choose
     }
+    override fun onPrivateConfigurationInvalidated() = revoke()
+
     private fun revoke() {
         if (revoked.getAndSet(true)) return
         io.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
@@ -81,9 +95,10 @@ open class StickerImportActivity : PrivateCollectionActivity() {
         if (!available() || externalShare || screen !is StickerImportScreenState.Choose) return
         screen = StickerImportScreenState.Picking
         try {
+            val code = documents.begin(Unit)
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-                .putExtra(Intent.EXTRA_MIME_TYPES, StickerFormat.entries.map { it.mime }.toTypedArray()), REQUEST)
+                .putExtra(Intent.EXTRA_MIME_TYPES, StickerFormat.entries.map { it.mime }.toTypedArray()), code)
         } catch (_: Exception) { fail() }
     }
 
@@ -120,7 +135,8 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     @Deprecated("Framework activity-result callback; no persistent URI permissions are retained")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQUEST || screen !is StickerImportScreenState.Picking || externalShare) return
+        if (documents.take(requestCode) == null) return
+        if (screen !is StickerImportScreenState.Picking || externalShare) return
         if (!available()) { revoke(); return }
         if (resultCode != RESULT_OK) { screen = StickerImportScreenState.Choose; return }
         try {
@@ -205,6 +221,7 @@ open class StickerImportActivity : PrivateCollectionActivity() {
 
     private fun fail() {
         if (!available()) { revoke(); return }
+        documents.revoke()
         sources = emptyList(); selectedPack = null
         screen = StickerImportScreenState.Error
     }
@@ -216,7 +233,6 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     }
 
     companion object {
-        private const val REQUEST = 571
         private const val MAX_BATCH = 16
         private const val EXTRA_PACK = "sticker_pack"
         fun launch(context: Context, collection: String? = null) {

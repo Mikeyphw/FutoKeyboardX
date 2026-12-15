@@ -16,24 +16,32 @@ object StickerLibrary {
         }
     }
 
-    fun catalog(context: Context): StickerCatalog = locked(context) { repo, store ->
+    fun catalog(context: Context, authorized: () -> Boolean = { true }): StickerCatalog = locked(context) { repo, store ->
+        check(authorized())
         val records = repo.list()
-        StickerCatalog(records, store.library())
+        check(authorized())
+        val library = store.library()
+        check(authorized())
+        StickerCatalog(records, library)
     }
 
     fun importSticker(context: Context, input: InputStream, mime: String?, authorized: () -> Boolean, collection: String? = null): StickerImport =
         locked(context) { repo, store ->
             check(authorized())
             // Clean up a previous interrupted deletion before an identical original can be imported again.
-            store.pruneMissingStickers(repo.list().map { it.id }.toSet())
-            if (collection != null) require(store.snapshot().any { it.id == collection })
+            store.withAuthorization(authorized) { scoped ->
+                scoped.pruneMissingStickers(repo.list().map { it.id }.toSet())
+                if (collection != null) require(scoped.snapshot().any { it.id == collection })
+            }
             val imported = repo.importSticker(input, mime, authorized)
             // Original publication and membership are separate atomic records. A failed pack
             // update leaves the original private and import unconfirmed; never replay a send/import.
             if (collection != null) {
                 check(authorized() && LocalCollections.unlocked(context))
-                store.add(collection, org.futo.inputmethod.latin.uix.collections.CollectionEntry(
-                    org.futo.inputmethod.latin.uix.collections.CollectionKind.STICKER, imported.record.id))
+                store.withAuthorization(authorized) { scoped ->
+                    scoped.add(collection, org.futo.inputmethod.latin.uix.collections.CollectionEntry(
+                        org.futo.inputmethod.latin.uix.collections.CollectionKind.STICKER, imported.record.id))
+                }
             }
             imported
         }
@@ -49,7 +57,7 @@ object StickerLibrary {
         check(authorized())
         repo.read(record) {
             check(authorized())
-            action(store)
+            store.withAuthorization(authorized, action)
         }
     }
 }

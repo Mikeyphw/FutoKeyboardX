@@ -165,7 +165,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     var searchGeneration by searchState.generation
     var searchConnection by searchState.connection
     val sessionOpen = remember { AtomicBoolean(true) }
-    fun sessionAuthorized() = parentOpen.get() && sessionOpen.get()
+    fun sessionAuthorized() = parentOpen.get() && sessionOpen.get() && LocalCollections.unlocked(context)
     fun finishSearch() {
         if (!sessionAuthorized() || !editingSearch) return
         searchReleasing = true; editingSearch = false
@@ -207,15 +207,15 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         if (!allowed) { catalog = null; selected = null; return@LaunchedEffect }
         busy = true
         try {
-            val loaded = withContext(Dispatchers.IO) { StickerLibrary.catalog(context) }
+            val loaded = withContext(Dispatchers.IO) { StickerLibrary.catalog(context, ::sessionAuthorized) }
             if (authorized()) {
                 val normalized = normalizeStickerPanelCollection(loaded, filter, collection)
                 filter = normalized.first; collection = normalized.second
                 catalog = loaded; selected = selected?.takeIf { it in loaded.records }; error = false
             }
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { catalog = null; selected = null; error = true }
-        finally { busy = false }
+        catch (_: Exception) { if (authorized()) { catalog = null; selected = null; error = true } }
+        finally { if (sessionAuthorized()) busy = false }
     }
     fun manage(record: StickerRecord? = null) {
         if (busy || searchActive() || !authorized()) return
@@ -281,7 +281,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     revoke()
                 } else if (authorized()) preparationFailed = true
             }
-            finally { if (!accepted) capability.get()?.let { StickerShareProvider.revoke(context, it) }; busy = false }
+            finally { if (!accepted) capability.get()?.let { StickerShareProvider.revoke(context, it) }; if (sessionAuthorized()) busy = false }
         }
     }
     if (!allowed || (!searchActive() && target != null && !current) || !baseCurrent) return
@@ -317,9 +317,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == searchGeneration) finishSearch() },
                         mayAcquirePrivateConnection = { authorized() && generation == searchGeneration && editingSearch && (target == null || manager.isStickerSearchTargetCurrent(target)) },
                         onConnectionAcquired = { searchConnection = it },
-                        afterUnOverride = { if (generation == searchGeneration) searchReleasing = false })
+                        afterUnOverride = { if (sessionAuthorized() && generation == searchGeneration) searchReleasing = false })
                     FlowRow {
-                        CollectionTextButton(onClick = { restoration.clear(); search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
+                        CollectionTextButton(onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
                         CollectionTextButton(onClick = { if (generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
                     }
                 }
@@ -339,9 +339,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             }
                         }) { Text(stringResource(R.string.resource_importer_import_button)) } }
                         item { CollectionTextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                        item { CollectionTextButton(enabled = enabled, onClick = { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.clear(); searchGeneration++; editingSearch = true; selected = null }) {
+                        item { CollectionTextButton(enabled = enabled, onClick = { if (authorized() && !busy && !searchActive()) { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.clear(); searchGeneration++; editingSearch = true; selected = null } }) {
                             Text(stringResource(R.string.settings_search_menu_title)) } }
-                        if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { restoration.clear(); search.value = "" }) {
+                        if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
                         if (error) item { CollectionTextButton(enabled = enabled, onClick = { revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
@@ -474,10 +474,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                                         (target == null || manager.isStickerTargetCurrent(target))) {
                                                         busy = true
                                                         scope.launch {
-                                                            try { withContext(Dispatchers.IO) { StickerLibrary.delete(context, record, ::sessionAuthorized) }; selected = null; revision++ }
+                                                            try { withContext(Dispatchers.IO) { StickerLibrary.delete(context, record, ::sessionAuthorized) }; if (authorized()) { selected = null; revision++ } }
                                                             catch (cancelled: CancellationException) { throw cancelled }
-                                                            catch (_: Exception) { selected = null; revision++; error = true }
-                                                            finally { busy = false }
+                                                            catch (_: Exception) { if (authorized()) { selected = null; revision++; error = true } }
+                                                            finally { if (sessionAuthorized()) busy = false }
                                                         }
                                                     }
                                                 }), {})
