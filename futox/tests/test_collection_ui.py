@@ -37,6 +37,21 @@ class CollectionUiTests(unittest.TestCase):
         self.assertIn('onDismissRequest = onCancel', src)
         self.assertNotIn('rememberSaveable(', src)
 
+    def test_private_input_compose_opt_in(self):
+        src = HOST.read_text()
+        self.assertIn('import androidx.compose.ui.ExperimentalComposeUiApi', src)
+        self.assertRegex(src, r'@OptIn\(ExperimentalComposeUiApi::class\)\s*'
+                         r'@Composable\s+internal fun PrivateCollectionInput\(')
+        self.assertNotIn('@file:OptIn', src)
+        self.assertNotIn('@Suppress(', src)
+        method = src[src.index('internal fun PrivateCollectionInput('):
+                     src.index('internal fun PrivateDialogBody(')]
+        for guard in ('InterceptPlatformTextInput(interceptor', 'nextHandler.startInputMethod(',
+                      'request.createInputConnection(outAttributes)', 'InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS',
+                      'EditorInfo.IME_FLAG_NO_EXTRACT_UI', 'Build.VERSION.SDK_INT >= 26',
+                      'EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING', 'return connection'):
+            self.assertIn(guard, method)
+
     def test_accessible_primitives(self):
         src = HOST.read_text()
         self.assertIn('Icons.AutoMirrored.Filled.ArrowBack', src)

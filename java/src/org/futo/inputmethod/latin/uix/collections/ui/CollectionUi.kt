@@ -43,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
@@ -186,6 +187,7 @@ fun CollectionConfirmation(title: String, message: String, confirmLabel: String,
 }
 
 /** Apply the same private, emoji-capable IME policy to search, labels and payloads. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun PrivateCollectionInput(content: @Composable () -> Unit) {
     InterceptPlatformTextInput(interceptor = { request, nextHandler ->
