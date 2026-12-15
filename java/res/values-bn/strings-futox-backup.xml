@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ব্যাকআপে ব্যক্তিগত স্টিকার ও সংরক্ষিত ক্রম একটি এনক্রিপশনবিহীন ফাইলে থাকে। ব্যবহারের ইতিহাস, প্রাপকের অনুমতি ও লগইনের তথ্য এতে থাকে না। বিশ্বস্ত গন্তব্য বেছে নিন।</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">অনুপস্থিত আইটেমের উল্লেখ ও পরিত্যক্ত ব্যাকআপের অস্থায়ী ফাইল সরাবেন? বিদ্যমান মিডিয়া ও ক্রম মুছে ফেলা হবে না।</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">কাজ সম্পূর্ণ হয়নি। বিদ্যমান ডেটা সংরক্ষিত আছে; ব্যর্থ পুনরুদ্ধারের ফলে গোষ্ঠীহীন স্টিকার রয়ে যেতে পারে। ফাইল পরীক্ষা করে নিজে আবার চেষ্টা করুন।</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">যাচাই করা এই সংগ্রহগুলি লাইব্রেরির সঙ্গে একত্র করবেন? বিদ্যমান রেকর্ড কখনও প্রতিস্থাপন করা হয় না; সংঘাত প্রত্যাখ্যান করা হয়।</string>
 </resources>

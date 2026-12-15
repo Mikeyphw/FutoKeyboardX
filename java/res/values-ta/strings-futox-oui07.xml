@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">மீட்டெடுப்பு ஏற்கெனவே உள்ள பதிவுகளை மேலெழுதாமல் சரிபார்க்கப்பட்ட காப்பகத்தை இணைக்கிறது. உள்ளூர் நூலகம் மாறினால் காப்புநகலை மீண்டும் தேர்ந்தெடுத்துப் பரிசீலிக்கவும்.</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">இந்தத் திரையிலிருந்து வெளியேறும் முன் செயல் முடிவடையும் வரை காத்திருக்கவும். சாதனத்தைப் பூட்டினால் அணுகல் ரத்து செய்யப்படும்.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">காப்புநகல் உறுதிப்படுத்தப்படவில்லை. தேர்ந்தெடுத்த ஆவணம் முழுமையற்றதாக இருக்கலாம். ஆவண வழங்குநர் வழியாக அதைச் சரிபார்க்கவும் அல்லது அகற்றவும்.</string>
+    <string name="futox_backup_restore_uncertain">மீட்டெடுப்பு உறுதிப்படுத்தப்படவில்லை. ஏற்கெனவே உள்ள தரவு மேலெழுதப்படாது, ஆனால் குழுவில் சேராத புதிய ஸ்டிக்கர்கள் இருக்கலாம். மீண்டும் முயல்வதற்கு முன் காப்பகத்தை மறுபரிசீலனை செய்யவும்.</string>
 </resources>

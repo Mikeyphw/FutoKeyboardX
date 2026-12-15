@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">ການສົ່ງແບບເນທີບຕ້ອງໃຊ້ Android 13 ຫຼື ໃໝ່ກວ່າ, ຮຸ່ນແອັບທີ່ກວດເບິ່ງແລ້ວ ແລະ ຕົວແກ້ໄຂຂໍ້ຄວາມໂດຍກົງທີ່ເໝາະສົມ ໂດຍເປີດການເຊື່ອມຕໍ່ HookLab. ຫຼັງຈາກການປ່ຽນແປງ ໃຫ້ເປີດແຜງສະຕິກເກີໃໝ່ໃນການສົນທະນານັ້ນ.</string>
     <string name="futox_ig_status_no_fallback">ການສົ່ງແບບມາດຕະຖານ ແລະແບບ native ເປັນອິດສະຫຼະຈາກກັນ. ບໍ່ມີການລອງໃໝ່ອັດຕະໂນມັດ ຫຼືປ່ຽນໄປວິທີອື່ນ.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">ຕົວແກ້ໄຂໄດ້ຮັບຄຳຂໍແບບ native ເພື່ອປະມວນຜົນ. ກວດເບິ່ງຄຳຕອບຈາກແອັບຊ່ວຍ; ຍັງບໍ່ຢືນຢັນວ່າສົ່ງເຖິງຜູ້ຮັບແລ້ວ.</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">ຕົວແກ້ໄຂປະຕິເສດຄຳຮ້ອງ. ບໍ່ໄດ້ລອງໃໝ່ແບບອັດຕະໂນມັດ ຫຼື ລອງເສັ້ນທາງອື່ນ.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">ບໍ່ສາມາດກວດສອບໄຟລ໌ຕົ້ນສະບັບ ຫຼື ການອະນຸຍາດສົ່ງຂອງມັນໄດ້. ກວດເບິ່ງສະຕິກເກີກ່ອນລອງໃໝ່ດ້ວຍຕົນເອງ.</string>
+    <string name="futox_ig_status_result_error">ບໍ່ສາມາດຢືນຢັນຜົນການສົ່ງໄດ້. ກວດເບິ່ງການສົນທະນາກ່ອນຈະພິຈາລະນາລອງໃໝ່ດ້ວຍຕົນເອງ.</string>
+    <string name="futox_ig_status_prepare_failed">ບໍ່ສາມາດກຽມໄຟລ໌ຕົ້ນສະບັບເພື່ອສົ່ງໄດ້. ບໍ່ໄດ້ສົ່ງຄຳຮ້ອງໄປຫາຕົວແກ້ໄຂ. ກວດເບິ່ງສະຕິກເກີ ແລະ ເລີ່ມລອງໃໝ່ດ້ວຍຕົນເອງຖ້າເໝາະສົມ.</string>
 </resources>

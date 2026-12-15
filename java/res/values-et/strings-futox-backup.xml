@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Kogude varukoopia</string>
     <string name="futox_backup_warning">Varukoopiad sisaldavad privaatseid kleebiseid ja salvestatud jadasid krüptimata failis. Kasutusajalugu, vastuvõtjate õigusi ega sisselogimisandmeid ei kaasata. Vali usaldusväärne sihtkoht.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Puhasta puuduvad viited</string>
+    <string name="futox_backup_cleanup_confirm">Kas eemaldada viited puuduvatele üksustele ja pooleli jäänud varunduse ajutised failid? Olemasolevaid meediume ega jadasid ei kustutata.</string>
+    <string name="futox_backup_done">Toiming lõpetatud</string>
+    <string name="futox_backup_working">Kogude kontrollimine või edastamine…</string>
+    <string name="futox_backup_failed">Toiming jäi lõpetamata. Olemasolevad andmed säilivad; ebaõnnestunud taastamine võib jätta rühmitamata kleebiseid. Kontrollige faili ja proovige selgesõnaliselt uuesti.</string>
+    <string name="futox_backup_counts">Kogud: %1$d · Jadad: %2$d · Kleebised: %3$d · Algsete meediumide baidid: %4$d</string>
+    <string name="futox_backup_restore_confirm">Kas liita need kontrollitud kogud teegiga? Olemasolevaid kirjeid ei kirjutata kunagi üle; konfliktid lükatakse tagasi.</string>
 </resources>

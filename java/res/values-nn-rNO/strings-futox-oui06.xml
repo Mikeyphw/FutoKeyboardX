@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Importer klistremerke</string>
+    <string name="futox_import_share_title">Importer delte bilete</string>
+    <string name="futox_import_choose">Vel bilete</string>
+    <string name="futox_import_choose_notice">Vel opptil 16 PNG-, WebP-, JPEG- eller GIF-bilete. Du kan gå gjennom målet før import.</string>
+    <string name="futox_import_review">Gå gjennom (tal: %1$d)</string>
     <string name="futox_import_share_notice">Ein annan app delte desse bileta. Ingen bilete blir opna eller importerte før du stadfestar nedanfor.</string>
     <string name="futox_import_review_notice">Dei opphavlege byta i biletet blir bevarte. Vel ei samling, eller importer utan å leggje til i ei samling.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Den førespurde samlinga er utilgjengeleg. Vel eit mål uttrykkeleg.</string>
+    <string name="futox_import_no_pack">Inga samling</string>
+    <string name="futox_import_destination">Mål: %1$s</string>
+    <string name="futox_import_confirm">Importer (tal: %1$d)</string>
+    <string name="futox_import_running">Importerer bilete…</string>
+    <string name="futox_import_stopping">Stoppar etter gjeldande bilete…</string>
+    <string name="futox_import_stop">Stopp etter gjeldande bilete</string>
+    <string name="futox_import_progress">Handsama: %1$d / %2$d</string>
+    <string name="futox_import_result">Importresultat</string>
+    <string name="futox_import_existing">Allereie i biblioteket</string>
+    <string name="futox_import_unconfirmed">Ikkje stadfesta</string>
+    <string name="futox_import_remaining">Attståande</string>
+    <string name="futox_import_not_attempted">Ikkje forsøkt</string>
     <string name="futox_import_uncertain_notice">Nokre importeringar kunne ikkje stadfestast. Ein original eller ei endring i ei samling kan allereie finnast. Kontroller klistremerkebiblioteket før du prøver igjen.</string>
 </resources>

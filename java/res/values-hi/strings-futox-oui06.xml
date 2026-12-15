@@ -5,8 +5,8 @@
     <string name="futox_import_choose">Choose images</string>
     <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
     <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
+    <string name="futox_import_share_notice">दूसरे ऐप ने ये छवियाँ साझा की हैं। नीचे पुष्टि करने तक कोई छवि खोली या आयात नहीं की जाएगी।</string>
+    <string name="futox_import_review_notice">मूल छवि के बाइट सुरक्षित रखे जाते हैं। संग्रह चुनें या किसी संग्रह में जोड़े बिना आयात करें।</string>
     <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
     <string name="futox_import_no_pack">No collection</string>
     <string name="futox_import_destination">Destination: %1$s</string>
@@ -20,5 +20,5 @@
     <string name="futox_import_unconfirmed">Unconfirmed</string>
     <string name="futox_import_remaining">Remaining</string>
     <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_uncertain_notice">कुछ आयातों की पुष्टि नहीं हो सकी। मूल फ़ाइल या संग्रह में बदलाव पहले से मौजूद हो सकता है। फिर प्रयास करने से पहले स्टिकर लाइब्रेरी जाँचें।</string>
 </resources>

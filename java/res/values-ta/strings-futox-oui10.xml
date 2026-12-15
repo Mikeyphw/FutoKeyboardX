@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">நேட்டிவ் அனுப்புதலுக்கு Android 13 அல்லது அதற்குப் பிந்தைய பதிப்பு, பரிசீலிக்கப்பட்ட உருவாக்கம் மற்றும் HookLab ஒருங்கிணைப்பு இயக்கப்பட்ட தகுதியான நேரடிச் செய்தித் திருத்தி தேவை. மாற்றத்திற்குப் பின் அந்த உரையாடலில் ஸ்டிக்கர் பலகையை மீண்டும் திறக்கவும்.</string>
     <string name="futox_ig_status_no_fallback">வழக்கமான அனுப்பலும் நேட்டிவ் அனுப்பலும் தனித்தனியானவை. தானாக மீண்டும் முயற்சி செய்யப்படுவதில்லை அல்லது வேறு முறைக்கு மாறுவதில்லை.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">திருத்தி நேட்டிவ் கோரிக்கையைச் செயலாக்க ஏற்றுள்ளது. துணைச் செயலியின் பின்னூட்டத்தைச் சரிபார்க்கவும்; பெறுநரிடம் சென்றடைந்தது உறுதிப்படுத்தப்படவில்லை.</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">திருத்தி கோரிக்கையை நிராகரித்தது. தானியங்கி மறுமுயற்சியோ மாற்று வழியோ முயற்சிக்கப்படவில்லை.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">அசல் அல்லது அதை அனுப்புவதற்கான அனுமதியைச் சரிபார்க்க முடியவில்லை. நீங்களே மீண்டும் முயல்வதற்கு முன் ஸ்டிக்கரைப் பரிசீலிக்கவும்.</string>
+    <string name="futox_ig_status_result_error">அனுப்புதலின் முடிவை உறுதிப்படுத்த முடியவில்லை. நீங்களே மீண்டும் முயல்வதைப் பற்றி முடிவெடுக்கும் முன் உரையாடலைச் சரிபார்க்கவும்.</string>
+    <string name="futox_ig_status_prepare_failed">அசலை அனுப்பத் தயாரிக்க முடியவில்லை. திருத்திக்கு எந்தக் கோரிக்கையும் அனுப்பப்படவில்லை. ஸ்டிக்கரைப் பரிசீலித்து பொருத்தமானால் நீங்களே மீண்டும் முயலவும்.</string>
 </resources>

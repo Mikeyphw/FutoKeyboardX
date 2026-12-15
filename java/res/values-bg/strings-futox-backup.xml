@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Резервно копие на колекции</string>
     <string name="futox_backup_warning">Резервните копия съдържат лични стикери и запазени последователности в некриптиран файл. Историята на използване, разрешенията на получателите и данните за вход не са включени. Изберете надеждно местоназначение.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Почистване на липсващи препратки</string>
     <string name="futox_backup_cleanup_confirm">Да се премахнат ли препратките към липсващи елементи и изоставените временни файлове за резервни копия? Съществуващите медийни файлове и последователности няма да бъдат изтрити.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Операцията е завършена</string>
+    <string name="futox_backup_working">Проверка или прехвърляне на колекции…</string>
     <string name="futox_backup_failed">Операцията не е завършена. Съществуващите данни се запазват; неуспешно възстановяване може да остави стикери извън колекциите. Проверете файла и при необходимост изрично започнете нов опит.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Колекции: %1$d · Последователности: %2$d · Стикери: %3$d · Байтове на оригиналната медия: %4$d</string>
     <string name="futox_backup_restore_confirm">Да се слеят ли тези проверени колекции с библиотеката? Съществуващите записи никога не се презаписват; конфликтите се отхвърлят.</string>
 </resources>

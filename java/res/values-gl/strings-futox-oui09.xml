@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Limpar a busca</string>
+    <string name="futox_sticker_panel_done">Feito</string>
+    <string name="futox_sticker_panel_back">Volver aos adhesivos</string>
+    <string name="futox_sticker_panel_finish_search">Remate a busca para ver, enviar ou xestionar adhesivos.</string>
+    <string name="futox_sticker_panel_no_editor">Explore os adhesivos. Non hai ningún editor apto para o envío.</string>
+    <string name="futox_sticker_panel_count">Adhesivos: %1$d</string>
+    <string name="futox_sticker_panel_empty">Aínda non hai adhesivos. Importe unha imaxe para comezar.</string>
+    <string name="futox_sticker_panel_preview">Vista previa do adhesivo</string>
+    <string name="futox_sticker_panel_animated">Animado</string>
+    <string name="futox_sticker_panel_standard_ready">Inserción estándar de imaxes dispoñible</string>
+    <string name="futox_sticker_panel_standard_unavailable">Inserción estándar de imaxes non dispoñible</string>
+    <string name="futox_sticker_panel_native_ready">Vía nativa de Instagram dispoñible</string>
+    <string name="futox_sticker_panel_native_unavailable">Vía nativa de Instagram non dispoñible</string>
     <string name="futox_sticker_panel_native_note">A aceptación polo editor só indica procesamento, non unha entrega confirmada a unha persoa destinataria.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Enviar pola vía nativa de Instagram</string>
+    <string name="futox_sticker_panel_stop">Deter animación</string>
+    <string name="futox_sticker_panel_play">Reproducir animación</string>
 </resources>

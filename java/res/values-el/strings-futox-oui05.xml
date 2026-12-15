@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Λεπτομέρειες αυτοκόλλητου</string>
+    <string name="futox_sticker_selected">Επιλεγμένα: %1$d</string>
+    <string name="futox_sticker_select">Επιλογή αυτοκόλλητου</string>
+    <string name="futox_sticker_select_all">Επιλογή ορατών στοιχείων</string>
+    <string name="futox_sticker_batch_actions">Ενέργειες επιλογής</string>
+    <string name="futox_sticker_batch_favorite">Προσθήκη στα αγαπημένα</string>
+    <string name="futox_sticker_batch_unfavorite">Αφαίρεση από τα αγαπημένα</string>
+    <string name="futox_sticker_batch_add">Προσθήκη σε συλλογή</string>
+    <string name="futox_sticker_batch_remove">Αφαίρεση από αυτήν τη συλλογή</string>
     <string name="futox_sticker_batch_remove_confirm">Να αφαιρεθούν τα επιλεγμένα στοιχεία από αυτή τη συλλογή; Τα πρωτότυπα παραμένουν. Επιλεγμένα: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Να διαγραφούν οριστικά τα επιλεγμένα πρωτότυπα και τα μεταδεδομένα τους; Τα αυτοκόλλητα διαγράφονται ένα προς ένα και η διαγραφή δεν αναιρείται. Επιλεγμένα: %1$d.</string>
     <string name="futox_sticker_batch_partial">Πρόοδος διαγραφής: %1$d / %2$d. Ανοίξτε ξανά τη βιβλιοθήκη για να ελέγξετε τα αυτοκόλλητα που απομένουν.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Αναπαραγωγή κινούμενης εικόνας</string>
+    <string name="futox_sticker_stop">Διακοπή προεπισκόπησης</string>
+    <string name="futox_sticker_animation_unavailable">Η κινούμενη προεπισκόπηση δεν είναι διαθέσιμη σε αυτήν τη συσκευή.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Καρέ: %5$d</string>
+    <string name="futox_sticker_pack_count">Αυτοκόλλητα: %1$d</string>
 </resources>

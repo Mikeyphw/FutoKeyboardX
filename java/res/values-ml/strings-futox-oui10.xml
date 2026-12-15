@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">നേറ്റീവ് അയയ്ക്കലിന് Android 13 അല്ലെങ്കിൽ അതിനു ശേഷമുള്ള പതിപ്പ്, അവലോകനം ചെയ്ത ബിൽഡ്, HookLab സംയോജനം പ്രവർത്തനക്ഷമമാക്കിയ യോഗ്യമായ നേരിട്ടുള്ള സന്ദേശ എഡിറ്റർ എന്നിവ ആവശ്യമാണ്. മാറ്റങ്ങൾക്കുശേഷം ആ ചാറ്റിൽ സ്റ്റിക്കർ പാനൽ വീണ്ടും തുറക്കുക.</string>
     <string name="futox_ig_status_no_fallback">സ്റ്റാൻഡേർഡ് ഡെലിവറിയും നേറ്റീവ് ഡെലിവറിയും സ്വതന്ത്രമാണ്. സ്വയമേവ വീണ്ടും ശ്രമിക്കുകയോ മറ്റൊരു രീതിയിലേക്ക് മാറുകയോ ചെയ്യുന്നില്ല.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">എഡിറ്റർ നേറ്റീവ് അഭ്യർത്ഥന പ്രോസസ്സ് ചെയ്യാൻ സ്വീകരിച്ചു. സഹായി ആപ്പിന്റെ പ്രതികരണം പരിശോധിക്കുക; സ്വീകർത്താവിന് ലഭിച്ചതായി സ്ഥിരീകരിച്ചിട്ടില്ല.</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">എഡിറ്റർ അഭ്യർത്ഥന നിരസിച്ചു. സ്വയമേവ വീണ്ടും ശ്രമിക്കുകയോ മറ്റൊരു വഴി പരീക്ഷിക്കുകയോ ചെയ്തില്ല.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">യഥാർഥ ഫയലോ അത് അയയ്ക്കാനുള്ള അനുമതിയോ പരിശോധിച്ചുറപ്പിക്കാനായില്ല. സ്വയം അടുത്ത ശ്രമം നടത്തുന്നതിനു മുമ്പ് സ്റ്റിക്കർ പരിശോധിക്കുക.</string>
+    <string name="futox_ig_status_result_error">അയയ്ക്കലിന്റെ ഫലം സ്ഥിരീകരിക്കാനായില്ല. സ്വയം വീണ്ടും ശ്രമിക്കുന്നതിനു മുമ്പ് ചാറ്റ് പരിശോധിക്കുക.</string>
+    <string name="futox_ig_status_prepare_failed">യഥാർഥ ഫയൽ അയയ്ക്കാൻ തയ്യാറാക്കാനായില്ല. എഡിറ്ററിന് ഒരു അഭ്യർത്ഥനയും നൽകിയിട്ടില്ല. സ്റ്റിക്കർ പരിശോധിച്ച് ഉചിതമെങ്കിൽ സ്വയം വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

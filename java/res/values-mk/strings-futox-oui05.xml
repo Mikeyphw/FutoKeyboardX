@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Детали за налепницата</string>
+    <string name="futox_sticker_selected">Избрано: %1$d</string>
+    <string name="futox_sticker_select">Избери налепница</string>
+    <string name="futox_sticker_select_all">Избери видливи</string>
+    <string name="futox_sticker_batch_actions">Дејства за изборот</string>
+    <string name="futox_sticker_batch_favorite">Додај во омилени</string>
+    <string name="futox_sticker_batch_unfavorite">Отстрани од омилени</string>
+    <string name="futox_sticker_batch_add">Додај во колекција</string>
+    <string name="futox_sticker_batch_remove">Отстрани од оваа колекција</string>
     <string name="futox_sticker_batch_remove_confirm">Да се отстранат избраните ставки од оваа збирка? Оригиналите ќе останат. Избрани: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Трајно да се избришат избраните оригинали и нивните метаподатоци? Налепниците се бришат една по една и бришењето не може да се врати. Избрани: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Напредок на бришењето: %1$d / %2$d. Повторно отворете ја библиотеката за да ги проверите преостанатите налепници.</string>
+    <string name="futox_sticker_play">Пушти анимација</string>
+    <string name="futox_sticker_stop">Запри преглед</string>
+    <string name="futox_sticker_animation_unavailable">Анимираниот преглед не е достапен на овој уред.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Бајти: %4$d · Кадри: %5$d</string>
+    <string name="futox_sticker_pack_count">Налепници: %1$d</string>
 </resources>

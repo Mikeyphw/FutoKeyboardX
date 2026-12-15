@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Záloha kolekcií</string>
     <string name="futox_backup_warning">Zálohy obsahujú súkromné nálepky a uložené sekvencie v nešifrovanom súbore. História používania, oprávnenia príjemcov a prihlasovacie údaje nie sú zahrnuté. Vyberte dôveryhodné umiestnenie.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Vyčistiť chýbajúce odkazy</string>
     <string name="futox_backup_cleanup_confirm">Odstrániť odkazy na chýbajúce položky a opustené dočasné súbory záloh? Existujúce médiá a sekvencie sa nevymažú.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Operácia dokončená</string>
+    <string name="futox_backup_working">Kontrola alebo prenos kolekcií…</string>
     <string name="futox_backup_failed">Operácia nebola dokončená. Existujúce údaje sa zachovajú; po neúspešnom obnovení môžu zostať nezaradené nálepky. Skontrolujte súbor a prípadne výslovne spustite nový pokus.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Kolekcie: %1$d · Sekvencie: %2$d · Nálepky: %3$d · Bajty pôvodných médií: %4$d</string>
     <string name="futox_backup_restore_confirm">Zlúčiť tieto overené kolekcie s knižnicou? Existujúce záznamy sa nikdy neprepisujú; konflikty sa odmietajú.</string>
 </resources>

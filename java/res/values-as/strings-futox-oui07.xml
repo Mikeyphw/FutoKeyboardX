@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">পুনৰুদ্ধাৰে বৰ্তমানৰ ৰেকৰ্ড সলনি কৰি নিলিখাকৈ পৰীক্ষিত আৰ্কাইভ একত্ৰিত কৰে। স্থানীয় লাইব্ৰেৰী সলনি হ’লে বেকআপ আকৌ বাছনি কৰি পৰ্যালোচনা কৰক।</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">এই স্ক্ৰীনখন এৰাৰ আগতে কাৰ্যটো সম্পূৰ্ণ হোৱালৈ অপেক্ষা কৰক। ডিভাইচ লক কৰিলে প্ৰৱেশাধিকাৰ বাতিল হয়।</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">বেকআপ নিশ্চিত হোৱা নাই। বাছনি কৰা নথি অসম্পূৰ্ণ হ’ব পাৰে। নথি প্ৰদানকাৰীৰ জৰিয়তে সেইখন পৰীক্ষা কৰক বা আঁতৰাওক।</string>
+    <string name="futox_backup_restore_uncertain">পুনৰুদ্ধাৰ নিশ্চিত হোৱা নাই। বৰ্তমানৰ তথ্য সলনি কৰি লিখা নহয়, কিন্তু নতুন গোট নকৰা ষ্টিকাৰ থাকি যাব পাৰে। পুনৰ চেষ্টাৰ আগতে আৰ্কাইভ আকৌ পৰ্যালোচনা কৰক।</string>
 </resources>

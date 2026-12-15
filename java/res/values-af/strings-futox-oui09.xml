@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Vee soektog uit</string>
+    <string name="futox_sticker_panel_done">Klaar</string>
+    <string name="futox_sticker_panel_back">Terug na plakkers</string>
+    <string name="futox_sticker_panel_finish_search">Voltooi die soektog om plakkers te besigtig, te stuur of te bestuur.</string>
+    <string name="futox_sticker_panel_no_editor">Blaai deur plakkers. Geen geskikte redigeerder is vir aflewering beskikbaar nie.</string>
+    <string name="futox_sticker_panel_count">Plakkers: %1$d</string>
+    <string name="futox_sticker_panel_empty">Nog geen plakkers nie. Voer ’n beeld in om te begin.</string>
+    <string name="futox_sticker_panel_preview">Besigtig plakker</string>
+    <string name="futox_sticker_panel_animated">Geanimeer</string>
+    <string name="futox_sticker_panel_standard_ready">Standaardbeeldinvoeging beskikbaar</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standaardbeeldinvoeging onbeskikbaar</string>
+    <string name="futox_sticker_panel_native_ready">Inheemse Instagram-roete beskikbaar</string>
+    <string name="futox_sticker_panel_native_unavailable">Inheemse Instagram-roete onbeskikbaar</string>
     <string name="futox_sticker_panel_native_note">Aanvaarding deur die redigeerder dui slegs op verwerking, nie op bevestigde aflewering aan ’n ontvanger nie.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Stuur via inheemse Instagram-roete</string>
+    <string name="futox_sticker_panel_stop">Stop animasie</string>
+    <string name="futox_sticker_panel_play">Speel animasie</string>
 </resources>

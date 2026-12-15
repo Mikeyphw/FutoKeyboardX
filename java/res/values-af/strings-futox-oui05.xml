@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Plakkerbesonderhede</string>
+    <string name="futox_sticker_selected">Gekies: %1$d</string>
+    <string name="futox_sticker_select">Kies plakker</string>
+    <string name="futox_sticker_select_all">Kies sigbares</string>
+    <string name="futox_sticker_batch_actions">Seleksiebewerkings</string>
+    <string name="futox_sticker_batch_favorite">Voeg by gunstelinge</string>
+    <string name="futox_sticker_batch_unfavorite">Verwyder uit gunstelinge</string>
+    <string name="futox_sticker_batch_add">Voeg by versameling</string>
+    <string name="futox_sticker_batch_remove">Verwyder uit hierdie versameling</string>
     <string name="futox_sticker_batch_remove_confirm">Verwyder die gekose items uit hierdie versameling? Die oorspronklikes bly behoue. Gekies: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Vee die gekose oorspronklikes en hul metadata permanent uit? Plakkers word een vir een uitgevee en dit kan nie ongedaan gemaak word nie. Gekies: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Uitveevoordering: %1$d / %2$d. Heropen die biblioteek om oorblywende plakkers te verifieer.</string>
+    <string name="futox_sticker_play">Speel animasie</string>
+    <string name="futox_sticker_stop">Stop voorskou</string>
+    <string name="futox_sticker_animation_unavailable">Geanimeerde voorskou is onbeskikbaar op hierdie toestel.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Grepe: %4$d · Rame: %5$d</string>
+    <string name="futox_sticker_pack_count">Plakkers: %1$d</string>
 </resources>

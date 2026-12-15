@@ -427,10 +427,6 @@ class CollectionReturnNavigationTest {
             "pt-BR", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr-Latn", "sv", "sv-SE",
             "sw", "ta", "te", "th", "tl", "tr", "uk", "ur", "uz", "vi", "zh-CN", "zh-HK",
             "zh-TW", "zu")
-        val completeWarningTags = setOf("ar", "bg", "bs", "cs", "da", "de", "el", "es", "es-AR", "es-ES", "es-MX", "es-US",
-            "fa", "fi", "fr", "fr-CA", "he", "hr", "hu", "id", "it", "ja", "ko", "ms",
-            "nb", "nb-NO", "nl", "nn-NO", "pl", "pt", "pt-BR", "pt-PT", "ro", "ru", "sk", "sr",
-            "sr-Latn", "sv", "sv-SE", "tr", "uk", "ur", "vi", "zh-CN", "zh-HK", "zh-TW")
         val priorityWarnings = intArrayOf(R.string.futox_backup_busy_notice,
             R.string.futox_backup_warning,
             R.string.futox_ig_status_no_fallback,
@@ -466,7 +462,7 @@ class CollectionReturnNavigationTest {
             val localized = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply { setLocale(locale) })
             val rtl = tag in listOf("ar", "he", "fa", "ur")
             assertTrue("Layout direction for $tag", localized.resources.configuration.layoutDirection == if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
-            val expectedWarnings = if (tag in completeWarningTags) priorityWarnings + remainingWarnings else priorityWarnings
+            val expectedWarnings = priorityWarnings + remainingWarnings
             for (id in expectedWarnings) {
                 assertTrue("Localized warning $id for $tag",
                     localized.getString(id) != english.getString(id))

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Pastro kërkimin</string>
+    <string name="futox_sticker_panel_done">U krye</string>
+    <string name="futox_sticker_panel_back">Kthehu te ngjitëset</string>
+    <string name="futox_sticker_panel_finish_search">Përfundoni kërkimin për të parë, dërguar ose menaxhuar ngjitëset.</string>
+    <string name="futox_sticker_panel_no_editor">Shfletoni ngjitëset. Nuk ka redaktor të përshtatshëm për dërgim.</string>
+    <string name="futox_sticker_panel_count">Ngjitëse: %1$d</string>
+    <string name="futox_sticker_panel_empty">Nuk ka ende ngjitëse. Importoni një imazh për të filluar.</string>
+    <string name="futox_sticker_panel_preview">Parapamje e ngjitëses</string>
+    <string name="futox_sticker_panel_animated">E animuar</string>
+    <string name="futox_sticker_panel_standard_ready">Futja standarde e imazheve është e disponueshme</string>
+    <string name="futox_sticker_panel_standard_unavailable">Futja standarde e imazheve nuk është e disponueshme</string>
+    <string name="futox_sticker_panel_native_ready">Dërgimi vendas përmes Instagram është i disponueshëm</string>
+    <string name="futox_sticker_panel_native_unavailable">Dërgimi vendas përmes Instagram nuk është i disponueshëm</string>
     <string name="futox_sticker_panel_native_note">Pranimi nga redaktuesi tregon vetëm përpunimin, jo dorëzimin e konfirmuar te marrësi.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Dërgo përmes mënyrës vendase të Instagram</string>
+    <string name="futox_sticker_panel_stop">Ndalo animacionin</string>
+    <string name="futox_sticker_panel_play">Luaj animacionin</string>
 </resources>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Klistermærkedetaljer</string>
+    <string name="futox_sticker_selected">Valgte: %1$d</string>
+    <string name="futox_sticker_select">Vælg klistermærke</string>
+    <string name="futox_sticker_select_all">Vælg synlige</string>
+    <string name="futox_sticker_batch_actions">Handlinger for markering</string>
+    <string name="futox_sticker_batch_favorite">Føj til favoritter</string>
+    <string name="futox_sticker_batch_unfavorite">Fjern fra favoritter</string>
+    <string name="futox_sticker_batch_add">Føj til samling</string>
+    <string name="futox_sticker_batch_remove">Fjern fra denne samling</string>
     <string name="futox_sticker_batch_remove_confirm">Fjern de valgte elementer fra denne samling? Originalerne bevares. Valgt: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Slet de valgte originaler og deres metadata permanent? Klistermærker slettes ét ad gangen, og sletningen kan ikke fortrydes. Valgt: %1$d.</string>
     <string name="futox_sticker_batch_partial">Sletningsstatus: %1$d / %2$d. Åbn biblioteket igen for at kontrollere de resterende klistermærker.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Afspil animation</string>
+    <string name="futox_sticker_stop">Stop forhåndsvisning</string>
+    <string name="futox_sticker_animation_unavailable">Animeret forhåndsvisning er ikke tilgængelig på denne enhed.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Billedrammer: %5$d</string>
+    <string name="futox_sticker_pack_count">Klistermærker: %1$d</string>
 </resources>

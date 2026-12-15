@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">Последователностите не са достъпни за този редактор.</string>
+    <string name="futox_panel_retry">Повторен опит</string>
+    <string name="futox_panel_results">Последователности: %1$d</string>
+    <string name="futox_panel_finish_search">Приключете търсенето, за да вмъквате или управлявате последователности.</string>
     <string name="futox_panel_no_history">Новото използване на последователности не се записва в този редактор.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">Вмъкнато, но историята на скорошното използване не можа да бъде обновена.</string>
+    <string name="futox_panel_empty">Няма запазени последователности. Създайте една, за да започнете.</string>
+    <string name="futox_panel_insert">Вмъкване на последователност</string>
     <string name="futox_panel_clear_confirm">Да се изчисти ли историята на последно използваните последователности? Запазените последователности и любимите се запазват.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">Изчистване на търсенето на последователности</string>
 </resources>

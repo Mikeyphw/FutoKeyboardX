@@ -5,10 +5,10 @@
     <string name="futox_panel_retry">Retry</string>
     <string name="futox_panel_results">Sequences: %1$d</string>
     <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
+    <string name="futox_panel_no_history">ഈ എഡിറ്ററിൽ ക്രമങ്ങളുടെ പുതിയ ഉപയോഗം രേഖപ്പെടുത്തില്ല.</string>
     <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
     <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
     <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
+    <string name="futox_panel_clear_confirm">സമീപകാല ക്രമങ്ങളുടെ ചരിത്രം മായ്ക്കണോ? സംരക്ഷിച്ച ക്രമങ്ങളും പ്രിയപ്പെട്ടവയും നിലനിർത്തും.</string>
     <string name="futox_panel_clear_search">Clear sequence search</string>
 </resources>

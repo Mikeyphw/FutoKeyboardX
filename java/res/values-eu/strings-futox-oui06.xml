@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">Inportatu eranskailuak</string>
+    <string name="futox_import_share_title">Inportatu partekatutako irudiak</string>
+    <string name="futox_import_choose">Aukeratu irudiak</string>
+    <string name="futox_import_choose_notice">Aukeratu gehienez 16 PNG, WebP, JPEG edo GIF irudi. Inportatu aurretik helburua berrikus dezakezu.</string>
+    <string name="futox_import_review">Berrikusi (kopurua: %1$d)</string>
+    <string name="futox_import_share_notice">Beste aplikazio batek partekatu ditu irudi hauek. Ez da irudirik irekiko edo inportatuko behean baieztatu arte.</string>
+    <string name="futox_import_review_notice">Jatorrizko irudiaren byteak mantentzen dira. Aukeratu bilduma bat edo inportatu bilduma batean gehitu gabe.</string>
+    <string name="futox_import_missing_pack">Eskatutako bilduma ez dago erabilgarri. Aukeratu berariaz helburua.</string>
+    <string name="futox_import_no_pack">Bildumarik gabe</string>
+    <string name="futox_import_destination">Helburua: %1$s</string>
+    <string name="futox_import_confirm">Inportatu (kopurua: %1$d)</string>
+    <string name="futox_import_running">Irudiak inportatzen…</string>
+    <string name="futox_import_stopping">Uneko irudiaren ondoren gelditzen…</string>
+    <string name="futox_import_stop">Gelditu uneko irudiaren ondoren</string>
+    <string name="futox_import_progress">Prozesatuta: %1$d / %2$d</string>
+    <string name="futox_import_result">Inportazioaren emaitzak</string>
+    <string name="futox_import_existing">Jada liburutegian</string>
+    <string name="futox_import_unconfirmed">Baieztatu gabe</string>
+    <string name="futox_import_remaining">Geratzen direnak</string>
+    <string name="futox_import_not_attempted">Ez da saiatu</string>
+    <string name="futox_import_uncertain_notice">Inportazio batzuk ezin izan dira baieztatu. Baliteke jatorrizkoa edo bildumaren aldaketa lehendik egotea. Egiaztatu eranskailuen liburutegia berriro saiatu aurretik.</string>
 </resources>

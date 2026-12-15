@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Очисти претрагу</string>
+    <string name="futox_sticker_panel_done">Готово</string>
+    <string name="futox_sticker_panel_back">Назад на налепнице</string>
+    <string name="futox_sticker_panel_finish_search">Завршите претрагу за преглед, слање или управљање налепницама.</string>
+    <string name="futox_sticker_panel_no_editor">Прегледајте налепнице. Нема одговарајућег уређивача за слање.</string>
+    <string name="futox_sticker_panel_count">Налепнице: %1$d</string>
+    <string name="futox_sticker_panel_empty">Још нема налепница. Увезите слику за почетак.</string>
+    <string name="futox_sticker_panel_preview">Преглед налепнице</string>
+    <string name="futox_sticker_panel_animated">Анимирано</string>
+    <string name="futox_sticker_panel_standard_ready">Стандардно уметање слика доступно</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандардно уметање слика није доступно</string>
+    <string name="futox_sticker_panel_native_ready">Изворно слање путем Instagramа доступно</string>
+    <string name="futox_sticker_panel_native_unavailable">Изворно слање путем Instagramа није доступно</string>
     <string name="futox_sticker_panel_native_note">Прихватање од стране уређивача означава само обраду, а не потврђену испоруку примаоцу.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Пошаљи путем изворног слања Instagramа</string>
+    <string name="futox_sticker_panel_stop">Заустави анимацију</string>
+    <string name="futox_sticker_panel_play">Покрени анимацију</string>
 </resources>

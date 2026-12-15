@@ -5,10 +5,10 @@
     <string name="futox_panel_retry">Retry</string>
     <string name="futox_panel_results">Sequences: %1$d</string>
     <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
+    <string name="futox_panel_no_history">ការប្រើលំដាប់ថ្មីមិនត្រូវបានកត់ត្រាក្នុងកម្មវិធីកែសម្រួលនេះទេ។</string>
     <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
     <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
     <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
+    <string name="futox_panel_clear_confirm">សម្អាតប្រវត្តិលំដាប់ថ្មីៗឬ? លំដាប់ដែលបានរក្សាទុក និងធាតុដែលពេញចិត្តនឹងនៅដដែល។</string>
     <string name="futox_panel_clear_search">Clear sequence search</string>
 </resources>

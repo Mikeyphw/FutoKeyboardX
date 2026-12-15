@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Kolekciju dublējums</string>
     <string name="futox_backup_warning">Dublējumkopijās privātās uzlīmes un saglabātās secības atrodas nešifrētā failā. Lietošanas vēsture, saņēmēju atļaujas un pieteikšanās dati netiek iekļauti. Izvēlieties uzticamu galamērķi.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Notīrīt trūkstošās atsauces</string>
+    <string name="futox_backup_cleanup_confirm">Noņemt atsauces uz trūkstošajiem vienumiem un pamestus dublējuma pagaidu failus? Esošie multivides faili un secības netiks dzēsti.</string>
+    <string name="futox_backup_done">Darbība pabeigta</string>
+    <string name="futox_backup_working">Kolekciju pārbaude vai pārsūtīšana…</string>
+    <string name="futox_backup_failed">Darbība nav pabeigta. Esošie dati tiek saglabāti; pēc neveiksmīgas atjaunošanas var palikt negrupētas uzlīmes. Pārbaudiet failu un nepārprotami sāciet jaunu mēģinājumu.</string>
+    <string name="futox_backup_counts">Kolekcijas: %1$d · Secības: %2$d · Uzlīmes: %3$d · Sākotnējās multivides baiti: %4$d</string>
+    <string name="futox_backup_restore_confirm">Apvienot šīs pārbaudītās kolekcijas ar bibliotēku? Esošie ieraksti nekad netiek pārrakstīti; konflikti tiek noraidīti.</string>
 </resources>

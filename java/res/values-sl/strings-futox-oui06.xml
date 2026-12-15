@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">Uvozi nalepke</string>
+    <string name="futox_import_share_title">Uvozi deljene slike</string>
+    <string name="futox_import_choose">Izberi slike</string>
+    <string name="futox_import_choose_notice">Izberite do 16 slik PNG, WebP, JPEG ali GIF. Pred uvozom lahko pregledate cilj.</string>
+    <string name="futox_import_review">Preglej (število: %1$d)</string>
+    <string name="futox_import_share_notice">Druga aplikacija je delila te slike. Nobena slika ne bo odprta ali uvožena, dokler spodaj ne potrdite.</string>
+    <string name="futox_import_review_notice">Bajti izvirne slike se ohranijo. Izberite zbirko ali uvozite brez dodajanja v zbirko.</string>
+    <string name="futox_import_missing_pack">Zahtevana zbirka ni na voljo. Izrecno izberite cilj.</string>
+    <string name="futox_import_no_pack">Brez zbirke</string>
+    <string name="futox_import_destination">Cilj: %1$s</string>
+    <string name="futox_import_confirm">Uvozi (število: %1$d)</string>
+    <string name="futox_import_running">Uvažanje slik…</string>
+    <string name="futox_import_stopping">Ustavljanje po trenutni sliki…</string>
+    <string name="futox_import_stop">Ustavi po trenutni sliki</string>
+    <string name="futox_import_progress">Obdelano: %1$d / %2$d</string>
+    <string name="futox_import_result">Rezultati uvoza</string>
+    <string name="futox_import_existing">Že v knjižnici</string>
+    <string name="futox_import_unconfirmed">Nepotrjeno</string>
+    <string name="futox_import_remaining">Preostalo</string>
+    <string name="futox_import_not_attempted">Ni bilo poskusa</string>
+    <string name="futox_import_uncertain_notice">Nekaterih uvozov ni bilo mogoče potrditi. Izvirnik ali sprememba zbirke morda že obstaja. Pred ponovnim poskusom preverite knjižnico nalepk.</string>
 </resources>

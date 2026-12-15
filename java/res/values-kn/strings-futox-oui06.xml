@@ -5,8 +5,8 @@
     <string name="futox_import_choose">Choose images</string>
     <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
     <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
+    <string name="futox_import_share_notice">ಬೇರೊಂದು ಆ್ಯಪ್ ಈ ಚಿತ್ರಗಳನ್ನು ಹಂಚಿಕೊಂಡಿದೆ. ಕೆಳಗೆ ದೃಢಪಡಿಸುವವರೆಗೆ ಯಾವುದೇ ಚಿತ್ರವನ್ನು ತೆರೆಯುವುದಿಲ್ಲ ಅಥವಾ ಆಮದು ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="futox_import_review_notice">ಮೂಲ ಚಿತ್ರದ ಬೈಟ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ. ಸಂಗ್ರಹವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸಂಗ್ರಹಕ್ಕೆ ಸೇರಿಸದೆ ಆಮದು ಮಾಡಿ.</string>
     <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
     <string name="futox_import_no_pack">No collection</string>
     <string name="futox_import_destination">Destination: %1$s</string>
@@ -20,5 +20,5 @@
     <string name="futox_import_unconfirmed">Unconfirmed</string>
     <string name="futox_import_remaining">Remaining</string>
     <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_uncertain_notice">ಕೆಲವು ಆಮದುಗಳನ್ನು ದೃಢಪಡಿಸಲಾಗಲಿಲ್ಲ. ಮೂಲ ಫೈಲ್ ಅಥವಾ ಸಂಗ್ರಹದ ಬದಲಾವಣೆ ಈಗಾಗಲೇ ಇರಬಹುದು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಸ್ಟಿಕ್ಕರ್ ಲೈಬ್ರರಿ ಪರಿಶೀಲಿಸಿ.</string>
 </resources>

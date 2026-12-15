@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Αντίγραφο ασφαλείας συλλογών</string>
     <string name="futox_backup_warning">Τα αντίγραφα ασφαλείας περιέχουν ιδιωτικά αυτοκόλλητα και αποθηκευμένες ακολουθίες σε μη κρυπτογραφημένο αρχείο. Το ιστορικό χρήσης, οι άδειες παραληπτών και τα διαπιστευτήρια εξαιρούνται. Επιλέξτε αξιόπιστο προορισμό.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Εκκαθάριση αναφορών που λείπουν</string>
     <string name="futox_backup_cleanup_confirm">Να αφαιρεθούν οι αναφορές σε στοιχεία που λείπουν και τα εγκαταλελειμμένα προσωρινά αρχεία αντιγράφων ασφαλείας; Τα υπάρχοντα πολυμέσα και οι ακολουθίες δεν θα διαγραφούν.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Η λειτουργία ολοκληρώθηκε</string>
+    <string name="futox_backup_working">Έλεγχος ή μεταφορά συλλογών…</string>
     <string name="futox_backup_failed">Η λειτουργία δεν ολοκληρώθηκε. Τα υπάρχοντα δεδομένα διατηρούνται· μια αποτυχημένη επαναφορά μπορεί να αφήσει αυτοκόλλητα εκτός συλλογών. Ελέγξτε το αρχείο και ξεκινήστε ρητά νέα προσπάθεια, εάν χρειάζεται.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Συλλογές: %1$d · Ακολουθίες: %2$d · Αυτοκόλλητα: %3$d · Byte αρχικών πολυμέσων: %4$d</string>
     <string name="futox_backup_restore_confirm">Να συγχωνευθούν αυτές οι επαληθευμένες συλλογές με τη βιβλιοθήκη; Οι υπάρχουσες εγγραφές δεν αντικαθίστανται ποτέ· οι διενέξεις απορρίπτονται.</string>
 </resources>

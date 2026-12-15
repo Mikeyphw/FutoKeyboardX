@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Keresés törlése</string>
+    <string name="futox_sticker_panel_done">Kész</string>
+    <string name="futox_sticker_panel_back">Vissza a matricákhoz</string>
+    <string name="futox_sticker_panel_finish_search">Fejezze be a keresést a matricák előnézetéhez, küldéséhez vagy kezeléséhez.</string>
+    <string name="futox_sticker_panel_no_editor">Matricák böngészése. Nem érhető el küldésre alkalmas szerkesztő.</string>
+    <string name="futox_sticker_panel_count">Matricák: %1$d</string>
+    <string name="futox_sticker_panel_empty">Még nincsenek matricák. A kezdéshez importáljon egy képet.</string>
+    <string name="futox_sticker_panel_preview">Matrica előnézete</string>
+    <string name="futox_sticker_panel_animated">Animált</string>
+    <string name="futox_sticker_panel_standard_ready">Szabványos képbeszúrás elérhető</string>
+    <string name="futox_sticker_panel_standard_unavailable">Szabványos képbeszúrás nem érhető el</string>
+    <string name="futox_sticker_panel_native_ready">Natív Instagram-küldés elérhető</string>
+    <string name="futox_sticker_panel_native_unavailable">Natív Instagram-küldés nem érhető el</string>
     <string name="futox_sticker_panel_native_note">A szerkesztő elfogadása csak a feldolgozást jelzi, nem a címzetthez való megerősített kézbesítést.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Küldés natív Instagram-útvonalon</string>
+    <string name="futox_sticker_panel_stop">Animáció leállítása</string>
+    <string name="futox_sticker_panel_play">Animáció lejátszása</string>
 </resources>

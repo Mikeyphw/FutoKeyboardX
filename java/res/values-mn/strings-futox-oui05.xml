@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">Сонгосон зүйлсийг энэ цуглуулгаас хасах уу? Эх файлууд үлдэнэ. Сонгосон: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Сонгосон эх файлууд болон тэдгээрийн мета өгөгдлийг бүрмөсөн устгах уу? Наалтыг нэг нэгээр нь устгах бөгөөд буцаах боломжгүй. Сонгосон: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">Устгалын явц: %1$d / %2$d. Үлдсэн стикерийг шалгахын тулд санг дахин нээнэ үү.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

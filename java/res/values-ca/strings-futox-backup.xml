@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Còpia de seguretat de col·leccions</string>
     <string name="futox_backup_warning">Les còpies de seguretat contenen adhesius privats i seqüències desades en un fitxer sense xifrar. Se n’exclouen l’historial d’ús, els permisos dels destinataris i les credencials. Trieu una destinació de confiança.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Elimina les referències que falten</string>
+    <string name="futox_backup_cleanup_confirm">Voleu eliminar les referències a elements que falten i els fitxers temporals de còpia de seguretat abandonats? No se suprimiran els fitxers multimèdia ni les seqüències existents.</string>
+    <string name="futox_backup_done">Operació completada</string>
+    <string name="futox_backup_working">S’estan comprovant o transferint les col·leccions…</string>
+    <string name="futox_backup_failed">Operació no completada. Es conserven les dades existents; una restauració fallida pot deixar adhesius sense agrupar. Comproveu el fitxer i torneu-ho a intentar explícitament.</string>
+    <string name="futox_backup_counts">Col·leccions: %1$d · Seqüències: %2$d · Adhesius: %3$d · Bytes multimèdia originals: %4$d</string>
+    <string name="futox_backup_restore_confirm">Voleu fusionar aquestes col·leccions verificades amb la biblioteca? No se sobreescriuen mai els registres existents; es rebutgen els conflictes.</string>
 </resources>

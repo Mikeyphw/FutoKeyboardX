@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ബാക്കപ്പുകളിൽ സ്വകാര്യ സ്റ്റിക്കറുകളും സംരക്ഷിച്ച ക്രമങ്ങളും എൻക്രിപ്റ്റ് ചെയ്യാത്ത ഫയലിലുണ്ട്. ഉപയോഗചരിത്രം, സ്വീകർത്താക്കളുടെ അനുമതികൾ, ലോഗിൻ വിവരങ്ങൾ എന്നിവ ഉൾപ്പെടുത്തുന്നില്ല. വിശ്വസനീയമായ ലക്ഷ്യസ്ഥാനം തിരഞ്ഞെടുക്കുക.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">കാണാതായ ഇനങ്ങളിലേക്കുള്ള റഫറൻസുകളും ഉപേക്ഷിച്ച ബാക്കപ്പിന്റെ താൽക്കാലിക ഫയലുകളും നീക്കണോ? നിലവിലുള്ള മീഡിയയും ക്രമങ്ങളും ഇല്ലാതാക്കില്ല.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">പ്രവർത്തനം പൂർത്തിയായില്ല. നിലവിലുള്ള ഡാറ്റ നിലനിർത്തും; പരാജയപ്പെട്ട പുനഃസ്ഥാപനം ഗ്രൂപ്പിലില്ലാത്ത സ്റ്റിക്കറുകൾ അവശേഷിപ്പിച്ചേക്കാം. ഫയൽ പരിശോധിച്ച് സ്വയം വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">പരിശോധിച്ച ഈ ശേഖരങ്ങൾ ലൈബ്രറിയുമായി ലയിപ്പിക്കണോ? നിലവിലുള്ള രേഖകൾ ഒരിക്കലും തിരുത്തിയെഴുതില്ല; വൈരുദ്ധ്യങ്ങൾ നിരസിക്കും.</string>
 </resources>

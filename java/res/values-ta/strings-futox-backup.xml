@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">காப்புப்பிரதிகளில் தனிப்பட்ட ஸ்டிக்கர்களும் சேமித்த வரிசைகளும் குறியாக்கம் செய்யப்படாத கோப்பில் இருக்கும். பயன்பாட்டு வரலாறு, பெறுநர் அனுமதிகள் மற்றும் உள்நுழைவுச் சான்றுகள் சேர்க்கப்படாது. நம்பகமான இலக்கைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">இல்லாத உருப்படிகளுக்கான குறிப்புகளையும் கைவிடப்பட்ட காப்புநகலின் தற்காலிகக் கோப்புகளையும் அகற்றவா? ஏற்கெனவே உள்ள ஊடகங்களும் தொடர்களும் நீக்கப்படாது.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">செயல்பாடு நிறைவடையவில்லை. ஏற்கெனவே உள்ள தரவு தக்கவைக்கப்படுகிறது; தோல்வியுற்ற மீட்டெடுப்பு குழுவில் சேராத ஸ்டிக்கர்களை விட்டுச்செல்லலாம். கோப்பைச் சரிபார்த்து நீங்களே மீண்டும் முயலவும்.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">சரிபார்க்கப்பட்ட இந்தத் தொகுப்புகளை நூலகத்துடன் இணைக்கவா? ஏற்கெனவே உள்ள பதிவுகள் ஒருபோதும் மேலெழுதப்படாது; முரண்பாடுகள் நிராகரிக்கப்படும்.</string>
 </resources>

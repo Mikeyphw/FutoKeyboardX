@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">बॅकअपमध्ये खाजगी स्टिकर्स आणि जतन केलेले क्रम एन्क्रिप्ट न केलेल्या फाइलमध्ये असतात. वापराचा इतिहास, प्राप्तकर्त्यांच्या परवानग्या आणि लॉगिन माहिती समाविष्ट केलेली नाही. विश्वासार्ह ठिकाण निवडा.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">गहाळ घटकांचे संदर्भ आणि अर्धवट सोडलेल्या बॅकअपच्या तात्पुरत्या फाइल्स काढायच्या? विद्यमान मीडिया आणि क्रम हटवले जाणार नाहीत.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">कार्य पूर्ण झाले नाही. विद्यमान डेटा राखला आहे; अयशस्वी पुनर्संचयित प्रक्रियेमुळे गट नसलेले स्टिकर्स उरू शकतात. फाइल तपासा आणि स्वतः पुन्हा प्रयत्न करा.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">हे पडताळलेले संग्रह लायब्ररीत विलीन करायचे? विद्यमान नोंदी कधीही अधिलिखित होत नाहीत; विसंगती नाकारल्या जातात.</string>
 </resources>

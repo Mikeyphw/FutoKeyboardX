@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Detalii autocolant</string>
+    <string name="futox_sticker_selected">Selectate: %1$d</string>
+    <string name="futox_sticker_select">Selectează autocolantul</string>
+    <string name="futox_sticker_select_all">Selectează elementele vizibile</string>
+    <string name="futox_sticker_batch_actions">Acțiuni pentru selecție</string>
+    <string name="futox_sticker_batch_favorite">Adaugă la favorite</string>
+    <string name="futox_sticker_batch_unfavorite">Elimină din favorite</string>
+    <string name="futox_sticker_batch_add">Adaugă la colecție</string>
+    <string name="futox_sticker_batch_remove">Elimină din această colecție</string>
     <string name="futox_sticker_batch_remove_confirm">Eliminați selecția din această colecție? Originalele rămân. Selectate: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Ștergeți definitiv originalele selectate și metadatele lor? Stickerele sunt șterse pe rând, iar ștergerea nu poate fi anulată. Selectate: %1$d.</string>
     <string name="futox_sticker_batch_partial">Progresul ștergerii: %1$d / %2$d. Redeschideți biblioteca pentru a verifica stickerele rămase.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Redă animația</string>
+    <string name="futox_sticker_stop">Oprește previzualizarea</string>
+    <string name="futox_sticker_animation_unavailable">Previzualizarea animată nu este disponibilă pe acest dispozitiv.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Octeți: %4$d · Cadre: %5$d</string>
+    <string name="futox_sticker_pack_count">Autocolante: %1$d</string>
 </resources>

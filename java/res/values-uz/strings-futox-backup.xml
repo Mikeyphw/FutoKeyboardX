@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">Zaxira nusxalarida shaxsiy stikerlar va saqlangan ketma-ketliklar shifrlanmagan faylda bo‘ladi. Foydalanish tarixi, oluvchilarning ruxsatlari va kirish ma’lumotlari kiritilmaydi. Ishonchli manzilni tanlang.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">Yoʻq elementlarga havolalar va tashlab ketilgan vaqtinchalik zaxiralash fayllari olib tashlansinmi? Mavjud media va ketma-ketliklar oʻchirilmaydi.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">Amal yakunlanmadi. Mavjud maʼlumotlar saqlanadi; muvaffaqiyatsiz tiklash guruhlanmagan stikerlarni qoldirishi mumkin. Faylni tekshiring va ongli ravishda qayta urinib koʻring.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">Tekshirilgan ushbu toʻplamlar kutubxonaga birlashtirilsinmi? Mavjud yozuvlar hech qachon ustidan yozilmaydi; ziddiyatlar rad etiladi.</string>
 </resources>

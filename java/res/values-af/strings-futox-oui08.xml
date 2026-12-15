@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Reekse is onbeskikbaar vir hierdie redigeerder.</string>
+    <string name="futox_panel_retry">Probeer weer</string>
+    <string name="futox_panel_results">Reekse: %1$d</string>
+    <string name="futox_panel_finish_search">Voltooi die soektog om reekse in te voeg of te bestuur.</string>
+    <string name="futox_panel_no_history">Nuwe gebruik van reekse word nie in hierdie redigeerder aangeteken nie.</string>
+    <string name="futox_panel_history_failed">Ingevoeg, maar onlangse geskiedenis kon nie bygewerk word nie.</string>
+    <string name="futox_panel_empty">Geen gestoorde reekse nie. Skep een om te begin.</string>
+    <string name="futox_panel_insert">Voeg reeks in</string>
+    <string name="futox_panel_clear_confirm">Vee onlangse reeksgeskiedenis uit? Gestoorde reekse en gunstelinge word behou.</string>
+    <string name="futox_panel_clear_search">Vee reekssoektog uit</string>
 </resources>

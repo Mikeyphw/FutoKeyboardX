@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Изчистване на търсенето</string>
+    <string name="futox_sticker_panel_done">Готово</string>
+    <string name="futox_sticker_panel_back">Назад към стикерите</string>
+    <string name="futox_sticker_panel_finish_search">Приключете търсенето, за да преглеждате, изпращате или управлявате стикери.</string>
+    <string name="futox_sticker_panel_no_editor">Разглеждайте стикерите. Няма подходящ редактор за изпращане.</string>
+    <string name="futox_sticker_panel_count">Стикери: %1$d</string>
+    <string name="futox_sticker_panel_empty">Все още няма стикери. Импортирайте изображение, за да започнете.</string>
+    <string name="futox_sticker_panel_preview">Преглед на стикера</string>
+    <string name="futox_sticker_panel_animated">Анимирано</string>
+    <string name="futox_sticker_panel_standard_ready">Стандартно вмъкване на изображения е достъпно</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандартно вмъкване на изображения не е достъпно</string>
+    <string name="futox_sticker_panel_native_ready">Нативно изпращане чрез Instagram е достъпно</string>
+    <string name="futox_sticker_panel_native_unavailable">Нативно изпращане чрез Instagram не е достъпно</string>
     <string name="futox_sticker_panel_native_note">Приемането от редактора означава само обработка, а не потвърдена доставка до получател.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Нативно изпращане чрез Instagram</string>
+    <string name="futox_sticker_panel_stop">Спиране на анимацията</string>
+    <string name="futox_sticker_panel_play">Възпроизвеждане на анимация</string>
 </resources>

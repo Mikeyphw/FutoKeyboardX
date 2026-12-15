@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">Seçilmiş elementlər bu kolleksiyadan çıxarılsın? Orijinallar qalacaq. Seçilib: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Seçilmiş orijinallar və onların metaməlumatları həmişəlik silinsin? Stikerlər bir-bir silinir və silinməni geri qaytarmaq olmaz. Seçilib: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">Silmə gedişi: %1$d / %2$d. Qalan stikerləri yoxlamaq üçün kitabxananı yenidən açın.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

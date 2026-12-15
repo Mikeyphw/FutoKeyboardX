@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Tühjenda otsing</string>
+    <string name="futox_sticker_panel_done">Valmis</string>
+    <string name="futox_sticker_panel_back">Tagasi kleebiste juurde</string>
+    <string name="futox_sticker_panel_finish_search">Lõpetage otsing kleebiste eelvaatamiseks, saatmiseks või haldamiseks.</string>
+    <string name="futox_sticker_panel_no_editor">Sirvige kleebiseid. Saatmiseks sobiv redaktor puudub.</string>
+    <string name="futox_sticker_panel_count">Kleebised: %1$d</string>
+    <string name="futox_sticker_panel_empty">Kleebiseid pole veel. Alustamiseks impordi pilt.</string>
+    <string name="futox_sticker_panel_preview">Kleebise eelvaade</string>
+    <string name="futox_sticker_panel_animated">Animeeritud</string>
+    <string name="futox_sticker_panel_standard_ready">Tavaline pildi lisamine saadaval</string>
+    <string name="futox_sticker_panel_standard_unavailable">Tavaline pildi lisamine pole saadaval</string>
+    <string name="futox_sticker_panel_native_ready">Natiivne Instagrami saatmine saadaval</string>
+    <string name="futox_sticker_panel_native_unavailable">Natiivne Instagrami saatmine pole saadaval</string>
     <string name="futox_sticker_panel_native_note">Redaktori nõusolek näitab üksnes töötlemist, mitte kinnitatud kohaletoimetamist vastuvõtjale.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Saada natiivselt Instagrami kaudu</string>
+    <string name="futox_sticker_panel_stop">Peata animatsioon</string>
+    <string name="futox_sticker_panel_play">Esita animatsioon</string>
 </resources>

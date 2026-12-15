@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ຂໍ້ມູນສຳຮອງມີສະຕິກເກີສ່ວນຕົວ ແລະລຳດັບທີ່ບັນທຶກໄວ້ໃນໄຟລ໌ທີ່ບໍ່ໄດ້ເຂົ້າລະຫັດ. ບໍ່ລວມປະຫວັດການໃຊ້ງານ, ສິດຂອງຜູ້ຮັບ ແລະຂໍ້ມູນເຂົ້າລະບົບ. ເລືອກປາຍທາງທີ່ໄວ້ໃຈໄດ້.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">ລຶບການອ້າງອີງຫາລາຍການທີ່ຫາຍໄປ ແລະ ໄຟລ໌ຊົ່ວຄາວຂອງການສຳຮອງທີ່ຖືກປະຖິ້ມບໍ? ສື່ ແລະ ລຳດັບທີ່ມີຢູ່ຈະບໍ່ຖືກລຶບ.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">ການດຳເນີນງານບໍ່ສຳເລັດ. ຂໍ້ມູນທີ່ມີຢູ່ຈະຖືກເກັບໄວ້; ການກູ້ຄືນທີ່ລົ້ມເຫຼວອາດເຮັດໃຫ້ມີສະຕິກເກີທີ່ບໍ່ຢູ່ໃນກຸ່ມ. ກວດສອບໄຟລ໌ ແລະ ເລີ່ມລອງໃໝ່ດ້ວຍຕົນເອງ.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">ລວມຊຸດສະສົມທີ່ກວດສອບແລ້ວເຫຼົ່ານີ້ເຂົ້າກັບຄັງບໍ? ບັນທຶກທີ່ມີຢູ່ຈະບໍ່ຖືກຂຽນທັບເດັດຂາດ; ຂໍ້ຂັດແຍ່ງຈະຖືກປະຕິເສດ.</string>
 </resources>

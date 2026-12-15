@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">ਮੁੜ-ਬਹਾਲੀ ਤਸਦੀਕ ਕੀਤੇ ਆਰਕਾਈਵ ਨੂੰ ਮੌਜੂਦਾ ਰਿਕਾਰਡਾਂ ਉੱਤੇ ਮੁੜ ਲਿਖੇ ਬਿਨਾਂ ਮਿਲਾਉਂਦੀ ਹੈ। ਸਥਾਨਕ ਲਾਇਬ੍ਰੇਰੀ ਬਦਲਣ ਤੇ ਬੈਕਅੱਪ ਮੁੜ ਚੁਣੋ ਅਤੇ ਵੇਖੋ।</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">ਇਸ ਸਕ੍ਰੀਨ ਤੋਂ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਕਾਰਵਾਈ ਪੂਰੀ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰੋ। ਡਿਵਾਈਸ ਲਾਕ ਕਰਨ ਨਾਲ ਪਹੁੰਚ ਰੱਦ ਹੋ ਜਾਂਦੀ ਹੈ।</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">ਬੈਕਅੱਪ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ। ਚੁਣਿਆ ਦਸਤਾਵੇਜ਼ ਅਧੂਰਾ ਹੋ ਸਕਦਾ ਹੈ। ਆਪਣੇ ਦਸਤਾਵੇਜ਼ ਪ੍ਰਦਾਤਾ ਰਾਹੀਂ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ ਜਾਂ ਹਟਾਓ।</string>
+    <string name="futox_backup_restore_uncertain">ਮੁੜ-ਬਹਾਲੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ। ਮੌਜੂਦਾ ਡਾਟੇ ਉੱਤੇ ਮੁੜ ਨਹੀਂ ਲਿਖਿਆ ਜਾਂਦਾ, ਪਰ ਨਵੇਂ ਬਿਨਾਂ ਸਮੂਹ ਵਾਲੇ ਸਟਿੱਕਰ ਰਹਿ ਸਕਦੇ ਹਨ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਰਕਾਈਵ ਮੁੜ ਵੇਖੋ।</string>
 </resources>

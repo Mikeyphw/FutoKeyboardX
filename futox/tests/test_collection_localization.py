@@ -18,7 +18,7 @@ class CollectionLocalizationTests(unittest.TestCase):
         for loc in DRAFT_LOCALES:
             self.assertEqual(report['locale_sets'][loc]['identical_candidates'], [], loc)
         self.assertEqual(report['intentional_shared_terms'], sum(map(len, SHARED_TERMS.values())))
-        self.assertEqual(report['draft_sets'], 31)
+        self.assertEqual(report['draft_sets'], 58)
         self.assertEqual(report['repeated_label_findings'], 0)
         self.assertEqual(report['critical_warning_candidates'], sum(len(r['critical_warning_candidates']) for r in report['locale_sets'].values()))
         for loc, declarations in SHARED_TERMS.items():
@@ -37,18 +37,18 @@ class CollectionLocalizationTests(unittest.TestCase):
         self.assertEqual(report['non_english_sets'], 86)
         self.assertEqual(report['sets_without_priority_warning_candidates'], 86)
         self.assertEqual(report['priority_warning_candidates'], 0)
-        self.assertEqual(report['sets_without_critical_warning_candidates'], 46)
-        self.assertEqual(report['warning_roster_draft_sets'], 46)
+        self.assertEqual(report['sets_without_critical_warning_candidates'], 86)
+        self.assertEqual(report['warning_roster_draft_sets'], 86)
         for loc in WARNING_DRAFT_LOCALES:
             row = report['locale_sets'][loc]
             self.assertFalse(row['critical_warning_candidates'], loc)
             self.assertFalse(row['draft_translation_authored'], loc)
             self.assertTrue(row['identical_candidates'], loc)
             self.assertTrue(row['independent_linguistic_review_required'], loc)
-        self.assertEqual(report['critical_warning_candidates'], 680)
-        self.assertEqual(report['english_identical_candidates'], 6872)
+        self.assertEqual(report['critical_warning_candidates'], 0)
+        self.assertEqual(report['english_identical_candidates'], 3168)
         self.assertFalse(acceptance_failed(report, require_no_priority=True))
-        self.assertTrue(acceptance_failed(report, require_no_critical=True))
+        self.assertFalse(acceptance_failed(report, require_no_critical=True))
         self.assertTrue(acceptance_failed(report, require_no_fallback=True))
 
     def test_warning_gates_distinguish_regression_and_other_deficits(self):
@@ -130,7 +130,11 @@ class CollectionLocalizationTests(unittest.TestCase):
         def ids(name):
             return set(re.findall(r'R\.string\.(\w+)', re.search(r'val ' + name + r' = intArrayOf\((.*?)\)', block, re.S).group(1)))
         self.assertEqual(roster('tags'), {tag(loc) for loc, row in report['locale_sets'].items() if not row['english_resource_set']})
-        self.assertEqual(roster('completeWarningTags'), {tag(loc) for loc in DRAFT_LOCALES | WARNING_DRAFT_LOCALES})
+        self.assertEqual(roster('tags'), {tag(loc) for loc in DRAFT_LOCALES | WARNING_DRAFT_LOCALES})
+        body = test.split('fun collectionLocalizedResourceFormatting()', 1)[1]
+        self.assertIn('val expectedWarnings = priorityWarnings + remainingWarnings', body)
+        self.assertIn('for (id in expectedWarnings)', body)
+        self.assertNotIn('completeWarningTags', body)
         self.assertEqual(ids('priorityWarnings'), PRIORITY_WARNINGS)
         self.assertEqual(ids('remainingWarnings'), CRITICAL_WARNINGS - PRIORITY_WARNINGS)
 

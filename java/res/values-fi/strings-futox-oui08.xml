@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">Sarjat eivät ole käytettävissä tässä muokkaimessa.</string>
+    <string name="futox_panel_retry">Yritä uudelleen</string>
+    <string name="futox_panel_results">Sarjat: %1$d</string>
+    <string name="futox_panel_finish_search">Lopeta haku lisätäksesi tai hallitaksesi sarjoja.</string>
     <string name="futox_panel_no_history">Sekvenssien uutta käyttöä ei tallenneta tässä muokkaimessa.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">Lisätty, mutta viimeaikaista käyttöhistoriaa ei voitu päivittää.</string>
+    <string name="futox_panel_empty">Ei tallennettuja sarjoja. Luo ensin sarja.</string>
+    <string name="futox_panel_insert">Lisää sarja</string>
     <string name="futox_panel_clear_confirm">Tyhjennetäänkö viimeksi käytettyjen sekvenssien historia? Tallennetut sekvenssit ja suosikit säilyvät.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">Tyhjennä sarjahaku</string>
 </resources>

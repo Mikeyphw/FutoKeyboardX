@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Secības šajā redaktorā nav pieejamas.</string>
+    <string name="futox_panel_retry">Mēģināt vēlreiz</string>
+    <string name="futox_panel_results">Secības: %1$d</string>
+    <string name="futox_panel_finish_search">Pabeidziet meklēšanu, lai ievietotu vai pārvaldītu secības.</string>
+    <string name="futox_panel_no_history">Šajā redaktorā netiek reģistrēta jauna secību lietošana.</string>
+    <string name="futox_panel_history_failed">Ievietots, taču neseno lietojumu vēsturi neizdevās atjaunināt.</string>
+    <string name="futox_panel_empty">Nav saglabātu secību. Lai sāktu, izveidojiet vienu.</string>
+    <string name="futox_panel_insert">Ievietot secību</string>
+    <string name="futox_panel_clear_confirm">Notīrīt neseno secību vēsturi? Saglabātās secības un izlase tiek saglabāta.</string>
+    <string name="futox_panel_clear_search">Notīrīt secību meklēšanu</string>
 </resources>

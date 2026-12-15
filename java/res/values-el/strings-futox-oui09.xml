@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Εκκαθάριση αναζήτησης</string>
+    <string name="futox_sticker_panel_done">Τέλος</string>
+    <string name="futox_sticker_panel_back">Επιστροφή στα αυτοκόλλητα</string>
+    <string name="futox_sticker_panel_finish_search">Ολοκληρώστε την αναζήτηση για προεπισκόπηση, αποστολή ή διαχείριση αυτοκόλλητων.</string>
+    <string name="futox_sticker_panel_no_editor">Περιηγηθείτε στα αυτοκόλλητα. Δεν είναι διαθέσιμος κατάλληλος επεξεργαστής για αποστολή.</string>
+    <string name="futox_sticker_panel_count">Αυτοκόλλητα: %1$d</string>
+    <string name="futox_sticker_panel_empty">Δεν υπάρχουν ακόμη αυτοκόλλητα. Εισαγάγετε μια εικόνα για να ξεκινήσετε.</string>
+    <string name="futox_sticker_panel_preview">Προεπισκόπηση αυτοκόλλητου</string>
+    <string name="futox_sticker_panel_animated">Κινούμενο</string>
+    <string name="futox_sticker_panel_standard_ready">Τυπική εισαγωγή εικόνας διαθέσιμη</string>
+    <string name="futox_sticker_panel_standard_unavailable">Τυπική εισαγωγή εικόνας μη διαθέσιμη</string>
+    <string name="futox_sticker_panel_native_ready">Εγγενής αποστολή μέσω Instagram διαθέσιμη</string>
+    <string name="futox_sticker_panel_native_unavailable">Εγγενής αποστολή μέσω Instagram μη διαθέσιμη</string>
     <string name="futox_sticker_panel_native_note">Η αποδοχή από το πρόγραμμα επεξεργασίας σημαίνει μόνο επεξεργασία και όχι επιβεβαιωμένη παράδοση σε παραλήπτη.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Εγγενής αποστολή μέσω Instagram</string>
+    <string name="futox_sticker_panel_stop">Διακοπή κινούμενης εικόνας</string>
+    <string name="futox_sticker_panel_play">Αναπαραγωγή κινούμενης εικόνας</string>
 </resources>

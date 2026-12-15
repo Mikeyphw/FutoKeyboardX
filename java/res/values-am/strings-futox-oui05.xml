@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">የተመረጡት ንጥሎች ከዚህ ስብስብ ይወገዱ? ዋናዎቹ ፋይሎች ይቀራሉ። የተመረጡ፦ %1$d።</string>
     <string name="futox_sticker_batch_delete_confirm">የተመረጡት ዋና ፋይሎችና ሜታዳታቸው በቋሚነት ይሰረዙ? ተለጣፊዎች አንድ በአንድ ይሰረዛሉ፣ ስረዛውንም መቀልበስ አይቻልም። የተመረጡ፦ %1$d።</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">የመሰረዝ ሂደት፦ %1$d / %2$d። የቀሩትን ተለጣፊዎች ለማረጋገጥ ቤተ መጽሐፍቱን እንደገና ይክፈቱ።</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

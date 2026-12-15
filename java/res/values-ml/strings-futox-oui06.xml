@@ -5,8 +5,8 @@
     <string name="futox_import_choose">Choose images</string>
     <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
     <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
+    <string name="futox_import_share_notice">മറ്റൊരു ആപ്പ് ഈ ചിത്രങ്ങൾ പങ്കിട്ടു. താഴെ സ്ഥിരീകരിക്കുന്നതുവരെ ഒരു ചിത്രവും തുറക്കുകയോ ഇറക്കുമതി ചെയ്യുകയോ ചെയ്യില്ല.</string>
+    <string name="futox_import_review_notice">യഥാർഥ ചിത്രത്തിന്റെ ബൈറ്റുകൾ സംരക്ഷിക്കും. ശേഖരം തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ശേഖരത്തിൽ ചേർക്കാതെ ഇറക്കുമതി ചെയ്യുക.</string>
     <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
     <string name="futox_import_no_pack">No collection</string>
     <string name="futox_import_destination">Destination: %1$s</string>
@@ -20,5 +20,5 @@
     <string name="futox_import_unconfirmed">Unconfirmed</string>
     <string name="futox_import_remaining">Remaining</string>
     <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_uncertain_notice">ചില ഇറക്കുമതികൾ സ്ഥിരീകരിക്കാനായില്ല. യഥാർഥ ഫയലോ ശേഖരത്തിലെ മാറ്റമോ ഇതിനകം ഉണ്ടായിരിക്കാം. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് സ്റ്റിക്കർ ലൈബ്രറി പരിശോധിക്കുക.</string>
 </resources>

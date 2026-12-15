@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Podrobnosti nálepky</string>
+    <string name="futox_sticker_selected">Vybráno: %1$d</string>
+    <string name="futox_sticker_select">Vybrat nálepku</string>
+    <string name="futox_sticker_select_all">Vybrat viditelné</string>
+    <string name="futox_sticker_batch_actions">Akce výběru</string>
+    <string name="futox_sticker_batch_favorite">Přidat do oblíbených</string>
+    <string name="futox_sticker_batch_unfavorite">Odebrat z oblíbených</string>
+    <string name="futox_sticker_batch_add">Přidat do kolekce</string>
+    <string name="futox_sticker_batch_remove">Odebrat z této kolekce</string>
     <string name="futox_sticker_batch_remove_confirm">Odebrat vybrané položky z této kolekce? Originály zůstanou zachovány. Vybráno: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Trvale smazat vybrané originály a jejich metadata? Nálepky se mažou jednotlivě a smazání nelze vrátit. Vybráno: %1$d.</string>
     <string name="futox_sticker_batch_partial">Průběh mazání: %1$d / %2$d. Znovu otevřete knihovnu a ověřte zbývající nálepky.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Přehrát animaci</string>
+    <string name="futox_sticker_stop">Zastavit náhled</string>
+    <string name="futox_sticker_animation_unavailable">Animovaný náhled není na tomto zařízení dostupný.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajty: %4$d · Snímky: %5$d</string>
+    <string name="futox_sticker_pack_count">Nálepky: %1$d</string>
 </resources>

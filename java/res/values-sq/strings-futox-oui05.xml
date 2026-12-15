@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Hollësi të ngjitëses</string>
+    <string name="futox_sticker_selected">Të zgjedhura: %1$d</string>
+    <string name="futox_sticker_select">Zgjidh ngjitësen</string>
+    <string name="futox_sticker_select_all">Zgjidh të dukshmet</string>
+    <string name="futox_sticker_batch_actions">Veprimet e përzgjedhjes</string>
+    <string name="futox_sticker_batch_favorite">Shto te të preferuarat</string>
+    <string name="futox_sticker_batch_unfavorite">Hiq nga të preferuarat</string>
+    <string name="futox_sticker_batch_add">Shto në koleksion</string>
+    <string name="futox_sticker_batch_remove">Hiq nga ky koleksion</string>
     <string name="futox_sticker_batch_remove_confirm">Të hiqen elementet e përzgjedhura nga ky koleksion? Origjinalet mbeten. Përzgjedhur: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Të fshihen përgjithmonë origjinalet e përzgjedhura dhe metadatat e tyre? Ngjitëset fshihen një nga një dhe fshirja nuk mund të zhbëhet. Përzgjedhur: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Përparimi i fshirjes: %1$d / %2$d. Rihapni bibliotekën për të verifikuar ngjitëset e mbetura.</string>
+    <string name="futox_sticker_play">Luaj animacionin</string>
+    <string name="futox_sticker_stop">Ndalo parapamjen</string>
+    <string name="futox_sticker_animation_unavailable">Parapamja e animuar nuk është e disponueshme në këtë pajisje.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajtet: %4$d · Kuadrot: %5$d</string>
+    <string name="futox_sticker_pack_count">Ngjitëse: %1$d</string>
 </resources>

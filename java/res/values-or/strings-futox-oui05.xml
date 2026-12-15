@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">ବଛାଯାଇଥିବା ଆଇଟମ୍‌ଗୁଡ଼ିକୁ ଏହି ସଂଗ୍ରହରୁ ହଟାଇବେ? ମୂଳ ଛବିଗୁଡ଼ିକ ରହିବ। ବଛାଯାଇଛି: %1$d।</string>
     <string name="futox_sticker_batch_delete_confirm">ବଛାଯାଇଥିବା ମୂଳ ଛବି ଓ ସେଗୁଡ଼ିକର ମେଟାଡାଟା ସ୍ଥାୟୀ ଭାବରେ ବିଲୋପ କରିବେ? ଷ୍ଟିକର୍ ଗୁଡ଼ିକ ଗୋଟିଏ ପରେ ଗୋଟିଏ ବିଲୋପ ହୁଏ ଓ ଏହା ଫେରାଇ ହେବ ନାହିଁ। ବଛାଯାଇଛି: %1$d।</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">ବିଲୋପ ଅଗ୍ରଗତି: %1$d / %2$d। ବାକି ଷ୍ଟିକର ଯାଞ୍ଚ ପାଇଁ ଲାଇବ୍ରେରୀ ପୁଣି ଖୋଲନ୍ତୁ।</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Kolekcijų atsarginė kopija</string>
     <string name="futox_backup_warning">Atsarginėse kopijose privatūs lipdukai ir išsaugotos sekos laikomi nešifruotame faile. Naudojimo istorija, gavėjų leidimai ir prisijungimo duomenys neįtraukiami. Pasirinkite patikimą paskirties vietą.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Išvalyti trūkstamas nuorodas</string>
+    <string name="futox_backup_cleanup_confirm">Pašalinti nuorodas į trūkstamus elementus ir nebaigto atsarginio kopijavimo laikinuosius failus? Esama medija ir sekos nebus ištrintos.</string>
+    <string name="futox_backup_done">Operacija baigta</string>
+    <string name="futox_backup_working">Tikrinamos arba perkeliamos kolekcijos…</string>
+    <string name="futox_backup_failed">Operacija nebaigta. Esami duomenys išsaugomi; nepavykus atkurti gali likti nesugrupuotų lipdukų. Patikrinkite failą ir aiškiai inicijuokite naują bandymą.</string>
+    <string name="futox_backup_counts">Kolekcijos: %1$d · Sekos: %2$d · Lipdukai: %3$d · Originalios medijos baitai: %4$d</string>
+    <string name="futox_backup_restore_confirm">Sujungti šias patikrintas kolekcijas su biblioteka? Esami įrašai niekada neperrašomi; konfliktai atmetami.</string>
 </resources>

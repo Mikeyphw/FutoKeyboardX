@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Záloha kolekcí</string>
     <string name="futox_backup_warning">Zálohy obsahují soukromé nálepky a uložené sekvence v nešifrovaném souboru. Historie používání, oprávnění příjemců a přihlašovací údaje nejsou zahrnuty. Vyberte důvěryhodné umístění.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Vyčistit chybějící odkazy</string>
     <string name="futox_backup_cleanup_confirm">Odstranit odkazy na chybějící položky a opuštěné dočasné soubory záloh? Stávající média a sekvence nebudou smazány.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Operace dokončena</string>
+    <string name="futox_backup_working">Kontrola nebo přenos kolekcí…</string>
     <string name="futox_backup_failed">Operace nebyla dokončena. Stávající data zůstanou zachována; po neúspěšném obnovení mohou zůstat nezařazené nálepky. Zkontrolujte soubor a případně výslovně spusťte operaci znovu.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Kolekce: %1$d · Sekvence: %2$d · Nálepky: %3$d · Bajty původních médií: %4$d</string>
     <string name="futox_backup_restore_confirm">Sloučit tyto ověřené kolekce s knihovnou? Stávající záznamy se nikdy nepřepisují; konflikty jsou odmítnuty.</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Резервна копија на колекции</string>
     <string name="futox_backup_warning">Резервните копии содржат приватни налепници и зачувани низи во нешифрирана датотека. Историјата на користење, дозволите на примачите и податоците за најава не се вклучени. Изберете доверлива дестинација.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Исчисти упатувања што недостигаат</string>
+    <string name="futox_backup_cleanup_confirm">Да се отстранат упатувањата кон елементите што недостигаат и напуштените привремени датотеки за резервни копии? Постојните медиуми и секвенци нема да се избришат.</string>
+    <string name="futox_backup_done">Операцијата е завршена</string>
+    <string name="futox_backup_working">Проверка или пренос на колекции…</string>
+    <string name="futox_backup_failed">Операцијата не е завршена. Постојните податоци се зачувани; неуспешното враќање може да остави негрупирани налепници. Проверете ја датотеката и експлицитно обидете се повторно.</string>
+    <string name="futox_backup_counts">Колекции: %1$d · Секвенци: %2$d · Налепници: %3$d · Бајти на оригинални медиуми: %4$d</string>
+    <string name="futox_backup_restore_confirm">Да се спојат овие проверени колекции со библиотеката? Постојните записи никогаш не се препишуваат; конфликтите се одбиваат.</string>
 </resources>

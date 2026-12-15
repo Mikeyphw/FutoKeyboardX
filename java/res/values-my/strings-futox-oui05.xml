@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">ရွေးချယ်ထားသော အရာများကို ဤစုစည်းမှုမှ ဖယ်ရှားမလား။ မူလဖိုင်များ ကျန်ရှိမည်။ ရွေးထားသည်: %1$d။</string>
     <string name="futox_sticker_batch_delete_confirm">ရွေးချယ်ထားသော မူလဖိုင်များနှင့် ၎င်းတို့၏ မက်တာဒေတာကို အပြီးတိုင် ဖျက်မလား။ စတစ်ကာများကို တစ်ခုချင်း ဖျက်မည်ဖြစ်ပြီး ဖျက်ခြင်းကို ပြန်ဖျက်၍မရပါ။ ရွေးထားသည်: %1$d။</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">ဖျက်ခြင်း တိုးတက်မှု: %1$d / %2$d။ ကျန်ရှိသော စတစ်ကာများကို စစ်ဆေးရန် စာကြည့်တိုက်ကို ပြန်ဖွင့်ပါ။</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

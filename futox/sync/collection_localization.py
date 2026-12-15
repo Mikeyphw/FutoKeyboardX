@@ -13,7 +13,9 @@ FORMAT = re.compile(r'%(?:%|([1-9][0-9]*)\$([ds]))')
 DIRECTION = re.compile(r'\\u(?:200[eEfF]|202[a-eA-E]|206[6-9])|[\u200e\u200f\u202a-\u202e\u2066-\u2069]')
 DRAFT_LOCALES = frozenset('values-' + locale for locale in (
     'ar iw fa ur pt pt-rBR pt-rPT es es-rAR es-rES es-rMX es-rUS '
-    'fr fr-rCA de zh-rCN zh-rHK zh-rTW it nl sv sv-rSE ru ja ko in ms tr pl vi uk'
+    'fr fr-rCA de zh-rCN zh-rHK zh-rTW it nl sv sv-rSE ru ja ko in ms tr pl vi uk '
+    'b+sr+Latn bg bs cs da el fi hr hu nb nb-rNO nn-rNO ro sk sr '
+    'af be ca et eu gl is lt lv mk sl sq'
 ).split())
 
 # Exact locale + resource ID + expected literal; no sentence/locale-wide exemptions.
@@ -33,7 +35,18 @@ SHARED_TERMS = {
        for loc in ('sv', 'sv-rSE')},
     **{'values-' + loc: {'futox_seq_label': 'Label', 'futox_sticker_order_format': 'Format'}
        for loc in ('in', 'ms')},
+    'values-ca': {'futox_seq_text': 'Text', 'futox_sticker_order_format': 'Format'},
     'values-pl': {'futox_sticker_order_format': 'Format'},
+    'values-b+sr+Latn': {'futox_sticker_order_format': 'Format'},
+    'values-bs': {'futox_sticker_order_format': 'Format'},
+    'values-cs': {'futox_seq_text': 'Text'},
+    'values-da': {'futox_import_destination': 'Destination: %1$s', 'futox_sticker_order_format': 'Format'},
+    'values-hr': {'futox_sticker_order_format': 'Format'},
+    'values-nb': {'futox_sticker_order_format': 'Format'},
+    'values-nb-rNO': {'futox_sticker_order_format': 'Format'},
+    'values-nn-rNO': {'futox_sticker_order_format': 'Format'},
+    'values-ro': {'futox_seq_text': 'Text', 'futox_sticker_order_format': 'Format'},
+    'values-sk': {'futox_seq_text': 'Text'},
 }
 LIMITS = {'futox_import_choose_notice': ('16',),
           'futox_ig_status_requirements': ('13',),
@@ -67,7 +80,7 @@ PRIORITY_WARNINGS = frozenset((
 # These partially translated locales now have the entire critical warning roster
 # populated; they must not be promoted to DRAFT_LOCALES until all 160 keys are done.
 WARNING_DRAFT_LOCALES = frozenset('values-' + locale for locale in (
-    'b+sr+Latn bg bs cs da el fi hr hu nb nb-rNO nn-rNO ro sk sr'
+    'am as az bn gu hi hy ka kk km kn ky lo ml mn mr my ne or pa si sw ta te th tl uz zu'
 ).split())
 
 

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Tarran tiedot</string>
+    <string name="futox_sticker_selected">Valittu: %1$d</string>
+    <string name="futox_sticker_select">Valitse tarra</string>
+    <string name="futox_sticker_select_all">Valitse näkyvät</string>
+    <string name="futox_sticker_batch_actions">Valinnan toiminnot</string>
+    <string name="futox_sticker_batch_favorite">Lisää suosikkeihin</string>
+    <string name="futox_sticker_batch_unfavorite">Poista suosikeista</string>
+    <string name="futox_sticker_batch_add">Lisää kokoelmaan</string>
+    <string name="futox_sticker_batch_remove">Poista tästä kokoelmasta</string>
     <string name="futox_sticker_batch_remove_confirm">Poistetaanko valitut kohteet tästä kokoelmasta? Alkuperäiset säilyvät. Valittu: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Poistetaanko valitut alkuperäiset ja niiden metatiedot pysyvästi? Tarrat poistetaan yksi kerrallaan, eikä poistamista voi peruuttaa. Valittu: %1$d.</string>
     <string name="futox_sticker_batch_partial">Poiston edistyminen: %1$d / %2$d. Avaa kirjasto uudelleen tarkistaaksesi jäljellä olevat tarrat.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Toista animaatio</string>
+    <string name="futox_sticker_stop">Lopeta esikatselu</string>
+    <string name="futox_sticker_animation_unavailable">Animoitu esikatselu ei ole käytettävissä tällä laitteella.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Tavut: %4$d · Kehykset: %5$d</string>
+    <string name="futox_sticker_pack_count">Tarrat: %1$d</string>
 </resources>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Sekos šiame redaktoriuje nepasiekiamos.</string>
+    <string name="futox_panel_retry">Bandyti dar kartą</string>
+    <string name="futox_panel_results">Sekos: %1$d</string>
+    <string name="futox_panel_finish_search">Baikite paiešką, kad galėtumėte įterpti arba tvarkyti sekas.</string>
+    <string name="futox_panel_no_history">Šiame redaktoriuje naujas sekų naudojimas neregistruojamas.</string>
+    <string name="futox_panel_history_failed">Įterpta, bet naujausios istorijos atnaujinti nepavyko.</string>
+    <string name="futox_panel_empty">Nėra išsaugotų sekų. Norėdami pradėti, sukurkite seką.</string>
+    <string name="futox_panel_insert">Įterpti seką</string>
+    <string name="futox_panel_clear_confirm">Išvalyti naujausią sekų istoriją? Išsaugotos sekos ir mėgstamiausi elementai išlieka.</string>
+    <string name="futox_panel_clear_search">Išvalyti sekų paiešką</string>
 </resources>

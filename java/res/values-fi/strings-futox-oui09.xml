@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Tyhjennä haku</string>
+    <string name="futox_sticker_panel_done">Valmis</string>
+    <string name="futox_sticker_panel_back">Takaisin tarroihin</string>
+    <string name="futox_sticker_panel_finish_search">Lopeta haku esikatsellaksesi, lähettääksesi tai hallitaksesi tarroja.</string>
+    <string name="futox_sticker_panel_no_editor">Selaa tarroja. Lähetykseen soveltuvaa muokkainta ei ole käytettävissä.</string>
+    <string name="futox_sticker_panel_count">Tarrat: %1$d</string>
+    <string name="futox_sticker_panel_empty">Ei vielä tarroja. Aloita tuomalla kuva.</string>
+    <string name="futox_sticker_panel_preview">Esikatsele tarraa</string>
+    <string name="futox_sticker_panel_animated">Animoitu</string>
+    <string name="futox_sticker_panel_standard_ready">Tavallinen kuvan lisääminen käytettävissä</string>
+    <string name="futox_sticker_panel_standard_unavailable">Tavallinen kuvan lisääminen ei käytettävissä</string>
+    <string name="futox_sticker_panel_native_ready">Natiivi Instagram-lähetys käytettävissä</string>
+    <string name="futox_sticker_panel_native_unavailable">Natiivi Instagram-lähetys ei käytettävissä</string>
     <string name="futox_sticker_panel_native_note">Muokkaimen hyväksyntä tarkoittaa vain käsittelyä, ei vahvistettua toimitusta vastaanottajalle.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Lähetä natiivisti Instagramin kautta</string>
+    <string name="futox_sticker_panel_stop">Pysäytä animaatio</string>
+    <string name="futox_sticker_panel_play">Toista animaatio</string>
 </resources>

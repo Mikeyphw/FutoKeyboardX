@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">Tanlangan elementlar bu to‘plamdan olib tashlansinmi? Asl fayllar qoladi. Tanlangan: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Tanlangan asl fayllar va ularning metama’lumotlari butunlay o‘chirilsinmi? Stikerlar bittadan o‘chiriladi va o‘chirishni ortga qaytarib bo‘lmaydi. Tanlangan: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">Oʻchirish jarayoni: %1$d / %2$d. Qolgan stikerlarni tekshirish uchun kutubxonani qayta oching.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

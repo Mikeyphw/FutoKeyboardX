@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">မူလစနစ်ဖြင့် ပေးပို့ရန် Android 13 သို့မဟုတ် ပိုသစ်သော ဗားရှင်း၊ သုံးသပ်ထားသော ဘီလ်ဒ်နှင့် HookLab ပေါင်းစည်းမှု ဖွင့်ထားသည့် သင့်လျော်သော တိုက်ရိုက်မက်ဆေ့ချ် တည်းဖြတ်ကိရိယာ လိုအပ်သည်။ ပြောင်းလဲမှုတစ်ခုခုပြီးလျှင် ထိုစကားဝိုင်းတွင် စတစ်ကာအကန့်ကို ပြန်ဖွင့်ပါ။</string>
     <string name="futox_ig_status_no_fallback">စံပုံစံဖြင့် ပို့ဆောင်မှုနှင့် native ပုံစံဖြင့် ပို့ဆောင်မှုတို့သည် တစ်ခုနှင့်တစ်ခု သီးခြားဖြစ်သည်။ အလိုအလျောက် ထပ်မံကြိုးစားခြင်း သို့မဟုတ် အခြားနည်းလမ်းသို့ ပြောင်းခြင်း မရှိပါ။</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">တည်းဖြတ်ကိရိယာက native တောင်းဆိုချက်ကို လုပ်ဆောင်ရန် လက်ခံထားသည်။ တွဲဖက်အက်ပ်၏ တုံ့ပြန်ချက်ကို စစ်ဆေးပါ။ လက်ခံသူထံ ရောက်ရှိမှုကို အတည်မပြုရသေးပါ။</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">တည်းဖြတ်ကိရိယာက တောင်းဆိုမှုကို ငြင်းပယ်ခဲ့သည်။ အလိုအလျောက် ပြန်ကြိုးစားခြင်း သို့မဟုတ် အခြားလမ်းကြောင်းကို ကြိုးစားခြင်း မပြုလုပ်ခဲ့ပါ။</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">မူရင်းဖိုင် သို့မဟုတ် ပေးပို့ခွင့်ကို မစစ်ဆေးနိုင်ခဲ့ပါ။ ကိုယ်တိုင် ထပ်မံမကြိုးစားမီ စတစ်ကာကို သုံးသပ်ပါ။</string>
+    <string name="futox_ig_status_result_error">ပေးပို့မှုရလဒ်ကို အတည်မပြုနိုင်ခဲ့ပါ။ ကိုယ်တိုင် ထပ်မံကြိုးစားရန် မစဉ်းစားမီ စကားဝိုင်းကို စစ်ဆေးပါ။</string>
+    <string name="futox_ig_status_prepare_failed">မူရင်းဖိုင်ကို ပေးပို့ရန် မပြင်ဆင်နိုင်ခဲ့ပါ။ တည်းဖြတ်ကိရိယာသို့ တောင်းဆိုမှု မပြုလုပ်ခဲ့ပါ။ စတစ်ကာကို သုံးသပ်ပြီး သင့်လျော်ပါက ကိုယ်တိုင် ပြန်ကြိုးစားပါ။</string>
 </resources>

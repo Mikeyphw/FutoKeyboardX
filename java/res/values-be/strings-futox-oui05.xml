@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Падрабязнасці стыкера</string>
+    <string name="futox_sticker_selected">Выбрана: %1$d</string>
+    <string name="futox_sticker_select">Выбраць стыкер</string>
+    <string name="futox_sticker_select_all">Выбраць бачныя</string>
+    <string name="futox_sticker_batch_actions">Дзеянні з выбраным</string>
+    <string name="futox_sticker_batch_favorite">Дадаць у абранае</string>
+    <string name="futox_sticker_batch_unfavorite">Выдаліць з абранага</string>
+    <string name="futox_sticker_batch_add">Дадаць у калекцыю</string>
+    <string name="futox_sticker_batch_remove">Выдаліць з гэтай калекцыі</string>
     <string name="futox_sticker_batch_remove_confirm">Выдаліць выбраныя элементы з гэтай калекцыі? Арыгіналы застануцца. Выбрана: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Назаўсёды выдаліць выбраныя арыгіналы і іх метаданыя? Стыкеры выдаляюцца па адным, і выдаленне нельга адмяніць. Выбрана: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Ход выдалення: %1$d / %2$d. Зноў адкрыйце бібліятэку, каб праверыць астатнія стыкеры.</string>
+    <string name="futox_sticker_play">Прайграць анімацыю</string>
+    <string name="futox_sticker_stop">Спыніць перадпрагляд</string>
+    <string name="futox_sticker_animation_unavailable">Анімаваны перадпрагляд недаступны на гэтай прыладзе.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байты: %4$d · Кадры: %5$d</string>
+    <string name="futox_sticker_pack_count">Стыкеры: %1$d</string>
 </resources>

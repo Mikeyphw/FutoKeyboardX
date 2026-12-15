@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Podrobnosti nálepky</string>
+    <string name="futox_sticker_selected">Vybrané: %1$d</string>
+    <string name="futox_sticker_select">Vybrať nálepku</string>
+    <string name="futox_sticker_select_all">Vybrať viditeľné</string>
+    <string name="futox_sticker_batch_actions">Akcie výberu</string>
+    <string name="futox_sticker_batch_favorite">Pridať medzi obľúbené</string>
+    <string name="futox_sticker_batch_unfavorite">Odstrániť z obľúbených</string>
+    <string name="futox_sticker_batch_add">Pridať do kolekcie</string>
+    <string name="futox_sticker_batch_remove">Odstrániť z tejto kolekcie</string>
     <string name="futox_sticker_batch_remove_confirm">Odstrániť vybrané položky z tejto kolekcie? Originály sa zachovajú. Vybrané: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Natrvalo vymazať vybrané originály a ich metadáta? Nálepky sa vymazávajú jednotlivo a vymazanie sa nedá vrátiť späť. Vybrané: %1$d.</string>
     <string name="futox_sticker_batch_partial">Priebeh vymazávania: %1$d / %2$d. Znova otvorte knižnicu a overte zostávajúce nálepky.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Prehrať animáciu</string>
+    <string name="futox_sticker_stop">Zastaviť náhľad</string>
+    <string name="futox_sticker_animation_unavailable">Animovaný náhľad nie je na tomto zariadení dostupný.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajty: %4$d · Snímky: %5$d</string>
+    <string name="futox_sticker_pack_count">Nálepky: %1$d</string>
 </resources>

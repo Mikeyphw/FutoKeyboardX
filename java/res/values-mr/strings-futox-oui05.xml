@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">निवडलेले घटक या संग्रहातून काढायचे? मूळ प्रतिमा कायम राहतील. निवडलेले: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">निवडलेल्या मूळ प्रतिमा आणि त्यांचा मेटाडेटा कायमचे हटवायचे? स्टिकर्स एकेक करून हटवले जातात आणि ही क्रिया पूर्ववत करता येत नाही. निवडलेले: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">हटवण्याची प्रगती: %1$d / %2$d. उरलेले स्टिकर्स पडताळण्यासाठी लायब्ररी पुन्हा उघडा.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

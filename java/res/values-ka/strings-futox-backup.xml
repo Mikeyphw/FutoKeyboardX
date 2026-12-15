@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">სარეზერვო ასლები შეიცავს პირად სტიკერებსა და შენახულ მიმდევრობებს დაუშიფრავ ფაილში. გამოყენების ისტორია, მიმღებთა ნებართვები და შესვლის მონაცემები არ შედის. აირჩიეთ სანდო დანიშნულების ადგილი.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">წაიშალოს დაკარგულ ელემენტებზე მითითებები და მიტოვებული სარეზერვო ასლის დროებითი ფაილები? არსებული მედია და მიმდევრობები არ წაიშლება.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">ოპერაცია არ დასრულებულა. არსებული მონაცემები ინახება; წარუმატებელი აღდგენის შემდეგ შეიძლება დარჩეს დაუჯგუფებელი სტიკერები. შეამოწმეთ ფაილი და თავად სცადეთ ხელახლა.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">გაერთიანდეს ეს შემოწმებული კოლექციები ბიბლიოთეკასთან? არსებული ჩანაწერები არასოდეს გადაიწერება; კონფლიქტები უარყოფილია.</string>
 </resources>

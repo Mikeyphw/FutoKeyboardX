@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">තෝරාගත් අයිතම මෙම එකතුවෙන් ඉවත් කරන්නද? මුල් රූප පවතිනු ඇත. තෝරාගත්: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">තෝරාගත් මුල් රූප සහ ඒවායේ පාරදත්ත ස්ථිරව මකා දමන්නද? ස්ටිකර් එකින් එක මකා දමන අතර එය ආපසු හැරවිය නොහැක. තෝරාගත්: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">මකා දැමීමේ ප්‍රගතිය: %1$d / %2$d. ඉතිරි ස්ටිකර් සත්‍යාපනය කිරීමට පුස්තකාලය යළි විවෘත කරන්න.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

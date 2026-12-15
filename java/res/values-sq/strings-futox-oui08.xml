@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Sekuencat nuk janë të disponueshme për këtë redaktor.</string>
+    <string name="futox_panel_retry">Provo sërish</string>
+    <string name="futox_panel_results">Sekuenca: %1$d</string>
+    <string name="futox_panel_finish_search">Përfundoni kërkimin për të futur ose menaxhuar sekuencat.</string>
+    <string name="futox_panel_no_history">Përdorimi i ri i sekuencave nuk regjistrohet në këtë redaktor.</string>
+    <string name="futox_panel_history_failed">U fut, por historiku i fundit nuk mund të përditësohej.</string>
+    <string name="futox_panel_empty">Nuk ka sekuenca të ruajtura. Krijoni një për të filluar.</string>
+    <string name="futox_panel_insert">Fut sekuencën</string>
+    <string name="futox_panel_clear_confirm">Të pastrohet historiku i sekuencave të fundit? Sekuencat e ruajtura dhe të preferuarat mbahen.</string>
+    <string name="futox_panel_clear_search">Pastro kërkimin e sekuencave</string>
 </resources>

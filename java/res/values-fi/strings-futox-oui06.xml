@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Tuo tarroja</string>
+    <string name="futox_import_share_title">Tuo jaetut kuvat</string>
+    <string name="futox_import_choose">Valitse kuvat</string>
+    <string name="futox_import_choose_notice">Valitse enintään 16 PNG-, WebP-, JPEG- tai GIF-kuvaa. Voit tarkistaa kohteen ennen tuontia.</string>
+    <string name="futox_import_review">Tarkista (määrä: %1$d)</string>
     <string name="futox_import_share_notice">Toinen sovellus jakoi nämä kuvat. Yhtäkään kuvaa ei avata eikä tuoda ennen alla olevaa vahvistustasi.</string>
     <string name="futox_import_review_notice">Kuvan alkuperäiset tavut säilytetään. Valitse kokoelma tai tuo kuva lisäämättä sitä kokoelmaan.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Pyydetty kokoelma ei ole käytettävissä. Valitse kohde nimenomaisesti.</string>
+    <string name="futox_import_no_pack">Ei kokoelmaa</string>
+    <string name="futox_import_destination">Kohde: %1$s</string>
+    <string name="futox_import_confirm">Tuo (määrä: %1$d)</string>
+    <string name="futox_import_running">Tuodaan kuvia…</string>
+    <string name="futox_import_stopping">Lopetetaan nykyisen kuvan jälkeen…</string>
+    <string name="futox_import_stop">Lopeta nykyisen kuvan jälkeen</string>
+    <string name="futox_import_progress">Käsitelty: %1$d / %2$d</string>
+    <string name="futox_import_result">Tuonnin tulokset</string>
+    <string name="futox_import_existing">Jo kirjastossa</string>
+    <string name="futox_import_unconfirmed">Ei vahvistettu</string>
+    <string name="futox_import_remaining">Jäljellä</string>
+    <string name="futox_import_not_attempted">Ei yritetty</string>
     <string name="futox_import_uncertain_notice">Osaa tuonneista ei voitu vahvistaa. Alkuperäinen kuva tai kokoelman muutos voi jo olla olemassa. Tarkista tarrakirjasto ennen uutta yritystä.</string>
 </resources>

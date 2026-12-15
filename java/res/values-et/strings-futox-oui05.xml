@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Kleebise üksikasjad</string>
+    <string name="futox_sticker_selected">Valitud: %1$d</string>
+    <string name="futox_sticker_select">Vali kleebis</string>
+    <string name="futox_sticker_select_all">Vali nähtavad</string>
+    <string name="futox_sticker_batch_actions">Valiku toimingud</string>
+    <string name="futox_sticker_batch_favorite">Lisa lemmikutesse</string>
+    <string name="futox_sticker_batch_unfavorite">Eemalda lemmikutest</string>
+    <string name="futox_sticker_batch_add">Lisa kogusse</string>
+    <string name="futox_sticker_batch_remove">Eemalda sellest kogust</string>
     <string name="futox_sticker_batch_remove_confirm">Kas eemaldada valitud üksused sellest kogust? Originaalid jäävad alles. Valitud: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Kas kustutada valitud originaalid ja nende metaandmed jäädavalt? Kleebiseid kustutatakse ükshaaval ja seda ei saa tagasi võtta. Valitud: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Kustutamise edenemine: %1$d / %2$d. Ülejäänud kleebiste kontrollimiseks avage teek uuesti.</string>
+    <string name="futox_sticker_play">Esita animatsioon</string>
+    <string name="futox_sticker_stop">Peata eelvaade</string>
+    <string name="futox_sticker_animation_unavailable">Animeeritud eelvaade pole selles seadmes saadaval.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baidid: %4$d · Kaadrid: %5$d</string>
+    <string name="futox_sticker_pack_count">Kleebised: %1$d</string>
 </resources>

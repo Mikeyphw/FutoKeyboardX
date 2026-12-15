@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">Importuoti lipdukus</string>
+    <string name="futox_import_share_title">Importuoti bendrinamus vaizdus</string>
+    <string name="futox_import_choose">Pasirinkti vaizdus</string>
+    <string name="futox_import_choose_notice">Pasirinkite iki 16 PNG, WebP, JPEG arba GIF vaizdų. Prieš importuodami galite peržiūrėti paskirtį.</string>
+    <string name="futox_import_review">Peržiūrėti (kiekis: %1$d)</string>
+    <string name="futox_import_share_notice">Šiais vaizdais pasidalijo kita programa. Joks vaizdas nebus atvertas ar importuotas, kol toliau nepatvirtinsite.</string>
+    <string name="futox_import_review_notice">Originalaus vaizdo baitai išsaugomi. Pasirinkite kolekciją arba importuokite nepridėdami į kolekciją.</string>
+    <string name="futox_import_missing_pack">Prašoma kolekcija nepasiekiama. Aiškiai pasirinkite paskirtį.</string>
+    <string name="futox_import_no_pack">Be kolekcijos</string>
+    <string name="futox_import_destination">Paskirtis: %1$s</string>
+    <string name="futox_import_confirm">Importuoti (kiekis: %1$d)</string>
+    <string name="futox_import_running">Importuojami vaizdai…</string>
+    <string name="futox_import_stopping">Stabdoma po dabartinio vaizdo…</string>
+    <string name="futox_import_stop">Sustabdyti po dabartinio vaizdo</string>
+    <string name="futox_import_progress">Apdorota: %1$d / %2$d</string>
+    <string name="futox_import_result">Importavimo rezultatai</string>
+    <string name="futox_import_existing">Jau bibliotekoje</string>
+    <string name="futox_import_unconfirmed">Nepatvirtinta</string>
+    <string name="futox_import_remaining">Liko</string>
+    <string name="futox_import_not_attempted">Nebandyta</string>
+    <string name="futox_import_uncertain_notice">Kai kurių importų patvirtinti nepavyko. Originalas arba kolekcijos pakeitimas jau gali egzistuoti. Prieš bandydami dar kartą patikrinkite lipdukų biblioteką.</string>
 </resources>

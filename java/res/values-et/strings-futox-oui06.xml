@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_title">Impordi kleebised</string>
+    <string name="futox_import_share_title">Impordi jagatud pildid</string>
+    <string name="futox_import_choose">Vali pildid</string>
+    <string name="futox_import_choose_notice">Valige kuni 16 PNG-, WebP-, JPEG- või GIF-pilti. Sihtkoha saab enne importimist üle vaadata.</string>
+    <string name="futox_import_review">Vaata üle (arv: %1$d)</string>
+    <string name="futox_import_share_notice">Teine rakendus jagas neid pilte. Ühtegi pilti ei avata ega impordita enne, kui kinnitate allpool.</string>
+    <string name="futox_import_review_notice">Algse pildi baidid säilitatakse. Valige kogu või importige pilti kogusse lisamata.</string>
+    <string name="futox_import_missing_pack">Soovitud kogu ei ole saadaval. Valige sihtkoht sõnaselgelt.</string>
+    <string name="futox_import_no_pack">Koguta</string>
+    <string name="futox_import_destination">Sihtkoht: %1$s</string>
+    <string name="futox_import_confirm">Impordi (arv: %1$d)</string>
+    <string name="futox_import_running">Piltide importimine…</string>
+    <string name="futox_import_stopping">Peatamine pärast praegust pilti…</string>
+    <string name="futox_import_stop">Peata pärast praegust pilti</string>
+    <string name="futox_import_progress">Töödeldud: %1$d / %2$d</string>
+    <string name="futox_import_result">Impordi tulemused</string>
+    <string name="futox_import_existing">Juba teegis</string>
+    <string name="futox_import_unconfirmed">Kinnitamata</string>
+    <string name="futox_import_remaining">Alles</string>
+    <string name="futox_import_not_attempted">Pole proovitud</string>
+    <string name="futox_import_uncertain_notice">Mõnda importi ei õnnestunud kinnitada. Originaal või kogumuudatus võib juba olemas olla. Enne uut katset kontrollige kleebiseteeki.</string>
 </resources>

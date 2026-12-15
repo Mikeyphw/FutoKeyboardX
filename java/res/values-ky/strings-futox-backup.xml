@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">Камдык көчүрмөлөрдө жеке чаптамалар жана сакталган тизмектер шифрленбеген файлда болот. Колдонуу таржымалы, алуучулардын уруксаттары жана кирүү маалыматтары камтылбайт. Ишенимдүү сактоо жайын тандаңыз.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">Жок элементтерге шилтемелер жана аягына чыкпаган камдык көчүрмөнүн убактылуу файлдары өчүрүлсүнбү? Учурдагы медиа жана ырааттуулуктар өчүрүлбөйт.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">Амал аяктаган жок. Учурдагы маалыматтар сакталат; ийгиликсиз калыбына келтирүү топтолбогон чаптамаларды калтырышы мүмкүн. Файлды текшерип, кайра аракетти өзүңүз баштаңыз.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">Бул текшерилген жыйнактар китепканага бириктирилсинби? Учурдагы жазуулар эч качан үстүнөн жазылбайт; карама-каршылыктар четке кагылат.</string>
 </resources>

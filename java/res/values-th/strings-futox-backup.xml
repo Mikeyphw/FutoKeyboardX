@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ข้อมูลสำรองมีสติกเกอร์ส่วนตัวและลำดับที่บันทึกไว้ในไฟล์ที่ไม่ได้เข้ารหัส ไม่รวมประวัติการใช้งาน สิทธิ์ของผู้รับ และข้อมูลรับรองการเข้าสู่ระบบ เลือกปลายทางที่เชื่อถือได้</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">ลบการอ้างอิงถึงรายการที่หายไปและไฟล์ชั่วคราวของการสำรองข้อมูลที่ถูกละทิ้งหรือไม่ สื่อและลำดับที่มีอยู่จะไม่ถูกลบ</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">ดำเนินการไม่เสร็จสิ้น ข้อมูลที่มีอยู่จะยังคงอยู่ การกู้คืนที่ไม่สำเร็จอาจทำให้มีสติกเกอร์ที่ไม่ได้จัดกลุ่ม โปรดตรวจสอบไฟล์และเริ่มลองใหม่ด้วยตนเอง</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">รวมคอลเลกชันที่ตรวจสอบแล้วเหล่านี้เข้ากับไลบรารีหรือไม่ ระเบียนที่มีอยู่จะไม่ถูกเขียนทับ และรายการที่ขัดแย้งจะถูกปฏิเสธ</string>
 </resources>

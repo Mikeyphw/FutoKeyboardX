@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Ачысціць пошук</string>
+    <string name="futox_sticker_panel_done">Гатова</string>
+    <string name="futox_sticker_panel_back">Назад да стыкераў</string>
+    <string name="futox_sticker_panel_finish_search">Скончыце пошук, каб праглядаць, адпраўляць або кіраваць стыкерамі.</string>
+    <string name="futox_sticker_panel_no_editor">Праглядайце стыкеры. Няма прыдатнага рэдактара для адпраўкі.</string>
+    <string name="futox_sticker_panel_count">Стыкеры: %1$d</string>
+    <string name="futox_sticker_panel_empty">Пакуль няма стыкераў. Імпартуйце выяву, каб пачаць.</string>
+    <string name="futox_sticker_panel_preview">Перадпрагляд стыкера</string>
+    <string name="futox_sticker_panel_animated">Анімаваны</string>
+    <string name="futox_sticker_panel_standard_ready">Стандартная ўстаўка выяў даступная</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандартная ўстаўка выяў недаступная</string>
+    <string name="futox_sticker_panel_native_ready">Натыўная адпраўка праз Instagram даступная</string>
+    <string name="futox_sticker_panel_native_unavailable">Натыўная адпраўка праз Instagram недаступная</string>
     <string name="futox_sticker_panel_native_note">Прыняцце рэдактарам азначае толькі апрацоўку, а не пацверджаную дастаўку атрымальніку.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Адправіць натыўна праз Instagram</string>
+    <string name="futox_sticker_panel_stop">Спыніць анімацыю</string>
+    <string name="futox_sticker_panel_play">Прайграць анімацыю</string>
 </resources>

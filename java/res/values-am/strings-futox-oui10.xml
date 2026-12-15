@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">ቤተኛ መላክ Android 13 ወይም ከዚያ በላይ፣ የተገመገመ ግንባታ እና የHookLab ውህደት የነቃበት ተስማሚ የቀጥታ መልዕክት አርታዒ ይፈልጋል። ከለውጥ በኋላ በዚያ ውይይት የተለጣፊዎችን ፓነል እንደገና ይክፈቱ።</string>
     <string name="futox_ig_status_no_fallback">መደበኛውና ኔቲቭ የማድረስ ዘዴዎች ከእርስ በርሳቸው ነጻ ናቸው። በራስ-ሰር ዳግም መሞከርም ሆነ ወደ ሌላ ዘዴ መቀየር አይከሰትም።</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">አርታዒው የኔቲቭ ጥያቄውን ለማስኬድ ተቀብሏል። የአጋዥ መተግበሪያውን ምላሽ ይመልከቱ፤ ለተቀባዩ መድረሱ አልተረጋገጠም።</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">አርታዒው ጥያቄውን ውድቅ አድርጓል። ራስ-ሰር ዳግም ሙከራ ወይም አማራጭ መንገድ አልተሞከረም።</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">ዋናውን ፋይል ወይም ለመላክ የተሰጠውን ፈቃድ ማረጋገጥ አልተቻለም። ራስዎ ዳግም ከመሞከርዎ በፊት ተለጣፊውን ይገምግሙ።</string>
+    <string name="futox_ig_status_result_error">የመላኩን ውጤት ማረጋገጥ አልተቻለም። ራስዎ ሌላ ሙከራ ለማድረግ ከማሰብዎ በፊት ውይይቱን ያረጋግጡ።</string>
+    <string name="futox_ig_status_prepare_failed">ዋናውን ፋይል ለመላክ ማዘጋጀት አልተቻለም። ለአርታዒው ምንም ጥያቄ አልቀረበም። ተለጣፊውን ይገምግሙ እና አግባብ ከሆነ ራስዎ ዳግም ይሞክሩ።</string>
 </resources>

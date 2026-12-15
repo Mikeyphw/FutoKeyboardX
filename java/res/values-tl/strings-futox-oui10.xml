@@ -5,7 +5,7 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
+    <string name="futox_ig_status_requirements">Kailangan sa native na pagpapadala ang Android 13 o mas bago, ang nasuring build at ang angkop na editor ng direktang mensahe na naka-enable ang integrasyon ng HookLab. Buksan muli ang panel ng sticker sa chat na iyon pagkatapos ng anumang pagbabago.</string>
     <string name="futox_ig_status_no_fallback">Magkahiwalay ang standard at native na paghahatid. Walang awtomatikong muling pagsubok o paglipat sa ibang paraan.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
@@ -26,9 +26,9 @@
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
     <string name="futox_ig_status_result_native_accepted">Tinanggap ng editor ang native na kahilingan para iproseso. Tingnan ang tugon ng kasamang app; hindi kumpirmado ang paghahatid sa tatanggap.</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_rejected">Tinanggihan ng editor ang kahilingan. Walang awtomatikong muling pagsubok o alternatibong paraan na sinubukan.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">Hindi napatunayan ang orihinal o ang pahintulot sa pagpapadala nito. Suriin ang sticker bago ikaw mismo ang sumubok muli.</string>
+    <string name="futox_ig_status_result_error">Hindi nakumpirma ang resulta ng pagpapadala. Suriin ang chat bago pag-isipang ikaw mismo ang sumubok muli.</string>
+    <string name="futox_ig_status_prepare_failed">Hindi naihanda ang orihinal para sa pagpapadala. Walang kahilingang ginawa sa editor. Suriin ang sticker at ikaw mismo ang sumubok muli kung naaangkop.</string>
 </resources>

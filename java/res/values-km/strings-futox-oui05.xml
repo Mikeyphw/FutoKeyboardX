@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">យកធាតុដែលបានជ្រើសចេញពីបណ្ដុំនេះមែនទេ? ឯកសារដើមនឹងនៅដដែល។ បានជ្រើស៖ %1$d។</string>
     <string name="futox_sticker_batch_delete_confirm">លុបឯកសារដើមដែលបានជ្រើស និងទិន្នន័យមេតារបស់វាជាអចិន្ត្រៃយ៍មែនទេ? ស្ទីគ័រត្រូវបានលុបម្តងមួយ ហើយមិនអាចត្រឡប់ក្រោយបានទេ។ បានជ្រើស៖ %1$d។</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">វឌ្ឍនភាពនៃការលុប៖ %1$d / %2$d។ បើកបណ្ណាល័យឡើងវិញដើម្បីផ្ទៀងផ្ទាត់ស្ទីគ័រដែលនៅសល់។</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Uvezi nalepnice</string>
+    <string name="futox_import_share_title">Uvezi podeljene slike</string>
+    <string name="futox_import_choose">Izaberi slike</string>
+    <string name="futox_import_choose_notice">Izaberite do 16 PNG, WebP, JPEG ili GIF slika. Pre uvoza možete pregledati odredište.</string>
+    <string name="futox_import_review">Pregledaj (broj: %1$d)</string>
     <string name="futox_import_share_notice">Druga aplikacija je podelila ove slike. Nijedna slika neće biti otvorena niti uvezena dok to ne potvrdite ispod.</string>
     <string name="futox_import_review_notice">Izvorni bajtovi slike se čuvaju. Izaberite zbirku ili uvezite bez dodavanja u zbirku.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Tražena kolekcija nije dostupna. Izričito izaberite odredište.</string>
+    <string name="futox_import_no_pack">Bez kolekcije</string>
+    <string name="futox_import_destination">Odredište: %1$s</string>
+    <string name="futox_import_confirm">Uvezi (broj: %1$d)</string>
+    <string name="futox_import_running">Uvoz slika…</string>
+    <string name="futox_import_stopping">Zaustavljanje posle trenutne slike…</string>
+    <string name="futox_import_stop">Zaustavi posle trenutne slike</string>
+    <string name="futox_import_progress">Obrađeno: %1$d / %2$d</string>
+    <string name="futox_import_result">Rezultati uvoza</string>
+    <string name="futox_import_existing">Već u biblioteci</string>
+    <string name="futox_import_unconfirmed">Nepotvrđeno</string>
+    <string name="futox_import_remaining">Preostalo</string>
+    <string name="futox_import_not_attempted">Nije pokušano</string>
     <string name="futox_import_uncertain_notice">Neki uvozi nisu mogli da se potvrde. Original ili promena zbirke možda već postoje. Proverite biblioteku nalepnica pre novog pokušaja.</string>
 </resources>

@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ទិន្នន័យបម្រុងទុកមានស្ទីគ័រឯកជន និងលំដាប់ដែលបានរក្សាទុក ក្នុងឯកសារដែលមិនបានអ៊ិនគ្រីប។ ប្រវត្តិប្រើប្រាស់ សិទ្ធិរបស់អ្នកទទួល និងព័ត៌មានចូលគណនីមិនត្រូវបានរួមបញ្ចូលទេ។ ជ្រើសរើសទីតាំងដែលអាចទុកចិត្តបាន។</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">លុបសេចក្ដីយោងទៅធាតុដែលបាត់ និងឯកសារបណ្ដោះអាសន្ននៃការបម្រុងទុកដែលបានបោះបង់ឬ? មេឌៀ និងលំដាប់ដែលមានស្រាប់នឹងមិនត្រូវបានលុបឡើយ។</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">ប្រតិបត្តិការមិនបានបញ្ចប់ទេ។ ទិន្នន័យដែលមានស្រាប់ត្រូវបានរក្សាទុក; ការស្ដារដែលបរាជ័យអាចទុកស្ទីគ័រដែលមិនមានក្រុម។ សូមពិនិត្យឯកសារ ហើយចាប់ផ្ដើមសាកល្បងម្ដងទៀតដោយខ្លួនឯង។</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">បញ្ចូលបណ្ដុំដែលបានផ្ទៀងផ្ទាត់ទាំងនេះជាមួយបណ្ណាល័យឬ? កំណត់ត្រាដែលមានស្រាប់មិនត្រូវបានសរសេរជាន់ឡើយ; ការប៉ះទង្គិចត្រូវបានបដិសេធ។</string>
 </resources>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Notīrīt meklēšanu</string>
+    <string name="futox_sticker_panel_done">Gatavs</string>
+    <string name="futox_sticker_panel_back">Atpakaļ pie uzlīmēm</string>
+    <string name="futox_sticker_panel_finish_search">Pabeidziet meklēšanu, lai priekšskatītu, nosūtītu vai pārvaldītu uzlīmes.</string>
+    <string name="futox_sticker_panel_no_editor">Pārlūkojiet uzlīmes. Nav piemērota redaktora nosūtīšanai.</string>
+    <string name="futox_sticker_panel_count">Uzlīmes: %1$d</string>
+    <string name="futox_sticker_panel_empty">Uzlīmju vēl nav. Lai sāktu, importējiet attēlu.</string>
+    <string name="futox_sticker_panel_preview">Priekšskatīt uzlīmi</string>
+    <string name="futox_sticker_panel_animated">Animēts</string>
+    <string name="futox_sticker_panel_standard_ready">Standarta attēlu ievietošana pieejama</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standarta attēlu ievietošana nav pieejama</string>
+    <string name="futox_sticker_panel_native_ready">Iebūvētā Instagram nosūtīšana pieejama</string>
+    <string name="futox_sticker_panel_native_unavailable">Iebūvētā Instagram nosūtīšana nav pieejama</string>
     <string name="futox_sticker_panel_native_note">Redaktora piekrišana norāda tikai uz apstrādi, nevis apstiprinātu piegādi saņēmējam.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Nosūtīt ar iebūvēto Instagram veidu</string>
+    <string name="futox_sticker_panel_stop">Apturēt animāciju</string>
+    <string name="futox_sticker_panel_play">Atskaņot animāciju</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
     <string name="futox_sticker_batch_remove_confirm">বাছনি কৰা বস্তুবোৰ এই সংগ্ৰহৰ পৰা আঁতৰাবনে? মূল ছবিবোৰ থাকিব। বাছনি কৰা: %1$d।</string>
     <string name="futox_sticker_batch_delete_confirm">বাছনি কৰা মূল ছবি আৰু সেইবোৰৰ মেটাডেটা স্থায়ীভাৱে মচিবনে? ষ্টিকাৰবোৰ এটাকৈ মচা হয় আৰু এই কাৰ্য ওভতাব নোৱাৰি। বাছনি কৰা: %1$d।</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_partial">মচাৰ অগ্ৰগতি: %1$d / %2$d। বাকী থকা ষ্টিকাৰ পৰীক্ষা কৰিবলৈ লাইব্ৰেৰী পুনৰ খোলক।</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

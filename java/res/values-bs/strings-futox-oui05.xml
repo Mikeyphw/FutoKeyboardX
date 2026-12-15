@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Pojedinosti naljepnice</string>
+    <string name="futox_sticker_selected">Odabrano: %1$d</string>
+    <string name="futox_sticker_select">Odaberi naljepnicu</string>
+    <string name="futox_sticker_select_all">Odaberi vidljive</string>
+    <string name="futox_sticker_batch_actions">Radnje odabira</string>
+    <string name="futox_sticker_batch_favorite">Dodaj u omiljeno</string>
+    <string name="futox_sticker_batch_unfavorite">Ukloni iz omiljenog</string>
+    <string name="futox_sticker_batch_add">Dodaj u kolekciju</string>
+    <string name="futox_sticker_batch_remove">Ukloni iz ove kolekcije</string>
     <string name="futox_sticker_batch_remove_confirm">Ukloniti odabrane stavke iz ove zbirke? Originali ostaju. Odabrano: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Trajno obrisati odabrane originale i njihove metapodatke? Naljepnice se brišu jedna po jedna i brisanje se ne može poništiti. Odabrano: %1$d.</string>
     <string name="futox_sticker_batch_partial">Napredak brisanja: %1$d / %2$d. Ponovo otvorite biblioteku da provjerite preostale naljepnice.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Reproduciraj animaciju</string>
+    <string name="futox_sticker_stop">Zaustavi pregled</string>
+    <string name="futox_sticker_animation_unavailable">Animirani pregled nije dostupan na ovom uređaju.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajtovi: %4$d · Kadrovi: %5$d</string>
+    <string name="futox_sticker_pack_count">Naljepnice: %1$d</string>
 </resources>

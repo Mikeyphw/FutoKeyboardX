@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">ප්‍රතිසාධනය පවතින වාර්තා උඩින් නොලියා සත්‍යාපිත සංරක්ෂිතය ඒකාබද්ධ කරයි. දේශීය පුස්තකාලය වෙනස් වුවහොත් උපස්ථය යළි තෝරා සමාලෝචනය කරන්න.</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">මෙම තිරයෙන් පිටවීමට පෙර මෙහෙයුම අවසන් වන තෙක් රැඳී සිටින්න. උපාංගය අගුළු දැමීමෙන් ප්‍රවේශය අවලංගු වේ.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">උපස්ථය තහවුරු වී නැත. තෝරාගත් ලේඛනය අසම්පූර්ණ විය හැක. ඔබේ ලේඛන සපයන්නා හරහා එය පරීක්ෂා කරන්න හෝ ඉවත් කරන්න.</string>
+    <string name="futox_backup_restore_uncertain">ප්‍රතිසාධනය තහවුරු වී නැත. පවතින දත්ත උඩින් නොලියන නමුත් නව කාණ්ඩගත නොකළ ස්ටිකර් ඉතිරි විය හැක. නැවත උත්සාහ කිරීමට පෙර සංරක්ෂිත ගොනුව යළි සමාලෝචනය කරන්න.</string>
 </resources>

@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">നിലവിലുള്ള രേഖകൾ തിരുത്തിയെഴുതാതെ പരിശോധിച്ച ആർക്കൈവ് പുനഃസ്ഥാപനം ലയിപ്പിക്കുന്നു. പ്രാദേശിക ലൈബ്രറി മാറിയാൽ ബാക്കപ്പ് വീണ്ടും തിരഞ്ഞെടുത്ത് പരിശോധിക്കുക.</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">ഈ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുന്നതിന് മുമ്പ് പ്രവർത്തനം പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക. ഉപകരണം ലോക്ക് ചെയ്താൽ പ്രവേശനാനുമതി റദ്ദാകും.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">ബാക്കപ്പ് സ്ഥിരീകരിച്ചിട്ടില്ല. തിരഞ്ഞെടുത്ത രേഖ അപൂർണ്ണമായിരിക്കാം. നിങ്ങളുടെ രേഖാ ദാതാവിലൂടെ അത് പരിശോധിക്കുകയോ നീക്കുകയോ ചെയ്യുക.</string>
+    <string name="futox_backup_restore_uncertain">പുനഃസ്ഥാപനം സ്ഥിരീകരിച്ചിട്ടില്ല. നിലവിലുള്ള ഡാറ്റ തിരുത്തിയെഴുതില്ല, എന്നാൽ പുതിയ ഗ്രൂപ്പിലില്ലാത്ത സ്റ്റിക്കറുകൾ അവശേഷിച്ചേക്കാം. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ആർക്കൈവ് വീണ്ടും പരിശോധിക്കുക.</string>
 </resources>

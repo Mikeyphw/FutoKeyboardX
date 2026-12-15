@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Eranskailuaren xehetasunak</string>
+    <string name="futox_sticker_selected">Hautatuta: %1$d</string>
+    <string name="futox_sticker_select">Hautatu eranskailua</string>
+    <string name="futox_sticker_select_all">Hautatu ikusgai daudenak</string>
+    <string name="futox_sticker_batch_actions">Hautapenaren ekintzak</string>
+    <string name="futox_sticker_batch_favorite">Gehitu gogokoetara</string>
+    <string name="futox_sticker_batch_unfavorite">Kendu gogokoetatik</string>
+    <string name="futox_sticker_batch_add">Gehitu bildumara</string>
+    <string name="futox_sticker_batch_remove">Kendu bilduma honetatik</string>
     <string name="futox_sticker_batch_remove_confirm">Bilduma honetatik hautatutako elementuak kendu? Jatorrizkoak mantenduko dira. Hautatuak: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Betiko ezabatu hautatutako jatorrizkoak eta haien metadatuak? Eranskailuak banan-banan ezabatzen dira eta ezabaketa ezin da desegin. Hautatuak: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_batch_partial">Ezabaketaren aurrerapena: %1$d / %2$d. Ireki berriro liburutegia gainerako eranskailuak egiaztatzeko.</string>
+    <string name="futox_sticker_play">Erreproduzitu animazioa</string>
+    <string name="futox_sticker_stop">Gelditu aurrebista</string>
+    <string name="futox_sticker_animation_unavailable">Aurrebista animatua ez dago erabilgarri gailu honetan.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byteak: %4$d · Fotogramak: %5$d</string>
+    <string name="futox_sticker_pack_count">Eranskailuak: %1$d</string>
 </resources>

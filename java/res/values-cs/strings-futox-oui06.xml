@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Importovat nálepky</string>
+    <string name="futox_import_share_title">Importovat sdílené obrázky</string>
+    <string name="futox_import_choose">Vybrat obrázky</string>
+    <string name="futox_import_choose_notice">Vyberte až 16 obrázků PNG, WebP, JPEG nebo GIF. Před importem můžete zkontrolovat cíl.</string>
+    <string name="futox_import_review">Zkontrolovat (počet: %1$d)</string>
     <string name="futox_import_share_notice">Tyto obrázky sdílela jiná aplikace. Žádný obrázek nebude otevřen ani importován, dokud to níže nepotvrdíte.</string>
     <string name="futox_import_review_notice">Původní bajty obrázku zůstanou zachovány. Vyberte kolekci nebo importujte bez přidání do kolekce.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Požadovaná kolekce není dostupná. Výslovně vyberte cíl.</string>
+    <string name="futox_import_no_pack">Bez kolekce</string>
+    <string name="futox_import_destination">Cíl: %1$s</string>
+    <string name="futox_import_confirm">Importovat (počet: %1$d)</string>
+    <string name="futox_import_running">Importování obrázků…</string>
+    <string name="futox_import_stopping">Zastavování po aktuálním obrázku…</string>
+    <string name="futox_import_stop">Zastavit po aktuálním obrázku</string>
+    <string name="futox_import_progress">Zpracováno: %1$d / %2$d</string>
+    <string name="futox_import_result">Výsledky importu</string>
+    <string name="futox_import_existing">Již v knihovně</string>
+    <string name="futox_import_unconfirmed">Nepotvrzeno</string>
+    <string name="futox_import_remaining">Zbývá</string>
+    <string name="futox_import_not_attempted">Bez pokusu</string>
     <string name="futox_import_uncertain_notice">Některé importy se nepodařilo potvrdit. Originál nebo změna kolekce již mohou existovat. Před dalším pokusem zkontrolujte knihovnu nálepek.</string>
 </resources>

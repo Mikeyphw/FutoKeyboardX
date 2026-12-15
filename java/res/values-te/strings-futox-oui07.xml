@@ -18,7 +18,7 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">పునరుద్ధరణ ఉన్న రికార్డులపై తిరిగి రాయకుండా ధృవీకరించిన ఆర్కైవ్‌ను విలీనం చేస్తుంది. స్థానిక లైబ్రరీ మారితే బ్యాకప్‌ను మళ్లీ ఎంచుకుని సమీక్షించండి.</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
@@ -28,6 +28,6 @@
     <string name="futox_backup_busy_notice">ఈ స్క్రీన్ నుంచి వెళ్లే ముందు చర్య పూర్తయ్యే వరకు వేచి ఉండండి. పరికరాన్ని లాక్ చేస్తే యాక్సెస్ రద్దవుతుంది.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">బ్యాకప్ నిర్ధారించబడలేదు. ఎంచుకున్న పత్రం అసంపూర్ణంగా ఉండవచ్చు. మీ పత్ర ప్రదాత ద్వారా దాన్ని తనిఖీ చేయండి లేదా తీసివేయండి.</string>
+    <string name="futox_backup_restore_uncertain">పునరుద్ధరణ నిర్ధారించబడలేదు. ఉన్న డేటాపై తిరిగి రాయరు, కానీ కొత్త సమూహం లేని స్టిక్కర్లు మిగలవచ్చు. మళ్లీ ప్రయత్నించే ముందు ఆర్కైవ్‌ను సమీక్షించండి.</string>
 </resources>

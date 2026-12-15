@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Подробности за стикера</string>
+    <string name="futox_sticker_selected">Избрани: %1$d</string>
+    <string name="futox_sticker_select">Избор на стикер</string>
+    <string name="futox_sticker_select_all">Избор на видимите</string>
+    <string name="futox_sticker_batch_actions">Действия за избраното</string>
+    <string name="futox_sticker_batch_favorite">Добавяне към любими</string>
+    <string name="futox_sticker_batch_unfavorite">Премахване от любими</string>
+    <string name="futox_sticker_batch_add">Добавяне към колекция</string>
+    <string name="futox_sticker_batch_remove">Премахване от тази колекция</string>
     <string name="futox_sticker_batch_remove_confirm">Да се премахнат ли избраните елементи от тази колекция? Оригиналите се запазват. Избрани: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Да се изтрият ли окончателно избраните оригинали и техните метаданни? Стикерите се изтриват един по един и изтриването не може да бъде отменено. Избрани: %1$d.</string>
     <string name="futox_sticker_batch_partial">Напредък на изтриването: %1$d / %2$d. Отворете отново библиотеката, за да проверите останалите стикери.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Възпроизвеждане на анимация</string>
+    <string name="futox_sticker_stop">Спиране на прегледа</string>
+    <string name="futox_sticker_animation_unavailable">Анимираният преглед не е достъпен на това устройство.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байтове: %4$d · Кадри: %5$d</string>
+    <string name="futox_sticker_pack_count">Стикери: %1$d</string>
 </resources>

@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">ਬੈਕਅੱਪ ਵਿੱਚ ਨਿੱਜੀ ਸਟਿੱਕਰ ਅਤੇ ਸੰਭਾਲੇ ਕ੍ਰਮ ਇੱਕ ਅਣ-ਇਨਕ੍ਰਿਪਟ ਕੀਤੀ ਫਾਈਲ ਵਿੱਚ ਹੁੰਦੇ ਹਨ। ਵਰਤੋਂ ਦਾ ਇਤਿਹਾਸ, ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਅਤੇ ਲਾਗਇਨ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ। ਭਰੋਸੇਯੋਗ ਟਿਕਾਣਾ ਚੁਣੋ।</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">ਗੁੰਮ ਆਈਟਮਾਂ ਦੇ ਹਵਾਲੇ ਅਤੇ ਅਧੂਰੇ ਛੱਡੇ ਬੈਕਅੱਪ ਦੀਆਂ ਆਰਜ਼ੀ ਫ਼ਾਈਲਾਂ ਹਟਾਉਣੀਆਂ ਹਨ? ਮੌਜੂਦਾ ਮੀਡੀਆ ਅਤੇ ਕ੍ਰਮ ਨਹੀਂ ਮਿਟਾਏ ਜਾਣਗੇ।</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋਈ। ਮੌਜੂਦਾ ਡਾਟਾ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ; ਅਸਫਲ ਮੁੜ-ਬਹਾਲੀ ਨਾਲ ਬਿਨਾਂ ਸਮੂਹ ਵਾਲੇ ਸਟਿੱਕਰ ਰਹਿ ਸਕਦੇ ਹਨ। ਫ਼ਾਈਲ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਖ਼ੁਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">ਇਨ੍ਹਾਂ ਤਸਦੀਕ ਕੀਤੇ ਸੰਗ੍ਰਹਿਆਂ ਨੂੰ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਮਿਲਾਉਣਾ ਹੈ? ਮੌਜੂਦਾ ਰਿਕਾਰਡਾਂ ਉੱਤੇ ਕਦੇ ਮੁੜ ਨਹੀਂ ਲਿਖਿਆ ਜਾਂਦਾ; ਟਕਰਾਅ ਰੱਦ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।</string>
 </resources>

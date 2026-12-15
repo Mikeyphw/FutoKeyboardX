@@ -4,10 +4,10 @@
     <string name="futox_backup_title">Collection backup</string>
     <string name="futox_backup_warning">Ehtiyat nüsxələrində şəxsi stikerlər və saxlanmış ardıcıllıqlar şifrələnməmiş faylda olur. İstifadə tarixçəsi, alıcıların icazələri və giriş məlumatları daxil edilmir. Etibarlı təyinat seçin.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">Çatışmayan elementlərə istinadlar və yarımçıq qalmış müvəqqəti ehtiyat nüsxə faylları silinsin? Mövcud media və ardıcıllıqlar silinməyəcək.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">Əməliyyat tamamlanmadı. Mövcud məlumatlar saxlanılır; uğursuz bərpa qruplaşdırılmamış stikerlər qoya bilər. Faylı yoxlayın və açıq şəkildə yenidən cəhd edin.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">Yoxlanmış bu kolleksiyalar kitabxana ilə birləşdirilsin? Mövcud qeydlər heç vaxt üzərindən yazılmır; ziddiyyətlər rədd edilir.</string>
 </resources>

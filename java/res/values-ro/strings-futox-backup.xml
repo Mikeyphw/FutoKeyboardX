@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Copie de rezervă a colecțiilor</string>
     <string name="futox_backup_warning">Copiile de rezervă conțin stickere private și secvențe salvate într-un fișier necriptat. Istoricul utilizării, permisiunile destinatarilor și datele de autentificare sunt excluse. Alegeți o destinație de încredere.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Elimină referințele lipsă</string>
     <string name="futox_backup_cleanup_confirm">Eliminați referințele la elementele lipsă și fișierele temporare de backup abandonate? Fișierele media și secvențele existente nu vor fi șterse.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Operațiune finalizată</string>
+    <string name="futox_backup_working">Se verifică sau se transferă colecțiile…</string>
     <string name="futox_backup_failed">Operațiunea nu a fost finalizată. Datele existente sunt păstrate; o restaurare nereușită poate lăsa stickere negrupate. Verificați fișierul și inițiați explicit o nouă încercare, dacă este cazul.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Colecții: %1$d · Secvențe: %2$d · Autocolante: %3$d · Octeți media originale: %4$d</string>
     <string name="futox_backup_restore_confirm">Îmbinați aceste colecții verificate cu biblioteca? Înregistrările existente nu sunt niciodată suprascrise; conflictele sunt respinse.</string>
 </resources>

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Vymazať vyhľadávanie</string>
+    <string name="futox_sticker_panel_done">Hotovo</string>
+    <string name="futox_sticker_panel_back">Späť k nálepkám</string>
+    <string name="futox_sticker_panel_finish_search">Dokončite vyhľadávanie, aby ste mohli zobraziť náhľad, odosielať alebo spravovať nálepky.</string>
+    <string name="futox_sticker_panel_no_editor">Prehliadajte nálepky. Nie je dostupný žiadny vhodný editor na odosielanie.</string>
+    <string name="futox_sticker_panel_count">Nálepky: %1$d</string>
+    <string name="futox_sticker_panel_empty">Zatiaľ žiadne nálepky. Začnite importom obrázka.</string>
+    <string name="futox_sticker_panel_preview">Zobraziť náhľad nálepky</string>
+    <string name="futox_sticker_panel_animated">Animované</string>
+    <string name="futox_sticker_panel_standard_ready">Štandardné vkladanie obrázkov dostupné</string>
+    <string name="futox_sticker_panel_standard_unavailable">Štandardné vkladanie obrázkov nedostupné</string>
+    <string name="futox_sticker_panel_native_ready">Natívne odosielanie cez Instagram dostupné</string>
+    <string name="futox_sticker_panel_native_unavailable">Natívne odosielanie cez Instagram nedostupné</string>
     <string name="futox_sticker_panel_native_note">Prijatie editorom znamená iba spracovanie, nie potvrdené doručenie príjemcovi.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Odoslať natívne cez Instagram</string>
+    <string name="futox_sticker_panel_stop">Zastaviť animáciu</string>
+    <string name="futox_sticker_panel_play">Prehrať animáciu</string>
 </resources>

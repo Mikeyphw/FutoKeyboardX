@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Varnostna kopija zbirk</string>
     <string name="futox_backup_warning">Varnostne kopije vsebujejo zasebne nalepke in shranjena zaporedja v nešifrirani datoteki. Zgodovina uporabe, dovoljenja prejemnikov in poverilnice niso vključeni. Izberite zaupanja vreden cilj.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_cleanup">Počisti manjkajoče sklice</string>
+    <string name="futox_backup_cleanup_confirm">Ali želite odstraniti sklice na manjkajoče elemente in opuščene začasne datoteke varnostnih kopij? Obstoječi mediji in zaporedja ne bodo izbrisani.</string>
+    <string name="futox_backup_done">Postopek končan</string>
+    <string name="futox_backup_working">Preverjanje ali prenos zbirk…</string>
+    <string name="futox_backup_failed">Postopek ni končan. Obstoječi podatki se ohranijo; po neuspešni obnovitvi lahko ostanejo nerazvrščene nalepke. Preverite datoteko in izrecno poskusite znova.</string>
+    <string name="futox_backup_counts">Zbirke: %1$d · Zaporedja: %2$d · Nalepke: %3$d · Bajti izvirnih medijev: %4$d</string>
+    <string name="futox_backup_restore_confirm">Želite te preverjene zbirke združiti s knjižnico? Obstoječi zapisi se nikoli ne prepišejo; spori se zavrnejo.</string>
 </resources>
