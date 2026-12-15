@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.collectionDisplayFragment
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedTextField
 import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
@@ -137,7 +138,7 @@ private fun ReviewActions(review: StickerImportScreenState.Review, onConfirm: ()
     val destinationName = if (review.mustChoose) stringResource(R.string.futox_import_missing_pack)
         else review.packs.firstOrNull { it.id == review.destination }?.name ?: stringResource(R.string.futox_import_no_pack)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
-        Text(stringResource(R.string.futox_import_destination, destinationName), style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.futox_import_destination, collectionDisplayFragment(destinationName)), style = MaterialTheme.typography.bodyMedium)
         CollectionAction(stringResource(R.string.futox_import_confirm, review.count), enabled = !review.mustChoose, primary = true, onClick = onConfirm)
         CollectionAction(stringResource(android.R.string.cancel), onClick = onCancel)
     }

@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.collectionDisplayFragment
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionDropdownMenuItem
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedTextField
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
@@ -196,7 +197,7 @@ internal fun StickerManagerScreen(
                     }
                     catalog?.library?.collections?.firstOrNull { it.id == group }?.let { pack ->
                         item(key = "active-pack", span = { GridItemSpan(maxLineSpan) }) {
-                            CollectionTextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${pack.name}") }
+                            CollectionTextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${collectionDisplayFragment(pack.name)}") }
                         }
                     }
                     if (catalog == null) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
@@ -220,7 +221,7 @@ internal fun StickerManagerScreen(
 private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, focus: Modifier, authorized: () -> Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
-    val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
+    val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: ${collectionDisplayFragment(name)}"
     CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected) {
         Column(Modifier.padding(CollectionSpacing.medium).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
             Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
@@ -232,7 +233,7 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
                     }
                 }
                 Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(dimensions, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(collectionDisplayFragment(dimensions), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (record.media.animated) Text(stringResource(R.string.voice_input_settings_animate_bubble), style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary)
             }
@@ -240,12 +241,12 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
                 CollectionCheckbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
                     modifier = Modifier.semantics { contentDescription = selectionLabel; traversalIndex = 1f })
                 if (!selecting) {
-                    val favoriteLabel = "${stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
+                    val favoriteLabel = "${stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: ${collectionDisplayFragment(name)}"
                     CollectionIconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
                         modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 2f }) {
                         Text(if (info.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall)
                     }
-                    CollectionIconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 3f }) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
+                    CollectionIconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 3f }) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: ${collectionDisplayFragment(name)}") }
                 }
             }
         }

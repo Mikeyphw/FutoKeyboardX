@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · %2$d × %3$d · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_details">جزئیات استیکر</string>
+    <string name="futox_sticker_selected">انتخاب‌شده: %1$d</string>
+    <string name="futox_sticker_select">انتخاب استیکر</string>
+    <string name="futox_sticker_select_all">انتخاب موارد قابل مشاهده</string>
+    <string name="futox_sticker_batch_actions">عملیات انتخاب</string>
+    <string name="futox_sticker_batch_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="futox_sticker_batch_unfavorite">حذف از علاقه‌مندی‌ها</string>
+    <string name="futox_sticker_batch_add">افزودن به مجموعه</string>
+    <string name="futox_sticker_batch_remove">حذف از این مجموعه</string>
+    <string name="futox_sticker_batch_remove_confirm">موارد انتخاب‌شده از این مجموعه حذف شوند؟ فایل‌های اصلی باقی می‌مانند. انتخاب‌شده: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">فایل‌های اصلی انتخاب‌شده و فراداده آن‌ها برای همیشه حذف شوند؟ استیکرها یک‌به‌یک حذف می‌شوند و حذف قابل بازگشت نیست. انتخاب‌شده: %1$d.</string>
+    <string name="futox_sticker_batch_partial">پیشرفت حذف: %1$d / %2$d. برای بررسی استیکرهای باقی‌مانده کتابخانه را دوباره باز کنید.</string>
+    <string name="futox_sticker_play">پخش پویانمایی</string>
+    <string name="futox_sticker_stop">توقف پیش‌نمایش</string>
+    <string name="futox_sticker_animation_unavailable">پیش‌نمایش متحرک در این دستگاه در دسترس نیست.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · بایت: %4$d · فریم: %5$d</string>
+    <string name="futox_sticker_pack_count">استیکرها: %1$d</string>
 </resources>

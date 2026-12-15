@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.collectionDisplayFragment
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionButton
 import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
@@ -355,7 +356,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                 Text(stringResource(if (showIntegration) R.string.futox_ig_status_hide else R.string.futox_ig_status_details))
                             }
                             if (showIntegration) {
-                                Text(stringResource(R.string.futox_ig_status_reviewed_version, StickerDeliveryPolicy.INSTAGRAM_VERSION_NAME),
+                                Text(stringResource(R.string.futox_ig_status_reviewed_version, collectionDisplayFragment(StickerDeliveryPolicy.INSTAGRAM_VERSION_NAME)),
                                     style = MaterialTheme.typography.bodySmall)
                                 Text(stringResource(R.string.futox_ig_status_requirements), style = MaterialTheme.typography.bodySmall)
                                 Text(stringResource(R.string.futox_sticker_panel_native_note), style = MaterialTheme.typography.bodySmall)
@@ -413,7 +414,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 StickerPreview(manager, item, StickerLimits.THUMBNAIL_EDGE, Modifier.fillMaxWidth(),
                                     previewHeight = geometry.previewEdge(104f, geometry.gridCell(104f)).dp, authorized = ::sessionAuthorized)
-                                Text((if (detail?.favorite == true) "★ " else "") + previewLabel, maxLines = 2,
+                                Text((if (detail?.favorite == true) "★ " else "") + collectionDisplayFragment(previewLabel), maxLines = 2,
                                     overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
                                 if (item.media.animated) Text(stringResource(R.string.futox_sticker_panel_animated),
                                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
@@ -426,7 +427,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Column(Modifier.padding(CollectionSpacing.medium), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(data?.details(record.id)?.label.orEmpty().ifBlank { stickerDescription(record) },
                                     modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                Text(stickerDescription(record), style = MaterialTheme.typography.labelMedium)
+                                Text(collectionDisplayFragment(stickerDescription(record)), style = MaterialTheme.typography.labelMedium)
                                 StickerPreview(manager, record, StickerLimits.PREVIEW_EDGE, Modifier.fillMaxWidth(),
                                     previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled, decorative = false, authorized = ::sessionAuthorized, playbackOwner = parentOpen)
                                 val supported = enabled && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)
@@ -446,7 +447,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                     }
                                 }
                                 CollectionButton(enabled = supported, onClick = { send(record) }, modifier = Modifier.fillMaxWidth()) {
-                                    Text(stringResource(R.string.futox_sticker_send) + " · ${record.media.format.name}")
+                                    Text(stringResource(R.string.futox_sticker_send) + " · ${collectionDisplayFragment(record.media.format.name)}")
                                 }
                                 if (nativeEditorStatus != null) {
                                     val mediaStatus = nativeMediaStatus(record)
@@ -502,7 +503,7 @@ private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRec
     val (bitmap, failed) = rememberStickerPreview(context, record, edge, authorized)
     val canPlay = animationControls && StickerAnimationPlan.available(Build.VERSION.SDK_INT, record.media)
     val playback = if (playbackOwner != null) rememberStickerPlayback(context, playbackOwner, record, edge, canPlay, authorized) else null
-    val description = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width, record.media.height, record.size, record.media.frames)
+    val description = stringResource(R.string.futox_sticker_media_info, collectionDisplayFragment(record.media.format.name), record.media.width, record.media.height, record.size, record.media.frames)
     Column(modifier) {
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             val surface = Modifier.size(minOf(maxWidth, previewHeight))

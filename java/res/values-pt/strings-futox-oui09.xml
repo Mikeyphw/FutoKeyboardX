@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">Limpar pesquisa</string>
+    <string name="futox_sticker_panel_done">Concluir</string>
+    <string name="futox_sticker_panel_back">Voltar às figurinhas</string>
+    <string name="futox_sticker_panel_finish_search">Conclua a pesquisa para visualizar, enviar ou gerenciar figurinhas.</string>
+    <string name="futox_sticker_panel_no_editor">Explore as figurinhas. Nenhum editor compatível está disponível para envio.</string>
+    <string name="futox_sticker_panel_count">Figurinhas: %1$d</string>
+    <string name="futox_sticker_panel_empty">Ainda não há figurinhas. Importe uma imagem para começar.</string>
+    <string name="futox_sticker_panel_preview">Visualizar figurinha</string>
+    <string name="futox_sticker_panel_animated">Animada</string>
+    <string name="futox_sticker_panel_standard_ready">Inserção padrão de imagens disponível</string>
+    <string name="futox_sticker_panel_standard_unavailable">Inserção padrão de imagens indisponível</string>
+    <string name="futox_sticker_panel_native_ready">Via nativa do Instagram disponível</string>
+    <string name="futox_sticker_panel_native_unavailable">Via nativa do Instagram indisponível</string>
+    <string name="futox_sticker_panel_native_note">A aceitação pelo editor indica apenas processamento, não confirma a entrega ao destinatário.</string>
+    <string name="futox_sticker_panel_native_send">Enviar pela via nativa do Instagram</string>
+    <string name="futox_sticker_panel_stop">Parar animação</string>
+    <string name="futox_sticker_panel_play">Reproduzir animação</string>
 </resources>

@@ -88,7 +88,7 @@ abstract class PrivateCollectionActivity : ComponentActivity() {
                                     enableEdgeToEdge(style, style)
                                 }
                                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                                    Box(Modifier.safeDrawingPadding()) { content() }
+                                    Box(Modifier.safeDrawingPadding()) { CollectionLayoutDirection(content) }
                                 }
                             }
                         }

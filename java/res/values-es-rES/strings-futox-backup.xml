@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="futox_backup_title">Copia de seguridad de colecciones</string>
-    <string name="futox_backup_warning">Las copias contienen stickers privados y secuencias guardadas en un archivo sin cifrar. No incluyen historial, permisos de destinatarios ni credenciales. Elige un destino de confianza.</string>
+    <string name="futox_backup_warning">Las copias de seguridad contienen stickers privados y secuencias guardadas en un archivo sin cifrar. No incluyen el historial de uso, los permisos de destinatarios ni las credenciales. Elige un destino de confianza.</string>
     <string name="futox_backup_cleanup">Limpiar referencias ausentes</string>
-    <string name="futox_backup_cleanup_confirm">¿Eliminar las referencias a elementos ausentes y archivos temporales de copias abandonadas? No se eliminarán los archivos multimedia ni las secuencias existentes.</string>
+    <string name="futox_backup_cleanup_confirm">¿Eliminar las referencias a elementos ausentes y los archivos temporales de copias de seguridad abandonadas? No se eliminarán los archivos multimedia ni las secuencias existentes.</string>
     <string name="futox_backup_done">Operación completada</string>
     <string name="futox_backup_working">Comprobando o transfiriendo colecciones…</string>
-    <string name="futox_backup_failed">Operación incompleta. Los datos existentes se conservan; una restauración fallida puede dejar stickers sin colección. Comprueba el archivo y vuelve a intentarlo.</string>
-    <string name="futox_backup_counts">Colecciones: %1$d · Secuencias: %2$d · Stickers: %3$d · Bytes de medios originales: %4$d</string>
-    <string name="futox_backup_restore_confirm">¿Combinar estas colecciones verificadas con la biblioteca? No se sobrescriben registros existentes; los conflictos se rechazan.</string>
+    <string name="futox_backup_failed">Operación no completada. Se conservan los datos existentes; una restauración fallida puede dejar stickers sin agrupar. Comprueba el archivo y vuelve a intentarlo de forma explícita.</string>
+    <string name="futox_backup_counts">Colecciones: %1$d · Secuencias: %2$d · Stickers: %3$d · Bytes de archivos multimedia originales: %4$d</string>
+    <string name="futox_backup_restore_confirm">¿Combinar estas colecciones verificadas con la biblioteca? Nunca se sobrescriben los registros existentes; se rechazan los conflictos.</string>
 </resources>

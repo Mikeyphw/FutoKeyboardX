@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.collectionDisplayFragment
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
@@ -95,7 +96,7 @@ private fun BackupHeading(label: String) {
 }
 
 @Composable
-private fun sizeLabel(bytes: Long): String = Formatter.formatShortFileSize(LocalContext.current, bytes)
+private fun sizeLabel(bytes: Long): String = collectionDisplayFragment(Formatter.formatShortFileSize(LocalContext.current, bytes))
 
 @Composable
 private fun SummaryCounts(summary: BackupSummary) {

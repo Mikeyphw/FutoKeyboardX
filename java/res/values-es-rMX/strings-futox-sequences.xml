@@ -11,5 +11,5 @@
     <string name="futox_seq_text">Texto</string>
     <string name="futox_seq_share">Compartir</string>
     <string name="futox_seq_export">Exportar</string>
-    <string name="futox_seq_manage">Gestionar</string>
+    <string name="futox_seq_manage">Administrar</string>
 </resources>

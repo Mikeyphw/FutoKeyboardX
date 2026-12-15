@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.collectionDisplayFragment
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
@@ -46,7 +47,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                                   onMembership: () -> Unit, onEditLabel: () -> Unit, onEditTags: () -> Unit,
                                   onRemovePack: (KeyboardCollection) -> Unit, authorized: () -> Boolean, playbackOwner: Any, playbackAuthorized: () -> Boolean) {
     val info = catalog.details(record.id)
-    val mediaDescription = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
+    val mediaDescription = stringResource(R.string.futox_sticker_media_info, collectionDisplayFragment(record.media.format.name), record.media.width,
         record.media.height, record.size, record.media.frames)
     val previewDescription = info.label.takeIf { it.isNotBlank() }?.let { "$it · $mediaDescription" } ?: mediaDescription
     val entry = CollectionEntry(CollectionKind.STICKER, record.id)
@@ -79,7 +80,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                     }
                     item {
                         Text(info.label.ifBlank { record.media.format.name }, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-                        Text(stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
+                        Text(stringResource(R.string.futox_sticker_media_info, collectionDisplayFragment(record.media.format.name), record.media.width,
                             record.media.height, record.size, record.media.frames), style = MaterialTheme.typography.bodyMedium)
                         CollectionAction(stringResource(R.string.futox_seq_label), enabled = !busy, onClick = onEditLabel)
                     }

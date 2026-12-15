@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">تلاش صاف کریں</string>
+    <string name="futox_sticker_panel_done">مکمل</string>
+    <string name="futox_sticker_panel_back">اسٹیکرز پر واپس جائیں</string>
+    <string name="futox_sticker_panel_finish_search">اسٹیکرز کا پیش منظر دیکھنے، بھیجنے یا انتظام کرنے کے لیے تلاش ختم کریں۔</string>
+    <string name="futox_sticker_panel_no_editor">اسٹیکرز دیکھیں۔ بھیجنے کے لیے کوئی اہل ایڈیٹر دستیاب نہیں ہے۔</string>
+    <string name="futox_sticker_panel_count">اسٹیکرز: %1$d</string>
+    <string name="futox_sticker_panel_empty">ابھی کوئی اسٹیکر نہیں ہے۔ شروع کرنے کے لیے تصویر درآمد کریں۔</string>
+    <string name="futox_sticker_panel_preview">اسٹیکر کا پیش منظر</string>
+    <string name="futox_sticker_panel_animated">متحرک</string>
+    <string name="futox_sticker_panel_standard_ready">تصویر کا معیاری اندراج دستیاب ہے</string>
+    <string name="futox_sticker_panel_standard_unavailable">تصویر کا معیاری اندراج دستیاب نہیں ہے</string>
+    <string name="futox_sticker_panel_native_ready">Instagram کا مقامی راستہ دستیاب ہے</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram کا مقامی راستہ دستیاب نہیں ہے</string>
+    <string name="futox_sticker_panel_native_note">ایڈیٹر کی قبولیت صرف عمل کاری ظاہر کرتی ہے، وصول کنندہ تک ترسیل کی تصدیق نہیں۔</string>
+    <string name="futox_sticker_panel_native_send">Instagram کے مقامی راستے سے بھیجیں</string>
+    <string name="futox_sticker_panel_stop">اینیمیشن روکیں</string>
+    <string name="futox_sticker_panel_play">اینیمیشن چلائیں</string>
 </resources>

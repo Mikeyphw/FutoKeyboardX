@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">New sequence use is not recorded in this editor.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Clear recent sequence history? Saved sequences and favorites are kept.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">רצפים אינם זמינים בעורך זה.</string>
+    <string name="futox_panel_retry">ניסיון חוזר</string>
+    <string name="futox_panel_results">רצפים: %1$d</string>
+    <string name="futox_panel_finish_search">יש לסיים את החיפוש כדי להוסיף רצפים או לנהל אותם.</string>
+    <string name="futox_panel_no_history">שימוש חדש ברצפים אינו נרשם בעורך זה.</string>
+    <string name="futox_panel_history_failed">ההוספה בוצעה, אך לא ניתן היה לעדכן את היסטוריית השימוש האחרון.</string>
+    <string name="futox_panel_empty">אין רצפים שמורים. אפשר ליצור רצף כדי להתחיל.</string>
+    <string name="futox_panel_insert">הוספת רצף</string>
+    <string name="futox_panel_clear_confirm">לנקות את היסטוריית הרצפים האחרונים? הרצפים השמורים והמועדפים יישמרו.</string>
+    <string name="futox_panel_clear_search">ניקוי חיפוש רצפים</string>
 </resources>

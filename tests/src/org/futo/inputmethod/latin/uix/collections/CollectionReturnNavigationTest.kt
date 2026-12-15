@@ -418,6 +418,82 @@ class CollectionReturnNavigationTest {
     }
 
     @OptIn(DebugOnly::class)
+    @Test fun collectionLocalizedResourceFormatting() {
+        val tags = listOf("ar", "he", "fa", "ur", "pt", "pt-BR", "pt-PT", "es", "es-AR", "es-ES", "es-MX", "es-US")
+        val english = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply {
+            setLocale(java.util.Locale.ENGLISH)
+        })
+        for (tag in tags) {
+            val locale = java.util.Locale.forLanguageTag(tag)
+            val localized = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply { setLocale(locale) })
+            val rtl = tag in listOf("ar", "he", "fa", "ur")
+            assertTrue("Layout direction for $tag", localized.resources.configuration.layoutDirection == if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
+            val warning = localized.getString(R.string.futox_backup_warning)
+            assertTrue("Localized privacy warning for $tag", warning != english.getString(R.string.futox_backup_warning))
+            assertTrue(localized.getString(R.string.futox_sticker_batch_delete_confirm, 12) != english.getString(R.string.futox_sticker_batch_delete_confirm, 12))
+            assertTrue(localized.getString(R.string.futox_ig_status_result_native_accepted) != english.getString(R.string.futox_ig_status_result_native_accepted))
+            val detail = localized.getString(R.string.futox_sticker_media_info, "PNG", 123, 456, 789, 1)
+            assertTrue("Dimensions are directionally isolated for $tag", detail.contains('\u2066') && detail.contains('\u2069') && detail.indexOf('\u2066') < detail.indexOf('×') && detail.indexOf('×') < detail.indexOf('\u2069'))
+            val destination = "Test-ملف_123.png 😀"
+            assertTrue(localized.getString(R.string.futox_import_destination, destination).contains(destination))
+        }
+    }
+
+    @OptIn(DebugOnly::class)
+    @Test fun privateSearchRtlDirectionAndQueryIntegrity() {
+        // Exercise the production UI-locale update entrypoint on the installed IME.
+        // This does not claim physical subtype switching or TalkBack qualification.
+        for ((tag, sticker) in listOf("ar" to true, "he" to false, "fa" to true, "ur" to false)) withImeEditor {
+            var previous: java.util.Locale? = null
+            val locale = java.util.Locale.forLanguageTag(tag)
+            fun labelFor(resource: Int): String {
+                var value: String? = null
+                instrumentation.runOnMainSync { value = requireNotNull(UixManagerInstanceForDebug).debugLatinIME().getString(resource) }
+                return requireNotNull(value)
+            }
+            fun action(resource: Int): AccessibilityNodeInfo {
+                val expected = labelFor(resource)
+                return imeNode { it.isEnabled && it.isClickable &&
+                    (it.text?.toString() == expected || it.contentDescription?.toString() == expected) }
+            }
+            try {
+                instrumentation.runOnMainSync {
+                    val manager = requireNotNull(UixManagerInstanceForDebug)
+                    previous = manager.debugLatinIME().resources.configuration.locales[0]
+                    manager.updateLocale(locale)
+                }
+                val resource = if (sticker) R.string.futox_sticker_title else R.string.action_emoji_title
+                val actionLabel = labelFor(resource)
+                if (!windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEnabled && it.isClickable && it.contentDescription?.toString() == actionLabel })
+                    tap(action(R.string.keyboard_actionbar_expand_actions_talkback))
+                tap(action(resource))
+                if (!sticker) tap(action(R.string.futox_seq_title))
+                tap(action(if (sticker) R.string.settings_search_menu_title else R.string.label_search_key))
+                val hint = labelFor(R.string.settings_search_menu_title)
+                val field = imeNode { it.isEditable && it.isFocused && it.hintText?.toString() == hint }
+                val owner = awaitEditor { it.privateConnection is ActionEditTextInputConnection }
+                var direction: Pair<Int, Int>? = null
+                instrumentation.runOnMainSync { direction = (owner.privateConnection as ActionEditTextInputConnection).debugPrivateFieldDirection() }
+                assertTrue("Native editor uses RTL and first-strong for $tag", direction == Pair(View.LAYOUT_DIRECTION_RTL, View.TEXT_DIRECTION_FIRST_STRONG))
+                val mixed = when (tag) { "ar" -> "ملف"; "he" -> "קובץ"; "fa" -> "پرونده"; else -> "فائل" } + " PNG-123 😀"
+                setNodeText(field, mixed)
+                assertPrivateQuery(mixed)
+                val back = action(R.string.keyboard_actionbar_return_from_action_window_talkback)
+                val backBounds = Rect().also(back::getBoundsInScreen)
+                val fieldBounds = Rect().also(field::getBoundsInScreen)
+                assertTrue("Collection back is on the RTL side", backBounds.centerX() > fieldBounds.centerX())
+                tap(action(if (sticker) R.string.futox_sticker_panel_done else R.string.label_done_key))
+                awaitEditor { it.privateConnection == null }
+                assertRevoked(requireNotNull(owner.privateConnection))
+                assertTrue(hostText() == "recipient sentinel ")
+            } finally {
+                instrumentation.runOnMainSync {
+                    UixManagerInstanceForDebug?.let { manager -> manager.closeActionWindow(); previous?.let { manager.updateLocale(it) } }
+                }
+            }
+        }
+    }
+
     @Test fun privateSearchAppliedSelectionPalette() {
         for (sticker in listOf(false, true)) withImeEditor {
             openCollectionSearch(sticker)

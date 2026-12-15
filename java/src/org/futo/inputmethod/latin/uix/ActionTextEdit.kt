@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.TextUnit
@@ -148,6 +149,11 @@ class ActionEditTextInputConnection(private val ic: InputConnection, private val
         if (!view.privateEditor) return@access null
         val fill = (view.background?.current as? GradientDrawable)?.color?.defaultColor ?: return@access null
         Triple(fill, view.currentTextColor, view.highlightColor)
+    }
+    @DebugOnly
+    internal fun debugPrivateFieldDirection(): Pair<Int, Int>? = view.connectionGate.access(null) {
+        if (!view.privateEditor) return@access null
+        Pair(view.layoutDirection, view.textDirection)
     }
     internal val isPrivateEditor: Boolean get() = view.privateEditor
 }
@@ -246,12 +252,16 @@ private fun GenericEditTextCompose(
     val textSizeToUse = with(LocalDensity.current) { textSize.toPx() }
     val typefaceToUse = typeface
     val inspection = LocalInspectionMode.current
+    val privateLayoutDirection = LocalConfiguration.current.layoutDirection
     val currentOnEnter = rememberUpdatedState(onEnter)
     val editText = remember {
         ActionEditText(context, inspection = inspection, privateEditor = privateText).apply {
             this.inputType = inputType
             if (privateText) {
                 isSaveEnabled = false
+                layoutDirection = privateLayoutDirection
+                textDirection = View.TEXT_DIRECTION_FIRST_STRONG
+                gravity = android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
                 if (Build.VERSION.SDK_INT >= 26) {
                     imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
                     importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
@@ -319,6 +329,7 @@ private fun GenericEditTextCompose(
         modifier = modifier,
         update = { view ->
             if (privateText) {
+                if (view.layoutDirection != privateLayoutDirection) view.layoutDirection = privateLayoutDirection
                 if (view.hint?.toString() != placeholder) view.hint = placeholder
                 if (view.textSize != textSizeToUse) view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeToUse)
                 val metrics = view.paint.fontMetricsInt

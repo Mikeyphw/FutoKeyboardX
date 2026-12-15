@@ -51,6 +51,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableFloatState
@@ -939,7 +941,8 @@ fun ActionWindowBar(
     windowTitleBar: @Composable RowScope.() -> Unit,
     canExpand: Boolean,
     onBack: () -> Unit,
-    onExpand: () -> Unit
+    onExpand: () -> Unit,
+    collectionDirection: Boolean = false
 ) {
     Column(Modifier.height(ActionBarHeight)) {
         ActionSep()
@@ -953,6 +956,8 @@ fun ActionWindowBar(
                 IconButton(onClick = onBack) {
                     Icon(
                         painter = painterResource(id = R.drawable.arrow_left_26),
+                        modifier = if (collectionDirection && LocalLayoutDirection.current == LayoutDirection.Rtl)
+                            Modifier.graphicsLayer { scaleX = -1f } else Modifier,
                         contentDescription = stringResource(R.string.keyboard_actionbar_return_from_action_window_talkback)
                     )
                 }

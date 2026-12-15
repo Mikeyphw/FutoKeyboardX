@@ -83,6 +83,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -883,12 +884,16 @@ class UixManager(private val latinIME: LatinIME) {
                 )
             ) {
                 if (mainKeyboardHidden.value || isInputOverridden.value) {
-                    ActionWindowBar(
-                        onBack = { closeActionWindow(true) },
-                        canExpand = currWindowAction.value!!.canShowKeyboard,
-                        onExpand = { toggleExpandAction() },
-                        windowTitleBar = { windowImpl.WindowTitleBar(this) }
-                    )
+                    val bar: @Composable () -> Unit = {
+                        ActionWindowBar(
+                            onBack = { closeActionWindow(true) },
+                            canExpand = currWindowAction.value!!.canShowKeyboard,
+                            onExpand = { toggleExpandAction() },
+                            windowTitleBar = { windowImpl.WindowTitleBar(this) },
+                            collectionDirection = windowImpl.hasPrivateCollectionSession
+                        )
+                    }
+                    if (windowImpl.hasPrivateCollectionSession) CollectionLayoutDirection(bar) else bar()
                 }
 
                 Box(
@@ -902,7 +907,9 @@ class UixManager(private val latinIME: LatinIME) {
                         })
                         .safeKeyboardPadding()
                 ) {
-                    windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
+                    if (windowImpl.hasPrivateCollectionSession) CollectionLayoutDirection {
+                        windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
+                    } else windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
                 }
             }
 

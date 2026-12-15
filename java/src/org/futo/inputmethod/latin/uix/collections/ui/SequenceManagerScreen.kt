@@ -194,13 +194,13 @@ private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus:
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
             val name = record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }
-            val favoriteLabel = "${stringResource(if (record.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
+            val favoriteLabel = "${stringResource(if (record.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: ${collectionDisplayFragment(name)}"
             CollectionIconToggleButton(checked = record.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
                 modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 1f }) {
                 Text(if (record.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall)
             }
             CollectionIconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 2f }) {
-                Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name")
+                Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: ${collectionDisplayFragment(name)}")
             }
         }
     }

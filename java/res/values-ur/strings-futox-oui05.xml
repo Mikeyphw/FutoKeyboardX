@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · %2$d × %3$d · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_details">اسٹیکر کی تفصیلات</string>
+    <string name="futox_sticker_selected">منتخب تعداد: %1$d</string>
+    <string name="futox_sticker_select">اسٹیکر منتخب کریں</string>
+    <string name="futox_sticker_select_all">نظر آنے والی اشیا منتخب کریں</string>
+    <string name="futox_sticker_batch_actions">منتخب اشیا کے اعمال</string>
+    <string name="futox_sticker_batch_favorite">پسندیدہ میں شامل کریں</string>
+    <string name="futox_sticker_batch_unfavorite">پسندیدہ سے ہٹائیں</string>
+    <string name="futox_sticker_batch_add">مجموعے میں شامل کریں</string>
+    <string name="futox_sticker_batch_remove">اس مجموعے سے ہٹائیں</string>
+    <string name="futox_sticker_batch_remove_confirm">منتخب اشیا اس مجموعے سے ہٹا دیں؟ اصل فائلیں برقرار رہیں گی۔ منتخب تعداد: %1$d۔</string>
+    <string name="futox_sticker_batch_delete_confirm">منتخب اصل فائلیں اور ان کا میٹا ڈیٹا مستقل طور پر حذف کریں؟ ہر اسٹیکر الگ حذف ہوگا اور حذف کو واپس نہیں کیا جا سکتا۔ منتخب تعداد: %1$d۔</string>
+    <string name="futox_sticker_batch_partial">حذف کی پیش رفت: %1$d / %2$d۔ باقی اسٹیکرز کی جانچ کے لیے لائبریری دوبارہ کھولیں۔</string>
+    <string name="futox_sticker_play">اینیمیشن چلائیں</string>
+    <string name="futox_sticker_stop">پیش منظر روکیں</string>
+    <string name="futox_sticker_animation_unavailable">متحرک پیش منظر اس آلے پر دستیاب نہیں ہے۔</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · بائٹس: %4$d · فریم: %5$d</string>
+    <string name="futox_sticker_pack_count">اسٹیکرز: %1$d</string>
 </resources>

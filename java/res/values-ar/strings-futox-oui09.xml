@@ -1,21 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_clear">مسح البحث</string>
+    <string name="futox_sticker_panel_done">تم</string>
+    <string name="futox_sticker_panel_back">العودة إلى الملصقات</string>
+    <string name="futox_sticker_panel_finish_search">أنه البحث لمعاينة الملصقات أو إرسالها أو إدارتها.</string>
+    <string name="futox_sticker_panel_no_editor">تصفح الملصقات. لا يتوفر محرر مؤهل للإرسال.</string>
+    <string name="futox_sticker_panel_count">الملصقات: %1$d</string>
+    <string name="futox_sticker_panel_empty">لا توجد ملصقات بعد. استورد صورة للبدء.</string>
+    <string name="futox_sticker_panel_preview">معاينة الملصق</string>
+    <string name="futox_sticker_panel_animated">متحرك</string>
+    <string name="futox_sticker_panel_standard_ready">إدراج الصور القياسي متاح</string>
+    <string name="futox_sticker_panel_standard_unavailable">إدراج الصور القياسي غير متاح</string>
+    <string name="futox_sticker_panel_native_ready">مسار إنستغرام الأصلي متاح</string>
+    <string name="futox_sticker_panel_native_unavailable">مسار إنستغرام الأصلي غير متاح</string>
+    <string name="futox_sticker_panel_native_note">قبول المحرر يعني المعالجة فقط، وليس تأكيد التسليم إلى المستلم.</string>
+    <string name="futox_sticker_panel_native_send">الإرسال عبر مسار إنستغرام الأصلي</string>
+    <string name="futox_sticker_panel_stop">إيقاف الحركة</string>
+    <string name="futox_sticker_panel_play">تشغيل الحركة</string>
 </resources>

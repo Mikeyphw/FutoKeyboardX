@@ -6,8 +6,8 @@
     <string name="futox_sticker_order_size">גודל קובץ</string>
     <string name="futox_sticker_order_format">פורמט</string>
     <string name="futox_sticker_send">שליחת תמונה</string>
-    <string name="futox_sticker_editor_accepted">העורך קיבל את התמונה; המסירה לא אושרה.</string>
-    <string name="futox_sticker_editor_unconfirmed">העורך לא אישר את המסירה.</string>
-    <string name="futox_sticker_unsupported">העורך או הפורמט אינם תומכים בתמונות סטטיות.</string>
-    <string name="futox_sticker_pack_delete">להסיר את האוסף? המדבקות והרצפים המקוריים יישארו.</string>
+    <string name="futox_sticker_editor_accepted">הבקשה התקבלה על ידי העורך. מסירה לנמען לא אושרה.</string>
+    <string name="futox_sticker_editor_unconfirmed">שליחת התמונה לא אושרה על ידי העורך.</string>
+    <string name="futox_sticker_unsupported">עורך זה או פורמט התמונה אינם תומכים בהוספת תמונה סטטית.</string>
+    <string name="futox_sticker_pack_delete">להסיר את האוסף הזה? המדבקות המקוריות ורצפי האימוג׳י יישארו.</string>
 </resources>

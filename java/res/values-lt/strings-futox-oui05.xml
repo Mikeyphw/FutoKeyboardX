@@ -15,6 +15,6 @@
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · %2$d × %3$d · Bytes: %4$d · Frames: %5$d</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
     <string name="futox_sticker_pack_count">Stickers: %1$d</string>
 </resources>

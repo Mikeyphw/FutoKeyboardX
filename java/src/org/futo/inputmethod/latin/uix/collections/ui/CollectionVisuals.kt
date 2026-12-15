@@ -272,6 +272,7 @@ internal fun CollectionOutlinedTextField(value: String, onValueChange: (String) 
     val errorInk = Color(CollectionContrast.foreground(scheme.error.toArgb(), listOf(palette.background)))
     val selection = TextSelectionColors(outline, Color(palette.selection))
     OutlinedTextField(value, onValueChange, modifier.collectionControlState(enabled, showFocus = false), enabled = enabled,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(textDirection = androidx.compose.ui.text.style.TextDirection.Content),
         singleLine = singleLine, minLines = minLines, maxLines = maxLines, label = label, leadingIcon = leadingIcon, trailingIcon = trailingIcon,
         supportingText = supportingText, isError = isError, keyboardOptions = keyboardOptions, shape = MaterialTheme.shapes.small,
         colors = OutlinedTextFieldDefaults.colors(focusedTextColor = ink, unfocusedTextColor = ink, disabledTextColor = ink, errorTextColor = ink,
