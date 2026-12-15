@@ -31,7 +31,7 @@ class InstagramRouteUiTests(unittest.TestCase):
         for guard in ('!target.acceptsNative(record)', '!manager.isStickerTargetCurrent(target)',
                       'manager.captureStickerTarget()?.let(target::matchesNative) != true',
                       'target.accepts(record.media.format.mime, record.media.animated)',
-                      'StickerShareProvider.prepare(context, record, target.capability, sessionOpen::get, native)'):
+                      'StickerShareProvider.prepare(context, record, target.capability, ::sessionAuthorized, native)'):
             self.assertIn(guard, send)
         self.assertEqual(send.count('manager.deliverNativeSticker('), 1)
         self.assertEqual(send.count('manager.deliverSticker('), 1)
@@ -41,7 +41,7 @@ class InstagramRouteUiTests(unittest.TestCase):
 
     def test_outcomes_and_fail_closed_dispatch(self):
         self.assertLess(self.panel.index('dispatchAttempted = true'), self.panel.index('val result = if (native)'))
-        self.assertIn('if (dispatchAttempted && sessionOpen.get()) revoke()', self.panel)
+        self.assertIn('if (dispatchAttempted && sessionAuthorized()) revoke()', self.panel)
         self.assertIn('} else if (authorized()) preparationFailed = true', self.panel)
         self.assertIn('if (!accepted) capability.get()?.let { StickerShareProvider.revoke', self.panel)
         self.assertIn('deliveryFeedback(result, native)', self.panel)

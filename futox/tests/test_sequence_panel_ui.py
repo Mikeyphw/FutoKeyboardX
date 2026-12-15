@@ -25,10 +25,10 @@ class SequencePanelUiTests(unittest.TestCase):
     def test_explicit_insertion_and_separate_management(self):
         self.assertEqual(self.panel.count('manager.insertSequence(target, record.text)'), 1)
         self.assertIn('onClick = onInsert, onLongClick = onManage', self.panel)
-        self.assertIn('IconButton(onClick = onManage, enabled = enabled)', self.panel)
+        self.assertIn('IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f })', self.panel)
         self.assertIn('SequenceManagerActivity.MODE_MENU', self.panel)
         insert = self.panel.split('fun insert(record:', 1)[1].split('fun clearRecents()', 1)[0]
-        for guard in ('if (editingSearch || target == null || revoked) return',
+        for guard in ('if (!sessionOpen() || editingSearch || target == null || revoked) return',
                       'if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }',
                       'if (record !in store.library().sequences)', 'SequenceInsertResult.ACCEPTED', 'if (target.recordRecent)',
                       'if (manager.isSequenceTargetCurrent(target)) store.recordSequenceUse(record)'):
@@ -56,7 +56,7 @@ class SequencePanelUiTests(unittest.TestCase):
 
     def test_recent_confirmation_and_privacy_feedback(self):
         self.assertIn('onClick = { confirmClear = true }', self.panel)
-        self.assertIn('if (!confirmClear || editingSearch || target == null || revoked', self.panel)
+        self.assertIn('if (!sessionOpen() || !confirmClear || editingSearch || target == null || revoked', self.panel)
         self.assertEqual(self.panel.count('clearSequenceRecents()'), 1)
         self.assertIn('if (target?.recordRecent == false)', self.panel)
         self.assertIn('futox_panel_history_failed', self.panel)

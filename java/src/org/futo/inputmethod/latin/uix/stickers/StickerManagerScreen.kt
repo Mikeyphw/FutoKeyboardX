@@ -1,6 +1,8 @@
 package org.futo.inputmethod.latin.uix.stickers
 
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
 import org.futo.inputmethod.latin.uix.collections.ui.restoreCollectionRecord
@@ -223,8 +225,8 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
     val name = info.label.ifBlank { dimensions }
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
     OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
+        Column(Modifier.padding(8.dp).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(if (selecting) R.string.futox_sticker_select else R.string.futox_sticker_details),
                 onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -240,15 +242,15 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
             }
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Checkbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
-                    modifier = Modifier.semantics { contentDescription = selectionLabel })
+                    modifier = Modifier.semantics { contentDescription = selectionLabel; traversalIndex = 1f })
                 if (!selecting) {
                     val favoriteLabel = "${stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
                     IconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
-                        modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
+                        modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 2f }) {
                         Text(if (info.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
                             color = if (info.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    IconButton(onClick = onMenu, enabled = enabled) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
+                    IconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 3f }) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
                 }
             }
         }

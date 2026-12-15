@@ -46,13 +46,15 @@ class CollectionInstrumentationTests(unittest.TestCase):
     def test_real_ime_scenarios_required_and_privacy_guards(self):
         self.assertEqual(EXPECTED, {'sequenceEditorReturnAfterReorderAndDeletion',
             'stickerDetailsReturnAndIndependentActions', 'sequenceImePrivateSearchAndRecipientContinuity',
-            'stickerImePrivateSearchAndPreviewReturn'})
+            'stickerImePrivateSearchAndPreviewReturn', 'privateSearchReleaseRejectsStaleConnections',
+            'privateSearchConfigurationAndScreenOff'})
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         for name in EXPECTED:
             self.assertIn('@Test fun ' + name + '()', test)
         for token in ('TYPE_INPUT_METHOD', 'TYPE_APPLICATION', 'ime enable', 'ime set',
                       'searchWithRealKey', 'ACTION_ACCESSIBILITY_FOCUS', 'isAccessibilityFocused',
-                      'recipient sentinel fixture insertion', 'multi lines send'):
+                      'recipient sentinel fixture insertion', 'multi lines send', 'assertTraversalPair',
+                      'assertRevoked', 'device.setOrientationLeft()', 'device.sleep()'):
             self.assertIn(token, test)
         uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
         editor = (uix / 'ActionTextEdit.kt').read_text()

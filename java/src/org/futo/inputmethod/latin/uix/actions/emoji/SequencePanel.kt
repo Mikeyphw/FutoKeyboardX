@@ -1,6 +1,8 @@
 package org.futo.inputmethod.latin.uix.actions.emoji
 
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +63,7 @@ import org.futo.inputmethod.latin.uix.collections.SequenceTarget
 /** Embedded emoji category. No saved private state and no insertion from a management action. */
 @Composable
 fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
-                  onRevoked: () -> Unit) {
+                  sessionOpen: () -> Boolean, onRevoked: () -> Unit) {
     val context = manager.getContext()
     val view = LocalView.current
     var library by remember(target) { mutableStateOf<SequenceLibrary?>(null) }
@@ -71,15 +73,16 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     var recentWarning by remember(target) { mutableStateOf(false) }
     var confirmClear by remember(target, editingSearch) { mutableStateOf(false) }
 
-    val current = target?.let(manager::isSequenceTargetCurrent) == true
+    val current = sessionOpen() && target?.let(manager::isSequenceTargetCurrent) == true
     fun revoke() {
-        if (revoked) return
+        if (revoked || !sessionOpen()) return
         revoked = true; library = null; selection = SequencePanelSelection()
         confirmClear = false; error = null; recentWarning = false
         onRevoked()
         manager.closeActionWindow()
     }
     fun refresh() {
+        if (!sessionOpen()) return
         if (target != null && !revoked && !manager.isSequenceTargetCurrent(target)) { revoke(); return }
         if (target == null || revoked) {
             library = null
@@ -98,7 +101,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         }
     }
     fun launch(mode: String? = null, record: SequenceRecord? = null) {
-        if (editingSearch || target == null || revoked) return
+        if (!sessionOpen() || editingSearch || target == null || revoked) return
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
             val state = LocalCollections.get(context).library()
@@ -111,7 +114,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     }
     fun insert(record: SequenceRecord) {
         // Search owns a temporary input connection. Finish search before any insertion.
-        if (editingSearch || target == null || revoked) return
+        if (!sessionOpen() || editingSearch || target == null || revoked) return
         recentWarning = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
@@ -135,7 +138,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
     fun clearRecents() {
-        if (!confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
+        if (!sessionOpen() || !confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
         confirmClear = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
@@ -228,8 +231,8 @@ private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert
     val insertLabel = stringResource(R.string.futox_panel_insert)
     val manageLabel = "${stringResource(R.string.futox_seq_manage)}: ${record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }}"
     OutlinedCard(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).combinedClickable(enabled = enabled, role = Role.Button,
+        Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }, verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = insertLabel, onLongClickLabel = manageLabel, onClick = onInsert, onLongClick = onManage).padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (record.favorite || record.label.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically,
@@ -241,7 +244,7 @@ private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert
                 Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = onManage, enabled = enabled) { Icon(Icons.Default.MoreVert, manageLabel) }
+            IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f }) { Icon(Icons.Default.MoreVert, manageLabel) }
         }
     }
 }

@@ -597,6 +597,9 @@ class UixManager(private val latinIME: LatinIME) {
         UixManagerInstanceForDebug = this
     }
 
+    @DebugOnly
+    fun debugLatinIME(): LatinIME = latinIME
+
     internal val composeView: ComposeView?
         get() = latinIME.composeView
 
@@ -799,6 +802,7 @@ class UixManager(private val latinIME: LatinIME) {
     private fun enterActionWindowView(action: Action) {
         assert(action.windowImpl != null)
 
+        if (currWindowActionWindow.value?.hasPrivateCollectionSession == true || latinIME.isPrivateInputConnectionOverridden) invalidatePrivateCollection(resumeKeyboard = true)
         currWindowAction.value = action
 
         if (persistentStates[action] == null) {
@@ -820,10 +824,11 @@ class UixManager(private val latinIME: LatinIME) {
             ))
     }
 
-    private fun returnBackToMainKeyboardViewFromAction(allowSkipClosing: Boolean): Boolean {
+    private fun returnBackToMainKeyboardViewFromAction(allowSkipClosing: Boolean, resumeKeyboard: Boolean = true): Boolean {
         if(currWindowActionWindow.value == null) return true
 
         val name = latinIME.resources.getString(currWindowAction.value!!.name)
+        val privateCollection = currWindowActionWindow.value?.hasPrivateCollectionSession == true
 
         if(currWindowActionWindow.value!!.close() == CloseResult.PreventClosing
             && allowSkipClosing
@@ -831,16 +836,22 @@ class UixManager(private val latinIME: LatinIME) {
             return false
         }
 
+        // Disposal is asynchronous. Do not allow a closed private action to retain input ownership.
+        if (latinIME.isPrivateInputConnectionOverridden) releasePrivateEditor(resumeKeyboard)
+        if (privateCollection) {
+            activeDialogRequestDismissed.value = true
+            activeDialogRequest.value = null
+        }
         currWindowAction.value = null
         currWindowActionWindow.value = null
 
         mainKeyboardHidden.value = false
 
-        latinIME.onKeyboardShown()
+        if (resumeKeyboard) latinIME.onKeyboardShown()
 
         latinIME.window.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        keyboardManagerForAction.announce(latinIME.getString(R.string.action_menu_closed, name))
+        if (resumeKeyboard) keyboardManagerForAction.announce(latinIME.getString(R.string.action_menu_closed, name))
         return true
     }
 
@@ -1682,6 +1693,24 @@ class UixManager(private val latinIME: LatinIME) {
 
         quickClipState.value = QuickClip.getCurrentState(latinIME)
         floatingPreeditEditing.value = false
+    }
+
+    private fun releasePrivateEditor(resumeKeyboard: Boolean) {
+        latinIME.overrideInputConnection(null, null, restartInput = resumeKeyboard)
+        isInputOverridden.value = false
+    }
+
+    fun invalidatePrivateCollection(resumeKeyboard: Boolean = false) {
+        if (currWindowActionWindow.value?.hasPrivateCollectionSession == true || latinIME.isPrivateInputConnectionOverridden) {
+            returnBackToMainKeyboardViewFromAction(false, resumeKeyboard)
+            // Also cover a private editor whose action window was already detached.
+            if (latinIME.isPrivateInputConnectionOverridden) releasePrivateEditor(resumeKeyboard)
+        }
+    }
+
+    fun validatePrivateCollectionTarget() {
+        val action = currWindowActionWindow.value ?: return
+        if (action.hasPrivateCollectionSession && !action.isPrivateCollectionTargetCurrent()) invalidatePrivateCollection(resumeKeyboard = true)
     }
 
     fun onInputFinishing() {

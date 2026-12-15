@@ -48,7 +48,7 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertIn('LazyVerticalGrid', panel)
         self.assertIn('StickerImportActivity.launch(context, collection)', panel)
         self.assertIn('manager.requestDialog', panel)
-        self.assertIn('StickerLibrary.delete(context, record, sessionOpen::get)', panel)
+        self.assertIn('StickerLibrary.delete(context, record, ::sessionAuthorized)', panel)
         self.assertIn('SequenceLockObserver(context)', panel)
         self.assertIn('onDispose { restoration.clear(); sessionOpen.set(false)', panel)
         self.assertIn('withContext(Dispatchers.IO)', panel)

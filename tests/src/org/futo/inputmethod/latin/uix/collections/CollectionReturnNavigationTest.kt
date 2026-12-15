@@ -4,6 +4,10 @@ import android.content.Intent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import org.futo.inputmethod.latin.uix.ActionBarExpanded
+import org.futo.inputmethod.latin.uix.DebugOnly
+import org.futo.inputmethod.latin.uix.UixManagerInstanceForDebug
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.EditorInfo
 import org.futo.inputmethod.latin.uix.actions.FavoriteActions
 import org.futo.inputmethod.latin.uix.getSettingBlocking
 import org.futo.inputmethod.latin.uix.setSettingBlocking
@@ -274,6 +278,116 @@ class CollectionReturnNavigationTest {
         imeNode { it.isAccessibilityFocused && predicate(it) }
     }
 
+    private fun assertTraversalPair(first: AccessibilityNodeInfo, next: AccessibilityNodeInfo) {
+        assertTrue("Platform traversal must order primary before its independent secondary action",
+            first.traversalBefore == next || next.traversalAfter == first)
+    }
+
+    private data class EditorSnapshot(val epoch: Long, val base: InputConnection?, val editor: EditorInfo?,
+                                      val privateConnection: InputConnection?, val orientation: Int)
+
+    @OptIn(DebugOnly::class)
+    private fun editorSnapshot(): EditorSnapshot {
+        lateinit var snapshot: EditorSnapshot
+        instrumentation.runOnMainSync {
+            val ime = requireNotNull(UixManagerInstanceForDebug).debugLatinIME()
+            snapshot = EditorSnapshot(ime.sequenceEditorEpoch, ime.getBaseInputConnection(), ime.getBaseInputEditorInfo(),
+                ime.currentInputConnection.takeIf { ime.isInputConnectionOverridden }, ime.resources.configuration.orientation)
+        }
+        return snapshot
+    }
+
+    private fun awaitEditor(predicate: (EditorSnapshot) -> Boolean): EditorSnapshot {
+        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        do {
+            val snapshot = editorSnapshot()
+            if (predicate(snapshot)) return snapshot
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        error("Required IME ownership transition did not occur")
+    }
+
+    private fun assertRevoked(connection: InputConnection) {
+        instrumentation.runOnMainSync {
+            assertFalse("Released editor must reject stale mutations", connection.commitText("stale private operation", 1))
+            assertFalse(connection.setComposingText("stale composition", 1))
+            assertFalse(connection.setSelection(0, 0))
+            assertTrue("Released editor must not expose its query", connection.getTextBeforeCursor(100, 0) == null)
+            assertTrue(connection.getExtractedText(android.view.inputmethod.ExtractedTextRequest(), 0) == null)
+        }
+    }
+
+    @Test fun privateSearchReleaseRejectsStaleConnections() {
+        withImeEditor {
+            openAction(R.string.action_emoji_title)
+            tap(imeAction(R.string.futox_seq_title))
+            tap(imeAction(R.string.label_search_key))
+            searchWithRealKey("lease")
+            val first = awaitEditor { it.privateConnection != null }
+            tap(imeAction(R.string.label_done_key))
+            val released = awaitEditor { it.privateConnection == null }
+            assertTrue(first.base === released.base && first.epoch == released.epoch)
+            assertRevoked(requireNotNull(first.privateConnection))
+            tap(imeAction(R.string.label_search_key))
+            imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals("leasea", true) == true }
+            val second = awaitEditor { it.privateConnection != null }
+            assertTrue(first.privateConnection !== second.privateConnection)
+            assertRevoked(requireNotNull(first.privateConnection))
+            assertTrue(editorSnapshot().privateConnection === second.privateConnection)
+            val other = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
+                (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
+            tap(other)
+            awaitEditor { it.epoch != second.epoch && it.privateConnection == null }
+            assertRevoked(requireNotNull(second.privateConnection))
+            assertTrue(hostText() == "recipient sentinel ")
+        }
+    }
+
+    @Test fun privateSearchConfigurationAndScreenOff() {
+        try {
+            device.setOrientationNatural()
+            withImeEditor {
+                openAction(R.string.futox_sticker_title)
+                tap(imeAction(R.string.settings_search_menu_title))
+                searchWithRealKey("rotate")
+                val before = awaitEditor { it.privateConnection != null }
+                device.setOrientationLeft()
+                val after = awaitEditor { it.orientation != before.orientation }
+                // Framework restart or changed recipient identity invalidates the private session.
+                // Geometry-only changes must retain the query and a functioning private editor.
+                if (after.epoch == before.epoch && after.base === before.base && after.editor === before.editor) {
+                    imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals("rotatea", true) == true }
+                    val retained = awaitEditor { it.privateConnection != null }
+                    if (retained.privateConnection !== before.privateConnection) assertRevoked(requireNotNull(before.privateConnection))
+                    searchWithRealKey("retained")
+                    val active = awaitEditor { it.privateConnection != null }
+                    try {
+                        device.sleep()
+                        awaitEditor { it.privateConnection == null }
+                        assertRevoked(requireNotNull(active.privateConnection))
+                    } finally { device.wakeUp(); device.executeShellCommand("wm dismiss-keyguard") }
+                } else {
+                    awaitEditor { it.privateConnection == null }
+                    assertRevoked(requireNotNull(before.privateConnection))
+                    assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEditable && label(it).contains("rotatea") })
+                }
+            }
+        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+        // Screen-off coverage is mandatory even when the configuration change restarted the editor.
+        withImeEditor {
+            openAction(R.string.action_emoji_title)
+            tap(imeAction(R.string.futox_seq_title))
+            tap(imeAction(R.string.label_search_key))
+            searchWithRealKey("lock")
+            val active = awaitEditor { it.privateConnection != null }
+            try {
+                device.sleep()
+                awaitEditor { it.privateConnection == null }
+                assertRevoked(requireNotNull(active.privateConnection))
+            } finally { device.wakeUp(); device.executeShellCommand("wm dismiss-keyguard") }
+        }
+    }
+
     @Test fun sequenceImePrivateSearchAndRecipientContinuity() {
         val token = "seq" + UUID.randomUUID().toString().replace("-", "").take(8)
         val record = store.createSequence(token + "a", "fixture insertion")
@@ -292,6 +406,7 @@ class CollectionReturnNavigationTest {
                     "${context.getString(R.string.futox_seq_manage)}: ${record.label}" }
                 assertImeActionTarget(recordNode)
                 assertImeActionTarget(manage)
+                assertTraversalPair(recordNode, manage)
                 assertTrue(recordNode.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
                     it.label?.toString() == context.getString(R.string.futox_panel_insert) })
                 assertAccessibilityFocus(recordNode) { label(it).contains(record.label) && label(it).contains("fixture insertion") }

@@ -2,6 +2,8 @@ package org.futo.inputmethod.latin.uix.collections.ui
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -187,9 +189,9 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
 @Composable
 private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus: Modifier, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
+        Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(R.string.user_dict_settings_context_menu_edit_title),
                 onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.titleSmall,
@@ -200,11 +202,11 @@ private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus:
             val name = record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }
             val favoriteLabel = "${stringResource(if (record.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
             IconToggleButton(checked = record.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
-                modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
+                modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 1f }) {
                 Text(if (record.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
                     color = if (record.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = onMenu, enabled = enabled) {
+            IconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 2f }) {
                 Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name")
             }
         }

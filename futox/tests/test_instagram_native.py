@@ -52,7 +52,7 @@ class InstagramNativeIntegrationTests(unittest.TestCase):
         self.assertIn('revoke(); return@launch', before_dispatch)
         self.assertIn('manager.captureStickerTarget()?.let(captured::matchesNative) == true', panel)
         self.assertIn('mediaStatus == NativeMediaStatus.READY && target?.acceptsNative(record) == true', panel)
-        self.assertIn('sessionOpen::get, native', panel)
+        self.assertIn('::sessionAuthorized, native', panel)
         self.assertRegex(panel, r'(?s)if \(native\) manager\.deliverNativeSticker\(.*?\)\s+else manager\.deliverSticker\(')
         delivery = (STICKERS / 'StickerDelivery.kt').read_text()
         self.assertEqual(delivery.count('.commitContent('), 1)

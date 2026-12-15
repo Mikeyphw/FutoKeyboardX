@@ -63,6 +63,8 @@ import org.futo.inputmethod.engine.general.WordLearner
 import org.futo.inputmethod.latin.SuggestedWords.SuggestedWordInfo
 import org.futo.inputmethod.latin.common.Constants
 import org.futo.inputmethod.latin.settings.Settings
+import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
+import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import org.futo.inputmethod.latin.uix.BasicThemeProvider
 import org.futo.inputmethod.latin.uix.DataStoreHelper
 import org.futo.inputmethod.latin.uix.DynamicThemeProvider
@@ -380,6 +382,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     }
 
     private var unlockReceiver = UnlockedBroadcastReceiver { onDeviceUnlocked() }
+    private var privateScreenObserver: SequenceLockObserver? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -396,6 +399,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
         val filter = IntentFilter(Intent.ACTION_USER_UNLOCKED)
         registerReceiver(unlockReceiver, filter)
+        privateScreenObserver = SequenceLockObserver(this) { uixManager.invalidatePrivateCollection() }
 
         Subtypes.addDefaultSubtypesIfNecessary(this)
 
@@ -512,6 +516,9 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
     private var destroying = false
     override fun onDestroy() {
         destroying = true
+        uixManager.invalidatePrivateCollection()
+        privateScreenObserver?.close()
+        privateScreenObserver = null
         unregisterReceiver(unlockReceiver)
         stopJobs()
         viewModelStore.clear()
@@ -529,6 +536,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
         latinIMELegacy.onConfigurationChanged(newConfig)
         super.onConfigurationChanged(newConfig)
         uixManager.updateLocaleOnCfgChanged()
+        uixManager.validatePrivateCollectionTarget()
     }
 
     override fun onInitializeInterface() {
@@ -624,6 +632,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {
         sequenceEpochState.longValue++
+        uixManager.invalidatePrivateCollection()
         super.onStartInput(attribute, restarting)
         latinIMELegacy.onStartInput(attribute, restarting)
         uixManager.inputStarted(attribute)
@@ -642,6 +651,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
     override fun onFinishInputView(finishingInput: Boolean) {
         sequenceEpochState.longValue++
+        uixManager.invalidatePrivateCollection()
         super.onFinishInputView(finishingInput)
         latinIMELegacy.onFinishInputView(finishingInput)
         uixManager.onInputFinishing()
@@ -650,6 +660,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
     override fun onFinishInput() {
         sequenceEpochState.longValue++
+        uixManager.invalidatePrivateCollection()
         super.onFinishInput()
         latinIMELegacy.onFinishInput()
         uixManager.onInputFinishing()
@@ -667,6 +678,7 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
     override fun onWindowHidden() {
         sequenceEpochState.longValue++
+        uixManager.invalidatePrivateCollection()
         super.onWindowHidden()
         latinIMELegacy.onWindowHidden()
         uixManager.onInputFinishing()
@@ -883,8 +895,11 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
     private var overrideInputConnection: InputConnection? = null
     private var overrideEditorInfo: EditorInfo? = null
-    fun overrideInputConnection(to: InputConnection?, editorInfo: EditorInfo?) {
-        if(to == this.overrideInputConnection && editorInfo == overrideEditorInfo) return
+    fun overrideInputConnection(to: InputConnection?, editorInfo: EditorInfo?, restartInput: Boolean = true) {
+        if(to === this.overrideInputConnection && editorInfo === overrideEditorInfo) return
+
+        // Close the old private wrapper before the engine or Android can use it again.
+        (overrideInputConnection as? ActionEditTextInputConnection)?.revokePrivateEditor()
 
         imeManager.onFinishInput()
         this.overrideInputConnection = to
@@ -892,15 +907,17 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
 
         latinIMELegacy.loadSettings()
 
-        imeManager.onStartInput()
-
-        val currentIC = currentInputConnection
-        currentIC?.requestCursorUpdates(InputConnection.CURSOR_UPDATE_IMMEDIATE)
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             super.getCurrentInputConnection()?.setImeConsumesInput(to != null)
         }
+        if (restartInput) {
+            imeManager.onStartInput()
+            currentInputConnection?.requestCursorUpdates(InputConnection.CURSOR_UPDATE_IMMEDIATE)
+        }
     }
+
+    internal val isPrivateInputConnectionOverridden: Boolean
+        get() = (overrideInputConnection as? ActionEditTextInputConnection)?.isPrivateEditor == true
 
     val isInputConnectionOverridden
         get() = overrideInputConnection != null

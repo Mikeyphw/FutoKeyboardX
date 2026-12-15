@@ -95,6 +95,7 @@ import kotlinx.coroutines.withContext
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.Action
 import org.futo.inputmethod.latin.uix.ActionWindow
+import org.futo.inputmethod.latin.uix.CloseResult
 import org.futo.inputmethod.latin.uix.DialogRequestItem
 import org.futo.inputmethod.latin.uix.KeyboardManagerForAction
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
@@ -115,15 +116,37 @@ val StickerAction = Action(
     windowImpl = { manager, _ ->
         object : ActionWindow() {
             private val target = manager.captureStickerTarget()
+            private val open = AtomicBoolean(true)
+            private val searchState = StickerSearchState()
+            override val hasPrivateCollectionSession: Boolean get() = true
+            override fun isPrivateCollectionTargetCurrent() = target?.let(manager::isStickerSearchTargetCurrent) == true
+            override fun close(): CloseResult { open.set(false); searchState.clear(); return CloseResult.Default }
             @Composable override fun windowName() = stringResource(R.string.futox_sticker_title)
-            @Composable override fun WindowContents(keyboardShown: Boolean) { StickerPanel(manager, target) }
+            @Composable override fun WindowContents(keyboardShown: Boolean) { StickerPanel(manager, target, open, searchState) }
         }
     }
 )
 
+/** Only the action window owns the query. A geometry-only recomposition may retain it;
+ * replacing or closing the recipient destroys it, not a saved-state bundle. */
+private class StickerSearchState {
+    val search = mutableStateOf("")
+    val editing = mutableStateOf(false)
+    val releasing = mutableStateOf(false)
+    val generation = mutableStateOf(0L)
+    val connection = mutableStateOf<android.view.inputmethod.InputConnection?>(null)
+    fun clear() {
+        generation.value++
+        search.value = ""
+        editing.value = false
+        releasing.value = false
+        connection.value = null
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarget?) {
+private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarget?, parentOpen: AtomicBoolean, searchState: StickerSearchState) {
     val context = manager.getContext()
     val scope = rememberCoroutineScope()
     var catalog by remember { mutableStateOf<StickerCatalog?>(null) }
@@ -131,13 +154,20 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     var filter by remember { mutableStateOf(StickerFilter.ALL) }
     var collection by remember { mutableStateOf<String?>(null) }
     var sort by remember { mutableStateOf(StickerSort.DEFAULT) }
-    val search = remember { mutableStateOf("") }
-    var editingSearch by remember { mutableStateOf(false) }
-    var searchReleasing by remember { mutableStateOf(false) }
-    var searchGeneration by remember { mutableStateOf(0L) }
-    fun finishSearch() { searchReleasing = true; editingSearch = false }
-    fun searchActive() = editingSearch || searchReleasing
+    val search = searchState.search
+    var editingSearch by searchState.editing
+    var searchReleasing by searchState.releasing
+    var searchGeneration by searchState.generation
+    var searchConnection by searchState.connection
     val sessionOpen = remember { AtomicBoolean(true) }
+    fun sessionAuthorized() = parentOpen.get() && sessionOpen.get()
+    fun finishSearch() {
+        if (!sessionAuthorized() || !editingSearch) return
+        searchReleasing = true; editingSearch = false
+        searchConnection?.let { manager.unsetInputConnection(it) }
+        searchConnection = null
+    }
+    fun searchActive() = editingSearch || searchReleasing
     val restoration = remember { CollectionRestoration() }
     var revoked by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -145,17 +175,17 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     var revision by remember { mutableIntStateOf(0) }
     var showIntegration by remember { mutableStateOf(false) }
     var preparationFailed by remember { mutableStateOf(false) }
-    val allowed = !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
+    val allowed = parentOpen.get() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
 
     fun revoke() {
-        if (revoked) return
+        if (revoked || !parentOpen.get() || !sessionOpen.get()) return
         restoration.clear(); sessionOpen.set(false); revoked = true; catalog = null; selected = null
         searchGeneration++
         search.value = ""; editingSearch = false; searchReleasing = false; collection = null; filter = StickerFilter.ALL
         showIntegration = false; preparationFailed = false
         manager.closeActionWindow()
     }
-    fun authorized() = sessionOpen.get() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
+    fun authorized() = sessionAuthorized() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
     // The private search field temporarily owns the editor connection; never use it for delivery.
     val current = target?.let(manager::isStickerTargetCurrent) == true
     val baseCurrent = target == null || manager.isStickerSearchTargetCurrent(target)
@@ -206,7 +236,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             var dispatchAttempted = false
             try {
                 val uri = withContext(Dispatchers.IO) {
-                    StickerShareProvider.prepare(context, record, target.capability, sessionOpen::get, native).also(capability::set)
+                    StickerShareProvider.prepare(context, record, target.capability, ::sessionAuthorized, native).also(capability::set)
                 }
                 if (!authorized() || !manager.isStickerTargetCurrent(target) ||
                     (native && manager.captureStickerTarget()?.let(target::matchesNative) != true)) {
@@ -220,7 +250,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 if (accepted && !native && target.recordRecent && manager.captureStickerTarget()?.let { target.matches(it) && it.recordRecent } == true) {
                     // History is optional; failure after editor acceptance must not trigger another send.
                     try {
-                        withContext(Dispatchers.IO) { StickerLibrary.edit(context, record, sessionOpen::get) { it.recordStickerUse(record.id) } }
+                        withContext(Dispatchers.IO) { StickerLibrary.edit(context, record, ::sessionAuthorized) { it.recordStickerUse(record.id) } }
                     } catch (cancelled: CancellationException) { throw cancelled }
                     catch (_: Exception) { /* Accepted content remains accepted. */ }
                 }
@@ -234,7 +264,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 }
                 revoke()
             } catch (cancelled: CancellationException) {
-                if (dispatchAttempted && sessionOpen.get()) revoke()
+                if (dispatchAttempted && sessionAuthorized()) revoke()
                 throw cancelled
             }
             catch (_: Exception) {
@@ -277,11 +307,13 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                     ActionTextEditor(text = search, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { finishSearch() },
+                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == searchGeneration) finishSearch() },
+                        mayAcquirePrivateConnection = { authorized() && generation == searchGeneration && editingSearch && (target == null || manager.isStickerSearchTargetCurrent(target)) },
+                        onConnectionAcquired = { searchConnection = it },
                         afterUnOverride = { if (generation == searchGeneration) searchReleasing = false })
                     FlowRow {
                         TextButton(onClick = { restoration.clear(); search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
-                        TextButton(onClick = { finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
+                        TextButton(onClick = { if (generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
                     }
                 }
             }
@@ -434,7 +466,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                                         (target == null || manager.isStickerTargetCurrent(target))) {
                                                         busy = true
                                                         scope.launch {
-                                                            try { withContext(Dispatchers.IO) { StickerLibrary.delete(context, record, sessionOpen::get) }; selected = null; revision++ }
+                                                            try { withContext(Dispatchers.IO) { StickerLibrary.delete(context, record, ::sessionAuthorized) }; selected = null; revision++ }
                                                             catch (cancelled: CancellationException) { throw cancelled }
                                                             catch (_: Exception) { selected = null; revision++; error = true }
                                                             finally { busy = false }

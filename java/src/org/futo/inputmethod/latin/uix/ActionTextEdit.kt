@@ -69,79 +69,106 @@ import java.util.function.IntConsumer
 
 /** Default InputConnection will not handle key events properly because the view technically is not
  * focused, so this wrapper will make sure KeyEvents get sent properly */
-class ActionEditTextInputConnection(val ic: InputConnection, val view: ActionEditText) : InputConnection {
+class ActionEditTextInputConnection(private val ic: InputConnection, private val view: ActionEditText) : InputConnection {
     override fun sendKeyEvent(event: KeyEvent?): Boolean {
-        return view.dispatchKeyEvent(event)
+        return view.connectionGate.access(false) { view.dispatchKeyEvent(event) }
     }
 
-    override fun getTextBeforeCursor(n: Int, flags: Int): CharSequence? = ic.getTextBeforeCursor(n, flags)
-    override fun getTextAfterCursor(n: Int, flags: Int): CharSequence? = ic.getTextAfterCursor(n, flags)
-    override fun getSelectedText(flags: Int): CharSequence? = ic.getSelectedText(flags)
-    override fun getCursorCapsMode(reqModes: Int): Int = ic.getCursorCapsMode(reqModes)
-    override fun getExtractedText(request: ExtractedTextRequest?, flags: Int): ExtractedText? = ic.getExtractedText(request, flags)
-    override fun deleteSurroundingText(beforeLength: Int, afterLength: Int): Boolean = ic.deleteSurroundingText(beforeLength, afterLength)
-    override fun deleteSurroundingTextInCodePoints(beforeLength: Int, afterLength: Int): Boolean = ic.deleteSurroundingTextInCodePoints(beforeLength, afterLength)
-    override fun setComposingText(text: CharSequence?, newCursorPosition: Int): Boolean = ic.setComposingText(text, newCursorPosition)
-    override fun setComposingRegion(start: Int, end: Int): Boolean = ic.setComposingRegion(start, end)
-    override fun finishComposingText(): Boolean = ic.finishComposingText()
-    override fun commitText(text: CharSequence?, newCursorPosition: Int): Boolean = ic.commitText(text, newCursorPosition)
-    override fun commitCompletion(text: CompletionInfo?): Boolean = ic.commitCompletion(text)
-    override fun commitCorrection(correctionInfo: CorrectionInfo?): Boolean = ic.commitCorrection(correctionInfo)
-    override fun setSelection(start: Int, end: Int): Boolean = ic.setSelection(start, end)
-    override fun performEditorAction(editorAction: Int): Boolean = ic.performEditorAction(editorAction)
-    override fun performContextMenuAction(id: Int): Boolean = ic.performContextMenuAction(id)
-    override fun beginBatchEdit(): Boolean = ic.beginBatchEdit()
-    override fun endBatchEdit(): Boolean = ic.endBatchEdit()
-    override fun clearMetaKeyStates(states: Int): Boolean = ic.clearMetaKeyStates(states)
-    override fun reportFullscreenMode(enabled: Boolean): Boolean = ic.reportFullscreenMode(enabled)
-    override fun performPrivateCommand(action: String?, data: Bundle?): Boolean = ic.performPrivateCommand(action, data)
-    override fun requestCursorUpdates(cursorUpdateMode: Int): Boolean = ic.requestCursorUpdates(cursorUpdateMode)
-    override fun getHandler(): Handler? = ic.getHandler()
-    override fun closeConnection() = ic.closeConnection()
+    override fun getTextBeforeCursor(n: Int, flags: Int): CharSequence? = view.connectionGate.access(null) { ic.getTextBeforeCursor(n, flags) }
+    override fun getTextAfterCursor(n: Int, flags: Int): CharSequence? = view.connectionGate.access(null) { ic.getTextAfterCursor(n, flags) }
+    override fun getSelectedText(flags: Int): CharSequence? = view.connectionGate.access(null) { ic.getSelectedText(flags) }
+    override fun getCursorCapsMode(reqModes: Int): Int = view.connectionGate.access(0) { ic.getCursorCapsMode(reqModes) }
+    override fun getExtractedText(request: ExtractedTextRequest?, flags: Int): ExtractedText? = view.connectionGate.access(null) { ic.getExtractedText(request, flags) }
+    override fun deleteSurroundingText(beforeLength: Int, afterLength: Int): Boolean = view.connectionGate.access(false) { ic.deleteSurroundingText(beforeLength, afterLength) }
+    override fun deleteSurroundingTextInCodePoints(beforeLength: Int, afterLength: Int): Boolean = view.connectionGate.access(false) { ic.deleteSurroundingTextInCodePoints(beforeLength, afterLength) }
+    override fun setComposingText(text: CharSequence?, newCursorPosition: Int): Boolean = view.connectionGate.access(false) { ic.setComposingText(text, newCursorPosition) }
+    override fun setComposingRegion(start: Int, end: Int): Boolean = view.connectionGate.access(false) { ic.setComposingRegion(start, end) }
+    override fun finishComposingText(): Boolean = view.connectionGate.access(false) { ic.finishComposingText() }
+    override fun commitText(text: CharSequence?, newCursorPosition: Int): Boolean = view.connectionGate.access(false) { ic.commitText(text, newCursorPosition) }
+    override fun commitCompletion(text: CompletionInfo?): Boolean = view.connectionGate.access(false) { ic.commitCompletion(text) }
+    override fun commitCorrection(correctionInfo: CorrectionInfo?): Boolean = view.connectionGate.access(false) { ic.commitCorrection(correctionInfo) }
+    override fun setSelection(start: Int, end: Int): Boolean = view.connectionGate.access(false) { ic.setSelection(start, end) }
+    override fun performEditorAction(editorAction: Int): Boolean = view.connectionGate.access(false) { ic.performEditorAction(editorAction) }
+    override fun performContextMenuAction(id: Int): Boolean = view.connectionGate.access(false) { ic.performContextMenuAction(id) }
+    override fun beginBatchEdit(): Boolean = view.connectionGate.access(false) { ic.beginBatchEdit() }
+    override fun endBatchEdit(): Boolean = view.connectionGate.access(false) { ic.endBatchEdit() }
+    override fun clearMetaKeyStates(states: Int): Boolean = view.connectionGate.access(false) { ic.clearMetaKeyStates(states) }
+    override fun reportFullscreenMode(enabled: Boolean): Boolean = view.connectionGate.access(false) { ic.reportFullscreenMode(enabled) }
+    override fun performPrivateCommand(action: String?, data: Bundle?): Boolean = view.connectionGate.access(false) { ic.performPrivateCommand(action, data) }
+    override fun requestCursorUpdates(cursorUpdateMode: Int): Boolean = view.connectionGate.access(false) { ic.requestCursorUpdates(cursorUpdateMode) }
+    override fun getHandler(): Handler? = view.connectionGate.access(null) { ic.getHandler() }
+    override fun closeConnection() = view.connectionGate.access(Unit) { ic.closeConnection() }
 
     @RequiresApi(Build.VERSION_CODES.S)
-    override fun getSurroundingText(beforeLength: Int, afterLength: Int, flags: Int): SurroundingText? = ic.getSurroundingText(beforeLength, afterLength, flags)
+    override fun getSurroundingText(beforeLength: Int, afterLength: Int, flags: Int): SurroundingText? = view.connectionGate.access(null) { ic.getSurroundingText(beforeLength, afterLength, flags) }
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    override fun performHandwritingGesture(gesture: HandwritingGesture, executor: Executor?, consumer: IntConsumer?) = ic.performHandwritingGesture(gesture, executor, consumer)
+    override fun performHandwritingGesture(gesture: HandwritingGesture, executor: Executor?, consumer: IntConsumer?) {
+        if (view.privateEditor) {
+            // This editor accepts normal committed text, not asynchronous platform edit gestures
+            // which could mutate the detached native view after its lease ends.
+            if (executor != null && consumer != null) executor.execute {
+                consumer.accept(InputConnection.HANDWRITING_GESTURE_RESULT_UNSUPPORTED)
+            }
+        } else ic.performHandwritingGesture(gesture, executor, consumer)
+    }
     @RequiresApi(Build.VERSION_CODES.S)
-    override fun performSpellCheck(): Boolean = ic.performSpellCheck()
+    override fun performSpellCheck(): Boolean = view.connectionGate.access(false) { ic.performSpellCheck() }
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    override fun previewHandwritingGesture(gesture: PreviewableHandwritingGesture, cancellationSignal: CancellationSignal?): Boolean = ic.previewHandwritingGesture(gesture, cancellationSignal)
+    override fun previewHandwritingGesture(gesture: PreviewableHandwritingGesture, cancellationSignal: CancellationSignal?): Boolean = view.connectionGate.access(false) { !view.privateEditor && ic.previewHandwritingGesture(gesture, cancellationSignal) }
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    override fun replaceText(start: Int, end: Int, text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = ic.replaceText(start, end, text, newCursorPosition, textAttribute)
+    override fun replaceText(start: Int, end: Int, text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = view.connectionGate.access(false) { ic.replaceText(start, end, text, newCursorPosition, textAttribute) }
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    override fun requestCursorUpdates(cursorUpdateMode: Int, cursorUpdateFilter: Int): Boolean = ic.requestCursorUpdates(cursorUpdateMode, cursorUpdateFilter)
+    override fun requestCursorUpdates(cursorUpdateMode: Int, cursorUpdateFilter: Int): Boolean = view.connectionGate.access(false) { ic.requestCursorUpdates(cursorUpdateMode, cursorUpdateFilter) }
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    override fun requestTextBoundsInfo(bounds: RectF, executor: Executor, consumer: Consumer<TextBoundsInfoResult?>) = ic.requestTextBoundsInfo(bounds, executor, consumer)
+    override fun requestTextBoundsInfo(bounds: RectF, executor: Executor, consumer: Consumer<TextBoundsInfoResult?>) {
+        if (view.privateEditor) executor.execute { consumer.accept(TextBoundsInfoResult(TextBoundsInfoResult.CODE_UNSUPPORTED)) }
+        else ic.requestTextBoundsInfo(bounds, executor, consumer)
+    }
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    override fun setComposingRegion(start: Int, end: Int, textAttribute: TextAttribute?): Boolean = ic.setComposingRegion(start, end, textAttribute)
+    override fun setComposingRegion(start: Int, end: Int, textAttribute: TextAttribute?): Boolean = view.connectionGate.access(false) { ic.setComposingRegion(start, end, textAttribute) }
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    override fun setComposingText(text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = ic.setComposingText(text, newCursorPosition, textAttribute)
+    override fun setComposingText(text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = view.connectionGate.access(false) { ic.setComposingText(text, newCursorPosition, textAttribute) }
     @RequiresApi(Build.VERSION_CODES.S)
-    override fun setImeConsumesInput(imeConsumesInput: Boolean): Boolean = ic.setImeConsumesInput(imeConsumesInput)
+    override fun setImeConsumesInput(imeConsumesInput: Boolean): Boolean = view.connectionGate.access(false) { ic.setImeConsumesInput(imeConsumesInput) }
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    override fun takeSnapshot(): TextSnapshot? = ic.takeSnapshot()
+    override fun takeSnapshot(): TextSnapshot? = view.connectionGate.access(null) { ic.takeSnapshot() }
     @RequiresApi(Build.VERSION_CODES.N_MR1)
-    override fun commitContent(inputContentInfo: InputContentInfo, flags: Int, opts: Bundle?): Boolean = ic.commitContent(inputContentInfo, flags, opts)
+    override fun commitContent(inputContentInfo: InputContentInfo, flags: Int, opts: Bundle?): Boolean = view.connectionGate.access(false) { ic.commitContent(inputContentInfo, flags, opts) }
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    override fun commitText(text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = ic.commitText(text, newCursorPosition, textAttribute)
+    override fun commitText(text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = view.connectionGate.access(false) { ic.commitText(text, newCursorPosition, textAttribute) }
 
-    override fun equals(other: Any?): Boolean = ic.equals(other)
-    override fun hashCode(): Int = ic.hashCode()
+    internal fun revokePrivateEditor() {
+        if (view.revokePrivateEditor()) runCatching { ic.closeConnection() }
+    }
+    internal val isPrivateEditor: Boolean get() = view.privateEditor
 }
 
 class ActionEditText(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = android.R.attr.editTextStyle,
-    val inspection: Boolean = false
+    val inspection: Boolean = false,
+    internal val privateEditor: Boolean = false
 ) :
     androidx.appcompat.widget.AppCompatEditText(context, attrs, defStyleAttr) {
+    internal val connectionGate = PrivateEditorGate()
+    internal fun revokePrivateEditor(): Boolean {
+        if (!privateEditor || !connectionGate.revoke()) return false
+        setTextChangeCallback { }
+        isEnabled = false
+        isFocusable = false
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        clearFocus()
+        text?.clear()
+        inputConnection = null
+        return true
+    }
+
     var inputConnection: InputConnection? = null
         private set
 
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
-        if(inspection) return null
+        if(inspection || !connectionGate.isActive()) return null
         inputConnection = super.onCreateInputConnection(outAttrs)?.let {
             ActionEditTextInputConnection(it, this)
         }
@@ -212,7 +239,7 @@ private fun GenericEditTextCompose(
     val inspection = LocalInspectionMode.current
     val currentOnEnter = rememberUpdatedState(onEnter)
     val editText = remember {
-        ActionEditText(context, inspection = inspection).apply {
+        ActionEditText(context, inspection = inspection, privateEditor = privateText).apply {
             this.inputType = inputType
             if (privateText) {
                 isSaveEnabled = false
@@ -273,7 +300,7 @@ private fun GenericEditTextCompose(
     }
 
     LaunchedEffect(text.value) {
-        if(text.value != editText.getText().toString()) {
+        if(editText.connectionGate.isActive() && text.value != editText.getText().toString()) {
             editText.setText(text.value)
         }
     }
@@ -294,9 +321,8 @@ private fun GenericEditTextCompose(
             // Release only the connection captured by this composition. Never clear the successor.
             try { onUnoverride?.invoke() } finally {
                 if (privateText) {
-                    view.setTextChangeCallback { }
-                    view.clearFocus()
-                    view.text?.clear()
+                    val connection = view.inputConnection as? ActionEditTextInputConnection
+                    if (connection != null) connection.revokePrivateEditor() else view.revokePrivateEditor()
                 }
             }
         }
@@ -323,9 +349,9 @@ private fun GenericEditTextCompose(
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         var disposed = false
         fun focusOwnedEditor() {
-            if (!disposed && (!privateText || (editText.isAttachedToWindow && ownsOverride?.invoke() == true))) {
+            if (!disposed && editText.connectionGate.isActive() && (!privateText || (editText.isAttachedToWindow && ownsOverride?.invoke() == true))) {
                 editText.requestFocus()
-                imm.showSoftInput(editText, 0)
+                if (!privateText) imm.showSoftInput(editText, 0)
             }
         }
         val attachListener = object : View.OnAttachStateChangeListener {
@@ -359,6 +385,8 @@ fun ActionTextEditor(
     autocorrect: Boolean = false,
     modifier: Modifier = Modifier.fillMaxSize(),
     afterOverride: (() -> Unit)? = null,
+    onConnectionAcquired: ((InputConnection) -> Unit)? = null,
+    mayAcquirePrivateConnection: (() -> Boolean)? = null,
     afterUnOverride: ((Boolean) -> Unit)? = null,
     onEnter: (() -> Unit)? = null,
     autofocus: Boolean = true,
@@ -379,9 +407,14 @@ fun ActionTextEditor(
         autofocus = autofocus,
         onEnter = onEnter,
         onOverride = { ic, ed ->
-            manager!!.overrideInputConnection(ic, ed)
-            owned[0] = ic
-            afterOverride?.invoke()
+            if (privateText && mayAcquirePrivateConnection?.invoke() == false) {
+                (ic as? ActionEditTextInputConnection)?.revokePrivateEditor()
+            } else {
+                manager!!.overrideInputConnection(ic, ed)
+                owned[0] = ic
+                onConnectionAcquired?.invoke(ic)
+                afterOverride?.invoke()
+            }
         },
         onUnoverride = {
             val connection = owned[0]

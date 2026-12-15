@@ -110,6 +110,7 @@ import org.futo.inputmethod.latin.uix.ActionTextEditor
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import org.futo.inputmethod.latin.uix.ActionHeaderSearch
 import org.futo.inputmethod.latin.uix.ActionWindow
+import org.futo.inputmethod.latin.uix.CloseResult
 import org.futo.inputmethod.latin.uix.AutoFitText
 import org.futo.inputmethod.latin.uix.DataStoreHelper
 import org.futo.inputmethod.latin.uix.DialogRequestItem
@@ -1184,15 +1185,31 @@ val EmojiAction = Action(
             private val sequenceSearchEditing = mutableStateOf(false)
             private val sequenceSearchReleasing = mutableStateOf(false)
             private var sequenceSearchGeneration = 0L
+            private var windowOpen = true
+            private var sequenceSessionGeneration = 0L
+            private var searchConnection: android.view.inputmethod.InputConnection? = null
+            override val hasPrivateCollectionSession: Boolean get() = sequences.value
+            override fun isPrivateCollectionTargetCurrent() = sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true
+            override fun close(): CloseResult {
+                windowOpen = false
+                clearSequenceState()
+                return CloseResult.Default
+            }
 
             private fun finishSequenceSearch() {
+                if (!windowOpen || !sequenceSearchEditing.value) return
                 sequenceSearchReleasing.value = true
                 sequenceSearchEditing.value = false
+                searchConnection?.let { manager.unsetInputConnection(it) }
+                searchConnection = null
             }
             private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
 
             private fun clearSequenceState() {
+                sequenceSessionGeneration++
                 sequenceSearchGeneration++
+                if (windowOpen) searchConnection?.let { manager.unsetInputConnection(it) }
+                searchConnection = null
                 sequences.value = false; sequenceSearch.value = ""
                 sequenceSearchEditing.value = false; sequenceSearchReleasing.value = false; sequenceTarget.value = null
             }
@@ -1205,6 +1222,7 @@ val EmojiAction = Action(
             @Composable
             override fun WindowContents(keyboardShown: Boolean) {
                 if (sequences.value) {
+                    val session = sequenceSessionGeneration
                     CollectionViewport { geometry ->
                         Column(Modifier.fillMaxSize()) {
                             if (sequenceSearchEditing.value) {
@@ -1212,13 +1230,15 @@ val EmojiAction = Action(
                                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                                     ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                                        privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = ::finishSequenceSearch,
+                                        privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == sequenceSearchGeneration) finishSequenceSearch() },
+                                        mayAcquirePrivateConnection = { windowOpen && session == sequenceSessionGeneration && generation == sequenceSearchGeneration && sequenceSearchEditing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true },
+                                        onConnectionAcquired = { searchConnection = it },
                                         afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
-                                    TextButton(onClick = ::finishSequenceSearch) { Text(stringResource(R.string.label_done_key)) }
+                                    TextButton(onClick = { if (generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
                                 }
                             }
                             Box(Modifier.fillMaxWidth().weight(1f)) {
-                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, ::clearSequenceState)
+                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, { windowOpen && sequences.value && session == sequenceSessionGeneration }, ::clearSequenceState)
                             }
                         }
                     }
@@ -1283,6 +1303,7 @@ val EmojiAction = Action(
                 } else {
                     super.WindowTitleBar(rowScope)
                     TextButton(onClick = {
+                        sequenceSessionGeneration++
                         sequenceTarget.value = manager.captureSequenceTarget()
                         sequences.value = true
                     }) { Text(stringResource(R.string.futox_seq_title)) }

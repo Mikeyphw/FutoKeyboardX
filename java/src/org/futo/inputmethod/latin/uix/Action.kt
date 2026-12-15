@@ -135,6 +135,10 @@ enum class CloseResult {
 }
 
 abstract class ActionWindow {
+    // Collection actions contain private in-memory state and cannot survive an editor epoch change.
+    open val hasPrivateCollectionSession: Boolean get() = false
+    open fun isPrivateCollectionTargetCurrent(): Boolean = true
+
     open val onlyShowAboveKeyboard: Boolean
         get() = false
 
