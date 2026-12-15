@@ -1212,7 +1212,7 @@ val EmojiAction = Action(
                                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                                     ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                                        privateText = true, onEnter = ::finishSequenceSearch,
+                                        privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = ::finishSequenceSearch,
                                         afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
                                     TextButton(onClick = ::finishSequenceSearch) { Text(stringResource(R.string.label_done_key)) }
                                 }

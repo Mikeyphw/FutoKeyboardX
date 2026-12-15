@@ -263,7 +263,7 @@ private fun GenericEditTextCompose(
 
             if(!multiline) {
                 setOnEditorActionListener { view, actionId, ev ->
-                    currentOnEnter.value?.invoke()
+                    if (!privateText || ownsOverride?.invoke() == true) currentOnEnter.value?.invoke()
                     return@setOnEditorActionListener true
                 }
             }
@@ -283,6 +283,7 @@ private fun GenericEditTextCompose(
         modifier = modifier,
         update = { view ->
             if (privateText) {
+                if (view.hint?.toString() != placeholder) view.hint = placeholder
                 if (view.textSize != textSizeToUse) view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeToUse)
                 val metrics = view.paint.fontMetricsInt
                 val minimum = maxOf(height.toInt(), metrics.bottom - metrics.top + view.compoundPaddingTop + view.compoundPaddingBottom)
@@ -320,14 +321,28 @@ private fun GenericEditTextCompose(
     val scope = LocalLifecycleOwner.current
     DisposableEffect(autofocus, token) {
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        val focusJob = if (autofocus) scope.lifecycleScope.launch(Dispatchers.Main) {
-            if (!privateText || (editText.isAttachedToWindow && ownsOverride?.invoke() == true)) {
+        var disposed = false
+        fun focusOwnedEditor() {
+            if (!disposed && (!privateText || (editText.isAttachedToWindow && ownsOverride?.invoke() == true))) {
                 editText.requestFocus()
                 imm.showSoftInput(editText, 0)
             }
+        }
+        val attachListener = object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {
+                v.removeOnAttachStateChangeListener(this)
+                focusOwnedEditor()
+            }
+            override fun onViewDetachedFromWindow(v: View) = Unit
+        }
+        val focusJob = if (autofocus) scope.lifecycleScope.launch(Dispatchers.Main) {
+            if (privateText && !editText.isAttachedToWindow && !disposed) editText.addOnAttachStateChangeListener(attachListener)
+            else focusOwnedEditor()
         } else null
 
         onDispose {
+            disposed = true
+            editText.removeOnAttachStateChangeListener(attachListener)
             focusJob?.cancel()
             // Private action editors use the host IME. A stale disposal must not hide it.
             if (!privateText) imm.hideSoftInputFromWindow(token, 0)

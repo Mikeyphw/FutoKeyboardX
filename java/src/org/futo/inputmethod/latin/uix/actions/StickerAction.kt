@@ -1,5 +1,10 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
+import org.futo.inputmethod.latin.uix.collections.ui.restoreCollectionRecord
+import org.futo.inputmethod.latin.uix.collections.ui.collectionRecordFocus
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.os.Build
@@ -133,6 +138,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     fun finishSearch() { searchReleasing = true; editingSearch = false }
     fun searchActive() = editingSearch || searchReleasing
     val sessionOpen = remember { AtomicBoolean(true) }
+    val restoration = remember { CollectionRestoration() }
     var revoked by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
@@ -143,7 +149,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
 
     fun revoke() {
         if (revoked) return
-        sessionOpen.set(false); revoked = true; catalog = null; selected = null
+        restoration.clear(); sessionOpen.set(false); revoked = true; catalog = null; selected = null
         searchGeneration++
         search.value = ""; editingSearch = false; searchReleasing = false; collection = null; filter = StickerFilter.ALL
         showIntegration = false; preparationFailed = false
@@ -159,7 +165,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         val observer = try {
             SequenceLockObserver(context) { revoke() }
         } catch (_: RuntimeException) { revoke(); null }
-        onDispose { sessionOpen.set(false); observer?.close() }
+        onDispose { restoration.clear(); sessionOpen.set(false); observer?.close() }
     }
     LaunchedEffect(allowed, revision) {
         if (!allowed) { catalog = null; selected = null; return@LaunchedEffect }
@@ -179,6 +185,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         if (busy || searchActive() || !authorized()) return
         if (target != null && !manager.isStickerTargetCurrent(target)) { revoke(); return }
         if (record != null && catalog?.records?.contains(record) != true) return
+        restoration.clear()
         try { StickerManagerActivity.launch(context, record, collection); revoke() }
         catch (_: Exception) { error = true }
     }
@@ -191,7 +198,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 revoke(); return
             }
         } else if (!target.accepts(record.media.format.mime, record.media.animated)) return
-        busy = true; preparationFailed = false
+        restoration.clear(); busy = true; preparationFailed = false
         scope.launch {
             val capability = AtomicReference<Uri?>(null)
             var accepted = false
@@ -255,6 +262,13 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     val browseGridState = remember { LazyGridState() }
     val detailGridState = remember(record?.id) { LazyGridState() }
     val gridState = if (record == null) browseGridState else detailGridState
+    fun canRestore() = authorized() && (target == null || manager.isStickerTargetCurrent(target))
+    val hasStatus = busy || error || preparationFailed || searchActive() || target == null
+    val ready = restoreCollectionRecord(restoration, records.map { it.id },
+        3 + (if (nativeEditorStatus != null) 1 else 0) + (if (hasStatus) 1 else 0),
+        record == null && enabled && data != null, ::canRestore,
+        { id, index -> browseGridState.layoutInfo.visibleItemsInfo.any { it.key == "sticker-$id" && it.index == index } },
+        { index -> browseGridState.scrollToItem(index) })
     CollectionViewport { geometry ->
         Column(Modifier.fillMaxSize()) {
             if (editingSearch) {
@@ -262,10 +276,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                     ActionTextEditor(text = search, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, onEnter = { finishSearch() },
+                        inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { finishSearch() },
                         afterUnOverride = { if (generation == searchGeneration) searchReleasing = false })
                     FlowRow {
-                        TextButton(onClick = { search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
+                        TextButton(onClick = { restoration.clear(); search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
                         TextButton(onClick = { finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
                     }
                 }
@@ -275,7 +289,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
                 item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (record != null) item { TextButton(enabled = !busy, onClick = { selected = null }) {
+                        if (record != null) item { TextButton(enabled = !busy, onClick = { if (!busy && !searchActive() && selected == record && canRestore()) { restoration.request(record.id); selected = null } }) {
                             Text(stringResource(R.string.futox_sticker_panel_back)) } }
                         item { TextButton(enabled = enabled, onClick = {
                             if (authorized() && (target == null || manager.isStickerTargetCurrent(target))) {
@@ -284,9 +298,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             }
                         }) { Text(stringResource(R.string.resource_importer_import_button)) } }
                         item { TextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                        item { TextButton(enabled = enabled, onClick = { searchGeneration++; editingSearch = true; selected = null }) {
+                        item { TextButton(enabled = enabled, onClick = { restoration.clear(); searchGeneration++; editingSearch = true; selected = null }) {
                             Text(stringResource(R.string.settings_search_menu_title)) } }
-                        if (term.isNotEmpty() && !editingSearch) item { TextButton(enabled = !busy, onClick = { search.value = "" }) {
+                        if (term.isNotEmpty() && !editingSearch) item { TextButton(enabled = !busy, onClick = { restoration.clear(); search.value = "" }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
                         if (error) item { TextButton(enabled = enabled, onClick = { revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
@@ -310,7 +324,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         }
                     }
                 }
-                if (busy || error || preparationFailed || searchActive() || target == null) item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
+                if (hasStatus) item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
                     Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
                         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                         if (error) Text(stringResource(R.string.settings_unknown_error_title), color = MaterialTheme.colorScheme.error)
@@ -324,22 +338,22 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
                                 StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                                FilterChip(selected = filter == next, enabled = !busy, onClick = { filter = next; collection = null },
+                                FilterChip(selected = filter == next, enabled = !busy, onClick = { restoration.clear(); filter = next; collection = null },
                                     label = { Text(stringResource(label)) })
                             }
                             items(data?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { group ->
                                 FilterChip(selected = filter == StickerFilter.COLLECTION && collection == group.id, enabled = !busy,
-                                    onClick = { filter = StickerFilter.COLLECTION; collection = group.id }, label = {
+                                    onClick = { restoration.clear(); filter = StickerFilter.COLLECTION; collection = group.id }, label = {
                                         Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp)) })
                             }
                         }
                     }
                     item(key = "sort", span = { GridItemSpan(maxLineSpan) }) {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                            item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp).semantics { heading(); liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.labelMedium) }
                             items(StickerSort.entries, key = { it.name }) { next ->
-                                FilterChip(selected = sort == next, enabled = !busy, onClick = { sort = next },
+                                FilterChip(selected = sort == next, enabled = !busy, onClick = { restoration.clear(); sort = next },
                                     label = { Text(stringResource(next.label())) })
                             }
                         }
@@ -351,10 +365,11 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     items(records, key = { "sticker-${it.id}" }) { item ->
                         val detail = data?.details(item.id)
                         val previewLabel = detail?.label.orEmpty().ifBlank { stickerDescription(item) }
-                        OutlinedCard(Modifier.fillMaxWidth().combinedClickable(enabled = enabled,
+                        val focus = collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)
+                        OutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
                             onClickLabel = stringResource(R.string.futox_sticker_panel_preview),
                             onLongClickLabel = stringResource(R.string.futox_seq_manage),
-                            onClick = { if (authorized()) selected = item }, onLongClick = { manage(item) })) {
+                            onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); selected = item } }, onLongClick = { manage(item) })) {
                             Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceVariant) {
                                     StickerPreview(manager, item, StickerLimits.THUMBNAIL_EDGE, Modifier.fillMaxWidth(),
@@ -372,10 +387,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         OutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(data?.details(record.id)?.label.orEmpty().ifBlank { stickerDescription(record) },
-                                    style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(stickerDescription(record), style = MaterialTheme.typography.labelMedium)
                                 StickerPreview(manager, record, StickerLimits.PREVIEW_EDGE, Modifier.fillMaxWidth(),
-                                    previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled)
+                                    previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled, decorative = false)
                                 val supported = enabled && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)
                                 val compatibility = target?.takeIf { !searchActive() && manager.isStickerTargetCurrent(it) }
                                     ?.compatibility(record.media.format.mime, record.media.animated)
@@ -441,7 +456,7 @@ private fun stickerDescription(record: StickerRecord) = "${record.media.format.n
 
 @Composable
 private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRecord, edge: Int, modifier: Modifier = Modifier,
-                           previewHeight: Dp, animationControls: Boolean = false) {
+                           previewHeight: Dp, animationControls: Boolean = false, decorative: Boolean = true) {
     val context = manager.getContext()
     var bitmap by remember(record, edge) { mutableStateOf<Bitmap?>(null) }
     var failed by remember(record, edge) { mutableStateOf(false) }
@@ -458,7 +473,7 @@ private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRec
     var animation by remember(record, edge) { mutableStateOf<Drawable?>(null) }
     var animationFailed by remember(record, edge) { mutableStateOf(false) }
     val canPlay = animationControls && StickerAnimationPlan.available(Build.VERSION.SDK_INT, record.media)
-    val description = "${stringResource(R.string.futox_sticker_title)}: ${stickerDescription(record)}"
+    val description = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width, record.media.height, record.size, record.media.frames)
     LaunchedEffect(record, edge, playing, canPlay) {
         if (!canPlay) { playing = false; animation = null; return@LaunchedEffect }
         if (!playing) { animation = null; return@LaunchedEffect }
@@ -479,7 +494,7 @@ private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRec
                 val image = bitmap
                 if (canPlay && playing && drawable != null) AndroidView(factory = { StickerAnimationView(it) },
                     modifier = Modifier.fillMaxSize(), update = { it.contentDescription = description; it.show(drawable) })
-                else if (image != null) Image(image.asImageBitmap(), contentDescription = description, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                else if (image != null) Image(image.asImageBitmap(), contentDescription = if (decorative) null else description, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
                 else if (failed) Text(stringResource(R.string.settings_unknown_error_title))
                 else CircularProgressIndicator(Modifier.size(20.dp))
             }

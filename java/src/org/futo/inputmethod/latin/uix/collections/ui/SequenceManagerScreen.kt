@@ -1,5 +1,12 @@
 package org.futo.inputmethod.latin.uix.collections.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -64,6 +71,7 @@ internal fun SequenceManagerScreen(
     query: String,
     busy: Boolean,
     allowBackup: Boolean,
+    browseState: LazyListState, restoration: CollectionRestoration, restoreEnabled: Boolean, authorized: () -> Boolean,
     onBack: () -> Unit,
     onQuery: (String) -> Unit,
     onFilter: (SequenceFilter, String?) -> Unit,
@@ -77,12 +85,16 @@ internal fun SequenceManagerScreen(
     onMenu: (SequenceRecord) -> Unit
 ) {
     val rows = remember(library, filter, collection, query) { library.query(filter, collection, query) }
+    val ready = restoreCollectionRecord(restoration, rows.map { it.id }, 4,
+        restoreEnabled, authorized,
+        { id, index -> browseState.layoutInfo.visibleItemsInfo.any { it.key == "sequence-$id" && it.index == index } },
+        { index -> browseState.scrollToItem(index) })
     var actionsOpen by remember { mutableStateOf(false) }
     CollectionScreen(stringResource(R.string.futox_seq_title), onBack) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
             CollectionViewport(Modifier.widthIn(max = 680.dp).fillMaxSize()) { viewport ->
                 LazyColumn(
-                    Modifier.fillMaxSize(),
+                    Modifier.fillMaxSize(), state = browseState,
                     contentPadding = PaddingValues(viewport.spacing.dp),
                     verticalArrangement = Arrangement.spacedBy(viewport.spacing.dp)
                 ) {
@@ -135,6 +147,7 @@ internal fun SequenceManagerScreen(
                             }
                         }
                     }
+                    item(key = "results") { Text(stringResource(R.string.futox_panel_results, rows.size), Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }) }
                     if (busy) item(key = "progress") {
                         CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
                     }
@@ -142,7 +155,7 @@ internal fun SequenceManagerScreen(
                         CollectionNotice(stringResource(R.string.action_emoji_search_no_results_found))
                     }
                     items(rows, key = { "sequence-${it.id}" }) { record ->
-                        SequenceManagerCard(record, !busy, { onEdit(record) }, { onFavorite(record) }, { onMenu(record) })
+                        SequenceManagerCard(record, restoreEnabled, collectionRecordFocus(restoration, ready, record.id, restoreEnabled, authorized), { onEdit(record) }, { onFavorite(record) }, { onMenu(record) })
                     }
                 }
 
@@ -162,7 +175,7 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = if (query.isNotEmpty()) {
                 { IconButton(onClick = { onQuery("") }, enabled = enabled) {
-                    Icon(Icons.Default.Clear, stringResource(R.string.morekey_settings_disable))
+                    Icon(Icons.Default.Clear, stringResource(R.string.futox_panel_clear_search))
                 } }
             } else null,
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false)
@@ -172,24 +185,27 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth().combinedClickable(enabled = enabled, onClick = onEdit, onLongClick = onMenu)) {
+private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus: Modifier, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
+                onClickLabel = stringResource(R.string.user_dict_settings_context_menu_edit_title),
+                onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.titleSmall,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
-            val favoriteLabel = stringResource(R.string.futox_seq_favorites)
+            val name = record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }
+            val favoriteLabel = "${stringResource(if (record.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
             IconToggleButton(checked = record.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
                 modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
-                Text(if (record.favorite) "★" else "☆", style = MaterialTheme.typography.headlineSmall,
+                Text(if (record.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
                     color = if (record.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onClick = onMenu, enabled = enabled) {
-                Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
+                Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name")
             }
         }
     }

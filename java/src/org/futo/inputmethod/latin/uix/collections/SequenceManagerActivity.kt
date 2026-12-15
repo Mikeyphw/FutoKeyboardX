@@ -1,5 +1,7 @@
 package org.futo.inputmethod.latin.uix.collections
 
+import androidx.compose.foundation.lazy.LazyListState
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -24,6 +26,8 @@ import java.util.concurrent.Executors
 /** Explicit, private sequence editor. External shares enter only through the restricted subclass. */
 open class SequenceManagerActivity : PrivateCollectionActivity() {
     protected open val incomingShare = false
+    private val browseState = LazyListState()
+    private val restoration = CollectionRestoration()
     private var selectedCollection: String? by mutableStateOf(null)
     private var filter by mutableStateOf(SequenceFilter.ALL)
     private var query by mutableStateOf("")
@@ -133,7 +137,10 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
 
     private fun cancelPrompt(expected: SequencePrompt) {
-        if (prompt === expected) prompt = null
+        if (prompt === expected) {
+            prompt = null
+            safely { showLibrary() }
+        }
     }
 
     private fun choose(title: CharSequence, options: List<Pair<CharSequence, () -> Unit>>) {
@@ -145,6 +152,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
 
     private fun clearPrivateState() {
+        restoration.clear()
         prompt = null
         library = SequenceLibrary()
         selectedCollection = null
@@ -155,6 +163,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
 
     /** New/imported records must not disappear behind an old search or favorites/recents filter. */
     private fun revealNewRecords() {
+        restoration.clear()
         query = ""
         filter = if (selectedCollection == null) SequenceFilter.ALL else SequenceFilter.COLLECTION
     }
@@ -162,7 +171,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun showLibrary() {
         if (!available()) { revoke(); return }
         val lib = store.library()
-        if (selectedCollection != null && lib.collections.none { it.id == selectedCollection }) selectedCollection = null
+        if (selectedCollection != null && lib.collections.none { it.id == selectedCollection }) { restoration.clear(); selectedCollection = null }
         if (selectedCollection != null) filter = SequenceFilter.COLLECTION
         else if (filter == SequenceFilter.COLLECTION) filter = SequenceFilter.ALL
         library = lib
@@ -172,29 +181,32 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             val current = prompt
             if (current !is SequencePrompt.Editor) SequenceManagerScreen(
                 library = library, filter = filter, collection = selectedCollection, query = query,
-                busy = busy, allowBackup = !incomingShare,
+                busy = busy, allowBackup = !incomingShare, browseState = browseState, restoration = restoration,
+                restoreEnabled = current == null && !busy, authorized = ::available,
                 onBack = { revoke() },
-                onQuery = { value -> managerAction { if (value.length <= 512) query = value } },
+                onQuery = { value -> managerAction { if (value.length <= 512) { restoration.clear(); query = value } } },
                 onFilter = { next, group -> managerAction {
                     require(next != SequenceFilter.COLLECTION || library.collections.any { it.id == group })
-                    selectedCollection = if (next == SequenceFilter.COLLECTION) group else null
+                    restoration.clear(); selectedCollection = if (next == SequenceFilter.COLLECTION) group else null
                     filter = next
                 } },
-                onNew = { managerAction { edit(null) } },
-                onCollections = { managerAction { collectionMenu() } },
-                onImport = { managerAction { importMenu() } },
+                onNew = { managerAction { restoration.clear(); edit(null) } },
+                onCollections = { managerAction { restoration.clear(); collectionMenu() } },
+                onImport = { managerAction { restoration.clear(); importMenu() } },
                 onExport = { records -> managerAction {
+                    restoration.clear()
                     // Recheck the complete visible selection before opening the export menu.
                     require(records == store.library().query(filter, selectedCollection, query))
                     exportMenu(records)
                 } },
                 onBackup = { managerAction {
+                    restoration.clear()
                     require(!incomingShare)
                     org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity.launch(this)
                 } },
-                onEdit = { record -> managerAction { require(record in store.library().sequences); edit(record) } },
-                onFavorite = { record -> managerAction { store.favoriteSequence(record, !record.favorite); showLibrary() } },
-                onMenu = { record -> managerAction { sequenceMenu(record) } }
+                onEdit = { record -> managerAction { require(record in store.library().sequences); restoration.request(record.id); edit(record) } },
+                onFavorite = { record -> managerAction { restoration.clear(); store.favoriteSequence(record, !record.favorite); showLibrary() } },
+                onMenu = { record -> managerAction { require(record in store.library().sequences); restoration.request(record.id); sequenceMenu(record) } }
             )
             if (current != null) key(current) {
                 SequencePromptContent(current, { cancelPrompt(current) }) { action, retain ->

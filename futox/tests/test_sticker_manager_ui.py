@@ -34,7 +34,7 @@ class StickerManagerUiTests(unittest.TestCase):
         for mode in ('ALL', 'FAVORITES', 'RECENT', 'COLLECTION'):
             self.assertIn('StickerFilter.' + mode, screen)
         self.assertIn('StickerSort.entries.forEach', screen)
-        self.assertIn('if (value.length <= 120) { search = value; selectedIds = emptySet() }', activity)
+        self.assertIn('if (value.length <= 120) { restoration.clear(); search = value; selectedIds = emptySet() }', activity)
         self.assertIn('group = if (next == StickerFilter.COLLECTION) id else null', activity)
         self.assertIn('require(destination == null || catalog?.library?.collections?.any { it.id == destination } == true)', activity)
         self.assertIn('filter = if (destination == null) StickerFilter.ALL else StickerFilter.COLLECTION', activity)

@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.actions.emoji
 
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -205,7 +206,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
             }
             item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
                 Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.futox_panel_results, presentation.rows.size), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.futox_panel_results, presentation.rows.size), modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium)
                     if (editingSearch) Text(stringResource(R.string.futox_panel_finish_search), style = MaterialTheme.typography.bodySmall)
                     if (target?.recordRecent == false) Text(stringResource(R.string.futox_panel_no_history), style = MaterialTheme.typography.bodySmall)
                     if (recentWarning) Text(stringResource(R.string.futox_panel_history_failed), color = MaterialTheme.colorScheme.error)
@@ -225,7 +226,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
 @Composable
 private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert: () -> Unit, onManage: () -> Unit) {
     val insertLabel = stringResource(R.string.futox_panel_insert)
-    val manageLabel = stringResource(R.string.futox_seq_manage)
+    val manageLabel = "${stringResource(R.string.futox_seq_manage)}: ${record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }}"
     OutlinedCard(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).heightIn(min = 48.dp).combinedClickable(enabled = enabled, role = Role.Button,

@@ -50,7 +50,7 @@ class StickerIntegrationTests(unittest.TestCase):
         self.assertIn('manager.requestDialog', panel)
         self.assertIn('StickerLibrary.delete(context, record, sessionOpen::get)', panel)
         self.assertIn('SequenceLockObserver(context)', panel)
-        self.assertIn('onDispose { sessionOpen.set(false)', panel)
+        self.assertIn('onDispose { restoration.clear(); sessionOpen.set(false)', panel)
         self.assertIn('withContext(Dispatchers.IO)', panel)
         # O07 adds a separate explicit native route, never generic or raw sends.
         for forbidden in ('typeUri(', 'commitContent(', 'grantUriPermission('):

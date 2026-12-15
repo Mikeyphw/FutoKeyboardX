@@ -1,5 +1,7 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +55,9 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                                   onMembership: () -> Unit, onEditLabel: () -> Unit, onEditTags: () -> Unit,
                                   onRemovePack: (KeyboardCollection) -> Unit) {
     val info = catalog.details(record.id)
+    val mediaDescription = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
+        record.media.height, record.size, record.media.frames)
+    val previewDescription = info.label.takeIf { it.isNotBlank() }?.let { "$it · $mediaDescription" } ?: mediaDescription
     val entry = CollectionEntry(CollectionKind.STICKER, record.id)
     val packs = catalog.library.collections.filter { entry in it.entries }
     val context = LocalContext.current
@@ -88,9 +93,9 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                                         DisposableEffect(drawable) {
                                             onDispose { if (animation === drawable) playing = false }
                                         }
-                                        AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = info.label.ifBlank { record.media.format.name } } },
-                                            update = { it.show(drawable) }, modifier = Modifier.fillMaxSize())
-                                    } else ManagerThumbnail(record, info.label.ifBlank { record.media.format.name }, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE)
+                                        AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = previewDescription } },
+                                            update = { it.contentDescription = previewDescription; it.show(drawable) }, modifier = Modifier.fillMaxSize())
+                                    } else ManagerThumbnail(record, previewDescription, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE)
                                 }
                             }
                         }
@@ -102,7 +107,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                         if (failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
                     }
                     item {
-                        Text(info.label.ifBlank { record.media.format.name }, style = MaterialTheme.typography.headlineSmall)
+                        Text(info.label.ifBlank { record.media.format.name }, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
                         Text(stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
                             record.media.height, record.size, record.media.frames), style = MaterialTheme.typography.bodyMedium)
                         CollectionAction(stringResource(R.string.futox_seq_label), enabled = !busy, onClick = onEditLabel)
@@ -112,7 +117,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                         CollectionAction(stringResource(R.string.futox_sticker_tags), enabled = !busy, onClick = onEditTags)
                     }
                     item {
-                        Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.futox_seq_collections), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                         packs.forEach { pack ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Text(pack.name, Modifier.weight(1f))

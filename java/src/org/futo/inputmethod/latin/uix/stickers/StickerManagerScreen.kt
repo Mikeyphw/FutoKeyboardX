@@ -1,5 +1,14 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
+import org.futo.inputmethod.latin.uix.collections.ui.restoreCollectionRecord
+import org.futo.inputmethod.latin.uix.collections.ui.collectionRecordFocus
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -86,6 +95,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.PrivateDialog
 @Composable
 internal fun StickerManagerScreen(
     catalog: StickerCatalog?, filter: StickerFilter, group: String?, query: String, sort: StickerSort, busy: Boolean, selectedIds: Set<String>,
+    browseState: LazyGridState, restoration: CollectionRestoration, authorized: () -> Boolean,
     onBack: () -> Unit, onQuery: (String) -> Unit, onFilter: (StickerFilter, String?) -> Unit,
     onSort: (StickerSort) -> Unit, onCollections: () -> Unit, onPack: (KeyboardCollection) -> Unit,
     onBackup: () -> Unit, onImport: () -> Unit, onClearRecent: () -> Unit, onRecord: (StickerRecord) -> Unit, onMenu: (StickerRecord) -> Unit,
@@ -96,6 +106,11 @@ internal fun StickerManagerScreen(
     var menu by remember { mutableStateOf(false) }
     var sortMenu by remember { mutableStateOf(false) }
     val enabled = !busy && catalog != null
+    val ready = restoreCollectionRecord(restoration, rows.map { it.id }, 4 +
+        (if (selectedIds.isNotEmpty()) 1 else 0) + (if (catalog?.library?.collections?.any { it.id == group } == true) 1 else 0),
+        enabled, authorized,
+        { id, index -> browseState.layoutInfo.visibleItemsInfo.any { it.key == "sticker-$id" && it.index == index } },
+        { index -> browseState.scrollToItem(index) })
     LaunchedEffect(enabled) {
         if (!enabled) { menu = false; sortMenu = false }
     }
@@ -103,7 +118,7 @@ internal fun StickerManagerScreen(
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
             CollectionViewport(Modifier.widthIn(max = 960.dp).fillMaxSize()) { geometry ->
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(geometry.gridCell(148f).dp),
+                    columns = GridCells.Adaptive(geometry.gridCell(148f).dp), state = browseState,
                     modifier = Modifier.widthIn(max = 960.dp).fillMaxSize(),
                     contentPadding = PaddingValues(geometry.spacing.dp),
                     horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
@@ -129,7 +144,7 @@ internal fun StickerManagerScreen(
                                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                                         trailingIcon = if (query.isNotEmpty()) {
                                             { IconButton(onClick = { onQuery("") }, enabled = enabled) {
-                                                Icon(Icons.Default.Clear, stringResource(R.string.morekey_settings_disable))
+                                                Icon(Icons.Default.Clear, stringResource(R.string.futox_sticker_panel_clear))
                                             } }
                                         } else null,
                                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
@@ -169,7 +184,7 @@ internal fun StickerManagerScreen(
                     }
                     item(key = "sort", span = { GridItemSpan(maxLineSpan) }) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("${rows.size}", style = MaterialTheme.typography.labelLarge)
+                            Text(stringResource(R.string.futox_sticker_panel_count, rows.size), Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge)
                             Box {
                                 TextButton(onClick = { sortMenu = true }, enabled = enabled) { Text("${stringResource(R.string.futox_sticker_sort)}: ${stringResource(sort.label())}") }
                                 DropdownMenu(expanded = sortMenu && enabled, onDismissRequest = { sortMenu = false },
@@ -192,7 +207,8 @@ internal fun StickerManagerScreen(
                     }
                     items(rows, key = { "sticker-${it.id}" }) { record ->
                         StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
-                            selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
+                            selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp,
+                            collectionRecordFocus(restoration, ready, record.id, enabled, authorized), { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
                     }
                 }
             }
@@ -202,35 +218,37 @@ internal fun StickerManagerScreen(
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
+private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, focus: Modifier, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
-    val selectionLabel = stringResource(R.string.futox_sticker_select)
-    OutlinedCard(Modifier.fillMaxWidth().combinedClickable(enabled = enabled, onClick = onOpen,
-        onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
+    val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
+    OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Surface(Modifier.size(minOf(maxWidth, previewLimit)), shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.surfaceVariant) {
-                    Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, name, Modifier.fillMaxSize()) }
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
+                onClickLabel = stringResource(if (selecting) R.string.futox_sticker_select else R.string.futox_sticker_details),
+                onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
+                BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Surface(Modifier.size(minOf(maxWidth, previewLimit)), shape = MaterialTheme.shapes.medium,
+                        color = MaterialTheme.colorScheme.surfaceVariant) {
+                        Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, null, Modifier.fillMaxSize()) }
+                    }
                 }
+                Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(dimensions, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (record.media.animated) Text(stringResource(R.string.voice_input_settings_animate_bubble), style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary)
             }
-            Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(dimensions, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (record.media.animated) Text(stringResource(R.string.voice_input_settings_animate_bubble), style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary)
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                if (selecting) {
-                    Checkbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
-                        modifier = Modifier.semantics { contentDescription = selectionLabel })
-                } else {
-                val favoriteLabel = stringResource(R.string.futox_seq_favorites)
-                IconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
-                    modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
-                    Text(if (info.favorite) "★" else "☆", style = MaterialTheme.typography.headlineSmall,
-                        color = if (info.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = onMenu, enabled = enabled) { Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage)) }
+                Checkbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
+                    modifier = Modifier.semantics { contentDescription = selectionLabel })
+                if (!selecting) {
+                    val favoriteLabel = "${stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
+                    IconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
+                        modifier = Modifier.semantics { contentDescription = favoriteLabel }) {
+                        Text(if (info.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
+                            color = if (info.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(onClick = onMenu, enabled = enabled) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
                 }
             }
         }
@@ -239,7 +257,7 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
 
 /** Decode only visible, bounded still thumbnails; no persistent cache or animation in the grid. */
 @Composable
-internal fun ManagerThumbnail(record: StickerRecord, description: String, modifier: Modifier = Modifier, edge: Int = StickerLimits.THUMBNAIL_EDGE) {
+internal fun ManagerThumbnail(record: StickerRecord, description: String?, modifier: Modifier = Modifier, edge: Int = StickerLimits.THUMBNAIL_EDGE) {
     val context = LocalContext.current
     var bitmap by remember(record, edge) { mutableStateOf<Bitmap?>(null) }
     var failed by remember(record, edge) { mutableStateOf(false) }

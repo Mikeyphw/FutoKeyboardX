@@ -1,5 +1,7 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -36,12 +38,15 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     private var sort by mutableStateOf(StickerSort.DEFAULT)
     private var search by mutableStateOf("")
     private var busy by mutableStateOf(false)
+    private val browseState = LazyGridState()
+    private val restoration = CollectionRestoration()
     private var detailId by mutableStateOf<String?>(null)
     private var selectedIds by mutableStateOf<Set<String>>(emptySet())
     private var managingPacks by mutableStateOf(false)
     private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
     private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun clearPrivateState() {
+        restoration.clear()
         prompt = null; catalog = null; group = null; search = ""
         detailId = null; selectedIds = emptySet(); managingPacks = false
     }
@@ -80,17 +85,19 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                     { pack -> managerAction { group = pack.id; filter = StickerFilter.COLLECTION; search = ""; managingPacks = false } },
                     { pack -> managerAction { packMenu(pack) } })
             } else StickerManagerScreen(catalog, filter, group, search, sort, busy || current != null, selectedIds,
+                browseState = browseState, restoration = restoration, authorized = ::available,
                 onBack = { navigateBack() },
-                onQuery = { value -> managerAction { if (value.length <= 120) { search = value; selectedIds = emptySet() } } },
+                onQuery = { value -> managerAction { if (value.length <= 120) { restoration.clear(); search = value; selectedIds = emptySet() } } },
                 onFilter = { next, id -> managerAction {
                     require(next != StickerFilter.COLLECTION || catalog?.library?.collections?.any { it.id == id } == true)
-                    filter = next; group = if (next == StickerFilter.COLLECTION) id else null; selectedIds = emptySet()
+                    restoration.clear(); filter = next; group = if (next == StickerFilter.COLLECTION) id else null; selectedIds = emptySet()
                 } },
-                onSort = { next -> managerAction { sort = next } },
-                onCollections = { managerAction { managingPacks = true; selectedIds = emptySet() } },
+                onSort = { next -> managerAction { restoration.clear(); sort = next } },
+                onCollections = { managerAction { restoration.clear(); managingPacks = true; selectedIds = emptySet() } },
                 onPack = { pack -> managerAction { packMenu(pack) } },
-                onBackup = { managerAction { CollectionBackupActivity.launch(this) } },
+                onBackup = { managerAction { restoration.clear(); CollectionBackupActivity.launch(this) } },
                 onImport = { managerAction {
+                    restoration.clear()
                     val destination = group
                     require(destination == null || catalog?.library?.collections?.any { it.id == destination } == true)
                     search = ""; selectedIds = emptySet()
@@ -100,14 +107,14 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                 onClearRecent = { managerAction { packs { it.clearStickerRecents() } } },
                 onRecord = { record -> managerAction {
                     require(record in visibleRecords())
-                    if (selectedIds.isEmpty()) detailId = record.id else toggleSelection(record)
+                    if (selectedIds.isEmpty()) { restoration.clear(); detailId = record.id } else toggleSelection(record)
                 } },
-                onMenu = { record -> managerAction { recordMenu(record) } },
-                onSelect = { record -> managerAction { toggleSelection(record) } },
+                onMenu = { record -> managerAction { require(record in visibleRecords()); restoration.request(record.id); recordMenu(record) } },
+                onSelect = { record -> managerAction { restoration.clear(); toggleSelection(record) } },
                 onSelectAll = { managerAction { selectedIds = visibleRecords().map { it.id }.toSet() } },
-                onClearSelection = { managerAction { selectedIds = emptySet() } },
+                onClearSelection = { managerAction { restoration.clear(); selectedIds = emptySet() } },
                 onBatch = { managerAction { batchMenu() } },
-                onFavorite = { record -> managerAction { favorite(record) } })
+                onFavorite = { record -> managerAction { restoration.clear(); favorite(record) } })
             if (current != null) key(current) {
                 StickerPromptContent(current, { if (prompt === current) prompt = null }) { action ->
                     if (prompt === current && available() && !busy) {
@@ -133,8 +140,8 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                 if (!available()) { revoke(); return@runOnUiThread }
                 next.fold(onSuccess = { data ->
                     catalog = data
-                    if (group != null && data.library.collections.none { it.id == group }) { group = null; filter = StickerFilter.ALL }
-                    if (detailId != null && data.records.none { it.id == detailId }) detailId = null
+                    if (group != null && data.library.collections.none { it.id == group }) { restoration.clear(); group = null; filter = StickerFilter.ALL }
+                    if (detailId != null && data.records.none { it.id == detailId }) { restoration.clear(); detailId = null }
                     selected?.let { id -> if (data.records.any { it.id == id }) detailId = id }
                 }, onFailure = { error(); revoke() })
             }
@@ -175,7 +182,10 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         if (!available()) { revoke(); return }
         if (prompt != null) { prompt = null; return }
         when {
-            detailId != null -> detailId = null
+            detailId != null -> {
+                restoration.request(requireNotNull(detailId)); detailId = null
+                if (!busy) refresh()
+            }
             managingPacks -> managingPacks = false
             selectedIds.isNotEmpty() -> selectedIds = emptySet()
             else -> revoke()
