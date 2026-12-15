@@ -9,8 +9,8 @@
     <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
     <string name="futox_sticker_batch_add">Add to collection</string>
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
+    <string name="futox_sticker_batch_remove_confirm">ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਇਸ ਸੰਗ੍ਰਹਿ ਤੋਂ ਹਟਾਉਣੀਆਂ ਹਨ? ਮੂਲ ਤਸਵੀਰਾਂ ਰਹਿਣਗੀਆਂ। ਚੁਣੇ ਗਏ: %1$d।</string>
+    <string name="futox_sticker_batch_delete_confirm">ਚੁਣੀਆਂ ਮੂਲ ਤਸਵੀਰਾਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦਾ ਮੈਟਾਡਾਟਾ ਪੱਕੇ ਤੌਰ ਤੇ ਮਿਟਾਉਣਾ ਹੈ? ਸਟਿੱਕਰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਮਿਟਾਏ ਜਾਂਦੇ ਹਨ ਅਤੇ ਇਹ ਕਾਰਵਾਈ ਵਾਪਸ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ। ਚੁਣੇ ਗਏ: %1$d।</string>
     <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>

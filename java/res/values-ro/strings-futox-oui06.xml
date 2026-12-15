@@ -5,8 +5,8 @@
     <string name="futox_import_choose">Choose images</string>
     <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
     <string name="futox_import_review">Review (count: %1$d)</string>
-    <string name="futox_import_share_notice">Another app shared these images. No image is opened or imported until you confirm below.</string>
-    <string name="futox_import_review_notice">The original image bytes are preserved. Choose a collection or import without adding to a collection.</string>
+    <string name="futox_import_share_notice">O altă aplicație a partajat aceste imagini. Nicio imagine nu este deschisă sau importată înainte de confirmarea de mai jos.</string>
+    <string name="futox_import_review_notice">Octeții originali ai imaginii sunt păstrați. Alegeți o colecție sau importați fără adăugarea într-o colecție.</string>
     <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
     <string name="futox_import_no_pack">No collection</string>
     <string name="futox_import_destination">Destination: %1$s</string>
@@ -20,5 +20,5 @@
     <string name="futox_import_unconfirmed">Unconfirmed</string>
     <string name="futox_import_remaining">Remaining</string>
     <string name="futox_import_not_attempted">Not attempted</string>
-    <string name="futox_import_uncertain_notice">Some imports could not be confirmed. An original or collection change may already exist. Check the sticker library before trying again.</string>
+    <string name="futox_import_uncertain_notice">Unele importuri nu au putut fi confirmate. Este posibil ca un original sau o modificare a colecției să existe deja. Verificați biblioteca de stickere înainte de a reîncerca.</string>
 </resources>

@@ -25,7 +25,7 @@
     <string name="futox_backup_restoring">Restoring verified collections…</string>
     <string name="futox_backup_cleaning">Cleaning missing references and abandoned staging…</string>
     <string name="futox_backup_discarding">Discarding private staged archive…</string>
-    <string name="futox_backup_busy_notice">Wait for this operation to finish before leaving this screen. Locking the device revokes access.</string>
+    <string name="futox_backup_busy_notice">Enne sellelt kuvalt lahkumist oota toimingu lõppemiseni. Seadme lukustamine tühistab juurdepääsu.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
     <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>

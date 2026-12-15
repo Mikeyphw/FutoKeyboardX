@@ -18,16 +18,16 @@
     <string name="futox_backup_review_new">New collections: %1$d · New sequences: %2$d · New stickers: %3$d</string>
     <string name="futox_backup_review_existing">Already stored stickers: %1$d</string>
     <string name="futox_backup_review_bytes">Additional original media: %1$s</string>
-    <string name="futox_backup_review_notice">Restoration merges the verified archive without overwriting existing records. If the local library changes, select and review the backup again.</string>
+    <string name="futox_backup_review_notice">Obnovení sloučí ověřený archiv bez přepsání stávajících záznamů. Pokud se místní knihovna změní, vyberte a zkontrolujte zálohu znovu.</string>
     <string name="futox_backup_preparing">Preparing and verifying the private archive…</string>
     <string name="futox_backup_writing">Writing backup to selected document…</string>
     <string name="futox_backup_verifying">Reading and verifying the selected archive…</string>
     <string name="futox_backup_restoring">Restoring verified collections…</string>
     <string name="futox_backup_cleaning">Cleaning missing references and abandoned staging…</string>
     <string name="futox_backup_discarding">Discarding private staged archive…</string>
-    <string name="futox_backup_busy_notice">Wait for this operation to finish before leaving this screen. Locking the device revokes access.</string>
+    <string name="futox_backup_busy_notice">Než opustíte tuto obrazovku, počkejte na dokončení operace. Uzamčení zařízení zruší přístup.</string>
     <string name="futox_backup_transfer">Written %1$s of %2$s</string>
     <string name="futox_backup_export_done">Backup written to the selected document.</string>
-    <string name="futox_backup_export_uncertain">Backup not confirmed. The selected document may be incomplete. Check or remove it using your document provider.</string>
-    <string name="futox_backup_restore_uncertain">Restore not confirmed. Existing data is not overwritten, but new ungrouped stickers may remain. Review the archive again before retrying.</string>
+    <string name="futox_backup_export_uncertain">Vytvoření zálohy nebylo potvrzeno. Vybraný dokument může být neúplný. Zkontrolujte nebo odstraňte jej pomocí poskytovatele dokumentů.</string>
+    <string name="futox_backup_restore_uncertain">Obnovení nebylo potvrzeno. Stávající data se nepřepisují, ale mohou zůstat nové nezařazené nálepky. Před dalším pokusem archiv znovu zkontrolujte.</string>
 </resources>

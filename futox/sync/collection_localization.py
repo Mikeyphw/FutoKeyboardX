@@ -56,6 +56,27 @@ CRITICAL_WARNINGS = frozenset(('futox_backup_warning', 'futox_backup_cleanup_con
     'futox_ig_status_result_native_accepted', 'futox_ig_status_result_rejected',
     'futox_ig_status_result_invalid', 'futox_ig_status_result_error', 'futox_ig_status_prepare_failed',
     'futox_sticker_editor_accepted', 'futox_sticker_editor_unconfirmed', 'futox_sticker_pack_delete'))
+# Drafted across every supported non-English configuration in the warning-first batch.
+# These are explicit source resource IDs, not an exemption from translation review.
+PRIORITY_WARNINGS = frozenset((
+    'futox_backup_busy_notice', 'futox_backup_warning',
+    'futox_ig_status_no_fallback', 'futox_ig_status_result_native_accepted',
+    'futox_sticker_batch_delete_confirm', 'futox_sticker_batch_remove_confirm',
+    'futox_sticker_panel_native_note',
+))
+# These partially translated locales now have the entire critical warning roster
+# populated; they must not be promoted to DRAFT_LOCALES until all 160 keys are done.
+WARNING_DRAFT_LOCALES = frozenset('values-' + locale for locale in (
+    'b+sr+Latn bg bs cs da el fi hr hu nb nb-rNO nn-rNO ro sk sr'
+).split())
+
+
+def warning_candidates(identical):
+    """Classify untranslated candidates; do not claim semantic correctness."""
+    return (sorted(CRITICAL_WARNINGS.intersection(identical)),
+            sorted(PRIORITY_WARNINGS.intersection(identical)))
+
+
 ANDROID_ESCAPE = re.compile(r"""\\(?:[nt\\'"@?]|u[0-9a-fA-F]{4})""")
 
 
@@ -159,12 +180,15 @@ def audit(root):
             elif DIRECTION.sub('', text) == DIRECTION.sub('', expected):
                 identical.append(name)
         english = directory.name == 'values' or directory.name.startswith('values-en')
+        critical, priority = warning_candidates([] if english else identical)
         results[directory.name] = {
             'english_resource_set': english,
             'draft_translation_authored': directory.name in DRAFT_LOCALES,
             'identical_candidates': [] if english else identical,
             'intentional_shared_terms': accepted,
-            'critical_warning_candidates': [] if english else sorted(CRITICAL_WARNINGS.intersection(identical)),
+            'critical_warning_candidates': critical,
+            'priority_warning_candidates': priority,
+            'warning_roster_draft_authored': directory.name in DRAFT_LOCALES | WARNING_DRAFT_LOCALES,
             'repeated_label_findings': [[a, b] for a, b in REPEATED_LABELS if actual[a][1] != actual[b][1]],
             'independent_linguistic_review_required': not english,
         }
@@ -176,6 +200,10 @@ def audit(root):
         raise ValueError(f'Missing draft locale sets: {sorted(missing_drafts)}')
     if any(results[locale]['identical_candidates'] or results[locale]['repeated_label_findings'] for locale in DRAFT_LOCALES):
         raise ValueError('Unexpected English-identical candidates or inconsistent repeated labels in translated drafts')
+    if not PRIORITY_WARNINGS <= CRITICAL_WARNINGS or not CRITICAL_WARNINGS <= base.keys():
+        raise ValueError('Invalid critical/priority warning resource roster')
+    if DRAFT_LOCALES & WARNING_DRAFT_LOCALES or not WARNING_DRAFT_LOCALES <= results.keys():
+        raise ValueError('Invalid partially translated warning locale roster')
     return {'resource_sets': len(results), 'keys_per_set': len(base),
             'non_english_sets': sum(not r['english_resource_set'] for r in results.values()),
             'sets_with_english_identical_candidates': sum(bool(r['identical_candidates']) for r in results.values()),
@@ -183,19 +211,35 @@ def audit(root):
             'intentional_shared_terms': sum(len(r['intentional_shared_terms']) for r in results.values()),
             'draft_sets': len(DRAFT_LOCALES),
             'critical_warning_candidates': sum(len(r['critical_warning_candidates']) for r in results.values()),
+            'priority_warning_candidates': sum(len(r['priority_warning_candidates']) for r in results.values()),
+            'sets_without_critical_warning_candidates': sum(not r['english_resource_set'] and not r['critical_warning_candidates'] for r in results.values()),
+            'sets_without_priority_warning_candidates': sum(not r['english_resource_set'] and not r['priority_warning_candidates'] for r in results.values()),
+            'warning_roster_draft_sets': len(DRAFT_LOCALES | WARNING_DRAFT_LOCALES),
             'repeated_label_findings': sum(len(r['repeated_label_findings']) for r in results.values()),
             'locale_sets': results}
+
+
+def acceptance_failed(report, *, require_no_fallback=False, require_no_critical=False,
+                      require_no_priority=False):
+    """Independent opt-in acceptance thresholds; none certifies fluency."""
+    return bool((require_no_fallback and (report['english_identical_candidates'] or
+                                         report['repeated_label_findings'])) or
+                (require_no_critical and report['critical_warning_candidates']) or
+                (require_no_priority and report['priority_warning_candidates']))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--res', type=Path, default=Path(__file__).resolve().parents[2] / 'java/res')
     parser.add_argument('--require-no-fallback-candidates', action='store_true', help='Fail if any untranslated candidate remains; does not establish linguistic acceptance.')
+    parser.add_argument('--require-no-critical-warning-candidates', action='store_true', help='Fail if any critical warning remains English-identical.')
+    parser.add_argument('--require-no-priority-warning-candidates', action='store_true', help='Fail if any of the seven priority warnings remains English-identical.')
     args = parser.parse_args()
     report = audit(args.res)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return int(args.require_no_fallback_candidates and (
-        report['english_identical_candidates'] != 0 or report['repeated_label_findings'] != 0))
+    return int(acceptance_failed(report, require_no_fallback=args.require_no_fallback_candidates,
+        require_no_critical=args.require_no_critical_warning_candidates,
+        require_no_priority=args.require_no_priority_warning_candidates))
 
 
 if __name__ == '__main__':

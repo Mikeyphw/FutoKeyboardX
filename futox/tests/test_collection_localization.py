@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'futox/sync'))
 from collection_localization import (audit, resources, signature, DRAFT_LOCALES, DIRECTION,
-    SHARED_TERMS, CRITICAL_WARNINGS, literal_numbers, validate_resource_text, validate_technical_text)
+    SHARED_TERMS, CRITICAL_WARNINGS, PRIORITY_WARNINGS, WARNING_DRAFT_LOCALES,
+    warning_candidates, acceptance_failed, literal_numbers, validate_resource_text, validate_technical_text)
 
 
 class CollectionLocalizationTests(unittest.TestCase):
@@ -28,6 +29,42 @@ class CollectionLocalizationTests(unittest.TestCase):
             self.assertFalse(report['locale_sets'][loc]['critical_warning_candidates'])
         # Remaining candidates are reported, not counted as complete translations.
         self.assertEqual(report['english_identical_candidates'], sum(len(r['identical_candidates']) for r in report['locale_sets'].values()))
+
+    def test_warning_first_coverage_is_not_full_translation_acceptance(self):
+        report = audit(ROOT / 'java/res')
+        self.assertEqual(len(PRIORITY_WARNINGS), 7)
+        self.assertEqual(len(CRITICAL_WARNINGS), 27)
+        self.assertEqual(report['non_english_sets'], 86)
+        self.assertEqual(report['sets_without_priority_warning_candidates'], 86)
+        self.assertEqual(report['priority_warning_candidates'], 0)
+        self.assertEqual(report['sets_without_critical_warning_candidates'], 46)
+        self.assertEqual(report['warning_roster_draft_sets'], 46)
+        for loc in WARNING_DRAFT_LOCALES:
+            row = report['locale_sets'][loc]
+            self.assertFalse(row['critical_warning_candidates'], loc)
+            self.assertFalse(row['draft_translation_authored'], loc)
+            self.assertTrue(row['identical_candidates'], loc)
+            self.assertTrue(row['independent_linguistic_review_required'], loc)
+        self.assertEqual(report['critical_warning_candidates'], 680)
+        self.assertEqual(report['english_identical_candidates'], 6872)
+        self.assertFalse(acceptance_failed(report, require_no_priority=True))
+        self.assertTrue(acceptance_failed(report, require_no_critical=True))
+        self.assertTrue(acceptance_failed(report, require_no_fallback=True))
+
+    def test_warning_gates_distinguish_regression_and_other_deficits(self):
+        warning = 'futox_backup_warning'
+        other = 'futox_import_share_notice'
+        critical, priority = warning_candidates([warning, other, 'ordinary_label'])
+        self.assertEqual(critical, sorted([warning, other]))
+        self.assertEqual(priority, [warning])
+        report = dict(english_identical_candidates=3, repeated_label_findings=0,
+                      critical_warning_candidates=2, priority_warning_candidates=1)
+        self.assertTrue(acceptance_failed(report, require_no_priority=True))
+        self.assertTrue(acceptance_failed(report, require_no_critical=True))
+        self.assertFalse(acceptance_failed(report))
+        report.update(priority_warning_candidates=0, critical_warning_candidates=0)
+        self.assertFalse(acceptance_failed(report, require_no_priority=True, require_no_critical=True))
+        self.assertTrue(acceptance_failed(report, require_no_fallback=True))
 
     def test_duplicate_empty_and_invalid_format_refused(self):
         for content in ['<string name="x">x</string><string name="x">y</string>',
@@ -80,14 +117,22 @@ class CollectionLocalizationTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 validate_technical_text(key, valid, bad)
 
-    def test_android_resource_test_covers_every_draft_locale(self):
+    def test_android_resource_test_covers_every_warning_locale(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         block = test.split('fun collectionLocalizedResourceFormatting()', 1)[1].split('val english', 1)[0]
         import re
-        tags = set(re.findall(r'"([a-z]{2}(?:-[A-Z]{2})?)"', block))
-        aliases = {'iw': 'he', 'in': 'id'}
-        expected = {aliases.get(loc[7:], loc[7:].replace('-r', '-')) for loc in DRAFT_LOCALES}
-        self.assertEqual(tags, expected)
+        report = audit(ROOT / 'java/res')
+        aliases = {'iw': 'he', 'in': 'id', 'b+sr+Latn': 'sr-Latn'}
+        def tag(loc):
+            return aliases.get(loc[7:], loc[7:].replace('-r', '-'))
+        def roster(name):
+            return set(re.findall(r'"([^"]+)"', re.search(r'val ' + name + r' = (?:listOf|setOf)\((.*?)\)', block, re.S).group(1)))
+        def ids(name):
+            return set(re.findall(r'R\.string\.(\w+)', re.search(r'val ' + name + r' = intArrayOf\((.*?)\)', block, re.S).group(1)))
+        self.assertEqual(roster('tags'), {tag(loc) for loc, row in report['locale_sets'].items() if not row['english_resource_set']})
+        self.assertEqual(roster('completeWarningTags'), {tag(loc) for loc in DRAFT_LOCALES | WARNING_DRAFT_LOCALES})
+        self.assertEqual(ids('priorityWarnings'), PRIORITY_WARNINGS)
+        self.assertEqual(ids('remainingWarnings'), CRITICAL_WARNINGS - PRIORITY_WARNINGS)
 
     def test_scope_and_input_are_independent(self):
         uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'

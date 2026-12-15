@@ -9,9 +9,9 @@
     <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
     <string name="futox_sticker_batch_add">Add to collection</string>
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
+    <string name="futox_sticker_batch_remove_confirm">Fjerne dei valde elementa frå denne samlinga? Originalane blir bevarte. Valde: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Slette dei valde originalane og metadataa permanent? Klistremerka blir sletta eitt om gongen, og slettinga kan ikkje gjerast om. Valde: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Framdrift for sletting: %1$d / %2$d. Opne biblioteket på nytt for å kontrollere klistremerka som er att.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>
     <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>

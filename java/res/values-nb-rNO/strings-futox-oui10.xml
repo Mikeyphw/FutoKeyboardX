@@ -5,8 +5,8 @@
     <string name="futox_ig_status_hide">Hide integration details</string>
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
-    <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
-    <string name="futox_ig_status_no_fallback">Standard and native delivery are independent. No automatic retry or fallback occurs.</string>
+    <string name="futox_ig_status_requirements">Nativ levering krever Android 13 eller nyere, den gjennomgåtte programvareversjonen og en egnet redigerer for direktemeldinger med HookLab-integrasjon aktivert. Åpne klistremerkepanelet på nytt i den aktuelle samtalen etter endringer.</string>
+    <string name="futox_ig_status_no_fallback">Standardlevering og nativ levering er uavhengige. Det gjøres ingen automatiske nye forsøk eller overgang til en annen metode.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
     <string name="futox_ig_status_not_advertised">This editor has not advertised native sticker support. Check the companion integration and reopen the panel in an eligible DM.</string>
@@ -25,10 +25,10 @@
     <string name="futox_ig_status_standard_profile">This editor profile does not support animation or GIF insertion.</string>
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
-    <string name="futox_ig_status_result_native_accepted">Editor accepted the native request for processing. Check companion feedback; recipient delivery is not confirmed.</string>
-    <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
+    <string name="futox_ig_status_result_native_accepted">Redigereren godtok den native forespørselen for behandling. Kontroller tilbakemeldingen fra følgeappen; levering til mottakeren er ikke bekreftet.</string>
+    <string name="futox_ig_status_result_rejected">Redigereren avviste forespørselen. Det ble ikke automatisk gjort et nytt forsøk eller forsøkt en annen leveringsmåte.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
-    <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>
-    <string name="futox_ig_status_result_error">Delivery outcome could not be confirmed. Check the chat before considering another explicit attempt.</string>
-    <string name="futox_ig_status_prepare_failed">Could not prepare the original for delivery. No editor request was made. Review the sticker and try explicitly if appropriate.</string>
+    <string name="futox_ig_status_result_invalid">Originalen eller leveringstillatelsen kunne ikke valideres. Se gjennom klistremerket før du selv starter et nytt forsøk.</string>
+    <string name="futox_ig_status_result_error">Leveringsresultatet kunne ikke bekreftes. Kontroller samtalen før du vurderer å starte et nytt forsøk selv.</string>
+    <string name="futox_ig_status_prepare_failed">Originalen kunne ikke klargjøres for levering. Ingen forespørsel ble sendt til redigereren. Se gjennom klistremerket, og start selv et nytt forsøk hvis det er aktuelt.</string>
 </resources>

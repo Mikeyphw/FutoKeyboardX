@@ -9,8 +9,8 @@
     <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
     <string name="futox_sticker_batch_add">Add to collection</string>
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
+    <string name="futox_sticker_batch_remove_confirm">Таңдалған элементтер осы жинақтан алынып тасталсын ба? Түпнұсқалар сақталады. Таңдалды: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Таңдалған түпнұсқалар мен олардың метадеректері біржола жойылсын ба? Стикерлер бір-бірден жойылады және жоюды қайтару мүмкін емес. Таңдалды: %1$d.</string>
     <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>

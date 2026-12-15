@@ -2,12 +2,12 @@
 <resources>
     <!-- English fallback pending a reviewed translation. -->
     <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
+    <string name="futox_backup_warning">Copiile de rezervă conțin stickere private și secvențe salvate într-un fișier necriptat. Istoricul utilizării, permisiunile destinatarilor și datele de autentificare sunt excluse. Alegeți o destinație de încredere.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
+    <string name="futox_backup_cleanup_confirm">Eliminați referințele la elementele lipsă și fișierele temporare de backup abandonate? Fișierele media și secvențele existente nu vor fi șterse.</string>
     <string name="futox_backup_done">Operation completed</string>
     <string name="futox_backup_working">Checking or transferring collections…</string>
-    <string name="futox_backup_failed">Operation not completed. Existing data is retained; a failed restore may leave ungrouped stickers. Check the file and try again explicitly.</string>
+    <string name="futox_backup_failed">Operațiunea nu a fost finalizată. Datele existente sunt păstrate; o restaurare nereușită poate lăsa stickere negrupate. Verificați fișierul și inițiați explicit o nouă încercare, dacă este cazul.</string>
     <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
-    <string name="futox_backup_restore_confirm">Merge these verified collections into the library? Existing records are never overwritten; conflicts are refused.</string>
+    <string name="futox_backup_restore_confirm">Îmbinați aceste colecții verificate cu biblioteca? Înregistrările existente nu sunt niciodată suprascrise; conflictele sunt respinse.</string>
 </resources>

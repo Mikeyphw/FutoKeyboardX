@@ -6,7 +6,7 @@
     <string name="futox_ig_status_details">Integration details</string>
     <string name="futox_ig_status_reviewed_version">Reviewed Instagram version: %1$s</string>
     <string name="futox_ig_status_requirements">Native delivery requires Android 13 or later, the reviewed build and an eligible DM editor with HookLab integration enabled. Reopen the sticker panel in that chat after any changes.</string>
-    <string name="futox_ig_status_no_fallback">Standard and native delivery are independent. No automatic retry or fallback occurs.</string>
+    <string name="futox_ig_status_no_fallback">मानक आणि नेटिव्ह वितरण एकमेकांपासून स्वतंत्र आहेत. आपोआप पुन्हा प्रयत्न केला जात नाही किंवा दुसऱ्या पद्धतीवर स्विच केले जात नाही.</string>
     <string name="futox_ig_status_not_instagram">The active editor is not Instagram.</string>
     <string name="futox_ig_status_api">Native delivery requires Android 13 or later.</string>
     <string name="futox_ig_status_not_advertised">This editor has not advertised native sticker support. Check the companion integration and reopen the panel in an eligible DM.</string>
@@ -25,7 +25,7 @@
     <string name="futox_ig_status_standard_profile">This editor profile does not support animation or GIF insertion.</string>
     <string name="futox_ig_status_standard_exact">This editor must explicitly advertise the original animated image MIME type.</string>
     <string name="futox_ig_status_standard_mime">This editor has not advertised support for the original image MIME type.</string>
-    <string name="futox_ig_status_result_native_accepted">Editor accepted the native request for processing. Check companion feedback; recipient delivery is not confirmed.</string>
+    <string name="futox_ig_status_result_native_accepted">संपादकाने नेटिव्ह विनंती प्रक्रियेसाठी स्वीकारली आहे. सहयोगी ॲपचा प्रतिसाद तपासा; प्राप्तकर्त्यापर्यंत पोहोचल्याची पुष्टी झालेली नाही.</string>
     <string name="futox_ig_status_result_rejected">The editor rejected the request. No automatic retry or alternative route was attempted.</string>
     <string name="futox_ig_status_result_unsupported">The selected route is no longer supported. Reopen the panel and review compatibility.</string>
     <string name="futox_ig_status_result_invalid">The original or its delivery authorization could not be validated. Review the sticker before another explicit attempt.</string>

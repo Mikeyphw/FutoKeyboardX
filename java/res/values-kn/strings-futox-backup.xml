@@ -2,7 +2,7 @@
 <resources>
     <!-- English fallback pending a reviewed translation. -->
     <string name="futox_backup_title">Collection backup</string>
-    <string name="futox_backup_warning">Backups contain private stickers and saved sequences in an unencrypted file. Usage history, recipient permissions and credentials are excluded. Choose a trusted destination.</string>
+    <string name="futox_backup_warning">ಬ್ಯಾಕಪ್‌ಗಳಲ್ಲಿ ಖಾಸಗಿ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಮತ್ತು ಉಳಿಸಿದ ಅನುಕ್ರಮಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ಕಡತದಲ್ಲಿರುತ್ತವೆ. ಬಳಕೆಯ ಇತಿಹಾಸ, ಸ್ವೀಕರಿಸುವವರ ಅನುಮತಿಗಳು ಮತ್ತು ಲಾಗಿನ್ ರುಜುವಾತುಗಳನ್ನು ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ. ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳವನ್ನು ಆರಿಸಿ.</string>
     <string name="futox_backup_cleanup">Clean missing references</string>
     <string name="futox_backup_cleanup_confirm">Remove references to missing items and abandoned backup staging files? Existing media and sequences will not be deleted.</string>
     <string name="futox_backup_done">Operation completed</string>

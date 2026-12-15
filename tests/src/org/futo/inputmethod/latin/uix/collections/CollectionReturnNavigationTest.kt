@@ -419,8 +419,45 @@ class CollectionReturnNavigationTest {
 
     @OptIn(DebugOnly::class)
     @Test fun collectionLocalizedResourceFormatting() {
-        val tags = listOf("ar", "he", "fa", "ur", "pt", "pt-BR", "pt-PT", "es", "es-AR", "es-ES", "es-MX", "es-US",
-            "fr", "fr-CA", "de", "zh-CN", "zh-HK", "zh-TW", "it", "nl", "sv", "sv-SE", "ru", "ja", "ko", "id", "ms", "tr", "pl", "vi", "uk")
+        val tags = listOf("af", "am", "ar", "as", "az", "be", "bg", "bn", "bs", "ca", "cs", "da",
+            "de", "el", "es", "es-AR", "es-ES", "es-MX", "es-US", "et", "eu", "fa", "fi", "fr",
+            "fr-CA", "gl", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja",
+            "ka", "kk", "km", "kn", "ko", "ky", "lo", "lt", "lv", "mk", "ml", "mn",
+            "mr", "ms", "my", "nb", "nb-NO", "ne", "nl", "nn-NO", "or", "pa", "pl", "pt",
+            "pt-BR", "pt-PT", "ro", "ru", "si", "sk", "sl", "sq", "sr", "sr-Latn", "sv", "sv-SE",
+            "sw", "ta", "te", "th", "tl", "tr", "uk", "ur", "uz", "vi", "zh-CN", "zh-HK",
+            "zh-TW", "zu")
+        val completeWarningTags = setOf("ar", "bg", "bs", "cs", "da", "de", "el", "es", "es-AR", "es-ES", "es-MX", "es-US",
+            "fa", "fi", "fr", "fr-CA", "he", "hr", "hu", "id", "it", "ja", "ko", "ms",
+            "nb", "nb-NO", "nl", "nn-NO", "pl", "pt", "pt-BR", "pt-PT", "ro", "ru", "sk", "sr",
+            "sr-Latn", "sv", "sv-SE", "tr", "uk", "ur", "vi", "zh-CN", "zh-HK", "zh-TW")
+        val priorityWarnings = intArrayOf(R.string.futox_backup_busy_notice,
+            R.string.futox_backup_warning,
+            R.string.futox_ig_status_no_fallback,
+            R.string.futox_ig_status_result_native_accepted,
+            R.string.futox_sticker_batch_delete_confirm,
+            R.string.futox_sticker_batch_remove_confirm,
+            R.string.futox_sticker_panel_native_note)
+        val remainingWarnings = intArrayOf(R.string.futox_backup_cleanup_confirm,
+            R.string.futox_backup_export_uncertain,
+            R.string.futox_backup_failed,
+            R.string.futox_backup_restore_confirm,
+            R.string.futox_backup_restore_uncertain,
+            R.string.futox_backup_review_notice,
+            R.string.futox_ig_status_prepare_failed,
+            R.string.futox_ig_status_requirements,
+            R.string.futox_ig_status_result_error,
+            R.string.futox_ig_status_result_invalid,
+            R.string.futox_ig_status_result_rejected,
+            R.string.futox_import_review_notice,
+            R.string.futox_import_share_notice,
+            R.string.futox_import_uncertain_notice,
+            R.string.futox_panel_clear_confirm,
+            R.string.futox_panel_no_history,
+            R.string.futox_sticker_batch_partial,
+            R.string.futox_sticker_editor_accepted,
+            R.string.futox_sticker_editor_unconfirmed,
+            R.string.futox_sticker_pack_delete)
         val english = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply {
             setLocale(java.util.Locale.ENGLISH)
         })
@@ -429,10 +466,17 @@ class CollectionReturnNavigationTest {
             val localized = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply { setLocale(locale) })
             val rtl = tag in listOf("ar", "he", "fa", "ur")
             assertTrue("Layout direction for $tag", localized.resources.configuration.layoutDirection == if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
-            val warning = localized.getString(R.string.futox_backup_warning)
-            assertTrue("Localized privacy warning for $tag", warning != english.getString(R.string.futox_backup_warning))
-            assertTrue(localized.getString(R.string.futox_sticker_batch_delete_confirm, 12) != english.getString(R.string.futox_sticker_batch_delete_confirm, 12))
-            assertTrue(localized.getString(R.string.futox_ig_status_result_native_accepted) != english.getString(R.string.futox_ig_status_result_native_accepted))
+            val expectedWarnings = if (tag in completeWarningTags) priorityWarnings + remainingWarnings else priorityWarnings
+            for (id in expectedWarnings) {
+                assertTrue("Localized warning $id for $tag",
+                    localized.getString(id) != english.getString(id))
+            }
+            for (count in listOf(0, 1, 2, 2048)) {
+                for (id in intArrayOf(R.string.futox_sticker_batch_delete_confirm, R.string.futox_sticker_batch_remove_confirm)) {
+                    val formatted = localized.getString(id, count)
+                    assertTrue("Count retained for $tag / $id / $count", formatted.contains(String.format(locale, "%d", count)))
+                }
+            }
             val detail = localized.getString(R.string.futox_sticker_media_info, "PNG", 123, 456, 789, 1)
             assertTrue("Dimensions are directionally isolated for $tag", detail.contains('\u2066') && detail.contains('\u2069') && detail.indexOf('\u2066') < detail.indexOf('×') && detail.indexOf('×') < detail.indexOf('\u2069'))
             val destination = "Test-ملف_123.png 😀"

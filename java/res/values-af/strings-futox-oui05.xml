@@ -9,8 +9,8 @@
     <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
     <string name="futox_sticker_batch_add">Add to collection</string>
     <string name="futox_sticker_batch_remove">Remove from this collection</string>
-    <string name="futox_sticker_batch_remove_confirm">Remove the selection from this collection? Originals remain. Selected: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Permanently delete the selected originals and their metadata? Deletion is performed one sticker at a time and cannot be undone. Selected: %1$d.</string>
+    <string name="futox_sticker_batch_remove_confirm">Verwyder die gekose items uit hierdie versameling? Die oorspronklikes bly behoue. Gekies: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Vee die gekose oorspronklikes en hul metadata permanent uit? Plakkers word een vir een uitgevee en dit kan nie ongedaan gemaak word nie. Gekies: %1$d.</string>
     <string name="futox_sticker_batch_partial">Deletion progress: %1$d / %2$d. Reopen the library to verify remaining stickers.</string>
     <string name="futox_sticker_play">Play animation</string>
     <string name="futox_sticker_stop">Stop preview</string>

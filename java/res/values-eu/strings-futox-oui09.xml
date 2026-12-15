@@ -14,7 +14,7 @@
     <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
     <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
     <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
-    <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
+    <string name="futox_sticker_panel_native_note">Editorearen onarpenak prozesatzea baino ez du adierazten, ez hartzailearengana iritsi izanaren baieztapena.</string>
     <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
     <string name="futox_sticker_panel_stop">Stop animation</string>
     <string name="futox_sticker_panel_play">Play animation</string>
