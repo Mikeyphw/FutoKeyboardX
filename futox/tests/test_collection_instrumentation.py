@@ -43,6 +43,27 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('onFocusChanged { focused = it.isFocused }', focus)
         self.assertIn('if (focused) break', focus)
 
+    def test_managed_emulator_and_independent_gate_in_both_routes(self):
+        for filename, following in (('futox-ci.yml', 'required'), ('futox-upstream.yml', 'publish')):
+            with self.subTest(filename=filename):
+                workflow = (ROOT / '.github/workflows' / filename).read_text()
+                job, gate = workflow.split('\n  collection-instrumentation:', 1)[1].split('\n  ' + following + ':', 1)
+                for token in ('ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d',
+                              'api-level: 35', 'force-avd-creation: true', 'emulator-boot-timeout: 600',
+                              'collection-instrumentation.sh prepare', 'collection-instrumentation.sh preflight',
+                              'collection-instrumentation.sh run', 'collection-instrumentation.sh verify'):
+                    self.assertIn(token, job)
+                self.assertLess(job.index('collection-instrumentation.sh prepare'), job.index('android-emulator-runner@'))
+                self.assertLess(job.index('collection-instrumentation.sh run'), job.index('collection-instrumentation.sh verify'))
+                self.assertIn('collection-instrumentation', gate)
+        script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
+        self.assertNotIn('avdmanager', script)
+        self.assertNotIn('wait-for-device', script)
+        self.assertIn(':connectedUnstableDebugAndroidTest', script)
+        self.assertIn('collection_instrumentation.py build/outputs/androidTest-results/connected', script)
+        self.assertIn('cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"', script)
+        self.assertIn('cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"', script)
+
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
         for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:

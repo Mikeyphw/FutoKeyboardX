@@ -278,11 +278,80 @@ jobs:
             ${{ runner.temp }}/futox-cache-restore.json
             ${{ runner.temp }}/futox-dependency-receipt.json
           if-no-files-found: warn
+  collection-instrumentation:
+    needs: [prepare, build]
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      EXPECTED_SHA: ${{ needs.prepare.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Verify and check out instrumentation candidate
+        run: |
+          set -euo pipefail
+          python3 futox/sync/upstream.py import "$RUNNER_TEMP/futox-candidate" --expected-candidate "$EXPECTED_SHA"
+          git checkout --detach "$EXPECTED_SHA"
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Compile and verify exact application and instrumentation APKs
+        run: bash futox/sync/collection-instrumentation.sh prepare
+      - name: Require KVM, SDK image and sufficient AVD storage
+        run: bash futox/sync/collection-instrumentation.sh preflight
+      - name: Execute all collection scenarios on a fresh API 35 emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 2048M
+          disk-size: 3072M
+          force-avd-creation: true
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run
+      - name: Independently verify collection roster and exact source inputs
+        run: bash futox/sync/collection-instrumentation.sh verify
+      - name: Retain collection instrumentation reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-instrumentation-diagnostics
+          path: |
+            build/outputs/androidTest-results/connected/
+            build/reports/androidTests/connected/
+            ${{ runner.temp }}/collection-evidence/
+            ${{ runner.temp }}/collection-inputs.json
+            ${{ runner.temp }}/collection-post-inputs.json
+          if-no-files-found: warn
+
   publish:
-    needs: [prepare, build, warm]
+    needs: [prepare, build, warm, collection-instrumentation]
     if: >-
       always() && !cancelled() && needs.prepare.result == 'success' &&
       needs.prepare.outputs.changed == 'true' && needs.build.result == 'success' &&
+      needs.collection-instrumentation.result == 'success' &&
       ((needs.build.outputs.cache_state == 'warm' && needs.warm.result == 'skipped') ||
        (needs.build.outputs.cache_state == 'cold' && needs.warm.result == 'success'))
     permissions:

@@ -1,36 +1,104 @@
 #!/usr/bin/env bash
-# Dedicated disposable hosted emulator, exact checked-out source; never run on Termux.
+# Hosted-only test stages. ReactiveCircus owns AVD creation, boot and cleanup.
 set -euo pipefail
 [[ "${GITHUB_ACTIONS:-}" == true && "${RUNNER_OS:-}" == Linux && -z "${TERMUX_VERSION:-}" ]]
 [[ "$(git rev-parse HEAD)" == "${EXPECTED_SHA:?}" ]]
 root="${ANDROID_HOME:?}"
-image='system-images;android-35;google_apis;x86_64'
-sdkmanager="$root/cmdline-tools/latest/bin/sdkmanager"
-[[ -x "$sdkmanager" && -c /dev/kvm ]]
-# Hosted ephemeral runner only; KVM is needed for the emulator.
-sudo chmod a+rw /dev/kvm
-"$sdkmanager" --install 'platform-tools' 'emulator' "$image"
-printf 'no\n' | "$root/cmdline-tools/latest/bin/avdmanager" create avd --name futox-collection --package "$image" --device pixel_6
+evidence="${RUNNER_TEMP:?}/collection-evidence"
+class='org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest'
+args=(--no-daemon --no-parallel --max-workers=2 --console=plain "-Pandroid.testInstrumentationRunnerArguments.class=$class")
 adb="$root/platform-tools/adb"
-export ANDROID_SERIAL=emulator-5554
-"$root/emulator/emulator" -avd futox-collection -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$RUNNER_TEMP/collection-emulator.log" 2>&1 &
-emulator_pid=$!
-trap '"$adb" emu kill >/dev/null 2>&1 || true; kill "$emulator_pid" 2>/dev/null || true' EXIT
-timeout 300 "$adb" wait-for-device
-for ((i=0;i<180;i++)); do
-    if [[ $("$adb" shell getprop sys.boot_completed | tr -d '\r') == 1 ]]; then break; fi
-    kill -0 "$emulator_pid"
-    sleep 2
-done
-[[ $("$adb" shell getprop sys.boot_completed | tr -d '\r') == 1 ]]
-"$adb" shell input keyevent 82
-for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
-    "$adb" shell settings put global "$setting" 0
-done
-"$adb" shell getprop ro.build.fingerprint >"$RUNNER_TEMP/collection-device.txt"
-./gradlew --no-daemon :connectedUnstableDebugAndroidTest \
-    -Pandroid.testInstrumentationRunnerArguments.class=org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest
-python3 -B futox/sync/collection_instrumentation.py build/outputs/androidTest-results/connected
-[[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
-python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
-cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
+tools="$root/build-tools/35.0.0"
+
+verify_pair() {
+    local app test apk package signer
+    local -a apps tests
+    shopt -s nullglob
+    apps=(build/outputs/apk/unstable/debug/*.apk)
+    tests=(build/outputs/apk/androidTest/unstable/debug/*.apk)
+    [[ ${#apps[@]} == 1 && ${#tests[@]} == 1 ]]
+    app="${apps[0]}"
+    test="${tests[0]}"
+    for apk in "$app" "$test"; do
+        [[ -s "$apk" && ! -L "$apk" ]]
+    done
+    package=$("$tools/aapt" dump badging "$app" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+    [[ "$package" == org.futo.inputmethod.latin.unstable ]]
+    package=$("$tools/aapt" dump badging "$test" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+    [[ "$package" == org.futo.inputmethod.latin.tests ]]
+    for apk in "$app" "$test"; do
+        signer=$("$tools/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')
+        [[ "$signer" =~ ^[0-9a-fA-F]{64}$ ]]
+        printf '%s\n' "$signer"
+    done
+    sha256sum "$app" "$test"
+}
+
+case "${1:-}" in
+    prepare)
+        mkdir "$evidence"
+        printf '%s\n' NOT_RUN >"$evidence/state.txt"
+        [[ ! -e build/outputs/androidTest-results/connected ]]
+        ./gradlew --no-daemon --version | tee "$evidence/gradle-version.txt"
+        grep -Fx 'Gradle 8.14.3' "$evidence/gradle-version.txt"
+        ./gradlew "${args[@]}" :assembleUnstableDebug :assembleUnstableDebugAndroidTest 2>&1 | tee "$evidence/assemble.log"
+        verify_pair >"$evidence/apk-pair.txt"
+        [[ "$(sed -n '1p' "$evidence/apk-pair.txt")" == "$(sed -n '2p' "$evidence/apk-pair.txt")" ]]
+        ;;
+    preflight)
+        [[ -c /dev/kvm ]]
+        if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
+        [[ -r /dev/kvm && -w /dev/kvm ]]
+        sdkmanager="$root/cmdline-tools/latest/bin/sdkmanager"
+        [[ -x "$sdkmanager" ]]
+        for attempt in 1 2 3; do
+            if "$sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$evidence/sdk-install-$attempt.log"; then
+                break
+            fi
+            [[ "$attempt" != 3 ]] || exit 1
+            sleep 10
+        done
+        "$root/emulator/emulator" -accel-check | tee "$evidence/acceleration.txt"
+        avd_root="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
+        mkdir -p "$avd_root"
+        df -Pk "$avd_root" | tee "$evidence/disk.txt"
+        available=$(df -Pk "$avd_root" | awk 'END {print $4}')
+        [[ "$available" =~ ^[0-9]+$ ]]
+        (( available >= 4*1024*1024 ))
+        ;;
+    run)
+        export ANDROID_SERIAL=emulator-5554
+        # Runner waits for boot; independently refuse the wrong or extra devices.
+        [[ "$("$adb" devices | awk 'NR>1 && NF {print $1, $2}')" == 'emulator-5554 device' ]]
+        [[ "$(timeout 15 "$adb" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
+        [[ "$(timeout 15 "$adb" shell getprop ro.build.version.sdk | tr -d '\r')" == 35 ]]
+        timeout 15 "$adb" shell pm path android >"$evidence/package-manager.txt"
+        grep -q '^package:' "$evidence/package-manager.txt"
+        timeout 15 "$adb" shell getprop ro.build.fingerprint >"$evidence/device.txt"
+        trap 'timeout 30 "$adb" logcat -d -t 3000 >"$evidence/logcat.txt" 2>&1 || true' EXIT
+        [[ ! -e build/outputs/androidTest-results/connected ]]
+        verify_pair >"$evidence/apk-pair-before.txt"
+        cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
+        "$adb" shell input keyevent 82
+        for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+            "$adb" shell settings put global "$setting" 0
+        done
+        ./gradlew "${args[@]}" :connectedUnstableDebugAndroidTest 2>&1 | tee "$evidence/connected.log"
+        verify_pair >"$evidence/apk-pair-after.txt"
+        cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
+        printf '%s\n' EXECUTED >"$evidence/state.txt"
+        ;;
+    verify)
+        [[ "$(cat "$evidence/state.txt")" == EXECUTED ]]
+        cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
+        cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
+        verify_pair >"$evidence/apk-pair-verified.txt"
+        cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-verified.txt"
+        python3 -B futox/sync/collection_instrumentation.py build/outputs/androidTest-results/connected | tee "$evidence/roster.txt"
+        [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+        python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
+        cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
+        printf '%s\n' PASS_HOSTED_INSTRUMENTATION >"$evidence/state.txt"
+        ;;
+    *) echo 'Expected prepare, preflight, run or verify' >&2; exit 2 ;;
+esac

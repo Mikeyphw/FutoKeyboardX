@@ -270,8 +270,28 @@ jobs:
           printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
           python3 -B futox/sync/android_sdk.py
           python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
-      - name: Compile and execute collection return navigation on Android
-        run: bash futox/sync/collection-instrumentation.sh
+      - name: Compile and verify exact application and instrumentation APKs
+        run: bash futox/sync/collection-instrumentation.sh prepare
+      - name: Require KVM, SDK image and sufficient AVD storage
+        run: bash futox/sync/collection-instrumentation.sh preflight
+      - name: Execute all collection scenarios on a fresh API 35 emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 2048M
+          disk-size: 3072M
+          force-avd-creation: true
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run
+      - name: Independently verify collection roster and exact source inputs
+        run: bash futox/sync/collection-instrumentation.sh verify
       - name: Retain collection instrumentation reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -280,11 +300,11 @@ jobs:
           path: |
             build/outputs/androidTest-results/connected/
             build/reports/androidTests/connected/
-            ${{ runner.temp }}/collection-emulator.log
-            ${{ runner.temp }}/collection-device.txt
+            ${{ runner.temp }}/collection-evidence/
             ${{ runner.temp }}/collection-inputs.json
             ${{ runner.temp }}/collection-post-inputs.json
           if-no-files-found: warn
+
   required:
     name: FutoKeyboardX required CI
     if: always()

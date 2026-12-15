@@ -400,7 +400,8 @@ class ComposeCompatibilityTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         body = (root / '.github/workflows/futox-upstream.yml').read_text()
         publish = body.split('\n  publish:', 1)[1]
-        self.assertIn('needs: [prepare, build, warm]', publish)
+        self.assertIn('needs: [prepare, build, warm, collection-instrumentation]', publish)
+        self.assertIn("needs.collection-instrumentation.result == 'success'", publish)
         self.assertIn("needs.build.result == 'success'", publish)
 
 
