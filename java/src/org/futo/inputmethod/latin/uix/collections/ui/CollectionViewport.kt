@@ -12,8 +12,8 @@ internal val LocalCollectionGeometry = staticCompositionLocalOf<CollectionGeomet
 
 /** Keep child composition identity stable as constraints change. */
 @Composable
-internal fun CollectionViewport(modifier: Modifier = Modifier.fillMaxSize(), content: @Composable (CollectionGeometry) -> Unit) {
-    BoxWithConstraints(modifier) {
+internal fun CollectionViewport(modifier: Modifier = Modifier, content: @Composable (CollectionGeometry) -> Unit) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
         val geometry = CollectionGeometry(maxWidth.value, maxHeight.value, LocalDensity.current.fontScale)
         CompositionLocalProvider(LocalCollectionGeometry provides geometry) { content(geometry) }
     }

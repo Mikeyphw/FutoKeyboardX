@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
+import org.futo.inputmethod.latin.uix.collections.ui.RecordRestorationRequest
 import org.futo.inputmethod.latin.uix.collections.ui.restoreCollectionRecord
 import org.futo.inputmethod.latin.uix.collections.ui.collectionRecordFocus
 import androidx.compose.ui.semantics.Role
@@ -209,7 +210,7 @@ internal fun StickerManagerScreen(
                     items(rows, key = { "sticker-${it.id}" }) { record ->
                         StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
                             selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp,
-                            collectionRecordFocus(restoration, ready, record.id, enabled, authorized), authorized, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
+                            restoration, ready, authorized, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
                     }
                 }
             }
@@ -219,7 +220,8 @@ internal fun StickerManagerScreen(
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, focus: Modifier, authorized: () -> Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
+private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, restoration: CollectionRestoration, ready: RecordRestorationRequest?, authorized: () -> Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
+    val focus = Modifier.collectionRecordFocus(restoration, ready, record.id, enabled, authorized)
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: ${collectionDisplayFragment(name)}"

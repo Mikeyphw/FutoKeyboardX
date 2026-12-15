@@ -10,7 +10,7 @@
     <string name="futox_sticker_batch_add">Koleksiyona ekle</string>
     <string name="futox_sticker_batch_remove">Bu koleksiyondan kaldır</string>
     <string name="futox_sticker_batch_remove_confirm">Seçilenler bu koleksiyondan kaldırılsın mı? Özgün dosyalar korunur. Seçilen: %1$d.</string>
-    <string name="futox_sticker_batch_delete_confirm">Seçilen özgün dosyalar ve üst verileri kalıcı olarak silinsin mi? Çıkartmalar tek tek silinir ve işlem geri alınamaz. Seçilen: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Seçilen özgün dosyalar ve üst verileri kalıcı olarak silinsin mi? Her çıkartma ayrı olarak silinir ve işlem geri alınamaz. Seçilen: %1$d.</string>
     <string name="futox_sticker_batch_partial">Silme ilerlemesi: %1$d / %2$d. Kalan çıkartmaları doğrulamak için kitaplığı yeniden açın.</string>
     <string name="futox_sticker_play">Animasyonu oynat</string>
     <string name="futox_sticker_stop">Önizlemeyi durdur</string>

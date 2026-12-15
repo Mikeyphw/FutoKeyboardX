@@ -152,7 +152,7 @@ internal fun SequenceManagerScreen(
                         CollectionNotice(stringResource(R.string.action_emoji_search_no_results_found))
                     }
                     items(rows, key = { "sequence-${it.id}" }) { record ->
-                        SequenceManagerCard(record, restoreEnabled, collectionRecordFocus(restoration, ready, record.id, restoreEnabled, authorized), { onEdit(record) }, { onFavorite(record) }, { onMenu(record) })
+                        SequenceManagerCard(record, restoreEnabled, restoration, ready, authorized, { onEdit(record) }, { onFavorite(record) }, { onMenu(record) })
                     }
                 }
 
@@ -182,7 +182,8 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus: Modifier, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
+private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, restoration: CollectionRestoration, ready: RecordRestorationRequest?, authorized: () -> Boolean, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
+    val focus = Modifier.collectionRecordFocus(restoration, ready, record.id, enabled, authorized)
     CollectionOutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {

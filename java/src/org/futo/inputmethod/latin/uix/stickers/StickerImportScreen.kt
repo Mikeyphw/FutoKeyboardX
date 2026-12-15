@@ -8,7 +8,6 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -103,7 +102,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
                          onDestination: (String?) -> Unit, onConfirm: () -> Unit, onCancel: () -> Unit) {
     var query by remember { mutableStateOf("") }
     val packs = remember(review.packs, query) { review.packs.filter { it.name.contains(query.trim(), ignoreCase = true) } }
-    BoxWithConstraints(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp)) {
+    Box(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp)) {
         // Keep the confirmation reachable on landscape, with the IME up, and at large font sizes.
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {

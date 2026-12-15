@@ -49,9 +49,9 @@ class StickerImportUiTests(unittest.TestCase):
         for token in ('CollectionScreen(', 'CollectionBody(', 'LazyColumn(', 'OutlinedCard(',
                       'RadioButton(', 'PrivateCollectionInput {', 'OutlinedTextField(', 'Modifier.imePadding()',
                       'selectableGroup()', 'Role.RadioButton', 'LinearProgressIndicator(', 'LiveRegionMode.Polite',
-                      'review.packs.filter', 'BoxWithConstraints(', 'item(key = "review-actions")', 'enabled = !review.mustChoose', 'onConfirm(state)', 'onDestination(state, it)'):
+                      'review.packs.filter', 'Box(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp))', 'item(key = "review-actions")', 'enabled = !review.mustChoose', 'onConfirm(state)', 'onDestination(state, it)'):
             self.assertIn(token, src)
-        for token in ('AlertDialog.Builder', 'rememberSaveable(', 'android.net.Uri', 'contentResolver', 'BitmapFactory'):
+        for token in ('BoxWithConstraints(', 'AlertDialog.Builder', 'rememberSaveable(', 'android.net.Uri', 'contentResolver', 'BitmapFactory'):
             self.assertNotIn(token, src)
         self.assertIn('StickerImportScreenState.Review.create(count, packs, requested)', ACTIVITY.read_text())
         self.assertIn('return copy(destination = id, mustChoose = false)', BATCH.read_text())

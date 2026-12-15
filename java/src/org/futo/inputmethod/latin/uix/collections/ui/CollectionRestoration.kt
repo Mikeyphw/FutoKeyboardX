@@ -64,7 +64,7 @@ internal fun restoreCollectionRecord(state: CollectionRestoration, ids: List<Str
 /** Attach to the actual clickable child, not to an enclosing card or decorative image.
  * This restores keyboard/input focus; accessibility focus is owned by Android/TalkBack. */
 @Composable
-internal fun collectionRecordFocus(state: CollectionRestoration, ready: RecordRestorationRequest?,
+internal fun Modifier.collectionRecordFocus(state: CollectionRestoration, ready: RecordRestorationRequest?,
                                    id: String, enabled: Boolean, authorized: () -> Boolean, requireWindowFocus: Boolean = true): Modifier {
     val request = ready?.takeIf { it.recordId == id && enabled }
     val canRestore by rememberUpdatedState(authorized)
@@ -88,6 +88,6 @@ internal fun collectionRecordFocus(state: CollectionRestoration, ready: RecordRe
         state.consume(request)
     }
     // Keep the focus target stable after consuming a return ticket, including in touch mode.
-    return Modifier.focusRequester(requester).onFocusChanged { focused = it.isFocused }
+    return this.focusRequester(requester).onFocusChanged { focused = it.isFocused }
         .focusProperties { canFocus = enabled }
 }

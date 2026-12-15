@@ -20,7 +20,8 @@ import java.nio.ByteBuffer
 /** App-owned original bytes are excluded from backup and never registered as public content. */
 object LocalStickers {
     private var instance: StickerRepository? = null
-    private var lockObserver: SequenceLockObserver? = null
+    // Registered callbacks belong to the application process; only their admission flag is retained.
+    private var previewObserversInstalled = false
     private data class PreviewKey(val record: StickerRecord, val edge: Int)
     private val previews = StickerPreviewCache<PreviewKey, Bitmap>(8L * 1024 * 1024, 128) { it.allocationByteCount.toLong() }
     // Suspended waiters do not occupy decoder threads. Only one preview can verify/decode at once.
@@ -32,7 +33,7 @@ object LocalStickers {
         LocalCollections.unlocked(context) && context.getSystemService(PowerManager::class.java)?.isInteractive == true
 
     @Synchronized private fun installPreviewObservers(app: Context) {
-        if (lockObserver != null) return
+        if (previewObserversInstalled) return
         val observer = SequenceLockObserver(app) { previews.clear(); playbackRequests.stopAll() }
         try {
             app.registerComponentCallbacks(object : ComponentCallbacks2 {
@@ -44,7 +45,7 @@ object LocalStickers {
                     if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) { previews.clear(); playbackRequests.stopAll() }
                 }
             })
-            lockObserver = observer
+            previewObserversInstalled = true
         } catch (failure: RuntimeException) {
             observer.close()
             throw failure

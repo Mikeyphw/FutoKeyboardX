@@ -75,6 +75,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -146,13 +147,13 @@ private class StickerSearchState {
     val search = mutableStateOf("")
     val editing = mutableStateOf(false)
     val releasing = mutableStateOf(false)
-    val generation = mutableStateOf(0L)
+    val generation = mutableLongStateOf(0L)
     val connection = mutableStateOf<android.view.inputmethod.InputConnection?>(null)
     fun clear() {
         mounts.close(); selected.value = null; collection.value = null
         filter.value = StickerFilter.ALL; sort.value = StickerSort.DEFAULT
         browseGrid = LazyGridState(); detailGrid.value = LazyGridState()
-        generation.value++
+        generation.longValue++
         search.value = ""
         editing.value = false
         releasing.value = false
@@ -440,7 +441,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     items(records, key = { "sticker-${it.id}" }) { item ->
                         val detail = data?.details(item.id)
                         val previewLabel = detail?.label.orEmpty().ifBlank { stickerDescription(item) }
-                        val focus = collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)
+                        val focus = Modifier.collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)
                         CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                             onClickLabel = stringResource(R.string.futox_sticker_panel_preview),
                             onLongClickLabel = stringResource(R.string.futox_seq_manage),
