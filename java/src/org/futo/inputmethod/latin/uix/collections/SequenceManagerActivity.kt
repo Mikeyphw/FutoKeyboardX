@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -65,7 +66,9 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun safely(action: () -> Unit) {
         if (!available()) { revoke(); return }
         if (busy || documents.hasPending()) return
-        try { store.withAuthorization(::available) { action() } } catch (_: Exception) { error() }
+        try { store.withAuthorization(::available) { action() } } catch (failure: Exception) {
+            logFailure("action", failure); error()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,32 +77,52 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         if (!available() || savedInstanceState != null || (!incomingShare && !consumePrivateLaunch())) { revoke(); return }
         title = getString(R.string.futox_seq_title)
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
-        catch (_: RuntimeException) { revoke(); return }
-        safely {
-            showLibrary()
-            if (savedInstanceState == null) {
+        catch (failure: RuntimeException) { failStartup("observer", failure); return }
+        // Prepare the requested screen against one authorized snapshot before attaching
+        // any private UI. A failed read/prepare/attach must not leave a blank activity.
+        val failure = runSequenceStartup(
+            authorized = ::available,
+            load = { store.withAuthorization(::available) { it.library() } },
+            prepare = { lib ->
                 if (incomingShare) {
                     val type = intent.type
                     require(intent.action == Intent.ACTION_SEND && type in listOf(SequenceTransfer.MIME_TEXT, SequenceTransfer.MIME_JSON))
                     // Deliberately do not dereference a stream, ClipData URI or arbitrary external extras.
                     val raw = requireNotNull(intent.getCharSequenceExtra(Intent.EXTRA_TEXT)).toString()
+                    updateLibrary(lib)
                     preview(parse(raw, requireNotNull(type)))
                 } else {
                     selectedCollection = intent.getStringExtra(EXTRA_COLLECTION)
-                        ?.takeIf { id -> store.library().collections.any { it.id == id } }
-                    showLibrary()
+                        ?.takeIf { id -> lib.collections.any { it.id == id } }
+                    updateLibrary(lib)
                     val id = intent.getStringExtra(EXTRA_SEQUENCE)
                     val mode = intent.getStringExtra(EXTRA_MODE)
-                    val record = store.library().sequences.find { it.id == id }
+                    val record = lib.sequences.find { it.id == id }
                     when (mode) {
-                        MODE_NEW -> edit(null)
-                        MODE_EDIT -> if (record != null) edit(record)
-                        MODE_MOVE -> if (record != null) move(record)
-                        MODE_MENU -> if (record != null) sequenceMenu(record)
+                        MODE_NEW -> edit(null, lib)
+                        MODE_EDIT -> if (record != null) edit(record, lib)
+                        MODE_MOVE -> if (record != null) move(record, lib)
+                        MODE_MENU -> if (record != null) sequenceMenu(record, lib)
+                        else -> Unit
                     }
+                    Unit
                 }
-            }
-        }
+            },
+            attach = ::mountLibrary
+        )
+        if (failure != null) failStartup(failure.stage.name, failure.cause)
+    }
+
+    private fun logFailure(stage: String, failure: Exception) {
+        // No exception message, stack trace, Intent, URI, query or record is logged.
+        val origin = failure.stackTrace.firstOrNull()
+        Log.e("FutoXSequenceStartup", "stage=$stage type=${failure.javaClass.name} " +
+            "origin=${origin?.className}.${origin?.methodName}:${origin?.lineNumber}")
+    }
+
+    private fun failStartup(stage: String, failure: Exception) {
+        logFailure(stage, failure)
+        try { if (available()) error() } finally { revoke() }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -131,7 +154,8 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     override fun onResume() {
         super.onResume()
         if (!available()) revoke()
-        else if (!busy && !documents.hasPending() && prompt == null && mounted) safely { showLibrary() }
+        else if (!mounted) revoke()
+        else if (!busy && !documents.hasPending() && prompt == null) safely { showLibrary() }
     }
 
     /** Consume non-form actions before dispatch. Only definite validation failures retain a form.
@@ -192,13 +216,20 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
 
     private fun showLibrary() {
         if (!available()) { revoke(); return }
-        val lib = store.library()
+        updateLibrary(store.library())
+        mountLibrary()
+    }
+
+    private fun updateLibrary(lib: SequenceLibrary) {
         if (selectedCollection != null && lib.collections.none { it.id == selectedCollection }) { restoration.clear(); selectedCollection = null }
         if (selectedCollection != null) filter = SequenceFilter.COLLECTION
         else if (filter == SequenceFilter.COLLECTION) filter = SequenceFilter.ALL
         library = lib
+    }
+
+    private fun mountLibrary() {
         if (mounted) return
-        mounted = true
+        check(available())
         setCollectionContent {
             val current = prompt
             if (current !is SequencePrompt.Editor) SequenceManagerScreen(
@@ -236,6 +267,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
                 }
             }
         }
+        mounted = true
     }
     private fun display(record: SequenceRecord): String = buildString {
         if (record.favorite) append("★ ")
@@ -270,8 +302,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         })
         choose(group.name, opts)
     }
-    private fun edit(record: SequenceRecord?) {
-        val lib = store.library()
+    private fun edit(record: SequenceRecord?, lib: SequenceLibrary = store.library()) {
         require(record == null || record in lib.sequences)
         val initial = selectedCollection?.takeIf { id -> lib.collections.any { it.id == id } }
         prompt = SequencePrompt.Editor(record, lib.collections, initial) { draft, destination ->
@@ -284,8 +315,8 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             } else store.editSequence(record, draft.label, draft.text)
         }
     }
-    private fun sequenceMenu(record: SequenceRecord) {
-        val lib = store.library(); require(record in lib.sequences)
+    private fun sequenceMenu(record: SequenceRecord, lib: SequenceLibrary = store.library()) {
+        require(record in lib.sequences)
         val index = lib.sequences.indexOf(record)
         val opts = mutableListOf<Pair<CharSequence, () -> Unit>>()
         opts.add(getString(R.string.user_dict_settings_context_menu_edit_title) to { edit(record) })
@@ -306,8 +337,8 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         })
         choose(display(record), opts)
     }
-    private fun move(record: SequenceRecord) {
-        val lib = store.library(); require(record in lib.sequences)
+    private fun move(record: SequenceRecord, lib: SequenceLibrary = store.library()) {
+        require(record in lib.sequences)
         val source = selectedCollection?.takeIf { id -> lib.collections.any { it.id == id && record.entry in it.entries } }
         val destinations = lib.collections.filter { record.entry !in it.entries }
         val opts = mutableListOf<Pair<CharSequence, () -> Unit>>()

@@ -18,8 +18,8 @@ class SequenceManagerUiTests(unittest.TestCase):
         self.assertIn('setCollectionContent {', activity)
         self.assertIn('if (mounted) return', activity)
         self.assertNotIn('setContentView(', activity)
-        for mode in ('MODE_NEW -> edit(null)', 'MODE_EDIT -> if (record != null) edit(record)',
-                     'MODE_MOVE -> if (record != null) move(record)', 'MODE_MENU -> if (record != null) sequenceMenu(record)'):
+        for mode in ('MODE_NEW -> edit(null, lib)', 'MODE_EDIT -> if (record != null) edit(record, lib)',
+                     'MODE_MOVE -> if (record != null) move(record, lib)', 'MODE_MENU -> if (record != null) sequenceMenu(record, lib)'):
             self.assertIn(mode, activity)
         for component in ('CollectionScreen(', 'LazyColumn(', 'LazyRow(', 'OutlinedCard(', 'item(key = "new-sequence")',
                           'DropdownMenu(', 'OutlinedTextField(', 'CollectionNotice(', 'CollectionStatus('):
@@ -90,7 +90,7 @@ class SequenceManagerUiTests(unittest.TestCase):
         self.assertEqual(share.get(ANDROID + 'exported'), 'true')
         src = ACTIVITY.read_text()
         self.assertIn('intent.getCharSequenceExtra(Intent.EXTRA_TEXT)', src)
-        self.assertIn('if (savedInstanceState == null)', src)
+        self.assertIn('savedInstanceState != null || (!incomingShare && !consumePrivateLaunch())', src)
         self.assertIn('require(!incomingShare)', src)
         self.assertNotIn('Intent.EXTRA_STREAM', src)
         self.assertNotIn('takePersistableUriPermission', src)

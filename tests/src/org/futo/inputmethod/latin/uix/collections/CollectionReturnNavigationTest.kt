@@ -624,6 +624,54 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    @Test fun sequenceCreateEntryPoints() {
+        val token = "Create fixture " + UUID.randomUUID().toString().take(8)
+        val group = store.create(token)
+        val app = AccessibilityWindowInfo.TYPE_APPLICATION
+        try {
+            for (direct in listOf(true, false)) {
+                val before = store.library()
+                val intent = privateActivityIntent(SequenceManagerActivity::class.java)
+                    .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)
+                if (direct) intent.putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
+                ActivityScenario.launch<SequenceManagerActivity>(intent).use {
+                    withInteractiveWindows {
+                        if (!direct) tap(windowNode(app) { n -> n.isEnabled && n.isClickable &&
+                            n.text?.toString() == context.getString(R.string.futox_seq_new) })
+                        val payload = windowNode(app) { n -> n.isEditable &&
+                            (label(n).contains(context.getString(R.string.futox_seq_text)) ||
+                                n.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
+                        setNodeText(payload, "$token $direct")
+                        windowNode(app) { n -> n.isEditable && n.text?.contains("$token $direct") == true }
+                        // Opening or editing a draft must not implicitly persist it.
+                        check(store.library() == before)
+                        // Scroll to the actual Save/Cancel controls even on a compact screen.
+                        val action = if (direct) R.string.futox_editor_save else android.R.string.cancel
+                        val predicate: (AccessibilityNodeInfo) -> Boolean = { n -> n.isEnabled && n.isClickable &&
+                            n.text?.toString() == context.getString(action) }
+                        repeat(12) {
+                            if (windowNodes(app).none(predicate)) {
+                                val x = device.displayWidth / 2
+                                device.swipe(x, device.displayHeight * 3 / 5, x, device.displayHeight / 4, 15)
+                                device.waitForIdle()
+                            }
+                        }
+                        tap(windowNode(app, predicate))
+                        node(By.text(context.getString(R.string.futox_seq_title)))
+                        if (direct) {
+                            val created = store.library().sequences.single { it.text == "$token true" }
+                            check(store.library().collections.single { it.id == group }.entries.contains(created.entry))
+                        } else check(store.library() == before)
+                    }
+                }
+            }
+        } finally {
+            store.library().sequences.filter { it.text == "$token true" || it.text == "$token false" }
+                .forEach { store.deleteSequence(it) }
+            store.delete(group)
+        }
+    }
+
     @Test fun collectionEditorSelectionAndDisabledSave() {
         val app = AccessibilityWindowInfo.TYPE_APPLICATION
         val marker = "Visual fixture " + UUID.randomUUID().toString().take(8)
