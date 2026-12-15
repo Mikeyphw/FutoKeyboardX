@@ -1182,11 +1182,19 @@ val EmojiAction = Action(
             private val sequences = mutableStateOf(false)
             private val sequenceSearch = mutableStateOf("")
             private val sequenceSearchEditing = mutableStateOf(false)
+            private val sequenceSearchReleasing = mutableStateOf(false)
+            private var sequenceSearchGeneration = 0L
+
+            private fun finishSequenceSearch() {
+                sequenceSearchReleasing.value = true
+                sequenceSearchEditing.value = false
+            }
             private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
 
             private fun clearSequenceState() {
+                sequenceSearchGeneration++
                 sequences.value = false; sequenceSearch.value = ""
-                sequenceSearchEditing.value = false; sequenceTarget.value = null
+                sequenceSearchEditing.value = false; sequenceSearchReleasing.value = false; sequenceTarget.value = null
             }
 
             @Composable
@@ -1200,15 +1208,17 @@ val EmojiAction = Action(
                     CollectionViewport { geometry ->
                         Column(Modifier.fillMaxSize()) {
                             if (sequenceSearchEditing.value) {
+                                val generation = sequenceSearchGeneration
                                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                                     ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                                        privateText = true, onEnter = { sequenceSearchEditing.value = false })
-                                    TextButton(onClick = { sequenceSearchEditing.value = false }) { Text(stringResource(R.string.label_done_key)) }
+                                        privateText = true, onEnter = ::finishSequenceSearch,
+                                        afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
+                                    TextButton(onClick = ::finishSequenceSearch) { Text(stringResource(R.string.label_done_key)) }
                                 }
                             }
                             Box(Modifier.fillMaxWidth().weight(1f)) {
-                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value, ::clearSequenceState)
+                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, ::clearSequenceState)
                             }
                         }
                     }
@@ -1255,8 +1265,8 @@ val EmojiAction = Action(
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_keyboard_modes_go_back))
                             }
                             Text(stringResource(R.string.futox_seq_title), Modifier.weight(1f), maxLines = 1)
-                            IconButton(onClick = { sequenceSearchEditing.value = true },
-                                enabled = sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                            IconButton(onClick = { sequenceSearchGeneration++; sequenceSearchEditing.value = true },
+                                enabled = !sequenceSearchReleasing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
                                 Icon(Icons.Default.Search, contentDescription = stringResource(R.string.label_search_key))
                             }
                             if (sequenceSearch.value.isNotEmpty()) IconButton(onClick = { sequenceSearch.value = "" }) {

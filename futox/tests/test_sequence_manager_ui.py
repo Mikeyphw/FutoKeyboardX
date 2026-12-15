@@ -21,7 +21,7 @@ class SequenceManagerUiTests(unittest.TestCase):
         for mode in ('MODE_NEW -> edit(null)', 'MODE_EDIT -> if (record != null) edit(record)',
                      'MODE_MOVE -> if (record != null) move(record)', 'MODE_MENU -> if (record != null) sequenceMenu(record)'):
             self.assertIn(mode, activity)
-        for component in ('CollectionScreen(', 'LazyColumn(', 'LazyRow(', 'OutlinedCard(', 'ExtendedFloatingActionButton(',
+        for component in ('CollectionScreen(', 'LazyColumn(', 'LazyRow(', 'OutlinedCard(', 'item(key = "new-sequence")',
                           'DropdownMenu(', 'OutlinedTextField(', 'CollectionNotice(', 'CollectionStatus('):
             self.assertIn(component, screen)
         self.assertIn('onLongClick = onMenu', screen)

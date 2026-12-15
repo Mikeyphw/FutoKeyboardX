@@ -49,7 +49,7 @@ class StickerImportUiTests(unittest.TestCase):
         for token in ('CollectionScreen(', 'CollectionBody(', 'LazyColumn(', 'OutlinedCard(',
                       'RadioButton(', 'PrivateCollectionInput {', 'OutlinedTextField(', 'Modifier.imePadding()',
                       'selectableGroup()', 'Role.RadioButton', 'LinearProgressIndicator(', 'LiveRegionMode.Polite',
-                      'review.packs.filter', 'BoxWithConstraints(', 'if (compact) item(key = "review-actions")', 'enabled = !review.mustChoose', 'onConfirm(state)', 'onDestination(state, it)'):
+                      'review.packs.filter', 'BoxWithConstraints(', 'item(key = "review-actions")', 'enabled = !review.mustChoose', 'onConfirm(state)', 'onDestination(state, it)'):
             self.assertIn(token, src)
         for token in ('AlertDialog.Builder', 'rememberSaveable(', 'android.net.Uri', 'contentResolver', 'BitmapFactory'):
             self.assertNotIn(token, src)

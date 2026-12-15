@@ -3,7 +3,6 @@ package org.futo.inputmethod.latin.uix.stickers
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import org.futo.inputmethod.latin.uix.collections.ui.CollectionGeometry
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
@@ -103,7 +101,6 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
     val packs = remember(review.packs, query) { review.packs.filter { it.name.contains(query.trim(), ignoreCase = true) } }
     BoxWithConstraints(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp)) {
         // Keep the confirmation reachable on landscape, with the IME up, and at large font sizes.
-        val compact = CollectionGeometry(maxWidth.value, maxHeight.value, LocalDensity.current.fontScale).compact
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
@@ -111,7 +108,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
                     CollectionNotice(stringResource(if (externalShare) R.string.futox_import_share_notice else R.string.futox_import_review_notice))
                 }
                 if (review.mustChoose) item { CollectionNotice(stringResource(R.string.futox_import_missing_pack)) }
-                if (compact) item(key = "review-actions") { ReviewActions(review, onConfirm, onCancel) }
+                item(key = "review-actions") { ReviewActions(review, onConfirm, onCancel) }
                 item {
                     Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleMedium)
                     PrivateCollectionInput {
@@ -128,7 +125,6 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
                 }
                 if (packs.isEmpty() && query.isNotBlank()) item { Text(stringResource(R.string.action_emoji_search_no_results_found)) }
             }
-            if (!compact) ReviewActions(review, onConfirm, onCancel)
         }
     }
 }

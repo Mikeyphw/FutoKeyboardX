@@ -97,6 +97,8 @@ interface KeyboardManagerForAction {
 
     fun overrideInputConnection(inputConnection: InputConnection, editorInfo: EditorInfo)
     fun unsetInputConnection(): Boolean
+    fun ownsInputConnection(expected: InputConnection): Boolean
+    fun unsetInputConnection(expected: InputConnection): Boolean
 
     fun requestDialog(text: String, options: List<DialogRequestItem>, onCancel: () -> Unit)
     fun openInputMethodPicker()

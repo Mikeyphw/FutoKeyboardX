@@ -52,7 +52,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -129,6 +129,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     val search = remember { mutableStateOf("") }
     var editingSearch by remember { mutableStateOf(false) }
     var searchReleasing by remember { mutableStateOf(false) }
+    var searchGeneration by remember { mutableStateOf(0L) }
     fun finishSearch() { searchReleasing = true; editingSearch = false }
     fun searchActive() = editingSearch || searchReleasing
     val sessionOpen = remember { AtomicBoolean(true) }
@@ -143,6 +144,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     fun revoke() {
         if (revoked) return
         sessionOpen.set(false); revoked = true; catalog = null; selected = null
+        searchGeneration++
         search.value = ""; editingSearch = false; searchReleasing = false; collection = null; filter = StickerFilter.ALL
         showIntegration = false; preparationFailed = false
         manager.closeActionWindow()
@@ -250,16 +252,18 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             manager.captureStickerTarget()?.let(captured::matchesNative) == true
         reviewNativeEditor(initial, searchActive(), current, matches)
     }
-    val gridState = rememberLazyGridState()
-    LaunchedEffect(record?.id) { gridState.scrollToItem(0) }
+    val browseGridState = remember { LazyGridState() }
+    val detailGridState = remember(record?.id) { LazyGridState() }
+    val gridState = if (record == null) browseGridState else detailGridState
     CollectionViewport { geometry ->
         Column(Modifier.fillMaxSize()) {
             if (editingSearch) {
+                val generation = searchGeneration
                 Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
                     val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
                     ActionTextEditor(text = search, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
                         inputFilters = arrayOf(InputFilter.LengthFilter(120)), privateText = true, onEnter = { finishSearch() },
-                        afterUnOverride = { searchReleasing = false })
+                        afterUnOverride = { if (generation == searchGeneration) searchReleasing = false })
                     FlowRow {
                         TextButton(onClick = { search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
                         TextButton(onClick = { finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
@@ -280,7 +284,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             }
                         }) { Text(stringResource(R.string.resource_importer_import_button)) } }
                         item { TextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                        item { TextButton(enabled = enabled, onClick = { editingSearch = true; selected = null }) {
+                        item { TextButton(enabled = enabled, onClick = { searchGeneration++; editingSearch = true; selected = null }) {
                             Text(stringResource(R.string.settings_search_menu_title)) } }
                         if (term.isNotEmpty() && !editingSearch) item { TextButton(enabled = !busy, onClick = { search.value = "" }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
@@ -332,7 +336,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     }
                     item(key = "sort", span = { GridItemSpan(maxLineSpan) }) {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp),
+                            item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.labelMedium) }
                             items(StickerSort.entries, key = { it.name }) { next ->
                                 FilterChip(selected = sort == next, enabled = !busy, onClick = { sort = next },

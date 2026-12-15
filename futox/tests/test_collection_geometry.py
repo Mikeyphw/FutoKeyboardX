@@ -40,3 +40,28 @@ class GeometryIntegrationTests(unittest.TestCase):
         self.assertIn('previewHeight = geometry.previewEdge(220f).dp', panel)
         self.assertIn('size(geometry.previewEdge(360f).dp)', (UIX / 'stickers/StickerDetailsScreen.kt').read_text())
         self.assertIn('heightIn(max = geometry.headingLimit.dp)', (UIX / 'collections/ui/CollectionUi.kt').read_text())
+
+    def test_private_editor_exact_release_and_search_gate(self):
+        editor = (UIX / 'ActionTextEdit.kt').read_text()
+        manager = (UIX / 'UixManager.kt').read_text()
+        self.assertIn('latinIME.currentInputConnection === expected', manager)
+        self.assertIn('if (!ownsInputConnection(expected)) return false', manager)
+        self.assertIn('manager!!.unsetInputConnection(it)', editor)
+        self.assertIn('focusJob?.cancel()', editor)
+        self.assertIn('if (!privateText) imm.hideSoftInputFromWindow', editor)
+        self.assertLess(editor.index('view.setTextChangeCallback { }'), editor.index('view.text?.clear()'))
+        host = (UIX / 'actions/EmojiAction.kt').read_text()
+        self.assertIn('sequenceSearchEditing.value || sequenceSearchReleasing.value', host)
+        self.assertIn('afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false }', host)
+
+    def test_scrollable_primary_actions_and_independent_private_grids(self):
+        manager = (UIX / 'collections/ui/SequenceManagerScreen.kt').read_text()
+        self.assertLess(manager.index('LazyColumn('), manager.index('item(key = "new-sequence")'))
+        self.assertIn('onClick = onNew', manager)
+        self.assertNotIn('ExtendedFloatingActionButton', manager)
+        review = (UIX / 'stickers/StickerImportScreen.kt').read_text()
+        self.assertIn('item(key = "review-actions") { ReviewActions(review, onConfirm, onCancel) }', review)
+        self.assertNotIn('if (!compact) ReviewActions', review)
+        panel = (UIX / 'actions/StickerAction.kt').read_text()
+        self.assertIn('val gridState = if (record == null) browseGridState else detailGridState', panel)
+        self.assertNotIn('gridState.scrollToItem(0)', panel)

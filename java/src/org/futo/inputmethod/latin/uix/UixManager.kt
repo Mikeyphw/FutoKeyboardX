@@ -482,6 +482,14 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         uixManager.isInputOverridden.value = true
     }
 
+    override fun ownsInputConnection(expected: InputConnection): Boolean =
+        latinIME.isInputConnectionOverridden && latinIME.currentInputConnection === expected
+
+    override fun unsetInputConnection(expected: InputConnection): Boolean {
+        if (!ownsInputConnection(expected)) return false
+        return unsetInputConnection()
+    }
+
     override fun unsetInputConnection(): Boolean {
         val wasOverridden = uixManager.isInputOverridden.value
         latinIME.overrideInputConnection(null, null)

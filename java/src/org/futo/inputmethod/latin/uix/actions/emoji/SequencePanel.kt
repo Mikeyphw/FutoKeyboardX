@@ -205,7 +205,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
             }
             item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
                 Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.futox_panel_results, presentation.rows.size), style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.futox_panel_results, presentation.rows.size), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium)
                     if (editingSearch) Text(stringResource(R.string.futox_panel_finish_search), style = MaterialTheme.typography.bodySmall)
                     if (target?.recordRecent == false) Text(stringResource(R.string.futox_panel_no_history), style = MaterialTheme.typography.bodySmall)
                     if (recentWarning) Text(stringResource(R.string.futox_panel_history_failed), color = MaterialTheme.colorScheme.error)

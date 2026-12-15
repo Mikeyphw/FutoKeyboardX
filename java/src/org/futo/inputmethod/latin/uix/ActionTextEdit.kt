@@ -46,6 +46,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
@@ -183,6 +184,7 @@ private fun GenericEditTextCompose(
     modifier: Modifier = Modifier,
     onOverride: ((InputConnection, EditorInfo) -> Unit)? = null,
     onUnoverride: (() -> Unit)? = null,
+    ownsOverride: (() -> Boolean)? = null,
     onEnter: (() -> Unit)? = null,
     autofocus: Boolean = false,
     forceQwerty: Boolean = false,
@@ -208,6 +210,7 @@ private fun GenericEditTextCompose(
     val textSizeToUse = with(LocalDensity.current) { textSize.toPx() }
     val typefaceToUse = typeface
     val inspection = LocalInspectionMode.current
+    val currentOnEnter = rememberUpdatedState(onEnter)
     val editText = remember {
         ActionEditText(context, inspection = inspection).apply {
             this.inputType = inputType
@@ -260,7 +263,7 @@ private fun GenericEditTextCompose(
 
             if(!multiline) {
                 setOnEditorActionListener { view, actionId, ev ->
-                    onEnter?.invoke()
+                    currentOnEnter.value?.invoke()
                     return@setOnEditorActionListener true
                 }
             }
@@ -286,8 +289,15 @@ private fun GenericEditTextCompose(
                 if (view.minimumHeight != minimum) view.minimumHeight = minimum
             }
         },
-        onRelease = {
-            onUnoverride?.invoke()
+        onRelease = { view ->
+            // Release only the connection captured by this composition. Never clear the successor.
+            try { onUnoverride?.invoke() } finally {
+                if (privateText) {
+                    view.setTextChangeCallback { }
+                    view.clearFocus()
+                    view.text?.clear()
+                }
+            }
         }
     )
 
@@ -310,15 +320,17 @@ private fun GenericEditTextCompose(
     val scope = LocalLifecycleOwner.current
     DisposableEffect(autofocus, token) {
         val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        if(autofocus) {
-            scope.lifecycleScope.launch(Dispatchers.Main) {
+        val focusJob = if (autofocus) scope.lifecycleScope.launch(Dispatchers.Main) {
+            if (!privateText || (editText.isAttachedToWindow && ownsOverride?.invoke() == true)) {
                 editText.requestFocus()
                 imm.showSoftInput(editText, 0)
             }
-        }
+        } else null
 
         onDispose {
-            imm.hideSoftInputFromWindow(token, 0)
+            focusJob?.cancel()
+            // Private action editors use the host IME. A stale disposal must not hide it.
+            if (!privateText) imm.hideSoftInputFromWindow(token, 0)
         }
     }
 }
@@ -340,6 +352,7 @@ fun ActionTextEditor(
     privateText: Boolean = false
 ) {
     val manager = if(!LocalInspectionMode.current) LocalManager.current else null
+    val owned = remember(manager) { arrayOfNulls<InputConnection>(1) }
     GenericEditTextCompose(
         text = text,
         multiline = multiline,
@@ -352,12 +365,16 @@ fun ActionTextEditor(
         onEnter = onEnter,
         onOverride = { ic, ed ->
             manager!!.overrideInputConnection(ic, ed)
+            owned[0] = ic
             afterOverride?.invoke()
         },
         onUnoverride = {
-            val result = manager!!.unsetInputConnection()
+            val connection = owned[0]
+            owned[0] = null
+            val result = connection?.let { manager!!.unsetInputConnection(it) } ?: false
             afterUnOverride?.invoke(result)
         },
+        ownsOverride = { owned[0]?.let { manager?.ownsInputConnection(it) } == true },
         inputFilters = inputFilters,
         privateText = privateText,
     )

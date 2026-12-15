@@ -21,13 +21,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -82,12 +80,15 @@ internal fun SequenceManagerScreen(
     var actionsOpen by remember { mutableStateOf(false) }
     CollectionScreen(stringResource(R.string.futox_seq_title), onBack) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = 680.dp).fillMaxSize()) {
+            CollectionViewport(Modifier.widthIn(max = 680.dp).fillMaxSize()) { viewport ->
                 LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    contentPadding = PaddingValues(viewport.spacing.dp),
+                    verticalArrangement = Arrangement.spacedBy(viewport.spacing.dp)
                 ) {
+                    item(key = "new-sequence") {
+                        CollectionAction(stringResource(R.string.futox_seq_new), enabled = !busy, primary = true, onClick = onNew)
+                    }
                     item(key = "search") {
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val geometry = CollectionGeometry(maxWidth.value, 0f, LocalDensity.current.fontScale)
@@ -144,12 +145,7 @@ internal fun SequenceManagerScreen(
                         SequenceManagerCard(record, !busy, { onEdit(record) }, { onFavorite(record) }, { onMenu(record) })
                     }
                 }
-                if (!busy) ExtendedFloatingActionButton(
-                    onClick = onNew,
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                    icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                    text = { Text(stringResource(R.string.futox_seq_new)) }
-                )
+
             }
         }
     }

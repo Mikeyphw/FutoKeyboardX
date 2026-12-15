@@ -13,7 +13,7 @@ class StickerPanelUiTests(unittest.TestCase):
         self.ui = PANEL.read_text()
 
     def test_scrollable_cards_and_filters(self):
-        for token in ('GridCells.Adaptive(geometry.gridCell(104f).dp)', 'GridItemSpan(maxLineSpan)', 'rememberLazyGridState()',
+        for token in ('GridCells.Adaptive(geometry.gridCell(104f).dp)', 'GridItemSpan(maxLineSpan)', 'val browseGridState = remember { LazyGridState() }', 'val detailGridState = remember(record?.id) { LazyGridState() }',
                       'FilterChip(selected =', 'OutlinedCard(', 'onLongClick = { manage(item) }',
                       'remember(data, filter, collection, term, sort)', 'normalizeStickerPanelCollection('):
             self.assertIn(token, self.ui)
@@ -33,7 +33,7 @@ class StickerPanelUiTests(unittest.TestCase):
 
     def test_search_and_revocation(self):
         for token in ('privateText = true', 'searchReleasing = true; editingSearch = false',
-                      'afterUnOverride = { searchReleasing = false }', 'fun searchActive()',
+                      'afterUnOverride = { if (generation == searchGeneration) searchReleasing = false }', 'fun searchActive()',
                       'val enabled = !busy && !searchActive()', 'busy || searchActive() || !authorized()',
                       'SequenceLockObserver(context) { revoke() }', 'sessionOpen.set(false); revoked = true; catalog = null; selected = null',
                       'search.value = ""; editingSearch = false; searchReleasing = false'):

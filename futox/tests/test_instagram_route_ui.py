@@ -17,7 +17,7 @@ class InstagramRouteUiTests(unittest.TestCase):
 
     def test_editor_status_independent_from_selected_media(self):
         self.assertIn('item(key = "instagram-status"', self.panel)
-        self.assertLess(self.panel.index('item(key = "instagram-status"'), self.panel.index('if (record == null)'))
+        self.assertLess(self.panel.index('item(key = "instagram-status"'), self.panel.index('if (record == null) {'))
         self.assertIn('it.packageName == StickerDeliveryPolicy.INSTAGRAM_PACKAGE', self.panel)
         self.assertIn('captured.capability.nativeEditorStatus()', self.panel)
         self.assertIn('reviewNativeEditor(initial, searchActive(), current, matches)', self.panel)
