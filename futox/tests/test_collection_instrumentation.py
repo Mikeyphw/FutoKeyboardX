@@ -43,11 +43,39 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('onFocusChanged { focused = it.isFocused }', focus)
         self.assertIn('if (focused) break', focus)
 
+    def test_hardware_routing_and_automatic_focus_observation(self):
+        ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
+        for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:
+            body = ime.split('override fun ' + event + '(', 1)[1].split('\n    }', 1)[0]
+            self.assertLess(body.index(f'routePrivateHardwareKey(event, {down})'), body.index('latinIMELegacy.'))
+        self.assertIn('route.target?.sendKeyEvent(event)', ime)
+        self.assertIn('event.keyCode != KeyEvent.KEYCODE_TAB', ime)
+        router = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/PrivateHardwareKeys.kt').read_text()
+        self.assertIn('WeakReference(current)', router)
+        self.assertIn('old.downTime == downTime', router)
+        self.assertIn('it === old.owner.get()', router)
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        body = test.split('@Test fun stickerImeAutomaticAccessibilityFocusReturn()', 1)[1].split('@Test fun ', 1)[0]
+        returned = body.split('check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))', 1)[1]
+        self.assertIn('it.isAccessibilityFocused', returned)
+        self.assertNotIn('assertAccessibilityFocus(', returned)
+        self.assertNotIn('ACTION_ACCESSIBILITY_FOCUS', returned)
+        manager = test.split('private fun assertManagerAutomaticReturn(', 1)[1].split('@Test fun ', 1)[0]
+        returned = manager.split('device.pressBack()', 1)[1]
+        self.assertIn('it.isAccessibilityFocused', returned)
+        self.assertNotIn('ACTION_ACCESSIBILITY_FOCUS', returned)
+        self.assertIn('settings put system font_scale', test)
+        self.assertIn('finally { setFontScale(original) }', test)
+        self.assertIn('false to 3f, true to 4f', test)
+
     def test_real_ime_scenarios_required_and_privacy_guards(self):
         self.assertEqual(EXPECTED, {'sequenceEditorReturnAfterReorderAndDeletion',
             'stickerDetailsReturnAndIndependentActions', 'sequenceImePrivateSearchAndRecipientContinuity',
             'stickerImePrivateSearchAndPreviewReturn', 'privateSearchReleaseRejectsStaleConnections',
-            'privateSearchConfigurationAndScreenOff'})
+            'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',
+            'privateSearchLargeFontConfiguration', 'stickerImeAutomaticAccessibilityFocusReturn',
+            'sequenceManagerHardwareNavigationAfterReturn', 'sequenceManagerAutomaticAccessibilityFocusReturn',
+            'stickerManagerAutomaticAccessibilityFocusReturn'})
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         for name in EXPECTED:
             self.assertIn('@Test fun ' + name + '()', test)

@@ -64,6 +64,7 @@ import org.futo.inputmethod.latin.SuggestedWords.SuggestedWordInfo
 import org.futo.inputmethod.latin.common.Constants
 import org.futo.inputmethod.latin.settings.Settings
 import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
+import org.futo.inputmethod.latin.uix.PrivateHardwareKeys
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import org.futo.inputmethod.latin.uix.BasicThemeProvider
 import org.futo.inputmethod.latin.uix.DataStoreHelper
@@ -810,12 +811,49 @@ class LatinIME : InputMethodServiceCompose(), LatinIMELegacy.SuggestionStripCont
         latinIMELegacy.updateFullscreenMode()
     }
 
+    private val privateHardwareKeys = PrivateHardwareKeys<ActionEditTextInputConnection>()
+
+    private fun privateHardwareOwner() = (overrideInputConnection as? ActionEditTextInputConnection)
+        ?.takeIf { it.isPrivateEditor }
+
+    private fun routePrivateHardwareKey(event: KeyEvent, down: Boolean): Boolean {
+        // Leave Android system navigation (especially Back) to the normal service path.
+        if (event.isSystem || event.keyCode == KeyEvent.KEYCODE_BACK) return false
+        val key = PrivateHardwareKeys.Key(event.deviceId, event.keyCode)
+        val current = privateHardwareOwner()
+        val route = if (down) privateHardwareKeys.down(key, event.downTime, event.repeatCount != 0, current)
+            else privateHardwareKeys.up(key, event.downTime, current)
+        if (route.consumed) {
+            // Tab cannot transfer a private search's input to the recipient window.
+            if (event.keyCode != KeyEvent.KEYCODE_TAB) route.target?.sendKeyEvent(event)
+            // A native editor declining a key is not permission to forward it to the host.
+            return true
+        }
+        return false
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (event != null && routePrivateHardwareKey(event, true)) return true
         return latinIMELegacy.onKeyDown(keyCode, event) || super.onKeyDown(keyCode, event)
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+        if (event != null && routePrivateHardwareKey(event, false)) return true
         return latinIMELegacy.onKeyUp(keyCode, event) || super.onKeyUp(keyCode, event)
+    }
+
+    override fun onKeyMultiple(keyCode: Int, count: Int, event: KeyEvent?): Boolean {
+        if (event != null && !event.isSystem && keyCode != KeyEvent.KEYCODE_BACK) {
+            // An ACTION_MULTIPLE with no matching down has no private owner. Consume it
+            // without dispatch rather than letting an unbound batch reach either editor.
+            val key = PrivateHardwareKeys.Key(event.deviceId, event.keyCode)
+            val route = privateHardwareKeys.down(key, event.downTime, true, privateHardwareOwner())
+            if (route.consumed) {
+                if (keyCode != KeyEvent.KEYCODE_TAB) route.target?.sendKeyEvent(event)
+                return true
+            }
+        }
+        return super.onKeyMultiple(keyCode, count, event)
     }
 
     override fun updateVisibility(shouldShowSuggestionsStrip: Boolean, fullscreenMode: Boolean) {

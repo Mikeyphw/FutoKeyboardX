@@ -6,7 +6,10 @@ from pathlib import Path
 CLASS = 'org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest'
 EXPECTED = {'sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions',
             'sequenceImePrivateSearchAndRecipientContinuity', 'stickerImePrivateSearchAndPreviewReturn',
-            'privateSearchReleaseRejectsStaleConnections', 'privateSearchConfigurationAndScreenOff'}
+            'privateSearchReleaseRejectsStaleConnections', 'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',
+            'privateSearchLargeFontConfiguration', 'stickerImeAutomaticAccessibilityFocusReturn',
+            'sequenceManagerHardwareNavigationAfterReturn', 'sequenceManagerAutomaticAccessibilityFocusReturn',
+            'stickerManagerAutomaticAccessibilityFocusReturn'}
 
 
 def verify(directory):

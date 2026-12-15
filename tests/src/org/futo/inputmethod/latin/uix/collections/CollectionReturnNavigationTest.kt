@@ -1,6 +1,10 @@
 package org.futo.inputmethod.latin.uix.collections
 
 import android.content.Intent
+import android.view.KeyEvent
+import android.provider.Settings
+import android.graphics.Rect
+import org.futo.inputmethod.latin.HideKeyboardWhenHardKeyboardConnected
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import org.futo.inputmethod.latin.uix.ActionBarExpanded
@@ -110,6 +114,119 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    private fun withInteractiveWindows(block: () -> Unit) {
+        val automation = instrumentation.uiAutomation
+        val info = requireNotNull(automation.serviceInfo)
+        val flags = info.flags
+        try {
+            info.flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+            automation.serviceInfo = info
+            block()
+        } finally {
+            info.flags = flags
+            automation.serviceInfo = info
+        }
+    }
+
+    private fun assertManagerAutomaticReturn(recordLabel: String, detailTitle: Int, duringDetails: () -> Unit = {}) {
+        val app = AccessibilityWindowInfo.TYPE_APPLICATION
+        fun matchesRecord(node: AccessibilityNodeInfo) = node.isEnabled && node.isClickable && node.text?.contains(recordLabel) == true
+        visibleCard(recordLabel)
+        val card = windowNode(app, ::matchesRecord)
+        if (!card.isAccessibilityFocused) check(card.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
+        val focused = windowNode(app) { matchesRecord(it) && it.isAccessibilityFocused }
+        check(focused.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        node(By.text(context.getString(detailTitle)))
+        duringDetails()
+        device.pressBack()
+        // Never force screen-reader focus after navigation. Both observations must succeed.
+        windowNode(app) { matchesRecord(it) && it.isFocused }
+        windowNode(app) { matchesRecord(it) && it.isAccessibilityFocused }
+    }
+
+    @Test fun sequenceManagerAutomaticAccessibilityFocusReturn() {
+        val token = UUID.randomUUID().toString().take(8)
+        val group = store.create("Accessibility return $token")
+        val record = store.createSequence("Accessibility $token", "fixture value", group)
+        val other = store.createSequence("Other $token", "another value", group)
+        try {
+            withInteractiveWindows {
+                ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)
+                    .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)).use {
+                    assertManagerAutomaticReturn(record.label, R.string.user_dict_settings_context_menu_edit_title) {
+                        store.reorderEntry(group, record.entry, 1)
+                        check(store.library().query(SequenceFilter.COLLECTION, group).last().id == record.id)
+                    }
+                }
+            }
+        } finally {
+            for (entry in listOf(record, other)) store.library().sequences.firstOrNull { it.id == entry.id }?.let(store::deleteSequence)
+            store.delete(group)
+        }
+    }
+
+    @Test fun stickerManagerAutomaticAccessibilityFocusReturn() {
+        val token = "Accessibility " + UUID.randomUUID().toString().take(8)
+        val group = store.create(token)
+        var record: StickerRecord? = null
+        try {
+            val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+            val bytes = try {
+                val random = SecureRandom()
+                bitmap.setPixels(IntArray(1024) { random.nextInt() or 0xff000000.toInt() }, 0, 32, 0, 0, 32, 32)
+                ByteArrayOutputStream().use { output -> check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); output.toByteArray() }
+            } finally { bitmap.recycle() }
+            val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+            assertFalse(imported.duplicate)
+            record = imported.record
+            StickerLibrary.edit(context, imported.record, { true }) {
+                it.labelSticker(imported.record.id, token)
+                it.add(group, CollectionEntry(CollectionKind.STICKER, imported.record.id))
+            }
+            withInteractiveWindows {
+                ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java)
+                    .putExtra("sticker_group", group)).use {
+                    assertManagerAutomaticReturn(token, R.string.futox_sticker_details)
+                }
+            }
+        } finally {
+            record?.let { StickerLibrary.delete(context, it, { true }) }
+            store.delete(group)
+        }
+    }
+
+    @Test fun sequenceManagerHardwareNavigationAfterReturn() {
+        val token = UUID.randomUUID().toString().take(8)
+        val group = store.create("Hardware return $token")
+        val record = store.createSequence("Hardware $token", "hardware fixture", group)
+        try {
+            ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)
+                .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)).use {
+                visibleCard(record.label).click()
+                node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
+                device.pressBack()
+                node(By.textContains(record.label).clickable(true).focused(true))
+                val favorite = "${context.getString(R.string.futox_sticker_batch_favorite)}: ${record.label}"
+                val unfavorite = "${context.getString(R.string.futox_sticker_batch_unfavorite)}: ${record.label}"
+                val manage = "${context.getString(R.string.futox_seq_manage)}: ${record.label}"
+                check(device.pressKeyCode(KeyEvent.KEYCODE_TAB))
+                node(By.desc(favorite).focused(true))
+                check(device.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+                node(By.desc(unfavorite).checked(true))
+                assertTrue(store.library().sequences.single { it.id == record.id }.favorite)
+                check(device.pressKeyCode(KeyEvent.KEYCODE_TAB))
+                node(By.desc(manage).focused(true))
+                check(device.pressKeyCode(KeyEvent.KEYCODE_TAB, KeyEvent.META_SHIFT_ON))
+                node(By.desc(unfavorite).focused(true))
+                check(device.pressKeyCode(KeyEvent.KEYCODE_TAB, KeyEvent.META_SHIFT_ON))
+                node(By.textContains(record.label).clickable(true).focused(true))
+            }
+        } finally {
+            store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence)
+            store.delete(group)
+        }
+    }
+
     @Test fun stickerDetailsReturnAndIndependentActions() {
         assertTrue("Test device must be unlocked", LocalCollections.unlocked(context))
         val token = UUID.randomUUID().toString().take(8)
@@ -175,6 +292,7 @@ class CollectionReturnNavigationTest {
         val favorites = context.getSettingBlocking(FavoriteActions)
         val expanded = context.getSettingBlocking(ActionBarExpanded)
         val displayed = context.getSettingBlocking(ActionBarDisplayedSetting)
+        val hideWithHardware = context.getSettingBlocking(HideKeyboardWhenHardKeyboardConnected)
         val automation = instrumentation.uiAutomation
         val info = requireNotNull(automation.serviceInfo)
         val previousFlags = info.flags
@@ -184,6 +302,7 @@ class CollectionReturnNavigationTest {
             context.setSettingBlocking(FavoriteActions.key, "stickers,emoji")
             context.setSettingBlocking(ActionBarExpanded.key, true)
             context.setSettingBlocking(ActionBarDisplayedSetting.key, true)
+            context.setSettingBlocking(HideKeyboardWhenHardKeyboardConnected.key, false)
             device.executeShellCommand("ime enable $ime")
             device.executeShellCommand("ime set $ime")
             check(android.provider.Settings.Secure.getString(context.contentResolver,
@@ -209,6 +328,7 @@ class CollectionReturnNavigationTest {
             context.setSettingBlocking(FavoriteActions.key, favorites)
             context.setSettingBlocking(ActionBarExpanded.key, expanded)
             context.setSettingBlocking(ActionBarDisplayedSetting.key, displayed)
+            context.setSettingBlocking(HideKeyboardWhenHardKeyboardConnected.key, hideWithHardware)
             info.flags = previousFlags
             automation.serviceInfo = info
         }
@@ -284,15 +404,17 @@ class CollectionReturnNavigationTest {
     }
 
     private data class EditorSnapshot(val epoch: Long, val base: InputConnection?, val editor: EditorInfo?,
-                                      val privateConnection: InputConnection?, val orientation: Int)
+                                      val privateConnection: InputConnection?, val orientation: Int,
+                                      val fontScale: Float)
 
     @OptIn(DebugOnly::class)
-    private fun editorSnapshot(): EditorSnapshot {
-        lateinit var snapshot: EditorSnapshot
+    private fun editorSnapshot(): EditorSnapshot? {
+        var snapshot: EditorSnapshot? = null
         instrumentation.runOnMainSync {
-            val ime = requireNotNull(UixManagerInstanceForDebug).debugLatinIME()
+            val ime = UixManagerInstanceForDebug?.debugLatinIME() ?: return@runOnMainSync
             snapshot = EditorSnapshot(ime.sequenceEditorEpoch, ime.getBaseInputConnection(), ime.getBaseInputEditorInfo(),
-                ime.currentInputConnection.takeIf { ime.isInputConnectionOverridden }, ime.resources.configuration.orientation)
+                ime.currentInputConnection.takeIf { ime.isInputConnectionOverridden }, ime.resources.configuration.orientation,
+                ime.resources.configuration.fontScale)
         }
         return snapshot
     }
@@ -301,7 +423,7 @@ class CollectionReturnNavigationTest {
         val deadline = android.os.SystemClock.uptimeMillis() + 10000L
         do {
             val snapshot = editorSnapshot()
-            if (predicate(snapshot)) return snapshot
+            if (snapshot != null && predicate(snapshot)) return snapshot
             android.os.SystemClock.sleep(100)
         } while (android.os.SystemClock.uptimeMillis() < deadline)
         error("Required IME ownership transition did not occur")
@@ -333,7 +455,7 @@ class CollectionReturnNavigationTest {
             val second = awaitEditor { it.privateConnection != null }
             assertTrue(first.privateConnection !== second.privateConnection)
             assertRevoked(requireNotNull(first.privateConnection))
-            assertTrue(editorSnapshot().privateConnection === second.privateConnection)
+            assertTrue(editorSnapshot()?.privateConnection === second.privateConnection)
             val other = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
                 (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
             tap(other)
@@ -386,6 +508,140 @@ class CollectionReturnNavigationTest {
                 assertRevoked(requireNotNull(active.privateConnection))
             } finally { device.wakeUp(); device.executeShellCommand("wm dismiss-keyguard") }
         }
+    }
+
+    private fun openCollectionSearch(sticker: Boolean) {
+        if (sticker) {
+            openAction(R.string.futox_sticker_title)
+            tap(imeAction(R.string.settings_search_menu_title))
+        } else {
+            openAction(R.string.action_emoji_title)
+            tap(imeAction(R.string.futox_seq_title))
+            tap(imeAction(R.string.label_search_key))
+        }
+        searchField()
+    }
+
+    private fun assertPrivateQuery(expected: String) {
+        imeNode { it.isEditable && it.isFocused && it.text?.toString() == expected }
+        assertTrue("Recipient must remain unchanged", hostText() == "recipient sentinel ")
+    }
+
+    @Test fun privateSearchHardwareKeysAndNavigation() {
+        // InputDispatcher key events (not InputConnection.commitText or direct view invocation).
+        for (sticker in listOf(false, true)) withImeEditor {
+            openCollectionSearch(sticker)
+            val owner = awaitEditor { it.privateConnection != null }
+            setNodeText(searchField(), "abc")
+            val field = searchField()
+            check(field.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 3)
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, 3)
+            }))
+            check(device.pressKeyCode(KeyEvent.KEYCODE_DPAD_LEFT))
+            imeNode { it.isEditable && it.isFocused && it.textSelectionStart == 2 && it.textSelectionEnd == 2 }
+            check(device.pressKeyCode(KeyEvent.KEYCODE_DEL))
+            assertPrivateQuery("ac")
+            check(device.pressKeyCode(KeyEvent.KEYCODE_B))
+            assertPrivateQuery("abc")
+            check(searchField().performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 3)
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, 3)
+            }))
+            check(device.pressKeyCode(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
+            imeNode { it.isEditable && it.isFocused && minOf(it.textSelectionStart, it.textSelectionEnd) == 2 &&
+                maxOf(it.textSelectionStart, it.textSelectionEnd) == 3 }
+            check(device.pressKeyCode(KeyEvent.KEYCODE_D))
+            assertPrivateQuery("abd")
+            check(device.pressKeyCode(KeyEvent.KEYCODE_TAB))
+            assertPrivateQuery("abd")
+            check(device.pressKeyCode(KeyEvent.KEYCODE_ENTER))
+            awaitEditor { it.privateConnection == null }
+            assertRevoked(requireNotNull(owner.privateConnection))
+            assertTrue(hostText() == "recipient sentinel ")
+        }
+    }
+
+    @Test fun privateSearchLargeFontConfiguration() {
+        val original = Settings.System.getString(context.contentResolver, Settings.System.FONT_SCALE)
+        fun setFontScale(value: String?) {
+            val command = if (value == null) "settings delete system font_scale" else {
+                require(value.toFloatOrNull()?.let { it.isFinite() && it > 0f } == true)
+                "settings put system font_scale $value"
+            }
+            device.executeShellCommand(command)
+        }
+        try {
+            for ((sticker, scale) in listOf(false to 3f, true to 4f)) {
+                setFontScale("1.0")
+                withImeEditor {
+                    awaitEditor { kotlin.math.abs(it.fontScale - 1f) < 0.01f }
+                    openCollectionSearch(sticker)
+                    searchWithRealKey("font")
+                    val before = awaitEditor { it.privateConnection != null }
+                    val priorBounds = Rect().also(searchField()::getBoundsInScreen)
+                    setFontScale(scale.toString())
+                    val after = awaitEditor { kotlin.math.abs(it.fontScale - scale) < 0.01f }
+                    val retained = after.epoch == before.epoch && after.base === before.base && after.editor === before.editor
+                    if (retained) {
+                        assertPrivateQuery("fonta")
+                        val bounds = Rect().also(searchField()::getBoundsInScreen)
+                        assertTrue("Native search remains measurable at large font", bounds.height() >= priorBounds.height() && bounds.width() > 0)
+                        val active = awaitEditor { it.privateConnection != null }
+                        if (active.privateConnection !== before.privateConnection) assertRevoked(requireNotNull(before.privateConnection))
+                        searchWithRealKey("scaled")
+                        val done = imeAction(if (sticker) R.string.futox_sticker_panel_done else R.string.label_done_key)
+                        tap(done)
+                        awaitEditor { it.privateConnection == null }
+                        assertRevoked(requireNotNull(active.privateConnection))
+                    } else {
+                        awaitEditor { it.privateConnection == null }
+                        assertRevoked(requireNotNull(before.privateConnection))
+                        assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEditable && label(it).contains("fonta") })
+                        // Re-enter at the *new* font scale; a fresh session must be usable and empty.
+                        openCollectionSearch(sticker)
+                        val fresh = searchField()
+                        assertTrue(fresh.text.isNullOrEmpty() || fresh.text?.toString() == fresh.hintText?.toString())
+                        searchWithRealKey("fresh")
+                        tap(imeAction(if (sticker) R.string.futox_sticker_panel_done else R.string.label_done_key))
+                        awaitEditor { it.privateConnection == null }
+                    }
+                    assertTrue(hostText() == "recipient sentinel ")
+                }
+            }
+        } finally { setFontScale(original) }
+    }
+
+    @Test fun stickerImeAutomaticAccessibilityFocusReturn() {
+        val token = "focus" + UUID.randomUUID().toString().replace("-", "").take(8)
+        val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+        val bytes = try {
+            val random = SecureRandom()
+            bitmap.setPixels(IntArray(1024) { random.nextInt() or 0xff000000.toInt() }, 0, 32, 0, 0, 32, 32)
+            ByteArrayOutputStream().use { output -> check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); output.toByteArray() }
+        } finally { bitmap.recycle() }
+        val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+        assertFalse(imported.duplicate)
+        try {
+            StickerLibrary.edit(context, imported.record, { true }) { it.labelSticker(imported.record.id, token + "a") }
+            withImeEditor {
+                openCollectionSearch(true)
+                searchWithRealKey(token)
+                tap(imeAction(R.string.futox_sticker_panel_done))
+                val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                assertAccessibilityFocus(card) { label(it).contains(token + "a") }
+                check(card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                imeNode { it.isHeading && label(it).contains(token + "a") }
+                val back = imeAction(R.string.futox_sticker_panel_back)
+                assertAccessibilityFocus(back) { label(it) == context.getString(R.string.futox_sticker_panel_back) }
+                check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                // No accessibility-focus request after return. Observe actual platform behavior;
+                // the input-focus assertion alone must NOT satisfy the accessibility requirement.
+                imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }
+                imeNode { it.isEnabled && it.isClickable && it.isAccessibilityFocused && label(it).contains(token + "a") }
+                assertTrue(hostText() == "recipient sentinel ")
+            }
+        } finally { StickerLibrary.delete(context, imported.record, { true }) }
     }
 
     @Test fun sequenceImePrivateSearchAndRecipientContinuity() {
