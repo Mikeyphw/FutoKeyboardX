@@ -136,9 +136,10 @@ internal fun StickerManagerScreen(
                     }
                     item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val searchFieldWidth = geometry.searchFieldWidth(maxWidth.value).dp
                             FlowRow(Modifier.fillMaxWidth()) {
                                 PrivateCollectionInput {
-                                    CollectionOutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp),
+                                    CollectionOutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.width(searchFieldWidth),
                                         enabled = enabled, singleLine = true,
                                         label = { Text(stringResource(R.string.settings_search_menu_title)) },
                                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },

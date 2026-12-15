@@ -100,8 +100,9 @@ internal fun SequenceManagerScreen(
                     item(key = "search") {
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val geometry = CollectionGeometry(maxWidth.value, 0f, LocalDensity.current.fontScale)
+                            val searchFieldWidth = geometry.searchFieldWidth(maxWidth.value).dp
                             FlowRow(Modifier.fillMaxWidth()) {
-                                PrivateSequenceSearch(query, !busy, onQuery, Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp))
+                                PrivateSequenceSearch(query, !busy, onQuery, Modifier.width(searchFieldWidth))
                                 Box {
                                     CollectionIconButton(onClick = { actionsOpen = true }, enabled = !busy) {
                                         Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
