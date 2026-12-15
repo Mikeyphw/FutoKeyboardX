@@ -24,6 +24,9 @@ import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -103,6 +106,8 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.common.Constants
 import org.futo.inputmethod.latin.uix.Action
+import org.futo.inputmethod.latin.uix.ActionTextEditor
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import org.futo.inputmethod.latin.uix.ActionHeaderSearch
 import org.futo.inputmethod.latin.uix.ActionWindow
 import org.futo.inputmethod.latin.uix.AutoFitText
@@ -1192,7 +1197,21 @@ val EmojiAction = Action(
             @Composable
             override fun WindowContents(keyboardShown: Boolean) {
                 if (sequences.value) {
-                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value, ::clearSequenceState)
+                    CollectionViewport { geometry ->
+                        Column(Modifier.fillMaxSize()) {
+                            if (sequenceSearchEditing.value) {
+                                Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
+                                    val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
+                                    ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
+                                        privateText = true, onEnter = { sequenceSearchEditing.value = false })
+                                    TextButton(onClick = { sequenceSearchEditing.value = false }) { Text(stringResource(R.string.label_done_key)) }
+                                }
+                            }
+                            Box(Modifier.fillMaxWidth().weight(1f)) {
+                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value, ::clearSequenceState)
+                            }
+                        }
+                    }
                     return
                 }
                 val view = LocalView.current
@@ -1230,8 +1249,7 @@ val EmojiAction = Action(
                 if (sequences.value) {
                     with(rowScope) {
                         if (sequenceSearchEditing.value) {
-                            ActionHeaderSearch(sequenceSearch, Modifier.weight(1.0f), privateText = true)
-                            TextButton(onClick = { sequenceSearchEditing.value = false }) { Text(stringResource(R.string.label_done_key)) }
+                            Text(stringResource(R.string.futox_seq_title), Modifier.weight(1f), maxLines = 1)
                         } else {
                             IconButton(onClick = ::clearSequenceState) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_keyboard_modes_go_back))

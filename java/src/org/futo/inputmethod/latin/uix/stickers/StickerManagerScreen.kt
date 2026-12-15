@@ -9,13 +9,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -77,6 +82,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionInput
 import org.futo.inputmethod.latin.uix.collections.ui.PrivateDialog
 
 /** No private selection, text or image state is saved beyond this composition. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StickerManagerScreen(
     catalog: StickerCatalog?, filter: StickerFilter, group: String?, query: String, sort: StickerSort, busy: Boolean, selectedIds: Set<String>,
@@ -94,120 +100,126 @@ internal fun StickerManagerScreen(
         if (!enabled) { menu = false; sortMenu = false }
     }
     CollectionScreen(stringResource(R.string.futox_sticker_title), onBack, Modifier.imePadding()) {
-        if (selectedIds.isNotEmpty()) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.futox_sticker_selected, selectedIds.size), style = MaterialTheme.typography.titleMedium)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(onClick = onSelectAll, enabled = enabled) { Text(stringResource(R.string.futox_sticker_select_all)) }
-                    TextButton(onClick = onClearSelection, enabled = enabled) { Text(stringResource(android.R.string.cancel)) }
-                }
-                CollectionAction(stringResource(R.string.futox_sticker_batch_actions), enabled = enabled, primary = true, onClick = onBatch)
-            }
-        }
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(148.dp),
-                modifier = Modifier.widthIn(max = 960.dp).fillMaxSize(),
-                contentPadding = PaddingValues(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        PrivateCollectionInput {
-                            OutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.weight(1f),
-                                enabled = enabled, singleLine = true,
-                                label = { Text(stringResource(R.string.settings_search_menu_title)) },
-                                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                                trailingIcon = if (query.isNotEmpty()) {
-                                    { IconButton(onClick = { onQuery("") }, enabled = enabled) {
-                                        Icon(Icons.Default.Clear, stringResource(R.string.morekey_settings_disable))
-                                    } }
-                                } else null,
-                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
-                        }
-                        Box {
-                            IconButton(onClick = { menu = true }, enabled = enabled) {
-                                Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
+            CollectionViewport(Modifier.widthIn(max = 960.dp).fillMaxSize()) { geometry ->
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(geometry.gridCell(148f).dp),
+                    modifier = Modifier.widthIn(max = 960.dp).fillMaxSize(),
+                    contentPadding = PaddingValues(geometry.spacing.dp),
+                    horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
+                    verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)
+                ) {
+                    if (selectedIds.isNotEmpty()) item(key = "batch-actions", span = { GridItemSpan(maxLineSpan) }) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(R.string.futox_sticker_selected, selectedIds.size), style = MaterialTheme.typography.titleMedium)
+                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                TextButton(onClick = onSelectAll, enabled = enabled) { Text(stringResource(R.string.futox_sticker_select_all)) }
+                                TextButton(onClick = onClearSelection, enabled = enabled) { Text(stringResource(android.R.string.cancel)) }
                             }
-                            DropdownMenu(expanded = menu && enabled, onDismissRequest = { menu = false },
-                                properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                DropdownMenuItem(text = { Text(stringResource(R.string.futox_sticker_select_all)) },
-                                    enabled = rows.isNotEmpty(), onClick = { menu = false; onSelectAll() })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) }, onClick = { menu = false; onCollections() })
-                                DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) }, onClick = { menu = false; onBackup() })
-                                if (filter == StickerFilter.RECENT) DropdownMenuItem(text = { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) },
-                                    onClick = { menu = false; onClearRecent() })
-                            }
+                            CollectionAction(stringResource(R.string.futox_sticker_batch_actions), enabled = enabled, primary = true, onClick = onBatch)
                         }
                     }
-                }
-                item(key = "import", span = { GridItemSpan(maxLineSpan) }) {
-                    CollectionAction(stringResource(R.string.resource_importer_import_button), enabled = enabled, primary = true, onClick = onImport)
-                }
-                item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
-                            StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                            FilterChip(selected = filter == next, onClick = { onFilter(next, null) }, enabled = enabled,
-                                label = { Text(stringResource(label)) })
-                        }
-                        items(catalog?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { pack ->
-                            FilterChip(selected = filter == StickerFilter.COLLECTION && group == pack.id, onClick = { onFilter(StickerFilter.COLLECTION, pack.id) },
-                                enabled = enabled, label = { Text(pack.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp)) })
-                        }
-                    }
-                }
-                item(key = "sort", span = { GridItemSpan(maxLineSpan) }) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("${rows.size}", style = MaterialTheme.typography.labelLarge)
-                        Box {
-                            TextButton(onClick = { sortMenu = true }, enabled = enabled) { Text("${stringResource(R.string.futox_sticker_sort)}: ${stringResource(sort.label())}") }
-                            DropdownMenu(expanded = sortMenu && enabled, onDismissRequest = { sortMenu = false },
-                                properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                StickerSort.entries.forEach { next -> DropdownMenuItem(text = { Text(stringResource(next.label())) },
-                                    onClick = { sortMenu = false; onSort(next) }) }
+                    item(key = "search", span = { GridItemSpan(maxLineSpan) }) {
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            FlowRow(Modifier.fillMaxWidth()) {
+                                PrivateCollectionInput {
+                                    OutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp),
+                                        enabled = enabled, singleLine = true,
+                                        label = { Text(stringResource(R.string.settings_search_menu_title)) },
+                                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                                        trailingIcon = if (query.isNotEmpty()) {
+                                            { IconButton(onClick = { onQuery("") }, enabled = enabled) {
+                                                Icon(Icons.Default.Clear, stringResource(R.string.morekey_settings_disable))
+                                            } }
+                                        } else null,
+                                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
+                                }
+                                Box {
+                                    IconButton(onClick = { menu = true }, enabled = enabled) {
+                                        Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
+                                    }
+                                    DropdownMenu(expanded = menu && enabled, onDismissRequest = { menu = false },
+                                        properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_sticker_select_all)) },
+                                            enabled = rows.isNotEmpty(), onClick = { menu = false; onSelectAll() })
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) }, onClick = { menu = false; onCollections() })
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) }, onClick = { menu = false; onBackup() })
+                                        if (filter == StickerFilter.RECENT) DropdownMenuItem(text = { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) },
+                                            onClick = { menu = false; onClearRecent() })
+                                    }
+                                }
                             }
                         }
                     }
-                }
-                catalog?.library?.collections?.firstOrNull { it.id == group }?.let { pack ->
-                    item(key = "active-pack", span = { GridItemSpan(maxLineSpan) }) {
-                        TextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${pack.name}") }
+                    item(key = "import", span = { GridItemSpan(maxLineSpan) }) {
+                        CollectionAction(stringResource(R.string.resource_importer_import_button), enabled = enabled, primary = true, onClick = onImport)
                     }
-                }
-                if (catalog == null) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
-                    CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
-                } else if (rows.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
-                    CollectionNotice(stringResource(R.string.action_emoji_search_no_results_found))
-                }
-                items(rows, key = { "sticker-${it.id}" }) { record ->
-                    StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
-                        selectedIds.isNotEmpty(), record.id in selectedIds, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
+                    item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
+                                StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
+                                FilterChip(selected = filter == next, onClick = { onFilter(next, null) }, enabled = enabled,
+                                    label = { Text(stringResource(label)) })
+                            }
+                            items(catalog?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { pack ->
+                                FilterChip(selected = filter == StickerFilter.COLLECTION && group == pack.id, onClick = { onFilter(StickerFilter.COLLECTION, pack.id) },
+                                    enabled = enabled, label = { Text(pack.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp)) })
+                            }
+                        }
+                    }
+                    item(key = "sort", span = { GridItemSpan(maxLineSpan) }) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text("${rows.size}", style = MaterialTheme.typography.labelLarge)
+                            Box {
+                                TextButton(onClick = { sortMenu = true }, enabled = enabled) { Text("${stringResource(R.string.futox_sticker_sort)}: ${stringResource(sort.label())}") }
+                                DropdownMenu(expanded = sortMenu && enabled, onDismissRequest = { sortMenu = false },
+                                    properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
+                                    StickerSort.entries.forEach { next -> DropdownMenuItem(text = { Text(stringResource(next.label())) },
+                                        onClick = { sortMenu = false; onSort(next) }) }
+                                }
+                            }
+                        }
+                    }
+                    catalog?.library?.collections?.firstOrNull { it.id == group }?.let { pack ->
+                        item(key = "active-pack", span = { GridItemSpan(maxLineSpan) }) {
+                            TextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${pack.name}") }
+                        }
+                    }
+                    if (catalog == null) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
+                        CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
+                    } else if (rows.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                        CollectionNotice(stringResource(R.string.action_emoji_search_no_results_found))
+                    }
+                    items(rows, key = { "sticker-${it.id}" }) { record ->
+                        StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
+                            selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
+                    }
                 }
             }
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
+private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
     val selectionLabel = stringResource(R.string.futox_sticker_select)
     OutlinedCard(Modifier.fillMaxWidth().combinedClickable(enabled = enabled, onClick = onOpen,
         onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
         Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Surface(Modifier.fillMaxWidth().aspectRatio(1f), shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceVariant) {
-                Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, name, Modifier.fillMaxSize()) }
+            BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Surface(Modifier.size(minOf(maxWidth, previewLimit)), shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant) {
+                    Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, name, Modifier.fillMaxSize()) }
+                }
             }
             Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(dimensions, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (record.media.animated) Text(stringResource(R.string.voice_input_settings_animate_bubble), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 if (selecting) {
                     Checkbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
                         modifier = Modifier.semantics { contentDescription = selectionLabel })

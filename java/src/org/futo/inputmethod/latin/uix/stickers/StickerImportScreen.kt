@@ -3,6 +3,7 @@ package org.futo.inputmethod.latin.uix.stickers
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionGeometry
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -102,7 +103,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
     val packs = remember(review.packs, query) { review.packs.filter { it.name.contains(query.trim(), ignoreCase = true) } }
     BoxWithConstraints(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp)) {
         // Keep the confirmation reachable on landscape, with the IME up, and at large font sizes.
-        val compact = maxHeight < 360.dp || LocalDensity.current.fontScale >= 1.5f
+        val compact = CollectionGeometry(maxWidth.value, maxHeight.value, LocalDensity.current.fontScale).compact
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {

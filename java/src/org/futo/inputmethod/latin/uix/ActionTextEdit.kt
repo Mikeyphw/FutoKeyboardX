@@ -192,9 +192,7 @@ private fun GenericEditTextCompose(
 ) {
     val context = LocalContext.current
 
-    val height = with(LocalDensity.current) {
-        48.dp.toPx()
-    }
+    val height = with(LocalDensity.current) { 48.dp.toPx() }
 
     val inputType = if(multiline) {
         EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_FLAG_MULTI_LINE
@@ -244,7 +242,7 @@ private fun GenericEditTextCompose(
                 if(forcedLayout != null) append(forcedLayout)
             }.toString()
 
-            setHeight(height.toInt())
+            if (privateText) minimumHeight = height.toInt() else setHeight(height.toInt())
 
             if(onOverride != null) {
                 val editorInfo = EditorInfo().apply {
@@ -280,6 +278,14 @@ private fun GenericEditTextCompose(
     AndroidView(
         factory = { editText },
         modifier = modifier,
+        update = { view ->
+            if (privateText) {
+                if (view.textSize != textSizeToUse) view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSizeToUse)
+                val metrics = view.paint.fontMetricsInt
+                val minimum = maxOf(height.toInt(), metrics.bottom - metrics.top + view.compoundPaddingTop + view.compoundPaddingBottom)
+                if (view.minimumHeight != minimum) view.minimumHeight = minimum
+            }
+        },
         onRelease = {
             onUnoverride?.invoke()
         }

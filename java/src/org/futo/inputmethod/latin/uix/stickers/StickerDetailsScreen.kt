@@ -6,7 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.size
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -75,52 +76,56 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
     }
     CollectionScreen(stringResource(R.string.futox_sticker_details), onBack) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
-            LazyColumn(Modifier.widthIn(max = 640.dp).fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item {
-                    Surface(Modifier.fillMaxWidth().aspectRatio(1f), shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceVariant) {
-                        Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
-                            val drawable = animation
-                            if (playing && drawable != null && !busy) key(drawable) {
-                                DisposableEffect(drawable) {
-                                    onDispose { if (animation === drawable) playing = false }
+            CollectionViewport(Modifier.widthIn(max = 640.dp).fillMaxSize().padding(12.dp)) { geometry ->
+                LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    item {
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            Surface(Modifier.size(geometry.previewEdge(360f).dp), shape = MaterialTheme.shapes.large,
+                                color = MaterialTheme.colorScheme.surfaceVariant) {
+                                Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
+                                    val drawable = animation
+                                    if (playing && drawable != null && !busy) key(drawable) {
+                                        DisposableEffect(drawable) {
+                                            onDispose { if (animation === drawable) playing = false }
+                                        }
+                                        AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = info.label.ifBlank { record.media.format.name } } },
+                                            update = { it.show(drawable) }, modifier = Modifier.fillMaxSize())
+                                    } else ManagerThumbnail(record, info.label.ifBlank { record.media.format.name }, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE)
                                 }
-                                AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = info.label.ifBlank { record.media.format.name } } },
-                                    update = { it.show(drawable) }, modifier = Modifier.fillMaxSize())
-                            } else ManagerThumbnail(record, info.label.ifBlank { record.media.format.name }, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE)
-                        }
-                    }
-                }
-                if (record.media.animated) item {
-                    if (canPlay) CollectionAction(stringResource(if (playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
-                        enabled = !busy, onClick = { failed = false; playing = !playing })
-                    else CollectionNotice(stringResource(R.string.futox_sticker_animation_unavailable))
-                    if (failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
-                }
-                item {
-                    Text(info.label.ifBlank { record.media.format.name }, style = MaterialTheme.typography.headlineSmall)
-                    Text(stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
-                        record.media.height, record.size, record.media.frames), style = MaterialTheme.typography.bodyMedium)
-                    CollectionAction(stringResource(R.string.futox_seq_label), enabled = !busy, onClick = onEditLabel)
-                }
-                item {
-                    if (info.tags.isNotEmpty()) Text(info.tags.joinToString(", "))
-                    CollectionAction(stringResource(R.string.futox_sticker_tags), enabled = !busy, onClick = onEditTags)
-                }
-                item {
-                    Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleMedium)
-                    packs.forEach { pack ->
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(pack.name, Modifier.weight(1f))
-                            TextButton(onClick = { onRemovePack(pack) }, enabled = !busy) {
-                                Text(stringResource(R.string.language_settings_resource_remove_button))
                             }
                         }
                     }
-                    CollectionAction(stringResource(R.string.futox_sticker_batch_add), enabled = !busy, onClick = onMembership)
+                    if (record.media.animated) item {
+                        if (canPlay) CollectionAction(stringResource(if (playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
+                            enabled = !busy, onClick = { failed = false; playing = !playing })
+                        else CollectionNotice(stringResource(R.string.futox_sticker_animation_unavailable))
+                        if (failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
+                    }
+                    item {
+                        Text(info.label.ifBlank { record.media.format.name }, style = MaterialTheme.typography.headlineSmall)
+                        Text(stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
+                            record.media.height, record.size, record.media.frames), style = MaterialTheme.typography.bodyMedium)
+                        CollectionAction(stringResource(R.string.futox_seq_label), enabled = !busy, onClick = onEditLabel)
+                    }
+                    item {
+                        if (info.tags.isNotEmpty()) Text(info.tags.joinToString(", "))
+                        CollectionAction(stringResource(R.string.futox_sticker_tags), enabled = !busy, onClick = onEditTags)
+                    }
+                    item {
+                        Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleMedium)
+                        packs.forEach { pack ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text(pack.name, Modifier.weight(1f))
+                                TextButton(onClick = { onRemovePack(pack) }, enabled = !busy) {
+                                    Text(stringResource(R.string.language_settings_resource_remove_button))
+                                }
+                            }
+                        }
+                        CollectionAction(stringResource(R.string.futox_sticker_batch_add), enabled = !busy, onClick = onMembership)
+                    }
+                    item { CollectionAction(stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite), enabled = !busy, onClick = onFavorite) }
+                    item { CollectionAction(stringResource(R.string.futox_seq_manage), enabled = !busy, primary = true, onClick = onManage) }
                 }
-                item { CollectionAction(stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite), enabled = !busy, onClick = onFavorite) }
-                item { CollectionAction(stringResource(R.string.futox_seq_manage), enabled = !busy, primary = true, onClick = onManage) }
             }
         }
     }

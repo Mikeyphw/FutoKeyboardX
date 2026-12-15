@@ -113,20 +113,22 @@ abstract class PrivateCollectionActivity : ComponentActivity() {
 /** A fixed, accessible heading and back action; child screens choose their own scrolling strategy. */
 @Composable
 fun CollectionScreen(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxSize()) {
-        Surface(color = MaterialTheme.colorScheme.surface) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_keyboard_modes_go_back))
+    CollectionViewport(modifier.fillMaxSize()) { geometry ->
+        Column(Modifier.fillMaxSize()) {
+            Surface(Modifier.heightIn(max = geometry.headingLimit.dp), color = MaterialTheme.colorScheme.surface) {
+                Row(
+                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = geometry.spacing.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_keyboard_modes_go_back))
+                    }
+                    Text(title, Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 8.dp)
+                        .semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 }
-                Text(title, Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 8.dp)
-                    .semantics { heading() }, style = MaterialTheme.typography.titleLarge)
             }
+            Column(Modifier.fillMaxWidth().weight(1f), content = content)
         }
-        content()
     }
 }
 
@@ -134,11 +136,13 @@ fun CollectionScreen(title: String, onBack: () -> Unit, modifier: Modifier = Mod
 @Composable
 fun CollectionBody(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            content = content
-        )
+        CollectionViewport(Modifier.widthIn(max = 680.dp).fillMaxSize()) { geometry ->
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(minOf(16f, geometry.spacing * 2f).dp),
+                verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
+                content = content
+            )
+        }
     }
 }
 

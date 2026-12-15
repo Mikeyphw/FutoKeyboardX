@@ -4,6 +4,11 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -52,6 +57,7 @@ import org.futo.inputmethod.latin.uix.collections.SequenceManagerActivity
 import org.futo.inputmethod.latin.uix.collections.SequenceRecord
 
 /** Presentation only: callers own exact records, private state, validation and all mutations. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SequenceManagerScreen(
     library: SequenceLibrary,
@@ -83,23 +89,26 @@ internal fun SequenceManagerScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item(key = "search") {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            PrivateSequenceSearch(query, !busy, onQuery, Modifier.weight(1f))
-                            Box {
-                                IconButton(onClick = { actionsOpen = true }, enabled = !busy) {
-                                    Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
-                                }
-                                DropdownMenu(expanded = actionsOpen && !busy, onDismissRequest = { actionsOpen = false },
-                                    properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) },
-                                        onClick = { actionsOpen = false; onCollections() })
-                                    DropdownMenuItem(text = { Text(stringResource(R.string.resource_importer_import_button)) },
-                                        onClick = { actionsOpen = false; onImport() })
-                                    // Explicitly export the exact displayed result set, not hidden records.
-                                    DropdownMenuItem(text = { Text("${stringResource(R.string.futox_seq_export)} (${rows.size})") },
-                                        enabled = rows.isNotEmpty(), onClick = { actionsOpen = false; onExport(rows) })
-                                    if (allowBackup) DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) },
-                                        onClick = { actionsOpen = false; onBackup() })
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val geometry = CollectionGeometry(maxWidth.value, 0f, LocalDensity.current.fontScale)
+                            FlowRow(Modifier.fillMaxWidth()) {
+                                PrivateSequenceSearch(query, !busy, onQuery, Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp))
+                                Box {
+                                    IconButton(onClick = { actionsOpen = true }, enabled = !busy) {
+                                        Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
+                                    }
+                                    DropdownMenu(expanded = actionsOpen && !busy, onDismissRequest = { actionsOpen = false },
+                                        properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) },
+                                            onClick = { actionsOpen = false; onCollections() })
+                                        DropdownMenuItem(text = { Text(stringResource(R.string.resource_importer_import_button)) },
+                                            onClick = { actionsOpen = false; onImport() })
+                                        // Explicitly export the exact displayed result set, not hidden records.
+                                        DropdownMenuItem(text = { Text("${stringResource(R.string.futox_seq_export)} (${rows.size})") },
+                                            enabled = rows.isNotEmpty(), onClick = { actionsOpen = false; onExport(rows) })
+                                        if (allowBackup) DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) },
+                                            onClick = { actionsOpen = false; onBackup() })
+                                    }
                                 }
                             }
                         }

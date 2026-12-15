@@ -16,7 +16,7 @@ class SequencePanelUiTests(unittest.TestCase):
         self.host = HOST.read_text()
 
     def test_adaptive_scrollable_layout_and_real_selected_filters(self):
-        for token in ('GridCells.Adaptive(160.dp)', 'LazyVerticalGrid(', 'GridItemSpan(maxLineSpan)',
+        for token in ('GridCells.Adaptive(geometry.gridCell(160f).dp)', 'LazyVerticalGrid(', 'GridItemSpan(maxLineSpan)',
                       'LazyRow(', 'FilterChip(selected =', 'OutlinedCard(', 'key = { "sequence-${it.id}" }',
                       'remember(state, selection, query)', 'SequencePanelSelection(SequenceFilter.COLLECTION, group.id)'):
             self.assertIn(token, self.panel)
@@ -38,7 +38,7 @@ class SequencePanelUiTests(unittest.TestCase):
             self.assertNotIn(forbidden, self.panel)
 
     def test_search_and_revocation(self):
-        self.assertIn('ActionHeaderSearch(sequenceSearch, Modifier.weight(1.0f), privateText = true)', self.host)
+        self.assertIn('ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),', self.host)
         self.assertIn('val enabled = !editingSearch', self.panel)
         self.assertIn('onRevoked()', self.panel)
         revoke = self.panel.split('fun revoke()', 1)[1].split('fun refresh()', 1)[0]

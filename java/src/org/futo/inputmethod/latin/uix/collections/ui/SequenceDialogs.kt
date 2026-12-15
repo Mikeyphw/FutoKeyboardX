@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -120,6 +122,7 @@ internal fun SequencePromptContent(prompt: SequencePrompt, cancel: () -> Unit, s
 }
 
 /** Dedicated editor rather than a cramped modal; draft text is never normalized or saved in view state. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, submit: (() -> Unit, Boolean) -> Unit) {
     var label by remember { mutableStateOf(prompt.record?.label.orEmpty()) }
@@ -171,13 +174,13 @@ private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, su
                     }
                 }
             }
-        }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.End) {
-            TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
-            Button(enabled = valid, modifier = Modifier.heightIn(min = 48.dp), onClick = {
-                // Only the exact editor contents reach the store; the bounded preview is display-only.
-                submit({ prompt.accept(SequenceDraft(label, text, prompt.record?.favorite ?: false), collection) }, true)
-            }) { Text(stringResource(R.string.futox_editor_save)) }
+            FlowRow(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
+                Button(enabled = valid, modifier = Modifier.heightIn(min = 48.dp), onClick = {
+                    // Only the exact editor contents reach the store; the bounded preview is display-only.
+                    submit({ prompt.accept(SequenceDraft(label, text, prompt.record?.favorite ?: false), collection) }, true)
+                }) { Text(stringResource(R.string.futox_editor_save)) }
+            }
         }
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
@@ -163,57 +164,59 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
     val presentation = remember(state, selection, query) { presentSequencePanel(state, selection, query) }
     val enabled = !editingSearch
     // All header content participates in the vertical scroll, including in short landscape IME windows.
-    LazyVerticalGrid(columns = GridCells.Adaptive(160.dp), modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                item { TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
-                item { TextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
-                if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
-                    TextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
-                }
-            }
-        }
-        item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
-                    SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
-                    FilterChip(selected = presentation.selection.filter == filter, onClick = {
-                        selection = SequencePanelSelection(filter); confirmClear = false
-                    }, label = { Text(stringResource(label), maxLines = 1) })
-                }
-                items(presentation.collections, key = { "collection-${it.id}" }) { group ->
-                    FilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
-                        onClick = { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false },
-                        label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
-                }
-            }
-        }
-        if (confirmClear && enabled && presentation.selection.filter == SequenceFilter.RECENT) item(key = "confirm", span = { GridItemSpan(maxLineSpan) }) {
-            OutlinedCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(8.dp)) {
-                    Text(stringResource(R.string.futox_panel_clear_confirm))
-                    Row {
-                        TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
-                        TextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+    CollectionViewport { geometry ->
+        LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(160f).dp), modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
+            verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
+            item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    item { TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
+                    item { TextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
+                    if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
+                        TextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                     }
                 }
             }
-        }
-        item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
-            Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.futox_panel_results, presentation.rows.size), style = MaterialTheme.typography.labelMedium)
-                if (editingSearch) Text(stringResource(R.string.futox_panel_finish_search), style = MaterialTheme.typography.bodySmall)
-                if (target?.recordRecent == false) Text(stringResource(R.string.futox_panel_no_history), style = MaterialTheme.typography.bodySmall)
-                if (recentWarning) Text(stringResource(R.string.futox_panel_history_failed), color = MaterialTheme.colorScheme.error)
-                error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-                if (presentation.rows.isEmpty()) Text(stringResource(if (presentation.emptyLibrary) R.string.futox_panel_empty
-                    else R.string.action_emoji_search_no_results_found), style = MaterialTheme.typography.bodyMedium)
+            item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
+                        SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
+                        FilterChip(selected = presentation.selection.filter == filter, onClick = {
+                            selection = SequencePanelSelection(filter); confirmClear = false
+                        }, label = { Text(stringResource(label), maxLines = 1) })
+                    }
+                    items(presentation.collections, key = { "collection-${it.id}" }) { group ->
+                        FilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
+                            onClick = { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false },
+                            label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
+                    }
+                }
             }
-        }
-        items(presentation.rows, key = { "sequence-${it.id}" }) { record ->
-            SequencePanelCard(record, enabled, { insert(record) }, { launch(SequenceManagerActivity.MODE_MENU, record) })
+            if (confirmClear && enabled && presentation.selection.filter == SequenceFilter.RECENT) item(key = "confirm", span = { GridItemSpan(maxLineSpan) }) {
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(8.dp)) {
+                        Text(stringResource(R.string.futox_panel_clear_confirm))
+                        Row {
+                            TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
+                            TextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+                        }
+                    }
+                }
+            }
+            item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
+                Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.futox_panel_results, presentation.rows.size), style = MaterialTheme.typography.labelMedium)
+                    if (editingSearch) Text(stringResource(R.string.futox_panel_finish_search), style = MaterialTheme.typography.bodySmall)
+                    if (target?.recordRecent == false) Text(stringResource(R.string.futox_panel_no_history), style = MaterialTheme.typography.bodySmall)
+                    if (recentWarning) Text(stringResource(R.string.futox_panel_history_failed), color = MaterialTheme.colorScheme.error)
+                    error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+                    if (presentation.rows.isEmpty()) Text(stringResource(if (presentation.emptyLibrary) R.string.futox_panel_empty
+                        else R.string.action_emoji_search_no_results_found), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            items(presentation.rows, key = { "sequence-${it.id}" }) { record ->
+                SequencePanelCard(record, enabled, { insert(record) }, { launch(SequenceManagerActivity.MODE_MENU, record) })
+            }
         }
     }
 }

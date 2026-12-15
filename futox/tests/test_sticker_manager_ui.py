@@ -16,7 +16,7 @@ class StickerManagerUiTests(unittest.TestCase):
         self.assertIn('setCollectionContent {', activity)
         for legacy in ('AlertDialog.Builder', 'setContentView(', 'LinearLayout(', 'EditText('):
             self.assertNotIn(legacy, activity)
-        for component in ('GridCells.Adaptive(148.dp)', 'LazyVerticalGrid(', 'OutlinedCard(',
+        for component in ('GridCells.Adaptive(geometry.gridCell(148f).dp)', 'LazyVerticalGrid(', 'OutlinedCard(',
                           'IconToggleButton(', 'DropdownMenu(', 'FilterChip(', 'OutlinedTextField(',
                           'CollectionStatus(', 'CollectionNotice(', 'Modifier.imePadding()'):
             self.assertIn(component, screen)
