@@ -1,47 +1,54 @@
 package org.futo.inputmethod.latin.uix.stickers
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
-import android.text.InputFilter
-import android.text.InputType
-import android.view.View
 import android.view.WindowManager
-import android.view.inputmethod.EditorInfo
-import android.widget.Button
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.CollectionEntry
 import org.futo.inputmethod.latin.uix.collections.CollectionKind
+import org.futo.inputmethod.latin.uix.collections.StickerBatchChange
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionScreen
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionStatus
+import androidx.compose.ui.res.stringResource
 import org.futo.inputmethod.latin.uix.collections.KeyboardCollection
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
+import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Private management surface; collection operations never rewrite original media. */
-class StickerManagerActivity : Activity() {
+class StickerManagerActivity : PrivateCollectionActivity() {
     private val revoked = AtomicBoolean(false)
     private val worker = Executors.newSingleThreadExecutor()
     private var observer: SequenceLockObserver? = null
-    private var dialog: AlertDialog? = null
-    private var content: LinearLayout? = null
-    private var catalog: StickerCatalog? = null
-    private var group: String? = null
-    private var filter = StickerFilter.ALL
-    private var sort = StickerSort.DEFAULT
-    private var search = ""
-    private var busy = false
-    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this)
+    private var prompt by mutableStateOf<StickerPrompt?>(null)
+    private var catalog by mutableStateOf<StickerCatalog?>(null)
+    private var group by mutableStateOf<String?>(null)
+    private var filter by mutableStateOf(StickerFilter.ALL)
+    private var sort by mutableStateOf(StickerSort.DEFAULT)
+    private var search by mutableStateOf("")
+    private var busy by mutableStateOf(false)
+    private var detailId by mutableStateOf<String?>(null)
+    private var selectedIds by mutableStateOf<Set<String>>(emptySet())
+    private var managingPacks by mutableStateOf(false)
+    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
     private fun available() = authorized() && !isFinishing && !isDestroyed
-    private fun revoke() { revoked.set(true); dialog?.dismiss(); content?.removeAllViews(); catalog = null; finish() }
+    private fun clearPrivateState() {
+        prompt = null; catalog = null; group = null; search = ""
+        detailId = null; selectedIds = emptySet(); managingPacks = false
+    }
+    private fun revoke() {
+        if (!revoked.compareAndSet(false, true)) return
+        worker.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,63 +59,102 @@ class StickerManagerActivity : Activity() {
         catch (_: RuntimeException) { revoke(); return }
         group = intent.getStringExtra(EXTRA_GROUP)
         if (group != null) filter = StickerFilter.COLLECTION
+        setCollectionContent {
+            val current = prompt
+            val data = catalog
+            val detail = data?.records?.firstOrNull { it.id == detailId }
+            BackHandler(enabled = current == null) { navigateBack() }
+            if (data != null && detail != null) {
+                StickerDetailsScreen(detail, data, busy || current != null, { navigateBack() },
+                    { managerAction { favorite(detail) } }, { managerAction { recordMenu(detail) } },
+                    { managerAction { membership(detail, null) } },
+                    { managerAction { editLabel(detail) } }, { managerAction { editTags(detail) } },
+                    { pack -> managerAction { removeFromPack(detail, pack) } })
+            } else if (detailId != null && data == null) {
+                CollectionScreen(stringResource(R.string.futox_sticker_details), { navigateBack() }) {
+                    CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
+                }
+            } else if (managingPacks) {
+                StickerPacksScreen(data, busy || current != null, { navigateBack() },
+                    { managerAction { textDialog(R.string.futox_seq_label, "", 80) { name -> packs { it.create(name) } } } },
+                    { pack -> managerAction { group = pack.id; filter = StickerFilter.COLLECTION; search = ""; managingPacks = false } },
+                    { pack -> managerAction { packMenu(pack) } })
+            } else StickerManagerScreen(catalog, filter, group, search, sort, busy || current != null, selectedIds,
+                onBack = { navigateBack() },
+                onQuery = { value -> managerAction { if (value.length <= 120) { search = value; selectedIds = emptySet() } } },
+                onFilter = { next, id -> managerAction {
+                    require(next != StickerFilter.COLLECTION || catalog?.library?.collections?.any { it.id == id } == true)
+                    filter = next; group = if (next == StickerFilter.COLLECTION) id else null; selectedIds = emptySet()
+                } },
+                onSort = { next -> managerAction { sort = next } },
+                onCollections = { managerAction { managingPacks = true; selectedIds = emptySet() } },
+                onPack = { pack -> managerAction { packMenu(pack) } },
+                onBackup = { managerAction { CollectionBackupActivity.launch(this) } },
+                onImport = { managerAction {
+                    val destination = group
+                    require(destination == null || catalog?.library?.collections?.any { it.id == destination } == true)
+                    search = ""; selectedIds = emptySet()
+                    filter = if (destination == null) StickerFilter.ALL else StickerFilter.COLLECTION
+                    StickerImportActivity.launch(this, destination)
+                } },
+                onClearRecent = { managerAction { packs { it.clearStickerRecents() } } },
+                onRecord = { record -> managerAction {
+                    require(record in visibleRecords())
+                    if (selectedIds.isEmpty()) detailId = record.id else toggleSelection(record)
+                } },
+                onMenu = { record -> managerAction { recordMenu(record) } },
+                onSelect = { record -> managerAction { toggleSelection(record) } },
+                onSelectAll = { managerAction { selectedIds = visibleRecords().map { it.id }.toSet() } },
+                onClearSelection = { managerAction { selectedIds = emptySet() } },
+                onBatch = { managerAction { batchMenu() } },
+                onFavorite = { record -> managerAction { favorite(record) } })
+            if (current != null) key(current) {
+                StickerPromptContent(current, { if (prompt === current) prompt = null }) { action ->
+                    if (prompt === current && available() && !busy) {
+                        prompt = null
+                        managerAction(action)
+                    }
+                }
+            }
+        }
         refresh(intent.getStringExtra(EXTRA_RECORD))
     }
-    override fun onResume() { super.onResume(); if (!available()) revoke() else if (!busy && dialog?.isShowing != true && catalog != null) refresh() }
-    override fun onDestroy() { revoked.set(true); dialog?.dismiss(); observer?.close(); worker.shutdownNow(); content = null; catalog = null; super.onDestroy() }
+    override fun onResume() { super.onResume(); if (!available()) revoke() else if (!busy && prompt == null && catalog != null) refresh() }
+    override fun onDestroy() { revoked.set(true); observer?.close(); worker.shutdownNow(); clearPrivateState(); super.onDestroy() }
 
     private fun error() { if (!available()) revoke() else Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show() }
     private fun runChange(change: () -> Unit = {}, selected: String? = null) {
         if (!available() || busy) return
-        busy = true; content?.removeAllViews(); catalog = null
+        busy = true; prompt = null; catalog = null; selectedIds = emptySet()
         worker.execute {
             val next = runCatching { check(authorized()); change(); StickerLibrary.catalog(this) }
             runOnUiThread {
                 busy = false
                 if (!available()) { revoke(); return@runOnUiThread }
                 next.fold(onSuccess = { data ->
-                    catalog = data; render()
-                    selected?.let { id -> data.records.firstOrNull { it.id == id }?.let(::recordMenu) }
-                }, onFailure = { error(); finish() })
+                    catalog = data
+                    if (group != null && data.library.collections.none { it.id == group }) { group = null; filter = StickerFilter.ALL }
+                    if (detailId != null && data.records.none { it.id == detailId }) detailId = null
+                    selected?.let { id -> if (data.records.any { it.id == id }) detailId = id }
+                }, onFailure = { error(); revoke() })
             }
         }
     }
     private fun refresh(selected: String? = null) = runChange(selected = selected)
-    private fun button(root: LinearLayout, label: CharSequence, action: () -> Unit) = Button(this).apply {
-        text = label; isAllCaps = false; isSaveEnabled = false
-        setOnClickListener { if (available() && !busy) { try { action() } catch (_: Exception) { error() } } }
-        root.addView(this)
-    }
-    private fun button(root: LinearLayout, label: Int, action: () -> Unit) = button(root, getString(label), action)
-    private fun show(builder: AlertDialog.Builder) {
-        if (!available()) return
-        dialog?.dismiss()
-        dialog = builder.create().also { d -> d.setOnDismissListener { if (dialog === d) dialog = null }; d.show() }
+    private inline fun managerAction(action: () -> Unit) {
+        if (!available()) { revoke(); return }
+        if (busy || prompt != null) return
+        try { action() } catch (_: Exception) { error() }
     }
     private fun choices(title: Int, rows: List<Pair<CharSequence, () -> Unit>>) {
-        if (rows.isEmpty()) return
-        show(AlertDialog.Builder(this).setTitle(title).setItems(rows.map { it.first }.toTypedArray()) { _, i ->
-            if (available() && !busy) try { rows[i].second() } catch (_: Exception) { error() }
-        }.setNegativeButton(android.R.string.cancel, null))
+        if (rows.isNotEmpty()) prompt = StickerPrompt.Choice(getString(title), rows.map { it.first.toString() to it.second })
     }
     private fun textDialog(title: Int, value: String, limit: Int, action: (String) -> Unit) {
-        val editor = EditText(this).apply {
-            isSaveEnabled = false; setSingleLine(true)
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
-            if (Build.VERSION.SDK_INT >= 26) {
-                imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
-            }
-            filters = arrayOf(InputFilter.LengthFilter(limit)); setText(value)
-        }
-        show(AlertDialog.Builder(this).setTitle(title).setView(editor).setPositiveButton(android.R.string.ok) { _, _ ->
-            if (available()) action(editor.text.toString())
-        }.setNegativeButton(android.R.string.cancel, null))
+        prompt = StickerPrompt.Name(getString(title), value, limit, action)
     }
-    private fun confirm(title: Int, message: CharSequence, action: () -> Unit) = show(AlertDialog.Builder(this)
-        .setTitle(title).setMessage(message).setPositiveButton(android.R.string.ok) { _, _ -> if (available()) action() }
-        .setNegativeButton(android.R.string.cancel, null))
+    private fun confirm(title: Int, message: CharSequence, action: () -> Unit) {
+        prompt = StickerPrompt.Confirmation(getString(title), message.toString(), action)
+    }
 
     private fun edit(record: StickerRecord, action: (org.futo.inputmethod.latin.uix.collections.CollectionStore) -> Unit) = runChange({
         StickerLibrary.edit(this, record, ::authorized, action)
@@ -116,33 +162,89 @@ class StickerManagerActivity : Activity() {
     private fun packs(action: (org.futo.inputmethod.latin.uix.collections.CollectionStore) -> Unit) = runChange({
         check(authorized()); action(LocalCollections.get(this))
     })
-    private fun render() {
-        val data = catalog ?: return
-        if (group != null && data.library.collections.none { it.id == group }) { group = null; filter = StickerFilter.ALL }
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; isSaveEnabled = false }
-        content = root; setContentView(ScrollView(this).apply { isSaveEnabled = false; addView(root) })
-        button(root, R.string.futox_backup_title) { CollectionBackupActivity.launch(this) }
-        button(root, R.string.settings_search_menu_title) { textDialog(R.string.settings_search_menu_title, search, 120) { search = it; render() } }
-        button(root, R.string.futox_seq_all) { filter = StickerFilter.ALL; group = null; render() }
-        button(root, R.string.futox_seq_favorites) { filter = StickerFilter.FAVORITES; group = null; render() }
-        button(root, R.string.action_emoji_category_most_recently_used) { filter = StickerFilter.RECENT; group = null; render() }
-        if (filter == StickerFilter.RECENT) button(root, R.string.action_emoji_clear_recent_emojis_clear) { packs { it.clearStickerRecents() } }
-        button(root, R.string.futox_seq_collections) {
-            choices(R.string.futox_seq_collections, listOf<Pair<CharSequence, () -> Unit>>(getString(R.string.futox_seq_new) to {
-                textDialog(R.string.futox_seq_label, "", 80) { name -> packs { it.create(name) } }
-            }) + data.library.collections.map { pack -> pack.name to { group = pack.id; filter = StickerFilter.COLLECTION; render() } })
+    private fun favorite(record: StickerRecord) {
+        val data = requireNotNull(catalog)
+        require(record in data.records)
+        val expected = data.details(record.id).favorite
+        edit(record) {
+            require((it.library().stickers.details[record.id]?.favorite ?: false) == expected)
+            it.favoriteSticker(record.id, !expected)
         }
-        data.library.collections.firstOrNull { it.id == group }?.let { pack -> button(root, "${getString(R.string.futox_seq_manage)}: ${pack.name}") { packMenu(pack) } }
-        button(root, R.string.futox_sticker_sort) {
-            choices(R.string.futox_sticker_sort, StickerSort.entries.map { value -> getString(value.label()) to { sort = value; render() } })
+    }
+    private fun navigateBack() {
+        if (!available()) { revoke(); return }
+        if (prompt != null) { prompt = null; return }
+        when {
+            detailId != null -> detailId = null
+            managingPacks -> managingPacks = false
+            selectedIds.isNotEmpty() -> selectedIds = emptySet()
+            else -> revoke()
         }
-        val rows = data.query(filter, group, search, sort)
-        if (rows.isEmpty()) root.addView(TextView(this).apply { setText(R.string.action_emoji_search_no_results_found) })
-        rows.forEach { record ->
-            val info = data.details(record.id)
-            val name = info.label.ifBlank { "${record.media.format.name} · ${record.media.width} × ${record.media.height}" }
-            button(root, (if (info.favorite) "★ " else "") + name) { recordMenu(record) }
+    }
+    private fun visibleRecords() = requireNotNull(catalog).query(filter, group, search, sort)
+    private fun toggleSelection(record: StickerRecord) {
+        require(record in visibleRecords())
+        selectedIds = if (record.id in selectedIds) selectedIds - record.id else selectedIds + record.id
+    }
+    private fun batchMenu() {
+        val data = requireNotNull(catalog)
+        val records = visibleRecords().filter { it.id in selectedIds }
+        require(records.isNotEmpty() && records.size == selectedIds.size)
+        val ids = records.map { it.id }
+        val active = data.library.collections.firstOrNull { it.id == group }
+        val rows = mutableListOf<Pair<CharSequence, () -> Unit>>()
+        fun apply(change: StickerBatchChange) = runChange({
+            StickerLibrary.locked(this) { repo, store ->
+                records.forEach { record -> repo.read(record) { check(authorized()) } }
+                store.applyStickerBatch(data.library, ids, change, ::authorized)
+            }
+        })
+        rows.add(getString(R.string.futox_sticker_batch_favorite) to { apply(StickerBatchChange.Favorite(true)) })
+        rows.add(getString(R.string.futox_sticker_batch_unfavorite) to { apply(StickerBatchChange.Favorite(false)) })
+        rows.add(getString(R.string.futox_sticker_batch_add) to {
+            choices(R.string.futox_seq_collections, data.library.collections.map { pack ->
+                pack.name to { apply(StickerBatchChange.Membership(null, pack.id)) }
+            } + (getString(R.string.futox_seq_new) to {
+                textDialog(R.string.futox_seq_label, "", 80) { name -> apply(StickerBatchChange.NewPack(name)) }
+            }))
+        })
+        if (active != null && filter == StickerFilter.COLLECTION) {
+            rows.add(getString(R.string.futox_seq_move) to {
+                choices(R.string.futox_seq_collections, data.library.collections.filter { it.id != active.id }.map { pack ->
+                    pack.name to { apply(StickerBatchChange.Membership(active.id, pack.id)) }
+                })
+            })
+            rows.add(getString(R.string.futox_sticker_batch_remove) to {
+                confirm(R.string.futox_sticker_batch_remove, getString(R.string.futox_sticker_batch_remove_confirm, ids.size)) {
+                    apply(StickerBatchChange.Membership(active.id, null))
+                }
+            })
         }
+        // Original deletion remains individually atomic; do not imply cross-file rollback.
+        rows.add(getString(R.string.user_dict_settings_context_menu_delete_title) to {
+            confirm(R.string.user_dict_settings_context_menu_delete_title, getString(R.string.futox_sticker_batch_delete_confirm, ids.size)) {
+                runChange({
+                    StickerLibrary.locked(this) { repo, store ->
+                        synchronized(store) {
+                            require(store.library() == data.library)
+                            records.forEach { record -> repo.read(record) { check(authorized()) } }
+                            var completed = 0
+                            try {
+                                records.forEach { record ->
+                                    check(authorized()); repo.delete(record, ::authorized)
+                                    store.forgetSticker(record.id); completed++
+                                }
+                            } catch (failure: Exception) {
+                                val count = completed
+                                runOnUiThread { if (available()) Toast.makeText(this, getString(R.string.futox_sticker_batch_partial, count, ids.size), Toast.LENGTH_LONG).show() }
+                                throw failure
+                            }
+                        }
+                    }
+                })
+            }
+        })
+        choices(R.string.futox_sticker_batch_actions, rows)
     }
     private fun packMenu(pack: KeyboardCollection) {
         val groups = catalog?.library?.collections.orEmpty()
@@ -157,24 +259,50 @@ class StickerManagerActivity : Activity() {
         })
         choices(R.string.futox_seq_collections, options)
     }
+    private fun editLabel(record: StickerRecord) {
+        val data = requireNotNull(catalog)
+        require(record in data.records)
+        val expected = data.details(record.id).label
+        textDialog(R.string.futox_seq_label, expected, 120) { label ->
+            edit(record) {
+                require((it.library().stickers.details[record.id]?.label ?: "") == expected)
+                it.labelSticker(record.id, label)
+            }
+        }
+    }
+    private fun editTags(record: StickerRecord) {
+        val data = requireNotNull(catalog)
+        require(record in data.records)
+        val expected = data.details(record.id).tags
+        textDialog(R.string.futox_sticker_tags, expected.joinToString(", "), 672) { value ->
+            edit(record) {
+                require(it.library().stickers.details[record.id]?.tags.orEmpty() == expected)
+                it.tagSticker(record.id, value.split(',').map(String::trim).filter(String::isNotEmpty))
+            }
+        }
+    }
+    private fun removeFromPack(record: StickerRecord, pack: KeyboardCollection) {
+        val data = requireNotNull(catalog)
+        require(record in data.records && pack in data.library.collections && CollectionEntry(CollectionKind.STICKER, record.id) in pack.entries)
+        confirm(R.string.futox_sticker_batch_remove, getString(R.string.futox_sticker_batch_remove_confirm, 1)) {
+            edit(record) { it.assignSticker(record.id, pack.id, null) }
+        }
+    }
     private fun recordMenu(record: StickerRecord) {
         val data = catalog ?: return
+        require(record in data.records)
         val info = data.details(record.id)
         val entry = CollectionEntry(CollectionKind.STICKER, record.id)
         val pack = data.library.collections.firstOrNull { it.id == group && entry in it.entries }
         val options = mutableListOf<Pair<CharSequence, () -> Unit>>()
-        options.add(getString(R.string.futox_sticker_tags) to {
-            textDialog(R.string.futox_sticker_tags, info.tags.joinToString(", "), 672) { value ->
-                edit(record) { it.tagSticker(record.id, value.split(',').map(String::trim).filter(String::isNotEmpty)) }
-            }
-        })
-        options.add(getString(R.string.futox_seq_label) to { textDialog(R.string.futox_seq_label, info.label, 120) { label -> edit(record) { it.labelSticker(record.id, label) } } })
-        options.add((if (info.favorite) "✓ " else "") + getString(R.string.futox_seq_favorites) to { edit(record) { it.favoriteSticker(record.id, !info.favorite) } })
+        options.add(getString(R.string.futox_sticker_tags) to { editTags(record) })
+        options.add(getString(R.string.futox_seq_label) to { editLabel(record) })
+        options.add((if (info.favorite) "✓ " else "") + getString(R.string.futox_seq_favorites) to { favorite(record) })
         options.add(getString(R.string.futox_seq_collections) to { membership(record, null) })
         if (pack != null) {
             val index = pack.entries.indexOf(entry)
             options.add(getString(R.string.futox_seq_move) to { membership(record, pack.id) })
-            options.add(getString(R.string.language_settings_resource_remove_button) to { edit(record) { it.assignSticker(record.id, pack.id, null) } })
+            options.add(getString(R.string.language_settings_resource_remove_button) to { removeFromPack(record, pack) })
             if (index > 0) options.add(getString(R.string.morekey_settings_move_kind_up) to { edit(record) { it.reorderEntry(pack.id, entry, index - 1) } })
             if (index < pack.entries.lastIndex) options.add(getString(R.string.morekey_settings_move_kind_down) to { edit(record) { it.reorderEntry(pack.id, entry, index + 1) } })
         }

@@ -1,7 +1,5 @@
 package org.futo.inputmethod.latin.uix.stickers
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,61 +7,84 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Process
 import android.view.WindowManager
-import android.widget.TextView
-import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
+import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Explicit SAF selection or a confirmed external share. No persisted grants, media permission or automatic replay. */
-open class StickerImportActivity : Activity() {
+open class StickerImportActivity : PrivateCollectionActivity() {
     protected open val externalShare = false
     private val io = Executors.newSingleThreadExecutor()
     private val revoked = AtomicBoolean(false)
-    private var awaitingDocument = false
-    private var importing = false
+    private val stopAfterCurrent = AtomicBoolean(false)
+    private var screen by mutableStateOf<StickerImportScreenState>(StickerImportScreenState.Choose)
+    private var sources: List<Uri> = emptyList()
     private var selectedPack: String? = null
     private var observer: SequenceLockObserver? = null
-    private var confirmation: AlertDialog? = null
 
-    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this)
-    private fun revoke() { revoked.set(true); confirmation?.dismiss(); finish() }
+    private fun authorized() = !revoked.get() && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
+    private fun available() = authorized() && !isFinishing && !isDestroyed
+    private fun clearPrivateState() {
+        sources = emptyList(); selectedPack = null; screen = StickerImportScreenState.Choose
+    }
+    private fun revoke() {
+        if (revoked.getAndSet(true)) return
+        io.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (savedInstanceState != null || !authorized()) { revoke(); return }
+        if (savedInstanceState != null || !available()) { revoke(); return }
         title = getString(R.string.futox_sticker_title)
-        setContentView(TextView(this).apply { setText(R.string.resource_importer_import_button); isSaveEnabled = false })
         try {
             observer = SequenceLockObserver(this) { revoke() }
+            setCollectionContent {
+                val current = screen
+                BackHandler { navigateBack() }
+                StickerImportScreen(current, externalShare, ::navigateBack, ::chooseDocument,
+                    onDestination = { review, id -> selectDestination(review, id) },
+                    onConfirm = ::startImport, onStop = ::requestStop, onDone = ::revoke)
+            }
             if (externalShare) {
-                val sources = shareUris(intent)
+                val incoming = shareUris(intent)
                 // Verify actual transient read grants before asking to import; do not open any stream yet.
                 require(intent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
-                require(sources.all { checkUriPermission(it, Process.myPid(), Process.myUid(), Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED })
-                confirmation = AlertDialog.Builder(this)
-                    .setTitle(R.string.resource_importer_import_button)
-                    .setMessage("${getString(R.string.futox_sticker_title)}: ${sources.size}")
-                    .setPositiveButton(android.R.string.ok) { _, _ -> choosePack(sources) }
-                    .setNegativeButton(android.R.string.cancel) { _, _ -> revoke() }
-                    .setOnCancelListener { revoke() }.show()
+                require(incoming.all(::hasReadGrant))
+                prepareReview(incoming)
             } else {
                 require(intent.action == null)
                 selectedPack = intent.getStringExtra(EXTRA_PACK)
-                awaitingDocument = true
-                chooseDocument()
             }
         } catch (_: Exception) { fail() }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        // Never replace or replay a reviewed batch in an existing activity instance.
+        revoke()
+    }
+
+    private fun navigateBack() {
+        if (screen is StickerImportScreenState.Running) requestStop() else revoke()
+    }
+
     @Suppress("DEPRECATION")
     private fun chooseDocument() {
-        startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-            .putExtra(Intent.EXTRA_MIME_TYPES, StickerFormat.entries.map { it.mime }.toTypedArray()), REQUEST)
+        if (!available() || externalShare || screen !is StickerImportScreenState.Choose) return
+        screen = StickerImportScreenState.Picking
+        try {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                .putExtra(Intent.EXTRA_MIME_TYPES, StickerFormat.entries.map { it.mime }.toTypedArray()), REQUEST)
+        } catch (_: Exception) { fail() }
     }
 
     private fun clips(data: Intent): List<Uri> = data.clipData?.let { clip ->
@@ -76,6 +97,9 @@ open class StickerImportActivity : Activity() {
         require(sources.all { uri -> uri.scheme == "content" && !uri.authority.isNullOrBlank() })
         return sources
     }
+
+    private fun hasReadGrant(uri: Uri): Boolean =
+        checkUriPermission(uri, Process.myPid(), Process.myUid(), Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
 
     @Suppress("DEPRECATION")
     private fun shareUris(data: Intent): List<Uri> {
@@ -96,71 +120,98 @@ open class StickerImportActivity : Activity() {
     @Deprecated("Framework activity-result callback; no persistent URI permissions are retained")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQUEST || !awaitingDocument || externalShare) return
-        awaitingDocument = false
-        if (resultCode != RESULT_OK || !authorized()) { revoke(); return }
+        if (requestCode != REQUEST || screen !is StickerImportScreenState.Picking || externalShare) return
+        if (!available()) { revoke(); return }
+        if (resultCode != RESULT_OK) { screen = StickerImportScreenState.Choose; return }
         try {
             val selection = requireNotNull(data)
             val clip = clips(selection)
             val uri = selection.data
             require(clip.isEmpty() || uri == null || (clip.size == 1 && clip.single() == uri))
-            choosePack(validate(clip.ifEmpty { listOfNotNull(uri) }))
+            prepareReview(validate(clip.ifEmpty { listOfNotNull(uri) }))
         } catch (_: Exception) { fail() }
     }
 
-    private fun choosePack(sources: List<Uri>) {
-        if (!authorized() || importing) { revoke(); return }
-        try {
-            val packs = LocalCollections.get(this).snapshot()
-            val names = listOf(getString(R.string.futox_seq_all)) + packs.map { it.name }
-            var index = packs.indexOfFirst { it.id == selectedPack } + 1
-            confirmation = AlertDialog.Builder(this).setTitle(R.string.futox_seq_collections)
-                .setSingleChoiceItems(names.toTypedArray(), index) { _, i -> index = i }
-                .setPositiveButton(android.R.string.ok) { _, _ -> startImport(sources, packs.getOrNull(index - 1)?.id) }
-                .setNegativeButton(android.R.string.cancel) { _, _ -> revoke() }
-                .setOnCancelListener { revoke() }.show()
-        } catch (_: Exception) { fail() }
-    }
-
-    private fun startImport(sources: List<Uri>, collection: String?) {
-        if (!authorized() || importing) { revoke(); return }
-        importing = true
+    /** Load only private destination metadata. No provider query, MIME read or image decoding before consent. */
+    private fun prepareReview(incoming: List<Uri>) {
+        check(available())
+        check(screen is StickerImportScreenState.Choose || screen is StickerImportScreenState.Picking)
+        sources = validate(incoming).toList()
+        val count = sources.size
+        val requested = selectedPack
+        screen = StickerImportScreenState.Loading
         io.execute {
-            var imported = 0; var duplicates = 0; var unconfirmed = 0
-            for (uri in sources) {
-                if (!authorized() || Thread.currentThread().isInterrupted) break
-                try {
-                    if (externalShare) require(checkUriPermission(uri, Process.myPid(), Process.myUid(), Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED)
-                    val type = contentResolver.getType(uri)
-                    val result = requireNotNull(contentResolver.openInputStream(uri)).use { input ->
-                        StickerLibrary.importSticker(this, input, type, ::authorized, collection)
-                    }
-                    if (result.duplicate) duplicates++ else imported++
-                } catch (_: Exception) { unconfirmed++ }
+            val result = runCatching {
+                check(authorized())
+                LocalCollections.get(this).snapshot().map { StickerImportDestination(it.id, it.name) }
             }
             runOnUiThread {
-                if (!authorized() || isFinishing || isDestroyed) { revoke(); return@runOnUiThread }
-                // Count only independently acknowledged imports; post-publication errors are uncertain, never retried.
-                val report = listOf(
-                    "${getString(R.string.language_settings_resource_imported_indicator)}: $imported",
-                    "${getString(R.string.futox_seq_duplicate)}: $duplicates",
-                    "${getString(R.string.settings_unknown_error_title)}: $unconfirmed",
-                    "${getString(android.R.string.cancel)}: ${sources.size - imported - duplicates - unconfirmed}"
-                ).joinToString("\n")
-                confirmation = AlertDialog.Builder(this).setTitle(R.string.futox_sticker_title).setMessage(report)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> finish() }.setOnCancelListener { finish() }.show()
+                if (!available()) { revoke(); return@runOnUiThread }
+                if (screen !is StickerImportScreenState.Loading) return@runOnUiThread
+                result.fold(onSuccess = { packs ->
+                    screen = StickerImportScreenState.Review.create(count, packs, requested)
+                }, onFailure = { fail() })
             }
         }
     }
 
-    private fun fail() {
-        if (authorized()) Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show()
-        revoke()
+    private fun selectDestination(expected: StickerImportScreenState.Review, id: String?) {
+        if (!available() || screen !== expected) return
+        if (id != null && expected.packs.none { it.id == id }) return
+        screen = expected.choose(id)
     }
-    override fun onResume() { super.onResume(); if (!authorized()) revoke() }
+
+    private fun startImport(expected: StickerImportScreenState.Review) {
+        if (!available() || screen !== expected || expected.mustChoose) return
+        val collection = expected.destination
+        if (collection != null && expected.packs.none { it.id == collection }) return
+        val batch = sources
+        if (batch.size != expected.count) { fail(); return }
+        // Consume the review and URI list before scheduling work. Stale clicks cannot dispatch again.
+        sources = emptyList(); selectedPack = null
+        screen = StickerImportScreenState.Running(StickerImportProgress(batch.size))
+        io.execute {
+            val report = runStickerImportBatch(batch,
+                shouldContinue = { authorized() && !stopAfterCurrent.get() },
+                importOne = { uri ->
+                    check(authorized())
+                    if (externalShare) require(hasReadGrant(uri))
+                    val type = contentResolver.getType(uri)
+                    check(authorized())
+                    if (externalShare) require(hasReadGrant(uri))
+                    requireNotNull(contentResolver.openInputStream(uri)).use { input ->
+                        StickerLibrary.importSticker(this, input, type, ::authorized, collection)
+                    }.duplicate
+                }, onProgress = { progress ->
+                    runOnUiThread {
+                        if (!available()) { revoke(); return@runOnUiThread }
+                        val running = screen as? StickerImportScreenState.Running ?: return@runOnUiThread
+                        screen = running.copy(progress = progress)
+                    }
+                })
+            runOnUiThread {
+                if (!available()) { revoke(); return@runOnUiThread }
+                if (screen is StickerImportScreenState.Running) screen = StickerImportScreenState.Result(report)
+            }
+        }
+    }
+
+    private fun requestStop() {
+        val current = screen as? StickerImportScreenState.Running ?: return
+        if (!available()) { revoke(); return }
+        stopAfterCurrent.set(true)
+        screen = current.copy(stopping = true)
+    }
+
+    private fun fail() {
+        if (!available()) { revoke(); return }
+        sources = emptyList(); selectedPack = null
+        screen = StickerImportScreenState.Error
+    }
+    override fun onResume() { super.onResume(); if (!available()) revoke() }
     override fun onDestroy() {
-        revoked.set(true); confirmation?.dismiss(); confirmation = null
-        observer?.close(); observer = null; io.shutdownNow()
+        revoked.set(true); io.shutdownNow(); clearPrivateState()
+        observer?.close(); observer = null
         super.onDestroy()
     }
 

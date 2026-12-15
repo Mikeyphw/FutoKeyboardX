@@ -1,45 +1,54 @@
 package org.futo.inputmethod.latin.uix.stickers
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
-import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionConfirmation
+import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
 import java.io.File
 import java.io.FileOutputStream
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Only user-selected document URIs; no exported entry point, broad grants or automatic backup. */
-class CollectionBackupActivity : Activity() {
+class CollectionBackupActivity : PrivateCollectionActivity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val revoked = AtomicBoolean(false)
     private var lockObserver: SequenceLockObserver? = null
-    private var dialog: AlertDialog? = null
-    private var pending = 0
-    private var busy = false
+    private data class Prompt(val message: String, val confirmLabel: Int, val accept: () -> Unit)
+    private var prompt by mutableStateOf<Prompt?>(null)
+    private var pending by mutableIntStateOf(0)
+    private var phase by mutableStateOf<BackupPhase?>(null)
+    private var transfer by mutableStateOf<BackupTransfer?>(null)
+    private var overview by mutableStateOf<BackupSummary?>(null)
+    private var review by mutableStateOf<BackupReview?>(null)
+    private var result by mutableStateOf<Int?>(null)
     private var staging: BackupStaging? = null // accessed only on the worker
     private var snapshot: CollectionBackup.Snapshot? = null // accessed only on the worker
-    private var root: LinearLayout? = null
+    private var reviewedInventory: BackupInventory? = null // accessed only on the worker
+    private val busy get() = phase != null
 
     private fun authorized() = !revoked.get() && LocalCollections.unlocked(this)
     private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun guard() { check(authorized() && !Thread.currentThread().isInterrupted) }
+    private fun idle() = available() && !busy && pending == 0 && prompt == null && review == null
+    private fun clearUi() { prompt = null; review = null; overview = null; result = null; transfer = null; phase = null; pending = 0 }
     private fun revoke() {
-        revoked.set(true); dialog?.dismiss(); root?.removeAllViews(); finish()
+        revoked.set(true); clearUi(); revokeCollectionContent(); finish()
     }
     private fun cleanup() {
-        snapshot = null
+        snapshot = null; reviewedInventory = null
         try { staging?.close() } finally { staging = null }
     }
 
@@ -50,65 +59,85 @@ class CollectionBackupActivity : Activity() {
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
         title = getString(R.string.futox_backup_title)
-        render()
+        showContent()
+        refresh()
     }
-    override fun onResume() { super.onResume(); if (!available()) revoke() }
+    override fun onResume() { super.onResume(); if (!available()) revoke() else if (idle()) refresh() }
     override fun onDestroy() {
-        revoked.set(true); dialog?.dismiss(); lockObserver?.close(); root = null
-        // Do not race deletion against an in-flight read. Revocation stops the next chunk;
-        // the queued cleanup releases the session even when the activity no longer exists.
+        revoked.set(true); clearUi(); lockObserver?.close()
+        // Queued cleanup cannot race an in-flight read or publication.
         worker.execute { runCatching { cleanup() } }
         worker.shutdown()
         super.onDestroy()
     }
 
-    private fun render() {
+    private fun navigateBack() {
+        if (!available()) { revoke(); return }
+        if (busy || pending != 0) return
+        prompt?.let { resolvePrompt(it, false); return }
+        review?.let { resolveReview(it, false); return }
+        revoke()
+    }
+
+    private fun showContent() {
         if (!available()) return
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; isSaveEnabled = false
-            val pad = (16 * resources.displayMetrics.density).toInt(); setPadding(pad, pad, pad, pad)
+        setCollectionContent {
+            BackHandler { navigateBack() }
+            CollectionBackupScreen(overview, review, phase, transfer, pending != 0, result,
+                !busy && pending == 0 && prompt == null && review == null,
+                ::navigateBack, ::refresh, ::confirmExport, { choose(IMPORT) }, ::confirmCleanup, ::resolveReview,
+                { if (idle()) StickerManagerActivity.launch(this) })
+            prompt?.let { current ->
+                CollectionConfirmation(stringResource(R.string.futox_backup_title), current.message, stringResource(current.confirmLabel),
+                    onConfirm = { resolvePrompt(current, true) }, onCancel = { resolvePrompt(current, false) })
+            }
         }
-        root = layout
-        layout.addView(TextView(this).apply {
-            setText(R.string.futox_backup_warning)
-            isSaveEnabled = false
-            accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE
-        })
-        fun button(label: Int, action: () -> Unit) {
-            layout.addView(Button(this).apply {
-                setText(label); isAllCaps = false; isSaveEnabled = false
-                minimumHeight = (48 * resources.displayMetrics.density).toInt()
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-                isEnabled = !busy && pending == 0
-                setOnClickListener { if (available() && !busy && pending == 0) action() }
-            })
+    }
+
+    private fun resolvePrompt(expected: Prompt, accept: Boolean) {
+        if (!available() || prompt !== expected) return
+        prompt = null // Consume before dispatch; repeated confirmation cannot replay the operation.
+        if (accept) expected.accept()
+    }
+
+    private fun refresh() {
+        if (!idle()) return
+        work(BackupPhase.OVERVIEW, { inventory().summary }) { overview = it }
+    }
+
+    private fun inventory(): BackupInventory = StickerLibrary.locked(this) { repo, store ->
+        synchronized(store) { guard(); BackupInventory(store.library(), repo.list()) }
+    }
+
+    private fun confirmExport() {
+        if (!idle()) return
+        prompt = Prompt(getString(R.string.futox_backup_warning), R.string.futox_seq_export) { choose(EXPORT) }
+    }
+
+    private fun confirmCleanup() {
+        if (!idle()) return
+        prompt = Prompt(getString(R.string.futox_backup_cleanup_confirm), R.string.futox_backup_cleanup) {
+            work(BackupPhase.CLEANING, {
+                StickerLibrary.locked(this) { repo, store ->
+                    guard(); store.cleanDanglingEntries(repo.list().map { it.id }.toSet())
+                }
+                // Opening and closing performs the same confined orphan cleanup as transfers.
+                BackupStaging.open(cacheDir).use { guard() }
+            }) { completed(R.string.futox_backup_done) }
         }
-        button(R.string.futox_seq_export) { choose(EXPORT) }
-        button(R.string.resource_importer_import_button) { choose(IMPORT) }
-        button(R.string.futox_backup_cleanup) {
-            dialog = AlertDialog.Builder(this).setMessage(R.string.futox_backup_cleanup_confirm)
-                .setPositiveButton(android.R.string.ok) { _, _ -> work({
-                    StickerLibrary.locked(this) { repo, store ->
-                        guard(); store.cleanDanglingEntries(repo.list().map { it.id }.toSet())
-                    }
-                    // Opening and closing performs the same confined orphan cleanup as transfers.
-                    BackupStaging.open(cacheDir).use { guard() }
-                }) { message(R.string.futox_backup_done) } }
-                .setNegativeButton(android.R.string.cancel, null).show()
-        }
-        if (busy) layout.addView(TextView(this).apply { setText(R.string.futox_backup_working); accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE })
-        setContentView(ScrollView(this).apply { isSaveEnabled = false; addView(layout) })
     }
 
     @Suppress("DEPRECATION")
     private fun choose(kind: Int) {
+        if (!idle()) return
+        result = null
         try {
-            pending = kind; render()
+            pending = kind
             val action = if (kind == IMPORT) Intent.ACTION_OPEN_DOCUMENT else Intent.ACTION_CREATE_DOCUMENT
             val request = Intent(action).addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
             if (kind == EXPORT) request.putExtra(Intent.EXTRA_TITLE, "futox-collections.fxb")
             startActivityForResult(request, kind)
-        } catch (_: Exception) { pending = 0; message(R.string.settings_unknown_error_title); render() }
+        } catch (_: Exception) { pending = 0; result = R.string.settings_unknown_error_title }
     }
     @Deprecated("Framework document result; transient grants only")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -116,28 +145,48 @@ class CollectionBackupActivity : Activity() {
         if (requestCode != pending || requestCode !in listOf(IMPORT, EXPORT)) return
         pending = 0
         if (!available()) { revoke(); return }
-        if (resultCode != RESULT_OK) { render(); return }
+        if (resultCode != RESULT_OK) return
         val uri = data?.data
-        if (uri == null || uri.scheme != "content") { message(R.string.settings_unknown_error_title); render(); return }
-        if (requestCode == EXPORT) work({ export(uri) }) { message(R.string.futox_backup_done) }
-        else work({ read(uri) }) { counts -> preview(counts) }
+        if (uri == null || uri.scheme != "content" || uri.authority.isNullOrBlank()) {
+            result = R.string.settings_unknown_error_title; return
+        }
+        if (requestCode == EXPORT) work(BackupPhase.STAGING_EXPORT, { export(uri) }) { completed(R.string.futox_backup_export_done) }
+        else work(BackupPhase.VERIFYING, { read(uri) }) { counts -> preview(counts) }
     }
 
-    private fun <T> work(action: () -> T, done: (T) -> Unit) {
+    private fun <T> work(operation: BackupPhase, action: () -> T, done: (T) -> Unit) {
         if (!available() || busy) return
-        busy = true; render()
+        phase = operation; transfer = null
+        if (operation != BackupPhase.OVERVIEW) result = null
         worker.execute {
-            val result = runCatching { guard(); action() }
-            if (result.isFailure) runCatching { cleanup() }
+            val outcome = runCatching { guard(); action() }
+            if (outcome.isFailure) runCatching { cleanup() }
             runOnUiThread {
-                busy = false
                 if (!available()) { revoke(); return@runOnUiThread }
-                render()
-                result.fold(done, { message(R.string.futox_backup_failed) })
+                phase = null; transfer = null
+                outcome.fold(done, {
+                    // A provider can leave a partial external document; never claim rollback or delete it.
+                    if (operation in setOf(BackupPhase.OVERVIEW, BackupPhase.RESTORING, BackupPhase.CLEANING)) overview = null
+                    // A failed refresh must not erase the result of a completed transfer.
+                    if (operation != BackupPhase.OVERVIEW || result == null) result = when (operation) {
+                        BackupPhase.STAGING_EXPORT -> R.string.futox_backup_export_uncertain
+                        BackupPhase.RESTORING -> R.string.futox_backup_restore_uncertain
+                        else -> R.string.futox_backup_failed
+                    }
+                })
             }
         }
     }
-    private fun message(id: Int) { if (available()) Toast.makeText(this, id, Toast.LENGTH_LONG).show() }
+
+    private fun completed(message: Int) { result = message; refresh() }
+
+    private fun publishProgress(written: Long, total: Long) {
+        runOnUiThread {
+            if (available() && phase in setOf(BackupPhase.STAGING_EXPORT, BackupPhase.WRITING_EXPORT)) {
+                phase = BackupPhase.WRITING_EXPORT; transfer = BackupTransfer(written, total)
+            }
+        }
+    }
 
     private fun export(uri: Uri) {
         BackupStaging.open(cacheDir).use { stage ->
@@ -150,6 +199,9 @@ class CollectionBackupActivity : Activity() {
                 output.flush(); raw.fd.sync()
             }
             guard()
+            val total = archive.length(); require(total > 0)
+            var written = 0L; var reported = 0L
+            publishProgress(0, total)
             // Never hold repository locks across an external document provider write.
             requireNotNull(contentResolver.openOutputStream(uri, "wt")).use { output ->
                 archive.inputStream().use { input ->
@@ -157,40 +209,50 @@ class CollectionBackupActivity : Activity() {
                     while (true) {
                         guard(); val count = input.read(buffer); if (count < 0) break
                         require(count > 0); guard(); output.write(buffer, 0, count)
+                        written += count
+                        if (written - reported >= 512 * 1024 || written == total) {
+                            publishProgress(written, total); reported = written
+                        }
                     }
                 }
-                guard(); output.flush()
+                guard(); check(written == total); output.flush()
             }
             guard()
         }
     }
-    private fun read(uri: Uri): String {
+    private fun read(uri: Uri): BackupReview {
         cleanup()
         val stage = BackupStaging.open(cacheDir).also { staging = it }
         val verified = requireNotNull(contentResolver.openInputStream(uri)).use { input ->
             CollectionBackup.read(input.buffered(), stage.directory, ::authorized)
         }
         // Preview is based on the verified private snapshot, never a second provider read.
-        StickerLibrary.locked(this) { repo, store ->
-            guard(); CollectionBackup.preflight(verified, repo, store, ::authorized)
+        val local = StickerLibrary.locked(this) { repo, store ->
+            synchronized(store) {
+                guard(); CollectionBackup.preflight(verified, repo, store, ::authorized)
+                BackupInventory(store.library(), repo.list())
+            }
         }
-        snapshot = verified
-        return getString(R.string.futox_backup_counts, verified.library.collections.size, verified.library.sequences.size,
-            verified.media.size, verified.media.sumOf { it.record.size })
+        snapshot = verified; reviewedInventory = local
+        return local.review(BackupInventory(verified.library, verified.media.map { it.record }))
     }
-    private fun preview(counts: String) {
-        // Discard staging if the user cancels or dismisses the dialog.
-        val preview = AlertDialog.Builder(this).setTitle(R.string.futox_backup_title)
-            .setMessage(counts + "\n\n" + getString(R.string.futox_backup_restore_confirm))
-            .setPositiveButton(android.R.string.ok) { _, _ -> work({
-                try {
-                    val verified = requireNotNull(snapshot)
-                    StickerLibrary.locked(this) { repo, store -> CollectionBackup.restore(verified, repo, store, ::authorized) }
-                } finally { cleanup() }
-            }) { message(R.string.futox_backup_done) } }
-            .setNegativeButton(android.R.string.cancel) { _, _ -> work({ cleanup() }) {} }
-            .setOnCancelListener { work({ cleanup() }) {} }.create()
-        dialog = preview; preview.show()
+    private fun preview(counts: BackupReview) { review = counts }
+
+    private fun resolveReview(expected: BackupReview, accept: Boolean) {
+        if (!available() || busy || review !== expected) return
+        review = null // Consume before dispatch. Cancel always releases the staged archive.
+        if (!accept) { work(BackupPhase.DISCARDING, { cleanup() }) {}; return }
+        work(BackupPhase.RESTORING, {
+            try {
+                val verified = requireNotNull(snapshot)
+                StickerLibrary.locked(this) { repo, store ->
+                    synchronized(store) {
+                        guard(); check(requireNotNull(reviewedInventory).matches(BackupInventory(store.library(), repo.list())))
+                        CollectionBackup.restore(verified, repo, store, ::authorized)
+                    }
+                }
+            } finally { cleanup() }
+        }) { completed(R.string.futox_backup_done) }
     }
     companion object {
         private const val IMPORT = 4301

@@ -102,7 +102,7 @@
 
         <activity android:name=".uix.stickers.StickerImportActivity"
             android:label="@string/futox_sticker_title"
-            android:theme="@android:style/Theme.Material.Light"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
 
         <activity android:name=".uix.stickers.StickerShareActivity"
@@ -133,11 +133,11 @@
 
         <activity android:name=".uix.collections.SequenceManagerActivity"
             android:label="@string/futox_seq_title"
-            android:theme="@android:style/Theme.Material.Light"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="false" />
         <activity android:name=".uix.collections.SequenceShareActivity"
             android:label="@string/futox_seq_title"
-            android:theme="@android:style/Theme.Material.Light"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

@@ -14,10 +14,20 @@ internal fun validSequenceUnicode(text: String): Boolean {
     return true
 }
 
+/** Editor validation shares the storage model's exact text rules. Collection names retain the store's trim policy. */
+internal fun validSequenceEditorLabel(label: String) =
+    label.length <= 120 && label.none { it.isISOControl() } && validSequenceUnicode(label)
+internal fun validSequenceEditorText(text: String) =
+    text.length in 1..SequenceRecord.MAX_TEXT && validSequenceUnicode(text)
+internal fun validCollectionEditorName(name: String): Boolean {
+    val trimmed = name.trim()
+    return trimmed.isNotBlank() && trimmed.length <= 80 && trimmed.none { it.isISOControl() } && validSequenceUnicode(trimmed)
+}
+
 data class SequenceDraft(val label: String, val text: String, val favorite: Boolean = false) {
     init {
-        require(label.length <= 120 && label.none { it.isISOControl() } && validSequenceUnicode(label)) { "Invalid label" }
-        require(text.length in 1..SequenceRecord.MAX_TEXT && validSequenceUnicode(text)) { "Invalid sequence text" }
+        require(validSequenceEditorLabel(label)) { "Invalid label" }
+        require(validSequenceEditorText(text)) { "Invalid sequence text" }
     }
 }
 

@@ -19,13 +19,20 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
         ui = (STICKERS / 'CollectionBackupActivity.kt').read_text()
         for guard in ('FLAG_SECURE', 'SequenceLockObserver', 'revoked.set(true)', 'Intent.ACTION_OPEN_DOCUMENT',
                       'Intent.ACTION_CREATE_DOCUMENT', 'uri.scheme != "content"', 'CollectionBackup.preflight',
-                      'setPositiveButton(android.R.string.ok)', 'CollectionBackup.restore', 'BackupStaging.open(cacheDir)',
-                      'accessibilityLiveRegion', 'minimumHeight = (48 *', 'store.cleanDanglingEntries'):
+                      'CollectionConfirmation(', 'resolvePrompt(current, true)', 'CollectionBackup.restore', 'BackupStaging.open(cacheDir)',
+                      'CollectionBackupScreen(', 'store.cleanDanglingEntries'):
             self.assertIn(guard, ui)
+        self.assertIn('CollectionStatus(', (STICKERS/'CollectionBackupScreen.kt').read_text())
+        shared_ui = (UIX/'collections/ui/CollectionUi.kt').read_text()
+        self.assertIn('liveRegion = LiveRegionMode.Polite', shared_ui)
+        self.assertIn('heightIn(min = 48.dp)', shared_ui)
+        self.assertIn('SecureFlagPolicy.SecureOn', shared_ui)
         for forbidden in ('takePersistableUriPermission', 'grantUriPermission(', 'ACTION_SEND', 'deleteDocument(', 'deleteRecursively('):
             self.assertNotIn(forbidden, ui)
-        self.assertIn('if (!incomingShare) button(root, R.string.futox_backup_title)',
-                      (UIX/'collections/SequenceManagerActivity.kt').read_text())
+        sequence = (UIX/'collections/SequenceManagerActivity.kt').read_text()
+        self.assertIn('allowBackup = !incomingShare', sequence)
+        self.assertIn('require(!incomingShare)', sequence)
+        self.assertIn('if (allowBackup) DropdownMenuItem', (UIX/'collections/ui/SequenceManagerScreen.kt').read_text())
         self.assertIn('CollectionBackupActivity.launch(this)', (STICKERS/'StickerManagerActivity.kt').read_text())
         self.assertLess(ui.index('output.flush(); raw.fd.sync()'), ui.index('contentResolver.openOutputStream(uri'))
 

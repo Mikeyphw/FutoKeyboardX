@@ -72,6 +72,26 @@ class StickerStaticChecks {
         check(data.query(sort = StickerSort.NAME) == listOf(c,b,a)); check(data.query(sort = StickerSort.SIZE) == listOf(a,b,c))
         check(data.query(sort = StickerSort.FORMAT) == listOf(c,a,b)); store.clearStickerRecents(); check(store.library().stickers.recents.isEmpty())
     }
+    fun managerCombinedFiltersAndStaleReferences() {
+        val store = CollectionStore(Memory())
+        val pack = store.create("Travel")
+        val absent = media(22)
+        store.assignSticker(a.id, null, pack); store.assignSticker(b.id, null, pack)
+        store.assignSticker(absent.id, null, pack)
+        store.labelSticker(a.id, "Zulu"); store.labelSticker(b.id, "Alpha")
+        store.tagSticker(b.id, listOf("Beach"))
+        store.favoriteSticker(b.id, true); store.favoriteSticker(absent.id, true)
+        store.recordStickerUse(a.id); store.recordStickerUse(absent.id); store.recordStickerUse(b.id)
+        val catalog = StickerCatalog(listOf(c, a, b), store.library())
+        check(catalog.query(StickerFilter.COLLECTION, pack, "travel", StickerSort.NAME) == listOf(b, a))
+        check(catalog.query(StickerFilter.FAVORITES, search = "BEACH", sort = StickerSort.SIZE) == listOf(b))
+        check(catalog.query(StickerFilter.RECENT, search = "png") == listOf(a))
+        check(catalog.query(StickerFilter.COLLECTION, "missing").isEmpty())
+        check(catalog.query(StickerFilter.FAVORITES, search = "unmatched").isEmpty())
+        check(catalog.query(StickerFilter.ALL, search = "Travel") == listOf(a, b))
+        // UI selection and sorting are read-only and must not mutate library or media records.
+        check(catalog.library == store.library() && catalog.records == listOf(c, a, b))
+    }
     fun pruneAndCorruption() {
         val mem = Memory(); val store = CollectionStore(mem)
         val pack = store.create("legacy"); val seq = store.createSequence("", "a", pack)

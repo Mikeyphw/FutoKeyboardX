@@ -44,9 +44,12 @@ class StaticStickerIntegrationTests(unittest.TestCase):
 
     def test_batch_confirmation_and_pack_routes(self):
         importer = (UIX/'stickers/StickerImportActivity.kt').read_text()
-        for guard in ['MAX_BATCH = 16', 'EXTRA_ALLOW_MULTIPLE', 'ACTION_SEND_MULTIPLE', 'sources.distinct()', 'checkUriPermission(', 'setPositiveButton(android.R.string.ok)', 'FLAG_SECURE', 'StickerLibrary.importSticker', 'choosePack(sources)', 'collection)', 'unconfirmed++']:
+        for guard in ['MAX_BATCH = 16', 'EXTRA_ALLOW_MULTIPLE', 'ACTION_SEND_MULTIPLE', 'sources.distinct()', 'checkUriPermission(', 'onConfirm = ::startImport', 'FLAG_SECURE', 'StickerLibrary.importSticker', 'prepareReview(incoming)', 'collection)']:
             self.assertIn(guard, importer)
         self.assertNotIn('takePersistableUriPermission', importer)
+        batch = (UIX/'stickers/StickerImportBatch.kt').read_text()
+        self.assertIn('unconfirmed = progress.unconfirmed + 1', batch)
+        self.assertIn('if (!shouldContinue()) break', batch)
         manager = (UIX/'stickers/StickerManagerActivity.kt').read_text()
         for route in ['it.create(name)', 'it.rename(', 'it.delete(', 'it.reorder(', 'it.reorderEntry(', 'it.assignSticker(', 'it.createCollectionForSticker(', 'it.labelSticker(', 'it.tagSticker(', 'it.favoriteSticker(', 'it.clearStickerRecents()', 'StickerLibrary.delete', 'FLAG_SECURE']:
             self.assertIn(route, manager)

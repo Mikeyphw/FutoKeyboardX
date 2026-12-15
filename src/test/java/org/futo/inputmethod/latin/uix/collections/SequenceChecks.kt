@@ -68,6 +68,54 @@ class SequenceChecks {
         store.reorderSequence(two,0); store.reorderEntry(a,two.entry,0); check(store.library().query(SequenceFilter.COLLECTION,a) == listOf(two,favorite)); check(store.library().sequences == listOf(two,favorite))
         store.clearSequenceRecents(); check(store.library().recents.isEmpty())
     }
+    fun managerFilteredExport() {
+        val group = store.create("Collection")
+        val one = store.createSequence("Family", exact, group)
+        val two = store.createSequence("Family alternate", "alternate")
+        store.createSequence("Unrelated", "other", group)
+        store.favoriteSequence(one, true)
+        val favorite = store.library().sequences.first { it.id == one.id }
+        store.recordSequenceUse(two); store.recordSequenceUse(favorite)
+        val lib = store.library()
+        val visible = lib.query(SequenceFilter.COLLECTION, group, "family")
+        check(visible == listOf(favorite))
+        check(SequenceTransfer.importJson(SequenceTransfer.exportJson(visible.map { it.draft })) == listOf(favorite.draft))
+        check(lib.query(SequenceFilter.RECENT, search = "family") == listOf(favorite, two))
+        check(lib.query(SequenceFilter.FAVORITES, search = "👩🏽‍💻") == listOf(favorite))
+        check(lib.query(SequenceFilter.FAVORITES, search = "alternate").isEmpty())
+        store.favoriteSequence(favorite, false)
+        refuses { store.favoriteSequence(favorite, false) }
+        check(store.library().query(SequenceFilter.FAVORITES).isEmpty())
+    }
+    fun editorValidationAndExactSave() {
+        check(validSequenceEditorLabel(""))
+        check(validSequenceEditorLabel("x".repeat(120)))
+        check(!validSequenceEditorLabel("x".repeat(121)))
+        check(!validSequenceEditorLabel("line\nbreak"))
+        check(!validSequenceEditorLabel("\ud800"))
+        check(!validSequenceEditorText(""))
+        check(validSequenceEditorText(exact))
+        check(validSequenceEditorText("x".repeat(SequenceRecord.MAX_TEXT)))
+        check(!validSequenceEditorText("x".repeat(SequenceRecord.MAX_TEXT + 1)))
+        check(!validSequenceEditorText("\udc00"))
+        check(validCollectionEditorName("  Pack  "))
+        check(!validCollectionEditorName("   "))
+        check(!validCollectionEditorName("x".repeat(81)))
+        check(!validCollectionEditorName("a\nb"))
+        check(!validCollectionEditorName("\ud800"))
+        val group = store.create("  Pack  ")
+        val draft = SequenceDraft("  label  ", exact)
+        val created = store.createSequence(draft.label, draft.text, group)
+        check(created.draft == draft)
+        check(store.library().collections.single().entries == listOf(created.entry))
+        store.editSequence(created, "", "\n$exact\r\n")
+        check(store.library().sequences.single().text == "\n$exact\r\n")
+        check(store.library().collections.single().entries == listOf(created.entry))
+        val before = memory.bytes!!.copyOf()
+        refuses { store.editSequence(created, "stale", "text") }
+        refuses { store.createSequence("", exact, "missing") }
+        check(memory.bytes!!.contentEquals(before))
+    }
     fun recentBound() {
         val rows = (0..70).map { store.createSequence("", "s-$it") }; rows.forEach(store::recordSequenceUse)
         check(store.library().recents == rows.takeLast(SequenceRecord.MAX_RECENTS).reversed().map { it.id })

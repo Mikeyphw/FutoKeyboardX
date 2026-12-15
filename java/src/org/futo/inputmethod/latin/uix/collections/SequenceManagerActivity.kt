@@ -1,58 +1,58 @@
 package org.futo.inputmethod.latin.uix.collections
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.text.InputType
-import android.view.View
 import android.view.WindowManager
-import android.view.inputmethod.EditorInfo
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ListView
-import android.widget.ScrollView
-import android.widget.TextView
 import android.widget.Toast
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity
+import org.futo.inputmethod.latin.uix.collections.ui.SequenceManagerScreen
+import org.futo.inputmethod.latin.uix.collections.ui.SequencePrompt
+import org.futo.inputmethod.latin.uix.collections.ui.SequencePromptContent
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.concurrent.Executors
 
 /** Explicit, private sequence editor. External shares enter only through the restricted subclass. */
-open class SequenceManagerActivity : Activity() {
+open class SequenceManagerActivity : PrivateCollectionActivity() {
     protected open val incomingShare = false
-    private var selectedCollection: String? = null
+    private var selectedCollection: String? by mutableStateOf(null)
+    private var filter by mutableStateOf(SequenceFilter.ALL)
+    private var query by mutableStateOf("")
+    private var library by mutableStateOf(SequenceLibrary())
+    private var mounted = false
+    @Volatile private var revoked = false
     private var lockObserver: SequenceLockObserver? = null
     private val io = Executors.newSingleThreadExecutor()
     private var pendingImport: String? = null
     private var pendingExport: ByteArray? = null
-    private var busy = false
-    private var activeDialog: AlertDialog? = null
-    private var content: LinearLayout? = null
+    private var busy by mutableStateOf(false)
+    private var prompt: SequencePrompt? by mutableStateOf(null)
 
     private val store get() = LocalCollections.get(this)
-    private fun available() = !isFinishing && !isDestroyed && LocalCollections.unlocked(this)
+    private fun available() = !revoked && !isFinishing && !isDestroyed && LocalCollections.unlocked(this)
     private fun error() {
-        if (!available()) { finish(); return }
+        if (!available()) { revoke(); return }
         Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show()
     }
     private inline fun safely(action: () -> Unit) {
-        if (!available()) { finish(); return }
+        if (!available()) { revoke(); return }
+        if (busy) return
         try { action() } catch (_: Exception) { error() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (!available()) { finish(); return }
+        if (!available()) { revoke(); return }
         title = getString(R.string.futox_seq_title)
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
@@ -84,96 +84,129 @@ open class SequenceManagerActivity : Activity() {
     }
 
     private fun revoke() {
-        activeDialog?.dismiss(); activeDialog = null
+        if (revoked) return
+        revoked = true
+        io.shutdownNow()
+        prompt = null
         pendingExport = null; pendingImport = null
-        content?.removeAllViews()
+        clearPrivateState()
+        revokeCollectionContent()
         finish()
     }
     override fun onDestroy() {
+        revoked = true
         lockObserver?.close(); lockObserver = null
-        activeDialog?.dismiss(); activeDialog = null
+        prompt = null
         pendingExport = null; pendingImport = null
-        content = null
+        clearPrivateState()
         io.shutdownNow()
         super.onDestroy()
     }
     override fun onResume() {
         super.onResume()
         if (!available()) revoke()
-        else if (!busy && activeDialog?.isShowing != true && content != null) safely { showLibrary() }
+        else if (!busy && prompt == null && mounted) safely { showLibrary() }
     }
 
-    private fun column() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        val pad = (12 * resources.displayMetrics.density).toInt()
-        setPadding(pad, pad, pad, pad)
-    }
-    private fun button(parent: LinearLayout, label: CharSequence, click: () -> Unit) = Button(this).apply {
-        text = label; isAllCaps = false
-        setOnClickListener { safely(click) }
-        parent.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-    }
-    private fun button(parent: LinearLayout, label: Int, click: () -> Unit) = button(parent, getString(label), click)
-    private fun editor(value: String, hintId: Int, multiline: Boolean): EditText = EditText(this).apply {
-        isSaveEnabled = false
-        if (Build.VERSION.SDK_INT >= 26) importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
-        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
-            if (multiline) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
-        imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
-        if (Build.VERSION.SDK_INT >= 26) imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-        setSingleLine(!multiline)
-        if (multiline) minLines = 3
-        setHint(hintId)
-        setText(value)
-    }
-    private fun dialog(builder: AlertDialog.Builder): AlertDialog {
-        activeDialog?.dismiss()
-        return builder.create().also { d ->
-            activeDialog = d
-            d.setOnDismissListener { if (activeDialog === d) activeDialog = null }
-            d.show()
+    /** Consume non-form actions before dispatch. Only definite validation failures retain a form.
+     * Never retry an uncertain write or retain a form because the post-write refresh failed. */
+    private fun resolvePrompt(expected: SequencePrompt, action: () -> Unit, retainOnFailure: Boolean) {
+        if (prompt !== expected) return
+        if (!available()) { revoke(); return }
+        if (busy) return
+        if (!retainOnFailure) prompt = null
+        try {
+            action()
+        } catch (failure: Exception) {
+            if (prompt === expected && !(retainOnFailure && failure is IllegalArgumentException)) prompt = null
+            error()
+            if (retainOnFailure && prompt == null) safely { showLibrary() }
+            return
         }
+        if (prompt === expected) prompt = null
+        if (retainOnFailure) safely { showLibrary() }
     }
+
+    private inline fun managerAction(action: () -> Unit) {
+        if (prompt != null) return
+        safely(action)
+    }
+
+    private fun cancelPrompt(expected: SequencePrompt) {
+        if (prompt === expected) prompt = null
+    }
+
     private fun choose(title: CharSequence, options: List<Pair<CharSequence, () -> Unit>>) {
         if (options.isEmpty()) return
-        dialog(AlertDialog.Builder(this).setTitle(title).setItems(options.map { it.first }.toTypedArray()) { _, n -> safely(options[n].second) }
-            .setNegativeButton(android.R.string.cancel, null))
+        prompt = SequencePrompt.Choice(title.toString(), options.map { it.first.toString() to it.second })
     }
     private fun confirm(title: CharSequence, message: CharSequence, accept: () -> Unit) {
-        dialog(AlertDialog.Builder(this).setTitle(title).setMessage(message)
-            .setPositiveButton(android.R.string.ok) { _, _ -> safely(accept) }.setNegativeButton(android.R.string.cancel, null))
+        prompt = SequencePrompt.Confirmation(title.toString(), message.toString(), accept)
+    }
+
+    private fun clearPrivateState() {
+        prompt = null
+        library = SequenceLibrary()
+        selectedCollection = null
+        filter = SequenceFilter.ALL
+        query = ""
+        mounted = false
+    }
+
+    /** New/imported records must not disappear behind an old search or favorites/recents filter. */
+    private fun revealNewRecords() {
+        query = ""
+        filter = if (selectedCollection == null) SequenceFilter.ALL else SequenceFilter.COLLECTION
     }
 
     private fun showLibrary() {
+        if (!available()) { revoke(); return }
         val lib = store.library()
         if (selectedCollection != null && lib.collections.none { it.id == selectedCollection }) selectedCollection = null
-        val root = column(); content = root
-        val list = lib.query(if (selectedCollection == null) SequenceFilter.ALL else SequenceFilter.COLLECTION, selectedCollection)
-        val group = lib.collections.find { it.id == selectedCollection }
-        button(root, group?.name ?: getString(R.string.futox_seq_all)) { chooseCollection() }
-        button(root, R.string.futox_seq_new) { edit(null) }
-        button(root, R.string.futox_seq_collections) { collectionMenu() }
-        button(root, R.string.resource_importer_import_button) { importMenu() }
-        button(root, R.string.futox_seq_export) { exportMenu(list) }.isEnabled = list.isNotEmpty()
-        if (!incomingShare) button(root, R.string.futox_backup_title) { org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity.launch(this) }
-        val rows = ListView(this).apply {
-            isSaveEnabled = false
-            adapter = ArrayAdapter(this@SequenceManagerActivity, android.R.layout.simple_list_item_1,
-                list.map { display(it) })
-            setOnItemClickListener { _, _, position, _ -> safely { edit(list[position]) } }
-            setOnItemLongClickListener { _, _, position, _ -> safely { sequenceMenu(list[position]) }; true }
+        if (selectedCollection != null) filter = SequenceFilter.COLLECTION
+        else if (filter == SequenceFilter.COLLECTION) filter = SequenceFilter.ALL
+        library = lib
+        if (mounted) return
+        mounted = true
+        setCollectionContent {
+            val current = prompt
+            if (current !is SequencePrompt.Editor) SequenceManagerScreen(
+                library = library, filter = filter, collection = selectedCollection, query = query,
+                busy = busy, allowBackup = !incomingShare,
+                onBack = { revoke() },
+                onQuery = { value -> managerAction { if (value.length <= 512) query = value } },
+                onFilter = { next, group -> managerAction {
+                    require(next != SequenceFilter.COLLECTION || library.collections.any { it.id == group })
+                    selectedCollection = if (next == SequenceFilter.COLLECTION) group else null
+                    filter = next
+                } },
+                onNew = { managerAction { edit(null) } },
+                onCollections = { managerAction { collectionMenu() } },
+                onImport = { managerAction { importMenu() } },
+                onExport = { records -> managerAction {
+                    // Recheck the complete visible selection before opening the export menu.
+                    require(records == store.library().query(filter, selectedCollection, query))
+                    exportMenu(records)
+                } },
+                onBackup = { managerAction {
+                    require(!incomingShare)
+                    org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity.launch(this)
+                } },
+                onEdit = { record -> managerAction { require(record in store.library().sequences); edit(record) } },
+                onFavorite = { record -> managerAction { store.favoriteSequence(record, !record.favorite); showLibrary() } },
+                onMenu = { record -> managerAction { sequenceMenu(record) } }
+            )
+            if (current != null) key(current) {
+                SequencePromptContent(current, { cancelPrompt(current) }) { action, retain ->
+                    resolvePrompt(current, action, retain)
+                }
+            }
         }
-        root.addView(rows, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        setContentView(root)
     }
     private fun display(record: SequenceRecord): String = buildString {
         if (record.favorite) append("★ ")
         if (record.label.isNotEmpty()) append(record.label).append('\n')
         append(shortPreview(record.text))
-    }
-    private fun chooseCollection() {
-        choose(getString(R.string.futox_seq_collections), listOf(getString(R.string.futox_seq_all) to { selectedCollection = null; showLibrary() }) +
-            store.library().collections.map { group -> group.name to { selectedCollection = group.id; showLibrary() } })
     }
     private fun collectionMenu() {
         val lib = store.library()
@@ -183,15 +216,12 @@ open class SequenceManagerActivity : Activity() {
         choose(getString(R.string.futox_seq_collections), options)
     }
     private fun collectionName(group: KeyboardCollection?) {
-        val name = editor(group?.name.orEmpty(), R.string.futox_seq_label, false)
-        val d = dialog(AlertDialog.Builder(this).setTitle(R.string.futox_seq_collections).setView(name)
-            .setPositiveButton(android.R.string.ok, null).setNegativeButton(android.R.string.cancel, null))
-        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { safely {
-            if (group == null) selectedCollection = store.create(name.text.toString()) else {
-                require(store.snapshot().any { it == group }); store.rename(group.id, name.text.toString())
+        prompt = SequencePrompt.Name(group?.name.orEmpty()) { name ->
+            require(validCollectionEditorName(name))
+            if (group == null) selectedCollection = store.create(name) else {
+                require(store.snapshot().any { it == group }); store.rename(group.id, name)
             }
-            d.dismiss(); showLibrary()
-        } }
+        }
     }
     private fun manageCollection(group: KeyboardCollection) {
         val groups = store.snapshot(); val index = groups.indexOf(group); require(index >= 0)
@@ -207,20 +237,18 @@ open class SequenceManagerActivity : Activity() {
         choose(group.name, opts)
     }
     private fun edit(record: SequenceRecord?) {
-        val root = column()
-        val label = editor(record?.label.orEmpty(), R.string.futox_seq_label, false)
-        val payload = editor(record?.text.orEmpty(), R.string.futox_seq_text, true)
-        root.addView(label); root.addView(payload)
-        val scroll = ScrollView(this).apply { addView(root) }
-        val d = dialog(AlertDialog.Builder(this).setTitle(if (record == null) R.string.futox_seq_new else R.string.user_dict_settings_context_menu_edit_title)
-            .setView(scroll).setPositiveButton(android.R.string.ok, null).setNegativeButton(android.R.string.cancel, null))
-        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { safely {
-            // No trim, normalization, line splitting or use of the displayed preview.
-            val draft = SequenceDraft(label.text.toString(), payload.text.toString(), record?.favorite ?: false)
-            if (record == null) store.createSequence(draft.label, draft.text, selectedCollection)
-            else store.editSequence(record, draft.label, draft.text)
-            d.dismiss(); showLibrary()
-        } }
+        val lib = store.library()
+        require(record == null || record in lib.sequences)
+        val initial = selectedCollection?.takeIf { id -> lib.collections.any { it.id == id } }
+        prompt = SequencePrompt.Editor(record, lib.collections, initial) { draft, destination ->
+            // Save only exact validated editor values; never use the preview or normalize the sequence.
+            if (record == null) {
+                require(destination == null || store.snapshot().any { it.id == destination })
+                store.createSequence(draft.label, draft.text, destination)
+                selectedCollection = destination
+                revealNewRecords()
+            } else store.editSequence(record, draft.label, draft.text)
+        }
     }
     private fun sequenceMenu(record: SequenceRecord) {
         val lib = store.library(); require(record in lib.sequences)
@@ -253,28 +281,23 @@ open class SequenceManagerActivity : Activity() {
         destinations.forEach { group -> opts.add(group.name to { store.assignSequence(record, source, group.id); showLibrary() }) }
         opts.add(getString(R.string.futox_seq_new) to {
             // Creation and assignment occur in one atomic replacement, not two writes.
-            val name = editor("", R.string.futox_seq_label, false)
-            val d = dialog(AlertDialog.Builder(this).setTitle(R.string.futox_seq_collections).setView(name)
-                .setPositiveButton(android.R.string.ok, null).setNegativeButton(android.R.string.cancel, null))
-            d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { safely {
-                selectedCollection = store.createCollectionForSequence(record, source, name.text.toString()); d.dismiss(); showLibrary()
-            } }
+            prompt = SequencePrompt.Name("") { name ->
+                require(validCollectionEditorName(name))
+                selectedCollection = store.createCollectionForSequence(record, source, name)
+            }
         })
         choose(getString(R.string.futox_seq_move), opts)
     }
     private fun parse(raw: String, type: String) = if (type == SequenceTransfer.MIME_JSON) SequenceTransfer.importJson(raw) else SequenceTransfer.text(raw)
     private fun preview(drafts: List<SequenceDraft>) {
         require(drafts.isNotEmpty())
-        val root = column()
-        val previewList = ListView(this).apply {
-            isSaveEnabled = false
-            adapter = ArrayAdapter(this@SequenceManagerActivity, android.R.layout.simple_list_item_1,
-                drafts.map { (if (it.label.isEmpty()) "" else it.label + "\n") + shortPreview(it.text) })
+        val destination = selectedCollection
+        prompt = SequencePrompt.ImportPreview(drafts.toList()) {
+            require(destination == null || store.snapshot().any { it.id == destination })
+            store.importSequences(drafts, destination)
+            selectedCollection = destination
+            revealNewRecords(); showLibrary()
         }
-        root.addView(previewList, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (240 * resources.displayMetrics.density).toInt()))
-        dialog(AlertDialog.Builder(this).setTitle("${getString(R.string.resource_importer_import_button)} (${drafts.size})").setView(root)
-            .setPositiveButton(android.R.string.ok) { _, _ -> safely { store.importSequences(drafts, selectedCollection); showLibrary() } }
-            .setNegativeButton(android.R.string.cancel, null))
     }
     private fun importMenu() {
         choose(getString(R.string.resource_importer_import_button), listOf(
@@ -347,7 +370,7 @@ open class SequenceManagerActivity : Activity() {
         require(!busy); busy = true
         io.execute {
             val result = runCatching {
-                check(LocalCollections.unlocked(this)); work()
+                check(!revoked && LocalCollections.unlocked(this)); work()
             }
             runOnUiThread {
                 busy = false
@@ -361,7 +384,7 @@ open class SequenceManagerActivity : Activity() {
         requireNotNull(contentResolver.openInputStream(uri)).use { input ->
             val buffer = ByteArray(8192)
             while (true) {
-                check(LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
+                check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
                 val n = input.read(buffer); if (n < 0) break
                 if (n == 0) throw IOException("Empty document read")
                 require(output.size() + n <= SequenceTransfer.MAX_BYTES)
@@ -371,11 +394,11 @@ open class SequenceManagerActivity : Activity() {
         return SequenceTransfer.decodeUtf8(output.toByteArray())
     }
     private fun writeDocument(uri: Uri, bytes: ByteArray) {
-        check(LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
+        check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
         // The user selected this destination. Do not retain a URI or write again on a lost result.
         requireNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
             for (offset in bytes.indices step 8192) {
-                check(LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
+                check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
                 stream.write(bytes, offset, minOf(8192, bytes.size - offset))
             }
             stream.flush()

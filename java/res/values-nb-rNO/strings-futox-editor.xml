@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Lagre</string>
+    <string name="futox_editor_preview">Forhåndsvisning</string>
+    <string name="futox_editor_invalid">Ugyldig inndata</string>
+</resources>

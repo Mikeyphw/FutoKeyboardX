@@ -60,6 +60,6 @@ class SequenceIntegrationTests(unittest.TestCase):
             self.assertEqual(localized.keys(), expected.keys(), str(file))
             self.assertTrue(all(v.strip() for v in localized.values()), str(file))
         used = set()
-        for file in [UIX / 'actions/EmojiAction.kt', UIX / 'actions/emoji/SequencePanel.kt', UIX / 'collections/SequenceManagerActivity.kt']:
+        for file in [UIX / 'actions/EmojiAction.kt', UIX / 'actions/emoji/SequencePanel.kt', UIX / 'collections/SequenceManagerActivity.kt', UIX / 'collections/ui/SequenceManagerScreen.kt', UIX / 'collections/ui/SequenceDialogs.kt']:
             used.update(re.findall(r'R\.string\.(futox_seq_\w+)', file.read_text()))
         self.assertEqual(used, expected.keys())

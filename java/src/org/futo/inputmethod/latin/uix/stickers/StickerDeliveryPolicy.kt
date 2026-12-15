@@ -82,6 +82,16 @@ internal class StickerEditorCapability(val packageName: String, private val api:
     private val mimeTypes = advertised.toList()
     val nativeAvailable = reviewedInstagram && StickerDeliveryPolicy.nativeAvailable(packageName, api, mimeTypes, nativeToken)
     val nativeEditorToken: String? get() = nativeToken.takeIf { nativeAvailable }
+
+    /** Presentation only. Does not issue a token, grant access or change the delivery predicate. */
+    fun nativeEditorStatus(): NativeEditorStatus = when {
+        packageName != StickerDeliveryPolicy.INSTAGRAM_PACKAGE -> NativeEditorStatus.NOT_INSTAGRAM
+        api < 33 -> NativeEditorStatus.API_UNSUPPORTED
+        StickerDeliveryPolicy.NATIVE_MIME !in mimeTypes -> NativeEditorStatus.NOT_ADVERTISED
+        !StickerDeliveryPolicy.nativeAvailable(packageName, api, mimeTypes, nativeToken) -> NativeEditorStatus.INVALID_SESSION
+        !nativeAvailable -> NativeEditorStatus.BUILD_NOT_VERIFIED
+        else -> NativeEditorStatus.READY
+    }
     fun acceptsNative(record: StickerRecord): Boolean = nativeAvailable && StickerDeliveryPolicy.nativeMediaWithinLimits(record)
     fun acceptsNative(mime: String, animated: Boolean): Boolean = nativeAvailable &&
         StickerDeliveryPolicy.acceptsNative(packageName, api, mimeTypes, nativeToken, mime, animated)

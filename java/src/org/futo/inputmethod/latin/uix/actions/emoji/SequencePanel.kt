@@ -2,16 +2,29 @@ package org.futo.inputmethod.latin.uix.actions.emoji
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,9 +34,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.futo.inputmethod.latin.R
@@ -38,45 +56,55 @@ import org.futo.inputmethod.latin.uix.collections.SequenceManagerActivity
 import org.futo.inputmethod.latin.uix.collections.SequenceRecord
 import org.futo.inputmethod.latin.uix.collections.SequenceTarget
 
-/** A category of the existing emoji action, not another IME or auto-send action. */
-@OptIn(ExperimentalFoundationApi::class)
+/** Embedded emoji category. No saved private state and no insertion from a management action. */
 @Composable
-fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean) {
+fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
+                  onRevoked: () -> Unit) {
     val context = manager.getContext()
     val view = LocalView.current
-    var library by remember { mutableStateOf<SequenceLibrary?>(null) }
-    var filter by remember { mutableStateOf(SequenceFilter.ALL) }
-    var collection by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<Int?>(null) }
-    var revoked by remember { mutableStateOf(false) }
-    var recentWarning by remember { mutableStateOf(false) }
+    var library by remember(target) { mutableStateOf<SequenceLibrary?>(null) }
+    var selection by remember(target) { mutableStateOf(SequencePanelSelection()) }
+    var error by remember(target) { mutableStateOf<Int?>(null) }
+    var revoked by remember(context) { mutableStateOf(false) }
+    var recentWarning by remember(target) { mutableStateOf(false) }
+    var confirmClear by remember(target, editingSearch) { mutableStateOf(false) }
 
     val current = target?.let(manager::isSequenceTargetCurrent) == true
-    LaunchedEffect(current) { if (!current) library = null }
-
+    fun revoke() {
+        if (revoked) return
+        revoked = true; library = null; selection = SequencePanelSelection()
+        confirmClear = false; error = null; recentWarning = false
+        onRevoked()
+        manager.closeActionWindow()
+    }
     fun refresh() {
-        if (target == null || revoked || !manager.isSequenceTargetCurrent(target)) {
+        if (target != null && !revoked && !manager.isSequenceTargetCurrent(target)) { revoke(); return }
+        if (target == null || revoked) {
             library = null
             error = R.string.action_clipboard_manager_error_device_locked_title.takeIf { !LocalCollections.unlocked(context) }
-                ?: R.string.settings_unknown_error_title
+                ?: R.string.futox_panel_unavailable
             return
         }
         try {
-            library = LocalCollections.get(context).library()
-            if (filter == SequenceFilter.COLLECTION && library?.collections?.none { it.id == collection } != false) {
-                filter = SequenceFilter.ALL; collection = null
-            }
+            val next = LocalCollections.get(context).library()
+            if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
+            selection = selection.normalized(next)
+            library = next
             error = null
         } catch (_: Exception) {
             library = null; error = R.string.settings_unknown_error_title
         }
     }
     fun launch(mode: String? = null, record: SequenceRecord? = null) {
+        if (editingSearch || target == null || revoked) return
         try {
-            check(!revoked && target != null && manager.isSequenceTargetCurrent(target))
-            if (record != null) require(record in LocalCollections.get(context).library().sequences)
-            SequenceManagerActivity.launch(context, mode, record, collection.takeIf { filter == SequenceFilter.COLLECTION })
-            manager.closeActionWindow()
+            if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
+            val state = LocalCollections.get(context).library()
+            if (record != null && record !in state.sequences) { refresh(); return }
+            val active = selection.normalized(state)
+            if (active != selection) { refresh(); return }
+            SequenceManagerActivity.launch(context, mode, record, active.collection)
+            revoke()
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
     fun insert(record: SequenceRecord) {
@@ -84,72 +112,132 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
         if (editingSearch || target == null || revoked) return
         recentWarning = false
         try {
+            if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
             val store = LocalCollections.get(context)
             if (record !in store.library().sequences) { refresh(); return }
             when (manager.insertSequence(target, record.text)) {
                 SequenceInsertResult.ACCEPTED -> {
                     runCatching { manager.performHapticAndAudioFeedback(Constants.CODE_EMOJI, view) }
                     if (target.recordRecent) {
-                        try { store.recordSequenceUse(record) } catch (_: Exception) { recentWarning = true }
+                        try {
+                            if (manager.isSequenceTargetCurrent(target)) store.recordSequenceUse(record)
+                        } catch (_: Exception) { recentWarning = true }
                     }
                     refresh()
                 }
-                else -> error = R.string.settings_unknown_error_title
+                else -> {
+                    if (!manager.isSequenceTargetCurrent(target)) revoke()
+                    else error = R.string.settings_unknown_error_title
+                }
             }
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
-    LaunchedEffect(target) { refresh() }
-    DisposableEffect(context) {
-        val observer = try {
-            SequenceLockObserver(context) {
-                revoked = true; library = null; manager.closeActionWindow()
-            }
-        } catch (_: RuntimeException) {
-            revoked = true; library = null; null
-        }
+    fun clearRecents() {
+        if (!confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
+        confirmClear = false
+        try {
+            if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
+            LocalCollections.get(context).clearSequenceRecents(); refresh()
+        } catch (_: Exception) { error = R.string.settings_unknown_error_title }
+    }
+    LaunchedEffect(target, current) {
+        if (target != null && !current) revoke() else refresh()
+    }
+    DisposableEffect(context, target) {
+        val observer = try { SequenceLockObserver(context) { revoke() } }
+        catch (_: RuntimeException) { revoke(); null }
         onDispose { observer?.close() }
     }
-    Column(Modifier.fillMaxWidth()) {
-        val state = library
-        if (state != null && !revoked && current) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = !editingSearch) { Text(stringResource(R.string.futox_seq_new)) }
-                TextButton(onClick = { launch() }, enabled = !editingSearch) { Text(stringResource(R.string.futox_seq_manage)) }
-                TextButton(onClick = { filter = SequenceFilter.ALL; collection = null }) { Text((if (filter == SequenceFilter.ALL) "✓ " else "") + stringResource(R.string.futox_seq_all)) }
-                TextButton(onClick = { filter = SequenceFilter.FAVORITES; collection = null }) { Text((if (filter == SequenceFilter.FAVORITES) "✓ " else "") + stringResource(R.string.futox_seq_favorites)) }
-                TextButton(onClick = { filter = SequenceFilter.RECENT; collection = null }) { Text((if (filter == SequenceFilter.RECENT) "✓ " else "") + stringResource(R.string.action_emoji_category_most_recently_used)) }
-                state.collections.forEach { group ->
-                    TextButton(onClick = { filter = SequenceFilter.COLLECTION; collection = group.id }) {
-                        Text((if (filter == SequenceFilter.COLLECTION && collection == group.id) "✓ " else "") + group.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                if (filter == SequenceFilter.RECENT && !editingSearch) {
-                    TextButton(onClick = {
-                        try { LocalCollections.get(context).clearSequenceRecents(); refresh() }
-                        catch (_: Exception) { error = R.string.settings_unknown_error_title }
-                    }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+    val state = library
+    if (state == null || revoked || !current) {
+        if (!revoked) Column(Modifier.fillMaxWidth().padding(8.dp)) {
+            Text(stringResource(error ?: R.string.futox_backup_working), color = if (error != null)
+                MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            if (error != null && current && !editingSearch) TextButton(onClick = { refresh() }) {
+                Text(stringResource(R.string.futox_panel_retry))
+            }
+        }
+        return
+    }
+    val presentation = remember(state, selection, query) { presentSequencePanel(state, selection, query) }
+    val enabled = !editingSearch
+    // All header content participates in the vertical scroll, including in short landscape IME windows.
+    LazyVerticalGrid(columns = GridCells.Adaptive(160.dp), modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                item { TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
+                item { TextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
+                if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
+                    TextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                 }
             }
-            if (recentWarning) Text(stringResource(R.string.action_emoji_category_most_recently_used) + ": " + stringResource(R.string.settings_unknown_error_title))
-            error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-            val rows = state.query(filter, collection, query)
-            if (rows.isEmpty()) Text(stringResource(R.string.action_emoji_search_no_results_found), Modifier.padding(8.dp))
-            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-                items(rows, key = { it.id }) { record ->
-                    Surface(Modifier.fillMaxWidth().padding(2.dp).combinedClickable(
-                        enabled = !editingSearch,
-                        onClick = { insert(record) },
-                        onLongClick = { launch(SequenceManagerActivity.MODE_MENU, record) }
-                    )) {
-                        Column(Modifier.padding(8.dp)) {
-                            if (record.favorite || record.label.isNotEmpty()) Text((if (record.favorite) "★ " else "") + record.label,
-                                style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(SequenceManagerActivity.shortPreview(record.text), maxLines = 4, overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.bodyLarge)
-                        }
+        }
+        item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
+                    SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
+                    FilterChip(selected = presentation.selection.filter == filter, onClick = {
+                        selection = SequencePanelSelection(filter); confirmClear = false
+                    }, label = { Text(stringResource(label), maxLines = 1) })
+                }
+                items(presentation.collections, key = { "collection-${it.id}" }) { group ->
+                    FilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
+                        onClick = { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false },
+                        label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
+                }
+            }
+        }
+        if (confirmClear && enabled && presentation.selection.filter == SequenceFilter.RECENT) item(key = "confirm", span = { GridItemSpan(maxLineSpan) }) {
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(8.dp)) {
+                    Text(stringResource(R.string.futox_panel_clear_confirm))
+                    Row {
+                        TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
+                        TextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                     }
                 }
             }
-        } else error?.let { Text(stringResource(it), Modifier.padding(8.dp), color = MaterialTheme.colorScheme.error) }
+        }
+        item(key = "status", span = { GridItemSpan(maxLineSpan) }) {
+            Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(stringResource(R.string.futox_panel_results, presentation.rows.size), style = MaterialTheme.typography.labelMedium)
+                if (editingSearch) Text(stringResource(R.string.futox_panel_finish_search), style = MaterialTheme.typography.bodySmall)
+                if (target?.recordRecent == false) Text(stringResource(R.string.futox_panel_no_history), style = MaterialTheme.typography.bodySmall)
+                if (recentWarning) Text(stringResource(R.string.futox_panel_history_failed), color = MaterialTheme.colorScheme.error)
+                error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+                if (presentation.rows.isEmpty()) Text(stringResource(if (presentation.emptyLibrary) R.string.futox_panel_empty
+                    else R.string.action_emoji_search_no_results_found), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        items(presentation.rows, key = { "sequence-${it.id}" }) { record ->
+            SequencePanelCard(record, enabled, { insert(record) }, { launch(SequenceManagerActivity.MODE_MENU, record) })
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert: () -> Unit, onManage: () -> Unit) {
+    val insertLabel = stringResource(R.string.futox_panel_insert)
+    val manageLabel = stringResource(R.string.futox_seq_manage)
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).combinedClickable(enabled = enabled, role = Role.Button,
+                onClickLabel = insertLabel, onLongClickLabel = manageLabel, onClick = onInsert, onLongClick = onManage).padding(8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (record.favorite || record.label.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (record.favorite) Icon(Icons.Default.Star, stringResource(R.string.futox_seq_favorites), tint = MaterialTheme.colorScheme.primary)
+                    if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,
+                    maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+            IconButton(onClick = onManage, enabled = enabled) { Icon(Icons.Default.MoreVert, manageLabel) }
+        }
     }
 }

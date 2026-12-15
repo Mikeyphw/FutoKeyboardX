@@ -32,6 +32,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -1177,6 +1179,11 @@ val EmojiAction = Action(
             private val sequenceSearchEditing = mutableStateOf(false)
             private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
 
+            private fun clearSequenceState() {
+                sequences.value = false; sequenceSearch.value = ""
+                sequenceSearchEditing.value = false; sequenceTarget.value = null
+            }
+
             @Composable
             override fun windowName(): String {
                 return stringResource(R.string.action_emoji_title)
@@ -1185,7 +1192,7 @@ val EmojiAction = Action(
             @Composable
             override fun WindowContents(keyboardShown: Boolean) {
                 if (sequences.value) {
-                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value)
+                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value, ::clearSequenceState)
                     return
                 }
                 val view = LocalView.current
@@ -1226,12 +1233,16 @@ val EmojiAction = Action(
                             ActionHeaderSearch(sequenceSearch, Modifier.weight(1.0f), privateText = true)
                             TextButton(onClick = { sequenceSearchEditing.value = false }) { Text(stringResource(R.string.label_done_key)) }
                         } else {
-                            TextButton(onClick = {
-                                sequences.value = false; sequenceSearch.value = ""; sequenceTarget.value = null
-                            }) { Text(stringResource(R.string.action_emoji_title)) }
-                            TextButton(onClick = { sequenceSearchEditing.value = true }) { Text(stringResource(R.string.label_search_key)) }
-                            if (sequenceSearch.value.isNotEmpty()) TextButton(onClick = { sequenceSearch.value = "" }) {
-                                Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear))
+                            IconButton(onClick = ::clearSequenceState) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_keyboard_modes_go_back))
+                            }
+                            Text(stringResource(R.string.futox_seq_title), Modifier.weight(1f), maxLines = 1)
+                            IconButton(onClick = { sequenceSearchEditing.value = true },
+                                enabled = sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.label_search_key))
+                            }
+                            if (sequenceSearch.value.isNotEmpty()) IconButton(onClick = { sequenceSearch.value = "" }) {
+                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.futox_panel_clear_search))
                             }
                         }
                     }

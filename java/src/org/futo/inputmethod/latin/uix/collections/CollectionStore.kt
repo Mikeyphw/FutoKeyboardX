@@ -350,6 +350,20 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
             }) })
     }
 
+    /** One validated metadata commit for a selection; stale catalogs cannot overwrite new changes. */
+    @Synchronized internal fun applyStickerBatch(expected: SequenceLibrary, ids: List<String>, change: StickerBatchChange,
+                                                authorized: () -> Boolean) {
+        val state = library()
+        require(state == expected)
+        check(authorized())
+        val next = stickerBatchPostimage(state, ids, change, newId)
+        if (next != state) {
+            val encoded = CollectionCodec.encode(next)
+            check(authorized())
+            storage.replace(encoded)
+        }
+    }
+
     /** Move or add membership without creating a second media copy. */
     fun assignSticker(id: String, from: String?, to: String?) = mutate { state ->
         require(validStickerId(id) && from != to)
@@ -375,5 +389,44 @@ class CollectionStore(private val storage: CollectionStorage, private val newId:
             } + KeyboardCollection(groupId, name.trim(), listOf(entry)))
         }
         return groupId
+    }
+}
+
+/** Metadata only. Every ID must already have been verified by the sticker repository. */
+internal sealed interface StickerBatchChange {
+    data class Favorite(val value: Boolean) : StickerBatchChange
+    data class Membership(val from: String?, val to: String?) : StickerBatchChange
+    data class NewPack(val name: String) : StickerBatchChange
+}
+
+internal fun stickerBatchPostimage(state: SequenceLibrary, ids: List<String>, change: StickerBatchChange,
+                                   newId: () -> String): SequenceLibrary {
+    require(ids.isNotEmpty() && ids.size <= StickerShelf.MAX_ITEMS && ids.distinct().size == ids.size && ids.all(::validStickerId))
+    val entries = ids.map { CollectionEntry(CollectionKind.STICKER, it) }
+    return when (change) {
+        is StickerBatchChange.Favorite -> {
+            val details = state.stickers.details.toMutableMap()
+            ids.forEach { id ->
+                val next = (details[id] ?: StickerDetails()).copy(favorite = change.value)
+                if (next == StickerDetails()) details.remove(id) else details[id] = next
+            }
+            state.copy(stickers = state.stickers.copy(details = details))
+        }
+        is StickerBatchChange.Membership -> {
+            require(change.from != change.to)
+            if (change.from != null) require(state.collections.any { it.id == change.from && it.entries.containsAll(entries) })
+            if (change.to != null) require(state.collections.any { it.id == change.to })
+            state.copy(collections = state.collections.map { pack -> when (pack.id) {
+                change.from -> pack.copy(entries = pack.entries.filterNot { it in entries })
+                change.to -> pack.copy(entries = pack.entries + entries.filterNot { it in pack.entries })
+                else -> pack
+            } })
+        }
+        is StickerBatchChange.NewPack -> {
+            val id = newId()
+            val name = change.name.trim()
+            require(state.collections.none { it.id == id || it.name == name })
+            state.copy(collections = state.collections + KeyboardCollection(id, name, entries))
+        }
     }
 }
