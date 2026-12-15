@@ -63,6 +63,8 @@ class CollectionReturnNavigationTest {
     private val context = instrumentation.targetContext
     private val device = UiDevice.getInstance(instrumentation)
     private val store get() = LocalCollections.get(context)
+    private fun privateActivityIntent(activity: Class<out android.app.Activity>) =
+        org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity.preparePrivateLaunch(Intent(context, activity))
 
     private fun node(selector: BySelector): UiObject2 = requireNotNull(device.wait(Until.findObject(selector), 5000L)) {
         "Required collection control did not appear"
@@ -195,7 +197,7 @@ class CollectionReturnNavigationTest {
             }
             LocalStickers.clearPreviewCache()
             fun entry() = LocalStickers.previewCacheEntry(imported.record, StickerLimits.THUMBNAIL_EDGE)
-            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java)
+            ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java)
                 .putExtra("sticker_group", group)).use {
                 visibleCard(token + "a")
                 val deadline = android.os.SystemClock.uptimeMillis() + 10_000L
@@ -269,13 +271,13 @@ class CollectionReturnNavigationTest {
         }
         try {
             val fast = import(short)
-            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java).putExtra("sticker_record", fast.id)).use { scenario ->
+            ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java).putExtra("sticker_record", fast.id)).use { scenario ->
                 play(); val animation = running(scenario)
                 stopped(scenario, fast, animation, 7000L) // natural completion, not the 15-second timer
                 check(LocalStickers.get(context).read(fast) { it.readBytes() }.contentEquals(short))
             }
             val slow = import(long)
-            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java).putExtra("sticker_record", slow.id)).use { scenario ->
+            ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java).putExtra("sticker_record", slow.id)).use { scenario ->
                 play(); val first = running(scenario)
                 node(By.text(context.getString(R.string.futox_sticker_stop)).enabled(true)).click()
                 stopped(scenario, slow, first)
@@ -354,7 +356,7 @@ class CollectionReturnNavigationTest {
         val choose = By.text(context.getString(R.string.futox_import_choose)).clickable(true)
         val before = StickerLibrary.catalog(context).records.map { it.id }
         ActivityScenario.launch<org.futo.inputmethod.latin.uix.stickers.StickerImportActivity>(
-            Intent(context, org.futo.inputmethod.latin.uix.stickers.StickerImportActivity::class.java)).use { scenario ->
+            privateActivityIntent(org.futo.inputmethod.latin.uix.stickers.StickerImportActivity::class.java)).use { scenario ->
             fun pendingCode(): Int {
                 var code: Int? = null
                 repeat(40) {
@@ -410,7 +412,7 @@ class CollectionReturnNavigationTest {
         val fixture = store.createSequence("Picker fixture", "Picker " + UUID.randomUUID(), null)
         val before = store.library()
         try {
-            ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)).use { scenario ->
+            ActivityScenario.launch<SequenceManagerActivity>(privateActivityIntent(SequenceManagerActivity::class.java)).use { scenario ->
                 fun code(): Int {
                     repeat(40) {
                         var value: Int? = null
@@ -447,7 +449,7 @@ class CollectionReturnNavigationTest {
     @Test fun backupDocumentPickerCancellationAndStaleResults() {
         val before = store.library()
         ActivityScenario.launch<org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity>(
-            Intent(context, org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity::class.java)).use { scenario ->
+            privateActivityIntent(org.futo.inputmethod.latin.uix.stickers.CollectionBackupActivity::class.java)).use { scenario ->
             fun code(): Int {
                 repeat(40) {
                     var value: Int? = null
@@ -482,10 +484,95 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    @Test fun privateDocumentProviderTransfersAndRevocation() {
+        val resolver = context.contentResolver
+        val executor = java.util.concurrent.Executors.newSingleThreadExecutor()
+        val root = android.net.Uri.parse("content://" + LifecycleDocumentFixtureProvider.AUTHORITY)
+        val tokens = mutableListOf<String>()
+        fun newToken() = UUID.randomUUID().toString().also { tokens.add(it) }
+        fun uri(token: String, kind: String) = root.buildUpon().appendPath(token).appendPath(kind).build()
+        fun status(token: String, method: String = "status") = requireNotNull(resolver.call(root, method, token, null))
+        fun await(predicate: () -> Boolean) {
+            for (attempt in 0 until 100) { if (predicate()) return; Thread.sleep(50) }
+            error("Provider fixture did not reach the expected state")
+        }
+        try {
+            val normal = newToken(); val io = PrivateDocumentIO()
+            val bytes = io.read(resolver, uri(normal, "read"), { true }) { it.readBytes() }
+            check(bytes.contentEquals(LifecycleDocumentFixtureProvider.FIXTURE))
+            io.write(resolver, uri(normal, "write"), { true }) { it.write(bytes); it.flush() }
+            check(io.read(resolver, uri(normal, "readback"), { true }) { it.readBytes() }.contentEquals(bytes))
+            io.revoke()
+            for (kind in listOf("open-block", "read-block", "write-block")) {
+                val token = newToken(); val scope = PrivateDocumentIO()
+                val live = java.util.concurrent.atomic.AtomicBoolean(true)
+                val entered = java.util.concurrent.CountDownLatch(1)
+                val operation = executor.submit<Boolean> {
+                    runCatching {
+                        if (kind == "write-block") scope.write(resolver, uri(token, kind), live::get) {
+                            entered.countDown(); it.write(ByteArray(1024 * 1024)); it.flush()
+                        } else scope.read(resolver, uri(token, kind), live::get) {
+                            entered.countDown(); it.read()
+                        }
+                    }.isFailure
+                }
+                try {
+                    await { status(token).getBoolean("opened") }
+                    if (kind != "open-block") check(entered.await(5, java.util.concurrent.TimeUnit.SECONDS))
+                    check(!operation.isDone)
+                    instrumentation.runOnMainSync { live.set(false); scope.revoke() }
+                    if (kind == "open-block") await { status(token).getBoolean("cancelled") }
+                    // Descriptor close/cancellation may not interrupt an already executing platform pipe syscall.
+                    // Release the synthetic peer after revocation and require rejection of the late result.
+                    status(token, "release")
+                    check(operation.get(10, java.util.concurrent.TimeUnit.SECONDS))
+                    check(runCatching { scope.read(resolver, uri(token, "read"), { true }) { it.read() } }.isFailure)
+                } finally { live.set(false); scope.revoke(); status(token, "release"); operation.cancel(true) }
+            }
+        } finally {
+            executor.shutdownNow()
+            tokens.forEach { runCatching { status(it, "cleanup") } }
+        }
+    }
+
+    @Test fun privateActivityRecreationDiscardsDraft() {
+        val marker = "Recreation fixture " + UUID.randomUUID().toString().take(8)
+        val before = store.library()
+        val intent = privateActivityIntent(SequenceManagerActivity::class.java)
+            .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
+        ActivityScenario.launch<SequenceManagerActivity>(intent).use { scenario ->
+            var original: SequenceManagerActivity? = null
+            scenario.onActivity { original = it }
+            withInteractiveWindows {
+                val app = AccessibilityWindowInfo.TYPE_APPLICATION
+                val editor = windowNode(app) { it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
+                    it.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
+                setNodeText(editor, marker)
+                windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
+            }
+            val monitor = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
+            val destroyed = java.util.concurrent.CountDownLatch(1)
+            val successor = java.util.concurrent.atomic.AtomicReference<android.app.Activity?>()
+            val callback = androidx.test.runner.lifecycle.ActivityLifecycleCallback { activity, stage ->
+                if (activity is SequenceManagerActivity && activity !== original) {
+                    if (stage == androidx.test.runner.lifecycle.Stage.CREATED) successor.set(activity)
+                    if (stage == androidx.test.runner.lifecycle.Stage.DESTROYED && successor.get() === activity) destroyed.countDown()
+                }
+            }
+            instrumentation.runOnMainSync { monitor.addLifecycleCallback(callback); requireNotNull(original).recreate() }
+            try {
+                check(destroyed.await(15, java.util.concurrent.TimeUnit.SECONDS)) { "Recreated private activity did not fail closed" }
+                check(successor.get() != null && successor.get() !== original)
+                check(store.library() == before)
+                check(device.findObject(By.textContains(marker)) == null)
+            } finally { instrumentation.runOnMainSync { monitor.removeLifecycleCallback(callback) } }
+        }
+    }
+
     @Test fun sequenceDraftSurvivesLiveRotation() {
         val marker = "Rotation fixture " + UUID.randomUUID().toString().take(8)
         val before = store.library().sequences.map { it.id }.toSet()
-        val intent = Intent(context, SequenceManagerActivity::class.java)
+        val intent = privateActivityIntent(SequenceManagerActivity::class.java)
             .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
         try {
             device.setOrientationNatural()
@@ -519,7 +606,7 @@ class CollectionReturnNavigationTest {
 
     @Test fun collectionFilterSelectionSemantics() {
         val app = AccessibilityWindowInfo.TYPE_APPLICATION
-        ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)).use {
+        ActivityScenario.launch<SequenceManagerActivity>(privateActivityIntent(SequenceManagerActivity::class.java)).use {
             withInteractiveWindows {
                 fun filter(resource: Int, selected: Boolean) = windowNode(app) { node ->
                     node.isEnabled && node.isClickable && node.isSelected == selected &&
@@ -541,7 +628,7 @@ class CollectionReturnNavigationTest {
         val app = AccessibilityWindowInfo.TYPE_APPLICATION
         val marker = "Visual fixture " + UUID.randomUUID().toString().take(8)
         val before = store.library().sequences.map { it.id }.toSet()
-        val intent = Intent(context, SequenceManagerActivity::class.java)
+        val intent = privateActivityIntent(SequenceManagerActivity::class.java)
             .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
         ActivityScenario.launch<SequenceManagerActivity>(intent).use {
             withInteractiveWindows {
@@ -1058,7 +1145,7 @@ class CollectionReturnNavigationTest {
             repeat(12) { i ->
                 created.add(store.createSequence("Extra $token $i", "fixture $i", group))
             }
-            val intent = Intent(context, SequenceManagerActivity::class.java)
+            val intent = privateActivityIntent(SequenceManagerActivity::class.java)
                 .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)
             ActivityScenario.launch<SequenceManagerActivity>(intent).use {
                 val action = visibleCard(first.label)
@@ -1121,7 +1208,7 @@ class CollectionReturnNavigationTest {
         val other = store.createSequence("Other $token", "another value", group)
         try {
             withInteractiveWindows {
-                ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)
+                ActivityScenario.launch<SequenceManagerActivity>(privateActivityIntent(SequenceManagerActivity::class.java)
                     .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)).use {
                     assertManagerAutomaticReturn(record.label, R.string.user_dict_settings_context_menu_edit_title) {
                         store.reorderEntry(group, record.entry, 1)
@@ -1154,7 +1241,7 @@ class CollectionReturnNavigationTest {
                 it.add(group, CollectionEntry(CollectionKind.STICKER, imported.record.id))
             }
             withInteractiveWindows {
-                ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java)
+                ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java)
                     .putExtra("sticker_group", group)).use {
                     assertManagerAutomaticReturn(token, R.string.futox_sticker_details)
                 }
@@ -1170,7 +1257,7 @@ class CollectionReturnNavigationTest {
         val group = store.create("Hardware return $token")
         val record = store.createSequence("Hardware $token", "hardware fixture", group)
         try {
-            ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)
+            ActivityScenario.launch<SequenceManagerActivity>(privateActivityIntent(SequenceManagerActivity::class.java)
                 .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)).use {
                 visibleCard(record.label).click()
                 node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
@@ -1220,7 +1307,7 @@ class CollectionReturnNavigationTest {
                 it.labelSticker(imported.record.id, label)
                 it.add(group, CollectionEntry(CollectionKind.STICKER, imported.record.id))
             }
-            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java)
+            ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java)
                 .putExtra("sticker_group", group)).use {
                 val primary = visibleCard(label)
                 assertTouchTarget(primary)

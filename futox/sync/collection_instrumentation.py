@@ -9,7 +9,7 @@ EXPECTED = {'collectionLocalizedResourceFormatting', 'privateSearchRtlDirectionA
             'privateSearchReleaseRejectsStaleConnections', 'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',
             'privateSearchLargeFontConfiguration', 'stickerImeAutomaticAccessibilityFocusReturn',
             'sequenceManagerHardwareNavigationAfterReturn', 'sequenceManagerAutomaticAccessibilityFocusReturn',
-            'stickerManagerAutomaticAccessibilityFocusReturn', 'stickerDocumentPickerRejectsObsoleteResult', 'sequenceDraftSurvivesLiveRotation', 'sequenceDocumentPickerCancellationAndStaleResults', 'backupDocumentPickerCancellationAndStaleResults', 'sequenceImeRemountRetainsFilterAndQuery', 'stickerImeRemountRetainsFilterAndPreview'}
+            'stickerManagerAutomaticAccessibilityFocusReturn', 'stickerDocumentPickerRejectsObsoleteResult', 'sequenceDraftSurvivesLiveRotation', 'sequenceDocumentPickerCancellationAndStaleResults', 'backupDocumentPickerCancellationAndStaleResults', 'sequenceImeRemountRetainsFilterAndQuery', 'stickerImeRemountRetainsFilterAndPreview', 'privateDocumentProviderTransfersAndRevocation', 'privateActivityRecreationDiscardsDraft'}
 
 
 def verify(directory):

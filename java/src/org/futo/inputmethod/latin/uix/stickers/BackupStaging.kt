@@ -28,13 +28,16 @@ internal class BackupStaging private constructor(val directory: File) : AutoClos
             check(directory.delete())
         }
 
-        fun open(cache: File): BackupStaging = synchronized(active) {
-            val root = File(cache.canonicalFile, "futox-collection-transfer-v1")
+        fun open(cache: File): BackupStaging = openIn(cache, "futox-collection-transfer-v1")
+        fun openStickerSource(cache: File): BackupStaging = openIn(cache, "futox-sticker-source-v1")
+
+        private fun openIn(cache: File, name: String): BackupStaging = synchronized(active) {
+            val root = File(cache.canonicalFile, name)
             check(owned(root) && (root.isDirectory || root.mkdir()))
             // A prior process cannot have a live session. Do not touch other live activities.
             checkNotNull(root.listFiles()).filter { sessionName.matches(it.name) && it !in active }.forEach(::remove)
             // One operation at a time limits private staging space, even during a slow provider read.
-            check(active.none { it.parentFile == root }) { "Another backup session is active" }
+            check(active.none { it.parentFile == root }) { "Another transfer session is active" }
             val directory = File(root, "session-${UUID.randomUUID()}")
             check(owned(directory) && directory.mkdir())
             active.add(directory)

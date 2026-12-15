@@ -248,7 +248,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         catch (_: Exception) { error = true }
     }
     fun send(record: StickerRecord, native: Boolean = false) {
-        if (target == null || busy || searchActive() || !authorized() || catalog?.records?.contains(record) != true || !manager.isStickerTargetCurrent(target)) return
+        if (target == null || busy || searchActive() || !authorized() || selected != record || catalog?.records?.contains(record) != true || !manager.isStickerTargetCurrent(target)) return
         if (native) {
             if (!target.acceptsNative(record)) return
             if (manager.captureStickerTarget()?.let(target::matchesNative) != true) {
@@ -355,7 +355,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(8.dp)) {
                     if (error) {
                         Text(stringResource(R.string.settings_unknown_error_title), color = MaterialTheme.colorScheme.error)
-                        CollectionTextButton(onClick = { if (authorized()) revision++ }, enabled = !busy) { Text(stringResource(R.string.futox_panel_retry)) }
+                        CollectionTextButton(onClick = { if (authorized() && !busy) revision++ }, enabled = !busy) { Text(stringResource(R.string.futox_panel_retry)) }
                     } else CircularProgressIndicator(Modifier.size(20.dp))
                 }
             } else LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f),
@@ -366,7 +366,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         if (record != null) item { CollectionTextButton(enabled = !busy, onClick = { if (!busy && !searchActive() && selected == record && canRestore()) { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.request(record.id); selected = null } }) {
                             Text(stringResource(R.string.futox_sticker_panel_back)) } }
                         item { CollectionTextButton(enabled = enabled, onClick = {
-                            if (authorized() && (target == null || manager.isStickerTargetCurrent(target))) {
+                            if (authorized() && !busy && !searchActive() && (target == null || manager.isStickerTargetCurrent(target))) {
                                 LocalStickers.playbackRequests.stopOwner(parentOpen)
                                 try { StickerImportActivity.launch(context, collection); revoke() }
                                 catch (_: RuntimeException) { error = true }
@@ -377,7 +377,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Text(stringResource(R.string.settings_search_menu_title)) } }
                         if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
-                        if (error) item { CollectionTextButton(enabled = enabled, onClick = { if (authorized()) revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
+                        if (error) item { CollectionTextButton(enabled = enabled, onClick = { if (authorized() && !busy) revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
                 }
                 if (nativeEditorStatus != null) item(key = "instagram-status", span = { GridItemSpan(maxLineSpan) }) {
@@ -413,12 +413,12 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
                                 StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                                CollectionFilterChip(selected = filter == next, enabled = !busy, onClick = { if (authorized()) { restoration.clear(); filter = next; collection = null } },
+                                CollectionFilterChip(selected = filter == next, enabled = !busy, onClick = { if (authorized() && !busy) { restoration.clear(); filter = next; collection = null } },
                                     label = { Text(stringResource(label)) })
                             }
                             items(data?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { group ->
                                 CollectionFilterChip(selected = filter == StickerFilter.COLLECTION && collection == group.id, enabled = !busy,
-                                    onClick = { if (authorized()) { restoration.clear(); filter = StickerFilter.COLLECTION; collection = group.id } }, label = {
+                                    onClick = { if (authorized() && !busy && catalog?.library?.collections?.any { it.id == group.id } == true) { restoration.clear(); filter = StickerFilter.COLLECTION; collection = group.id } }, label = {
                                         Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 160.dp)) })
                             }
                         }
@@ -428,7 +428,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             item { Text(stringResource(R.string.futox_sticker_panel_count, records.size), Modifier.padding(horizontal = 4.dp).semantics { heading(); liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.labelMedium) }
                             items(StickerSort.entries, key = { it.name }) { next ->
-                                CollectionFilterChip(selected = sort == next, enabled = !busy, onClick = { if (authorized()) { restoration.clear(); sort = next } },
+                                CollectionFilterChip(selected = sort == next, enabled = !busy, onClick = { if (authorized() && !busy) { restoration.clear(); sort = next } },
                                     label = { Text(stringResource(next.label())) })
                             }
                         }
@@ -499,7 +499,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     item { CollectionTextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
                                     item { CollectionTextButton(enabled = enabled, onClick = {
-                                        if (authorized()) {
+                                        if (authorized() && !busy && !searchActive() && selected == record) {
                                             LocalStickers.playbackRequests.stopOwner(parentOpen)
                                             manager.requestDialog(context.getString(R.string.action_clipboard_manager_remove_item_confirm_dialog_image),
                                             listOf(DialogRequestItem(context.getString(android.R.string.cancel)) {},

@@ -63,7 +63,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (!available() || savedInstanceState != null) { revoke(); return }
+        if (!available() || savedInstanceState != null || !consumePrivateLaunch()) { revoke(); return }
         title = getString(R.string.futox_sticker_title)
         try { observer = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
@@ -216,7 +216,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         val rows = mutableListOf<Pair<CharSequence, () -> Unit>>()
         fun apply(change: StickerBatchChange) = runChange({
             StickerLibrary.locked(this) { repo, store ->
-                records.forEach { record -> repo.read(record) { check(authorized()) } }
+                records.forEach { record -> repo.read(record, ::authorized) { check(authorized()) } }
                 store.applyStickerBatch(data.library, ids, change, ::authorized)
             }
         })
@@ -248,7 +248,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                     StickerLibrary.locked(this) { repo, store ->
                         synchronized(store) {
                             require(store.library() == data.library)
-                            records.forEach { record -> repo.read(record) { check(authorized()) } }
+                            records.forEach { record -> repo.read(record, ::authorized) { check(authorized()) } }
                             var completed = 0
                             try {
                                 records.forEach { record ->
@@ -348,7 +348,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
         private const val EXTRA_GROUP = "sticker_group"
         fun launch(context: Context, record: StickerRecord? = null, collection: String? = null) {
             check(LocalCollections.unlocked(context))
-            context.startActivity(Intent(context, StickerManagerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            PrivateCollectionActivity.launchPrivate(context, Intent(context, StickerManagerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(EXTRA_RECORD, record?.id).putExtra(EXTRA_GROUP, collection))
         }
     }

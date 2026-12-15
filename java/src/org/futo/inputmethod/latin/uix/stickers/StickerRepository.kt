@@ -128,9 +128,9 @@ class StickerRepository(
         require(old.size + added.size <= maxItems && old.values.sumOf { it.size } + added.sumOf { it.size } <= maxLibraryBytes)
         items.forEach { (record, file) ->
             checkAccess(); check(authorized() && !Thread.currentThread().isInterrupted)
-            require(file.isFile && file.length() == record.size && digest(file, authorized) == record.id && StickerMedia.inspect(file) == record.media)
+            require(file.isFile && file.length() == record.size && digest(file, authorized) == record.id && StickerMedia.inspect(file, authorized = authorized) == record.media)
             val prior = old[record.id]
-            if (prior != null) { require(prior == record); verify(prior) }
+            if (prior != null) { require(prior == record); verify(prior, authorized) }
             else validateDecode(file, record.media)
         }
         checkAccess(); check(authorized())
@@ -152,6 +152,7 @@ class StickerRepository(
                 while (true) {
                     checkImport()
                     val n = input.read(bytes)
+                    checkImport()
                     if (n < 0) break
                     check(n > 0) { "Invalid source stream" }
                     total += n; require(total <= StickerLimits.MAX_FILE_BYTES) { "Sticker exceeds size limit" }
@@ -159,11 +160,12 @@ class StickerRepository(
                 }
                 output.fd.sync()
             }
-            val media = StickerMedia.inspect(original, declaredMime)
+            val media = StickerMedia.inspect(original, declaredMime, authorized)
+            checkImport()
             val id = hash.digest().hex()
             val record = StickerRecord(id, total, media)
             old.firstOrNull { it.id == id }?.let { existing ->
-                check(existing == record); verify(existing); checkImport()
+                check(existing == record); verify(existing, authorized); checkImport()
                 return StickerImport(existing, true)
             }
             require(old.size < maxItems && old.sumOf { it.size } + total <= maxLibraryBytes) { "Sticker library is full" }

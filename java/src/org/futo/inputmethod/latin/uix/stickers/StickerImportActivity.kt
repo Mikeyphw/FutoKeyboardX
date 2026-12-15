@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.PrivateDocumentIO
 import org.futo.inputmethod.latin.uix.collections.PrivateDocumentRequests
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
@@ -24,6 +25,7 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     protected open val externalShare = false
     private val io = Executors.newSingleThreadExecutor()
     private val revoked = AtomicBoolean(false)
+    private val documentIO = PrivateDocumentIO()
     private val documents = PrivateDocumentRequests<Unit>()
     @org.futo.inputmethod.latin.uix.DebugOnly
     internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
@@ -50,13 +52,13 @@ open class StickerImportActivity : PrivateCollectionActivity() {
 
     private fun revoke() {
         if (revoked.getAndSet(true)) return
-        io.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
+        documentIO.revoke(); io.shutdownNow(); clearPrivateState(); revokeCollectionContent(); finish()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (savedInstanceState != null || !available()) { revoke(); return }
+        if (savedInstanceState != null || !available() || (!externalShare && !consumePrivateLaunch())) { revoke(); return }
         title = getString(R.string.futox_sticker_title)
         try {
             observer = SequenceLockObserver(this) { revoke() }
@@ -195,9 +197,20 @@ open class StickerImportActivity : PrivateCollectionActivity() {
                     val type = contentResolver.getType(uri)
                     check(authorized())
                     if (externalShare) require(hasReadGrant(uri))
-                    requireNotNull(contentResolver.openInputStream(uri)).use { input ->
-                        StickerLibrary.importSticker(this, input, type, ::authorized, collection)
-                    }.duplicate
+                    val mayRead = { authorized() && (!externalShare || hasReadGrant(uri)) }
+                    // External reads must not hold the repository/store monitor. The source is
+                    // copied unchanged into one bounded private staging file, then closed before
+                    // the repository validates and atomically publishes it.
+                    BackupStaging.openStickerSource(cacheDir).use { stage ->
+                        val source = java.io.File(stage.directory, "media-0")
+                        documentIO.read(contentResolver, uri, mayRead) { input ->
+                            stageStickerSource(input, source, mayRead)
+                        }
+                        check(mayRead())
+                        source.inputStream().use { input ->
+                            StickerLibrary.importSticker(this, input, type, mayRead, collection)
+                        }.duplicate
+                    }
                 }, onProgress = { progress ->
                     runOnUiThread {
                         if (!available()) { revoke(); return@runOnUiThread }
@@ -227,7 +240,7 @@ open class StickerImportActivity : PrivateCollectionActivity() {
     }
     override fun onResume() { super.onResume(); if (!available()) revoke() }
     override fun onDestroy() {
-        revoked.set(true); io.shutdownNow(); clearPrivateState()
+        revoked.set(true); documentIO.revoke(); io.shutdownNow(); clearPrivateState()
         observer?.close(); observer = null
         super.onDestroy()
     }
@@ -237,7 +250,7 @@ open class StickerImportActivity : PrivateCollectionActivity() {
         private const val EXTRA_PACK = "sticker_pack"
         fun launch(context: Context, collection: String? = null) {
             check(LocalCollections.unlocked(context))
-            context.startActivity(Intent(context, StickerImportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_PACK, collection))
+            PrivateCollectionActivity.launchPrivate(context, Intent(context, StickerImportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_PACK, collection))
         }
     }
 }

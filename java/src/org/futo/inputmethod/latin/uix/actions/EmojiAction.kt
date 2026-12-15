@@ -1254,7 +1254,10 @@ val EmojiAction = Action(
                                     }
                                 }
                                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, ::mounted, ::clearSequenceState, browse)
+                                    val interaction = sequenceSearchGeneration
+                                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, ::mounted, ::clearSequenceState, browse,
+                                        searchActive = { sequenceSearchEditing.value || sequenceSearchReleasing.value },
+                                        currentQuery = { sequenceSearch.value }, interactionCurrent = { mounted() && interaction == sequenceSearchGeneration })
                                 }
                             }
                         }

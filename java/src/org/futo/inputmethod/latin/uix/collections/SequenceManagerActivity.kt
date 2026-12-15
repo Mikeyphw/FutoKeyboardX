@@ -40,6 +40,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         data class Import(val type: String) : DocumentRequest
         data class Export(val bytes: ByteArray) : DocumentRequest
     }
+    private val documentIO = PrivateDocumentIO()
     private val documents = PrivateDocumentRequests<DocumentRequest>()
     @org.futo.inputmethod.latin.uix.DebugOnly
     internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
@@ -55,7 +56,8 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private var prompt: SequencePrompt? by mutableStateOf(null)
 
     private val store get() = LocalCollections.get(this)
-    private fun available() = !revoked && !isFinishing && !isDestroyed && LocalCollections.unlocked(this)
+    private fun authorized() = !revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted
+    private fun available() = authorized() && !isFinishing && !isDestroyed
     private fun error() {
         if (!available()) { revoke(); return }
         Toast.makeText(this, R.string.settings_unknown_error_title, Toast.LENGTH_LONG).show()
@@ -69,7 +71,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (!available() || savedInstanceState != null) { revoke(); return }
+        if (!available() || savedInstanceState != null || (!incomingShare && !consumePrivateLaunch())) { revoke(); return }
         title = getString(R.string.futox_seq_title)
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
@@ -110,7 +112,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun revoke() {
         if (revoked) return
         revoked = true
-        io.shutdownNow()
+        documentIO.revoke(); io.shutdownNow()
         prompt = null
         documents.revoke(); documentPending = false
         clearPrivateState()
@@ -123,7 +125,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         prompt = null
         documents.revoke(); documentPending = false
         clearPrivateState()
-        io.shutdownNow()
+        documentIO.revoke(); io.shutdownNow()
         super.onDestroy()
     }
     override fun onResume() {
@@ -356,6 +358,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun shareMenu(record: SequenceRecord) {
         fun share(type: String, raw: String) {
             require(record in store.library().sequences && raw.toByteArray(Charsets.UTF_8).size <= 128 * 1024)
+            check(available())
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_TEXT, raw), getString(R.string.futox_seq_share)))
         }
         choose(getString(R.string.futox_seq_share), listOf(
@@ -363,12 +366,14 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             "JSON" to { share(SequenceTransfer.MIME_JSON, SequenceTransfer.exportJson(listOf(record.draft))) },
             getString(R.string.action_copy_title) to {
                 require(record in store.library().sequences)
+                check(available())
                 requireNotNull(getSystemService(ClipboardManager::class.java)).setPrimaryClip(ClipData.newPlainText(getString(R.string.futox_seq_title), record.text))
             }
         ))
     }
     @Suppress("DEPRECATION")
     private fun selectImport(type: String) {
+        check(available())
         require(!busy && !documents.hasPending())
         val code = documents.begin(DocumentRequest.Import(type))
         documentPending = true
@@ -377,6 +382,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
     @Suppress("DEPRECATION")
     private fun selectExport(type: String, raw: String) {
+        check(available())
         require(!busy && !documents.hasPending())
         val bytes = raw.toByteArray(Charsets.UTF_8); require(bytes.size <= SequenceTransfer.MAX_BYTES)
         val code = documents.begin(DocumentRequest.Export(bytes))
@@ -404,7 +410,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         require(!busy); busy = true
         io.execute {
             val result = runCatching {
-                check(!revoked && LocalCollections.unlocked(this)); work()
+                check(authorized()); work().also { check(authorized()) }
             }
             runOnUiThread {
                 busy = false
@@ -415,7 +421,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     }
     private fun readDocument(uri: Uri): String {
         val output = ByteArrayOutputStream()
-        requireNotNull(contentResolver.openInputStream(uri)).use { input ->
+        documentIO.read(contentResolver, uri, ::authorized) { input ->
             val buffer = ByteArray(8192)
             while (true) {
                 check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
@@ -431,7 +437,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
     private fun writeDocument(uri: Uri, bytes: ByteArray) {
         check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
         // The user selected this destination. Do not retain a URI or write again on a lost result.
-        requireNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
+        documentIO.write(contentResolver, uri, ::authorized) { stream ->
             for (offset in bytes.indices step 8192) {
                 check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
                 stream.write(bytes, offset, minOf(8192, bytes.size - offset))
@@ -439,6 +445,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             check(!revoked && LocalCollections.unlocked(this) && !Thread.currentThread().isInterrupted)
             stream.flush()
         }
+        check(authorized())
     }
 
     companion object {
@@ -451,7 +458,7 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
         const val MODE_MENU = "menu"
         fun launch(context: Context, mode: String? = null, record: SequenceRecord? = null, collection: String? = null) {
             check(LocalCollections.unlocked(context))
-            context.startActivity(Intent(context, SequenceManagerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            PrivateCollectionActivity.launchPrivate(context, Intent(context, SequenceManagerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(EXTRA_MODE, mode).putExtra(EXTRA_SEQUENCE, record?.id).putExtra(EXTRA_COLLECTION, collection))
         }
         fun shortPreview(text: String): String {

@@ -29,7 +29,7 @@ class StickerDetailsUiTests(unittest.TestCase):
     def test_metadata_vs_original_deletion(self):
         activity = (UIX / 'stickers/StickerManagerActivity.kt').read_text()
         store = (UIX / 'collections/CollectionStore.kt').read_text()
-        for token in ('repo.read(record) { check(authorized()) }', 'store.applyStickerBatch(data.library, ids, change, ::authorized)', 'require(store.library() == data.library)', 'futox_sticker_batch_delete_confirm', 'futox_sticker_batch_partial'):
+        for token in ('repo.read(record, ::authorized) { check(authorized()) }', 'store.applyStickerBatch(data.library, ids, change, ::authorized)', 'require(store.library() == data.library)', 'futox_sticker_batch_delete_confirm', 'futox_sticker_batch_partial'):
             self.assertIn(token, activity)
         self.assertIn('require(state == expected)', store)
         self.assertIn('stickerBatchPostimage(state, ids, change, newId)', store)

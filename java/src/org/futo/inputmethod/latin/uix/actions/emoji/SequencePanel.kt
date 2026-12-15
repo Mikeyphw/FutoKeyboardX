@@ -71,7 +71,8 @@ internal class SequencePanelBrowseState {
 /** Embedded emoji category. No saved private state and no insertion from a management action. */
 @Composable
 internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
-                  sessionOpen: () -> Boolean, onRevoked: () -> Unit, browse: SequencePanelBrowseState) {
+                  sessionOpen: () -> Boolean, onRevoked: () -> Unit, browse: SequencePanelBrowseState,
+                  searchActive: () -> Boolean, currentQuery: () -> String, interactionCurrent: () -> Boolean) {
     val context = manager.getContext()
     val view = LocalView.current
     var library by remember(target) { mutableStateOf<SequenceLibrary?>(null) }
@@ -84,6 +85,8 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
     // Old composition callbacks must not mutate a successor after geometry remount.
     val childOpen = remember(context, target) { java.util.concurrent.atomic.AtomicBoolean(true) }
     fun childAuthorized() = childOpen.get() && sessionOpen()
+    fun actionAuthorized() = childAuthorized() && LocalCollections.unlocked(context) && interactionCurrent() && !searchActive() &&
+        target?.let(manager::isSequenceTargetCurrent) == true
     val current = childAuthorized() && target?.let(manager::isSequenceTargetCurrent) == true
     fun revoke() {
         if (revoked || !childAuthorized()) return
@@ -103,7 +106,7 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
         }
         try {
             val next = LocalCollections.get(context).library()
-            if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
+            if (!childAuthorized() || !manager.isSequenceTargetCurrent(target)) { revoke(); return }
             selection = selection.normalized(next)
             library = next
             error = null
@@ -112,11 +115,11 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
         }
     }
     fun launch(mode: String? = null, record: SequenceRecord? = null) {
-        if (!childAuthorized() || editingSearch || target == null || revoked) return
+        if (!actionAuthorized() || target == null || revoked) return
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
             val state = LocalCollections.get(context).library()
-            if (record != null && record !in state.sequences) { refresh(); return }
+            if (record != null && record !in presentSequencePanel(state, selection, currentQuery()).rows) { refresh(); return }
             val active = selection.normalized(state)
             if (active != selection) { refresh(); return }
             SequenceManagerActivity.launch(context, mode, record, active.collection)
@@ -125,12 +128,12 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
     }
     fun insert(record: SequenceRecord) {
         // Search owns a temporary input connection. Finish search before any insertion.
-        if (!childAuthorized() || editingSearch || target == null || revoked) return
+        if (!actionAuthorized() || target == null || revoked) return
         recentWarning = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
             val store = LocalCollections.get(context)
-            if (record !in store.library().sequences) { refresh(); return }
+            if (record !in presentSequencePanel(store.library(), selection, currentQuery()).rows) { refresh(); return }
             when (manager.insertSequence(target, record.text)) {
                 SequenceInsertResult.ACCEPTED -> {
                     runCatching { manager.performHapticAndAudioFeedback(Constants.CODE_EMOJI, view) }
@@ -149,7 +152,7 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
         } catch (_: Exception) { error = R.string.settings_unknown_error_title }
     }
     fun clearRecents() {
-        if (!childAuthorized() || !confirmClear || editingSearch || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
+        if (!actionAuthorized() || !confirmClear || target == null || revoked || selection.filter != SequenceFilter.RECENT) return
         confirmClear = false
         try {
             if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }
@@ -188,7 +191,7 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
                     item { CollectionTextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
                     item { CollectionTextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
                     if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
-                        CollectionTextButton(onClick = { if (childAuthorized()) confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+                        CollectionTextButton(onClick = { if (actionAuthorized() && selection.filter == SequenceFilter.RECENT) confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                     }
                 }
             }
@@ -197,12 +200,12 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
                     items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
                         SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
                         CollectionFilterChip(selected = presentation.selection.filter == filter, onClick = {
-                            if (childAuthorized()) { selection = SequencePanelSelection(filter); confirmClear = false }
+                            if (childAuthorized() && interactionCurrent() && target?.let(manager::isSequenceTargetCurrent) == true) { selection = SequencePanelSelection(filter); confirmClear = false }
                         }, label = { Text(stringResource(label), maxLines = 1) })
                     }
                     items(presentation.collections, key = { "collection-${it.id}" }) { group ->
                         CollectionFilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
-                            onClick = { if (childAuthorized()) { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false } },
+                            onClick = { if (childAuthorized() && interactionCurrent() && target?.let(manager::isSequenceTargetCurrent) == true && library?.collections?.any { it.id == group.id } == true) { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false } },
                             label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
                     }
                 }

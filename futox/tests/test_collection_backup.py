@@ -34,7 +34,7 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
         self.assertIn('require(!incomingShare)', sequence)
         self.assertIn('if (allowBackup) CollectionDropdownMenuItem', (UIX/'collections/ui/SequenceManagerScreen.kt').read_text())
         self.assertIn('CollectionBackupActivity.launch(this)', (STICKERS/'StickerManagerActivity.kt').read_text())
-        self.assertLess(ui.index('output.flush(); raw.fd.sync()'), ui.index('contentResolver.openOutputStream(uri'))
+        self.assertLess(ui.index('output.flush(); raw.fd.sync()'), ui.index('documentIO.write(contentResolver, uri'))
 
     def test_bounded_versioned_codec_and_commit_order(self):
         source = (STICKERS / 'CollectionBackup.kt').read_text()

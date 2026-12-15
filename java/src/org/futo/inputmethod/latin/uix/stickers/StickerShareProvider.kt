@@ -69,7 +69,7 @@ class StickerShareProvider : ContentProvider() {
         val app = context ?: throw FileNotFoundException("Sticker unavailable")
         var descriptor: ParcelFileDescriptor? = null
         try {
-            LocalStickers.get(app).read(lease.record) { file ->
+            LocalStickers.get(app).read(lease.record, { runCatching { requireLease(uri) == lease }.getOrDefault(false) }) { file ->
                 check(requireLease(uri) == lease)
                 descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
             }
@@ -107,7 +107,7 @@ class StickerShareProvider : ContentProvider() {
             val uid = app.packageManager.getPackageUid(capability.packageName, 0)
             var issued: Uri? = null
             try {
-                return LocalStickers.get(app).read(record) {
+                return LocalStickers.get(app).read(record, authorized) {
                     check(authorized() && LocalCollections.unlocked(app))
                     val lease = leases.issue(record, capability, uid, native)
                     val result = uri(app, lease.token)

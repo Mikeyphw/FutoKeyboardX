@@ -19,7 +19,7 @@ class SequenceIntegrationTests(unittest.TestCase):
         self.assertIn('SequencePanel(manager, sequenceTarget.value', action)
         self.assertIn('sequenceTarget.value = manager.captureSequenceTarget()', action)
         self.assertIn('privateText = true', action)
-        self.assertIn('if (!childAuthorized() || editingSearch || target == null || revoked) return', panel)
+        self.assertIn('if (!actionAuthorized() || target == null || revoked) return', panel)
         self.assertIn('manager.insertSequence(target, record.text)', panel)
         self.assertIn('if (target.recordRecent)', panel)
         self.assertIn('!latinIME.isInputConnectionOverridden && isSequenceTargetCurrent(target)', manager)

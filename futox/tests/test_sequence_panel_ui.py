@@ -28,9 +28,9 @@ class SequencePanelUiTests(unittest.TestCase):
         self.assertIn('IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f })', self.panel)
         self.assertIn('SequenceManagerActivity.MODE_MENU', self.panel)
         insert = self.panel.split('fun insert(record:', 1)[1].split('fun clearRecents()', 1)[0]
-        for guard in ('if (!childAuthorized() || editingSearch || target == null || revoked) return',
+        for guard in ('if (!actionAuthorized() || target == null || revoked) return',
                       'if (!manager.isSequenceTargetCurrent(target)) { revoke(); return }',
-                      'if (record !in store.library().sequences)', 'SequenceInsertResult.ACCEPTED', 'if (target.recordRecent)',
+                      'if (record !in presentSequencePanel(store.library(), selection, currentQuery()).rows)', 'SequenceInsertResult.ACCEPTED', 'if (target.recordRecent)',
                       'if (manager.isSequenceTargetCurrent(target)) store.withAuthorization({ childAuthorized() && manager.isSequenceTargetCurrent(target) }) { it.recordSequenceUse(record) }'):
             self.assertIn(guard, insert)
         self.assertLess(insert.index('SequenceInsertResult.ACCEPTED'), insert.index('it.recordSequenceUse(record)'))
@@ -52,11 +52,11 @@ class SequencePanelUiTests(unittest.TestCase):
         for token in ('sequences.value = false', 'sequenceSearch.value = ""', 'sequenceSearchEditing.value = false',
                       'sequenceTarget.value = null'):
             self.assertIn(token, clear)
-        self.assertIn('::clearSequenceState, browse)', self.host)
+        self.assertIn('::clearSequenceState, browse,', self.host)
 
     def test_recent_confirmation_and_privacy_feedback(self):
-        self.assertIn('onClick = { if (childAuthorized()) confirmClear = true }', self.panel)
-        self.assertIn('if (!childAuthorized() || !confirmClear || editingSearch || target == null || revoked', self.panel)
+        self.assertIn('onClick = { if (actionAuthorized() && selection.filter == SequenceFilter.RECENT) confirmClear = true }', self.panel)
+        self.assertIn('if (!actionAuthorized() || !confirmClear || target == null || revoked', self.panel)
         self.assertEqual(self.panel.count('clearSequenceRecents()'), 1)
         self.assertIn('if (target?.recordRecent == false)', self.panel)
         self.assertIn('futox_panel_history_failed', self.panel)

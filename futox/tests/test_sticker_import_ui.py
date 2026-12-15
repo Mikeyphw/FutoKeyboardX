@@ -19,13 +19,13 @@ class StickerImportUiTests(unittest.TestCase):
         start = src[src.index('private fun startImport'):src.index('private fun requestStop')]
         self.assertLess(start.index('sources = emptyList()'), start.index('screen = StickerImportScreenState.Running('))
         self.assertLess(start.index('screen = StickerImportScreenState.Running('), start.index('io.execute {'))
-        self.assertEqual(src.count('contentResolver.openInputStream('), 1)
+        self.assertEqual(src.count('documentIO.read(contentResolver,'), 1)
         self.assertEqual(src.count('contentResolver.getType('), 1)
-        for token in ('contentResolver.openInputStream(', 'contentResolver.getType(', 'StickerLibrary.importSticker('):
+        for token in ('documentIO.read(contentResolver,', 'contentResolver.getType(', 'StickerLibrary.importSticker('):
             self.assertIn(token, start)
         self.assertIn('if (externalShare) require(hasReadGrant(uri))', start)
         self.assertLess(start.index('require(hasReadGrant(uri))'), start.index('contentResolver.getType('))
-        self.assertLess(start.rindex('require(hasReadGrant(uri))'), start.index('contentResolver.openInputStream('))
+        self.assertLess(start.rindex('require(hasReadGrant(uri))'), start.index('documentIO.read(contentResolver,'))
         self.assertIn('require(incoming.all(::hasReadGrant))', src)
         self.assertIn('Intent.FLAG_GRANT_READ_URI_PERMISSION', src)
         self.assertNotIn('takePersistableUriPermission', src)

@@ -55,7 +55,7 @@ class SequenceManagerUiTests(unittest.TestCase):
         self.assertLess(activity.index('window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)'), activity.index('setCollectionContent {'))
         self.assertLess(activity.index('SequenceLockObserver(this) { revoke() }'), activity.index('setCollectionContent {'))
         self.assertIn('DialogProperties(securePolicy = SecureFlagPolicy.SecureOn)', (COLLECTIONS / 'ui/SequenceDialogs.kt').read_text())
-        self.assertIn('private fun available() = !revoked', activity)
+        self.assertIn('private fun authorized() = !revoked', activity)
         revoke = activity[activity.index('private fun revoke()'):activity.index('override fun onDestroy()')]
         for step in ('revoked = true', 'io.shutdownNow()', 'documents.revoke()',
                      'clearPrivateState()', 'revokeCollectionContent()', 'finish()'):

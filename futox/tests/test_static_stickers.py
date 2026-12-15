@@ -21,7 +21,7 @@ class StaticStickerIntegrationTests(unittest.TestCase):
         manager = next(x for x in app.findall('activity') if x.get(A+'name') == '.uix.stickers.StickerManagerActivity')
         self.assertEqual(manager.get(A+'exported'), 'false')
         src = (UIX/'stickers/StickerShareProvider.kt').read_text()
-        for guard in ['checkUriPermission', 'Binder.getCallingUid()', 'callingPackage', 'uri.encodedPath', 'MODE_READ_ONLY', 'leases.clear()', 'LocalStickers.get(app).read(lease.record)']:
+        for guard in ['checkUriPermission', 'Binder.getCallingUid()', 'callingPackage', 'uri.encodedPath', 'MODE_READ_ONLY', 'leases.clear()', 'LocalStickers.get(app).read(lease.record, { runCatching { requireLease(uri) == lease }.getOrDefault(false) })']:
             self.assertIn(guard, src)
         self.assertNotIn('grantUriPermission(', src)
 

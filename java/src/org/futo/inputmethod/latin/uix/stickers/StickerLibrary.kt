@@ -49,13 +49,14 @@ object StickerLibrary {
     fun delete(context: Context, record: StickerRecord, authorized: () -> Boolean) = locked(context) { repo, store ->
         repo.delete(record, authorized)
         // The original is already inaccessible if cleanup fails; future import reconciles first.
-        store.forgetSticker(record.id)
+        check(authorized())
+        store.withAuthorization(authorized) { it.forgetSticker(record.id) }
     }
 
     fun <T> edit(context: Context, record: StickerRecord, authorized: () -> Boolean,
                  action: (CollectionStore) -> T): T = locked(context) { repo, store ->
         check(authorized())
-        repo.read(record) {
+        repo.read(record, authorized) {
             check(authorized())
             store.withAuthorization(authorized, action)
         }

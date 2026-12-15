@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import org.futo.inputmethod.latin.R
+import org.futo.inputmethod.latin.uix.collections.PrivateDocumentIO
 import org.futo.inputmethod.latin.uix.collections.PrivateDocumentRequests
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
@@ -31,6 +32,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     private var lockObserver: SequenceLockObserver? = null
     private data class Prompt(val message: String, val confirmLabel: Int, val accept: () -> Unit)
     private var prompt by mutableStateOf<Prompt?>(null)
+    private val documentIO = PrivateDocumentIO()
     private val documents = PrivateDocumentRequests<Int>()
     @org.futo.inputmethod.latin.uix.DebugOnly
     internal fun debugPendingDocumentCode(): Int? = documents.pendingCode()
@@ -61,7 +63,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
 
     private fun revoke() {
         if (!revoked.compareAndSet(false, true)) return
-        activeWork?.cancel(true); activeWork = null
+        documentIO.revoke(); activeWork?.cancel(true); activeWork = null
         clearUi(); revokeCollectionContent(); finish()
     }
     private fun cleanup() {
@@ -72,7 +74,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        if (!available() || savedInstanceState != null) { revoke(); return }
+        if (!available() || savedInstanceState != null || !consumePrivateLaunch()) { revoke(); return }
         try { lockObserver = SequenceLockObserver(this) { revoke() } }
         catch (_: RuntimeException) { revoke(); return }
         title = getString(R.string.futox_backup_title)
@@ -82,7 +84,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); revoke() }
     override fun onResume() { super.onResume(); if (!available()) revoke() else if (idle()) refresh() }
     override fun onDestroy() {
-        revoked.set(true); activeWork?.cancel(true); activeWork = null
+        revoked.set(true); documentIO.revoke(); activeWork?.cancel(true); activeWork = null
         clearUi(); lockObserver?.close()
         // Queued cleanup cannot race an in-flight read or publication.
         worker.execute { runCatching { cleanup() } }
@@ -214,7 +216,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
             FileOutputStream(archive).use { raw ->
                 val output = raw.buffered()
                 StickerLibrary.locked(this) { repo, store ->
-                    CollectionBackup.write(output, store.library(), repo.list(), ::authorized) { record, consume -> repo.read(record, consume) }
+                    CollectionBackup.write(output, store.library(), repo.list(), ::authorized) { record, consume -> repo.read(record, ::authorized, consume) }
                 }
                 output.flush(); raw.fd.sync()
             }
@@ -223,7 +225,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
             var written = 0L; var reported = 0L
             publishProgress(0, total)
             // Never hold repository locks across an external document provider write.
-            requireNotNull(contentResolver.openOutputStream(uri, "wt")).use { output ->
+            documentIO.write(contentResolver, uri, ::authorized) { output ->
                 archive.inputStream().use { input ->
                     val buffer = ByteArray(32 * 1024)
                     while (true) {
@@ -244,7 +246,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         cleanup()
         val stage = BackupStaging.open(cacheDir).also { staging = it }
         guard()
-        val verified = requireNotNull(contentResolver.openInputStream(uri)).use { input ->
+        val verified = documentIO.read(contentResolver, uri, ::authorized) { input ->
             CollectionBackup.read(input.buffered(), stage.directory, ::authorized)
         }
         // Preview is based on the verified private snapshot, never a second provider read.
@@ -280,7 +282,7 @@ class CollectionBackupActivity : PrivateCollectionActivity() {
         private const val EXPORT = 4302
         fun launch(context: Context) {
             check(LocalCollections.unlocked(context))
-            context.startActivity(Intent(context, CollectionBackupActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            PrivateCollectionActivity.launchPrivate(context, Intent(context, CollectionBackupActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
 }

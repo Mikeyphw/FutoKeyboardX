@@ -26,7 +26,7 @@ class BackupUiChecks(unittest.TestCase):
         self.assertIn('finally { cleanup() }', restore)
         self.assertIn('onReview(review, true)', SCREEN)
         self.assertIn('onReview(review, false)', SCREEN)
-        self.assertEqual(ACTIVITY.count('contentResolver.openInputStream('), 1)
+        self.assertEqual(ACTIVITY.count('documentIO.read(contentResolver,'), 1)
 
     def test_revocation_and_cleanup(self):
         self.assertIn('SequenceLockObserver(this) { revoke() }', ACTIVITY)
@@ -40,7 +40,7 @@ class BackupUiChecks(unittest.TestCase):
         self.assertNotIn('rememberSaveable', SCREEN)
 
     def test_real_progress_and_uncertain_provider_result(self):
-        self.assertLess(ACTIVITY.index('raw.fd.sync()'), ACTIVITY.index('contentResolver.openOutputStream(uri'))
+        self.assertLess(ACTIVITY.index('raw.fd.sync()'), ACTIVITY.index('documentIO.write(contentResolver, uri'))
         self.assertLess(ACTIVITY.index('output.write(buffer, 0, count)'), ACTIVITY.index('written += count'))
         self.assertIn('check(written == total); output.flush()', ACTIVITY)
         self.assertIn('futox_backup_export_uncertain', ACTIVITY)

@@ -1,8 +1,12 @@
 package org.futo.inputmethod.latin.uix.collections.ui
 
+import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
 import android.os.Build
+import android.os.Bundle
+import android.os.SystemClock
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
@@ -56,6 +60,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
+import org.futo.inputmethod.latin.uix.collections.PrivateActivityAdmissions
 import org.futo.inputmethod.latin.uix.settings.DataStoreCacheProvider
 import org.futo.inputmethod.latin.uix.settings.SharedPrefsCacheProvider
 import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
@@ -63,6 +68,53 @@ import org.futo.inputmethod.latin.uix.theme.UixThemeAuto
 /** Shared host for private collection screens. Authorization and revocation remain with each caller. */
 abstract class PrivateCollectionActivity : ComponentActivity() {
     private var uiRevoked = false
+
+    // Do not pass a restored hierarchy or SavedStateRegistry payload to ComponentActivity.
+    // Concrete entrypoints still receive the original non-null bundle and revoke before reading intents.
+    override fun onCreate(savedInstanceState: Bundle?) {
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        super.onCreate(null)
+        window.decorView.isSaveEnabled = false
+        window.decorView.isSaveFromParentEnabled = false
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Keep a non-null recreation marker, not private view, activity-result or registry data.
+        outState.clear()
+        outState.putBoolean("futox.private.recreated", true)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(Bundle())
+    }
+
+    protected fun consumePrivateLaunch(): Boolean = runCatching {
+        val ticket = intent.getStringExtra(EXTRA_PRIVATE_LAUNCH)
+        intent.removeExtra(EXTRA_PRIVATE_LAUNCH)
+        admissions.consume(ticket, javaClass.name)
+    }.getOrDefault(false)
+
+    companion object {
+        private const val EXTRA_PRIVATE_LAUNCH = "futox.private.launch"
+        private val admissions = PrivateActivityAdmissions(SystemClock::elapsedRealtime)
+
+        // Also used by the connected tests to exercise the real internal launch boundary.
+        internal fun preparePrivateLaunch(intent: Intent): Intent {
+            val component = requireNotNull(intent.component).className
+            return intent.putExtra(EXTRA_PRIVATE_LAUNCH, admissions.issue(component))
+        }
+
+        internal fun launchPrivate(context: Context, intent: Intent) {
+            check(LocalCollections.unlocked(context))
+            val admitted = preparePrivateLaunch(intent)
+            try { check(LocalCollections.unlocked(context)); context.startActivity(admitted) }
+            catch (failure: RuntimeException) {
+                admissions.cancel(admitted.getStringExtra(EXTRA_PRIVATE_LAUNCH))
+                throw failure
+            }
+        }
+    }
 
     protected abstract fun onPrivateConfigurationInvalidated()
 
@@ -114,6 +166,8 @@ abstract class PrivateCollectionActivity : ComponentActivity() {
     /** Remove the composition immediately, not after a recomposition containing private data. */
     protected fun revokeCollectionContent() {
         uiRevoked = true
+        // Release the activity-owned reference to an incoming share or launch payload.
+        intent = Intent()
         if (!isDestroyed) setContentView(FrameLayout(this).apply {
             isSaveEnabled = false
             isSaveFromParentEnabled = false

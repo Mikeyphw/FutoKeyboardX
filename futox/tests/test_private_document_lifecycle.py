@@ -81,6 +81,60 @@ class PrivateDocumentLifecycleTests(unittest.TestCase):
         self.assertIn('activeWork?.cancel(true)', backup)
         self.assertIn('worker.execute { runCatching { cleanup() } }', backup)
 
+    def test_provider_cancellation_and_staging_are_live_paths(self):
+        for path, read, write in (('collections/SequenceManagerActivity.kt', 1, 1),
+                                  ('stickers/StickerImportActivity.kt', 1, 0),
+                                  ('stickers/CollectionBackupActivity.kt', 1, 1)):
+            src = (UIX / path).read_text()
+            self.assertEqual(src.count('documentIO.read(contentResolver,'), read)
+            self.assertEqual(src.count('documentIO.write(contentResolver,'), write)
+            for hook in ('private fun revoke()', 'override fun onDestroy()'):
+                self.assertIn('documentIO.revoke()', src.split(hook, 1)[1].split('\n    }', 1)[0])
+            self.assertNotIn('contentResolver.openInputStream(', src)
+            self.assertNotIn('contentResolver.openOutputStream(', src)
+        io = (UIX / 'collections/PrivateDocumentIO.kt').read_text()
+        for mode in ('"r"', '"wt"'):
+            self.assertIn(f'openAssetFileDescriptor(uri, {mode}, signal)', io)
+        self.assertEqual(io.count('scope.use(signal::cancel'), 2)
+        scope = (UIX / 'collections/PrivateTransferScope.kt').read_text()
+        self.assertIn('if (!admit(transfer, resource))', scope)
+        self.assertIn('dispatchCancellation { transfer.cancelOpen() }', scope)
+        self.assertIn('dispatchCancellation { transfer.close(resource) }', scope)
+        importer = (UIX / 'stickers/StickerImportActivity.kt').read_text()
+        self.assertLess(importer.index('documentIO.read(contentResolver,'), importer.index('stageStickerSource(input, source, mayRead)'))
+        self.assertLess(importer.index('stageStickerSource(input, source, mayRead)'), importer.index('source.inputStream().use'))
+        self.assertIn('StickerLibrary.importSticker(this, input, type, mayRead, collection)', importer)
+        stage = (UIX / 'stickers/StickerSourceStaging.kt').read_text()
+        self.assertLess(stage.index('val count = input.read(buffer)'), stage.index('guard() // A read'))
+        self.assertLess(stage.index('require(total <= StickerLimits.MAX_FILE_BYTES)'), stage.index('output.write(buffer, 0, count)'))
+
+    def test_private_launch_recreation_and_actual_owner_guards(self):
+        host = (UIX / 'collections/ui/CollectionUi.kt').read_text()
+        self.assertIn('super.onCreate(null)', host)
+        self.assertIn('outState.clear()', host)
+        self.assertIn('outState.putBoolean("futox.private.recreated", true)', host)
+        self.assertIn('super.onRestoreInstanceState(Bundle())', host)
+        self.assertIn('admissions.consume(ticket, javaClass.name)', host)
+        self.assertIn('intent = Intent()', host)
+        for path in ('collections/SequenceManagerActivity.kt', 'stickers/StickerImportActivity.kt',
+                     'stickers/CollectionBackupActivity.kt', 'stickers/StickerManagerActivity.kt'):
+            src = (UIX / path).read_text()
+            self.assertIn('!consumePrivateLaunch()', src)
+            self.assertIn('PrivateCollectionActivity.launchPrivate(context, Intent(context,', src)
+        emoji = (UIX / 'actions/EmojiAction.kt').read_text()
+        self.assertIn('searchActive = { sequenceSearchEditing.value || sequenceSearchReleasing.value }', emoji)
+        self.assertIn('interactionCurrent = { mounted() && interaction == sequenceSearchGeneration }', emoji)
+        sequence = (UIX / 'actions/emoji/SequencePanel.kt').read_text()
+        self.assertIn('interactionCurrent() && !searchActive()', sequence)
+        self.assertIn('presentSequencePanel(store.library(), selection, currentQuery()).rows', sequence)
+        sticker = (UIX / 'actions/StickerAction.kt').read_text()
+        self.assertIn('selected != record || catalog?.records?.contains(record) != true', sticker)
+        library = (UIX / 'stickers/StickerLibrary.kt').read_text()
+        self.assertIn('store.withAuthorization(authorized) { it.forgetSticker(record.id) }', library)
+        self.assertIn('repo.read(record, authorized)', library)
+        provider = (UIX / 'stickers/StickerShareProvider.kt').read_text()
+        self.assertIn('LocalStickers.get(app).read(record, authorized)', provider)
+
 
 if __name__ == '__main__':
     unittest.main()

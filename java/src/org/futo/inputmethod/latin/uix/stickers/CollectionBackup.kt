@@ -53,6 +53,7 @@ internal object CollectionBackup {
         while (left > 0) {
             guard(authorized)
             val n = input.read(buffer, 0, minOf(left, buffer.size.toLong()).toInt())
+            guard(authorized)
             require(n > 0) { "Truncated backup media" }
             digest.update(buffer, 0, n); output.write(buffer, 0, n); left -= n
         }
@@ -98,6 +99,7 @@ internal object CollectionBackup {
         require(stream.readInt() == MAGIC && stream.readInt() == VERSION) { "Unsupported backup format" }
         val length = stream.readInt(); require(length in 8..MAX_METADATA)
         val metadata = ByteArray(length); stream.readFully(metadata)
+        guard(authorized)
         val library = CollectionCodec.decode(metadata)
         val count = stream.readInt(); require(count in 0..StickerLimits.MAX_ITEMS)
         val ids = mutableSetOf<String>(); var total = 0L
@@ -112,7 +114,7 @@ internal object CollectionBackup {
                 require(copyExact(stream, output, size, authorized) == id) { "Backup media integrity mismatch" }
                 output.fd.sync()
             }
-            Media(StickerRecord(id, size, StickerMedia.inspect(file)), file)
+            Media(StickerRecord(id, size, StickerMedia.inspect(file, authorized = authorized)), file)
         }
         hashed.on(false)
         val expected = ByteArray(32); stream.readFully(expected)
