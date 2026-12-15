@@ -44,3 +44,16 @@ class Oui10Hf03LintTests(unittest.TestCase):
         self.assertEqual(a.read_bytes(), b.read_bytes())
         for text in ("Original media:", "Media capacity:", "Original sticker media only.", "Additional original media:"):
             self.assertNotIn(text, a.read_text())
+
+    def test_spanish_native_route_label(self):
+        name = "futox_sticker_panel_native_send"
+        filename = "strings-futox-oui09.xml"
+        def label(directory):
+            resources = ET.parse(RES / directory / filename).getroot()
+            matches = resources.findall(f"string[@name='{name}']")
+            self.assertEqual(len(matches), 1, directory)
+            return matches[0].text
+        self.assertEqual(label("values"), "Send via Instagram native route")
+        for locale in ("es", "es-rAR", "es-rES", "es-rMX", "es-rUS"):
+            with self.subTest(locale=locale):
+                self.assertEqual(label("values-" + locale), "Enviar por la vía nativa de Instagram")

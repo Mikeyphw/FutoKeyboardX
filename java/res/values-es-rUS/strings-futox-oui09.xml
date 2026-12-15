@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- English fallback pending reviewed localization. -->
+    <!-- English fallback for remaining strings pending reviewed localization. -->
     <string name="futox_sticker_panel_clear">Clear search</string>
     <string name="futox_sticker_panel_done">Done</string>
     <string name="futox_sticker_panel_back">Back to stickers</string>
@@ -15,7 +15,7 @@
     <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
     <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
     <string name="futox_sticker_panel_native_note">Editor acceptance only indicates processing, not confirmed delivery to a recipient.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
+    <string name="futox_sticker_panel_native_send">Enviar por la vía nativa de Instagram</string>
     <string name="futox_sticker_panel_stop">Stop animation</string>
     <string name="futox_sticker_panel_play">Play animation</string>
 </resources>
