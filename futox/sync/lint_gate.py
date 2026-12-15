@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path, PurePosixPath
 
@@ -201,7 +202,7 @@ def snapshot_report(root, directory, code, log_path):
     return data
 
 
-def run_gradle(root, log, env, tasks, timeout=2400):
+def _run_gradle_once(root, log, env, tasks, timeout=2400):
     """Stream task progress; retain the original combined output and exit status."""
     mode = env.get('FUTOX_GRADLE_OFFLINE', '0')
     require(mode in ('0', '1'), 'Invalid offline selection')
@@ -234,10 +235,45 @@ def run_gradle(root, log, env, tasks, timeout=2400):
     return result.returncode
 
 
+def maven_rate_limited(code, log):
+    """Retry only the observed pre-task Maven Central classpath throttling."""
+    return (code == 1 and 'BUILD FAILED' in log
+            and 'BUILD SUCCESSFUL' not in log
+            and 'A problem occurred configuring root project' in log
+            and "Could not resolve all artifacts for configuration 'classpath'." in log
+            and not re.search(r'^> Task\s', log, re.MULTILINE)
+            and re.search(r"Could not (?:GET|HEAD) 'https://repo\.maven\.apache\.org/maven2/[^'\r\n]+'\. Received status code 429 from server:", log) is not None)
+
+
+def run_gradle(root, log, env, tasks, timeout=2400):
+    """Keep one overall timeout, exact arguments, and all failed attempt logs."""
+    deadline = time.monotonic() + timeout
+    delays = (45, 120)
+    for attempt in range(len(delays) + 1):
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, 'Gradle execution budget exhausted')
+        code = _run_gradle_once(root, log, env, tasks, timeout=remaining)
+        if code == 0 or env.get('FUTOX_GRADLE_OFFLINE', '0') != '0':
+            return code
+        if not maven_rate_limited(code, log.read_text(errors='replace')):
+            return code
+        if attempt == len(delays) or deadline - time.monotonic() <= delays[attempt] + 1:
+            print('Maven Central HTTP 429: retry budget exhausted; qualification remains failed', flush=True)
+            return code
+        previous = log.with_name(f'{log.stem}.retry-{attempt + 1}{log.suffix}')
+        require(not previous.exists() and not previous.is_symlink(), 'Retry evidence already exists')
+        log.rename(previous)
+        print(f'Maven Central HTTP 429 before tasks; retained {previous.name}; retry in {delays[attempt]} seconds', flush=True)
+        time.sleep(delays[attempt])
+    raise AssertionError('Unreachable Gradle retry state')
+
+
 def run_lint(root, directory, env):
     require(not (root / REPORT).exists(), 'Stale lint report before execution')
     log = directory.parent / (directory.name + '.log')
     code = run_gradle(root, log, env, [TASK])
+    require(not maven_rate_limited(code, log.read_text(errors='replace')),
+            'Maven Central HTTP 429 during classpath resolution; no lint comparison authorized')
     data = snapshot_report(root, directory, code, log)
     data['exit'] = code
     data['log_sha256'] = digest(log)
