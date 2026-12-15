@@ -39,7 +39,7 @@ class RecordRestorationIntegrationTests(unittest.TestCase):
         self.assertIn('CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected)', sticker)
         for file in ('stickers/StickerManagerScreen.kt', 'collections/ui/SequenceManagerScreen.kt'):
             s = (UIX / file).read_text()
-            self.assertIn('then(focus).semantics { traversalIndex = 0f }.combinedClickable', s)
+            self.assertIn('then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable', s)
             self.assertIn('onClickLabel = stringResource(', s)
             self.assertIn('R.string.futox_sticker_batch_unfavorite', s)
             self.assertIn('heading(); liveRegion = LiveRegionMode.Polite', s)

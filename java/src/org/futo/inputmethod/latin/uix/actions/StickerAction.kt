@@ -1,5 +1,8 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionButton
+import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionVisualTheme
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionPreviewSurface
@@ -65,10 +68,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -314,8 +315,8 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         onConnectionAcquired = { searchConnection = it },
                         afterUnOverride = { if (generation == searchGeneration) searchReleasing = false })
                     FlowRow {
-                        TextButton(onClick = { restoration.clear(); search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
-                        TextButton(onClick = { if (generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
+                        CollectionTextButton(onClick = { restoration.clear(); search.value = "" }) { Text(stringResource(R.string.futox_sticker_panel_clear)) }
+                        CollectionTextButton(onClick = { if (generation == searchGeneration) finishSearch() }) { Text(stringResource(R.string.futox_sticker_panel_done)) }
                     }
                 }
             }
@@ -324,20 +325,20 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                 verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
                 item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
-                        if (record != null) item { TextButton(enabled = !busy, onClick = { if (!busy && !searchActive() && selected == record && canRestore()) { restoration.request(record.id); selected = null } }) {
+                        if (record != null) item { CollectionTextButton(enabled = !busy, onClick = { if (!busy && !searchActive() && selected == record && canRestore()) { restoration.request(record.id); selected = null } }) {
                             Text(stringResource(R.string.futox_sticker_panel_back)) } }
-                        item { TextButton(enabled = enabled, onClick = {
+                        item { CollectionTextButton(enabled = enabled, onClick = {
                             if (authorized() && (target == null || manager.isStickerTargetCurrent(target))) {
                                 try { StickerImportActivity.launch(context, collection); revoke() }
                                 catch (_: RuntimeException) { error = true }
                             }
                         }) { Text(stringResource(R.string.resource_importer_import_button)) } }
-                        item { TextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                        item { TextButton(enabled = enabled, onClick = { restoration.clear(); searchGeneration++; editingSearch = true; selected = null }) {
+                        item { CollectionTextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
+                        item { CollectionTextButton(enabled = enabled, onClick = { restoration.clear(); searchGeneration++; editingSearch = true; selected = null }) {
                             Text(stringResource(R.string.settings_search_menu_title)) } }
-                        if (term.isNotEmpty() && !editingSearch) item { TextButton(enabled = !busy, onClick = { restoration.clear(); search.value = "" }) {
+                        if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { restoration.clear(); search.value = "" }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
-                        if (error) item { TextButton(enabled = enabled, onClick = { revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
+                        if (error) item { CollectionTextButton(enabled = enabled, onClick = { revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
                 }
                 if (nativeEditorStatus != null) item(key = "instagram-status", span = { GridItemSpan(maxLineSpan) }) {
@@ -346,7 +347,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             Text(stringResource(R.string.futox_ig_status_title), style = MaterialTheme.typography.titleSmall)
                             Text(stringResource(nativeEditorStatus.label()), style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                            TextButton(onClick = { showIntegration = !showIntegration }) {
+                            CollectionTextButton(onClick = { showIntegration = !showIntegration }) {
                                 Text(stringResource(if (showIntegration) R.string.futox_ig_status_hide else R.string.futox_ig_status_details))
                             }
                             if (showIntegration) {
@@ -401,7 +402,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         val detail = data?.details(item.id)
                         val previewLabel = detail?.label.orEmpty().ifBlank { stickerDescription(item) }
                         val focus = collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)
-                        CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).combinedClickable(enabled = enabled, role = Role.Button,
+                        CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                             onClickLabel = stringResource(R.string.futox_sticker_panel_preview),
                             onLongClickLabel = stringResource(R.string.futox_seq_manage),
                             onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); selected = item } }, onLongClick = { manage(item) })) {
@@ -440,7 +441,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                         Text(stringResource(R.string.futox_sticker_unsupported), style = MaterialTheme.typography.bodySmall)
                                     }
                                 }
-                                Button(enabled = supported, onClick = { send(record) }, modifier = Modifier.fillMaxWidth()) {
+                                CollectionButton(enabled = supported, onClick = { send(record) }, modifier = Modifier.fillMaxWidth()) {
                                     Text(stringResource(R.string.futox_sticker_send) + " · ${record.media.format.name}")
                                 }
                                 if (nativeEditorStatus != null) {
@@ -452,13 +453,13 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                         style = MaterialTheme.typography.labelLarge)
                                     Text(stringResource(mediaStatus.label()), style = MaterialTheme.typography.bodySmall)
                                     Text(stringResource(R.string.futox_sticker_panel_native_note), style = MaterialTheme.typography.bodySmall)
-                                    Button(enabled = nativeSupported, onClick = { send(record, native = true) }, modifier = Modifier.fillMaxWidth()) {
+                                    CollectionButton(enabled = nativeSupported, onClick = { send(record, native = true) }, modifier = Modifier.fillMaxWidth()) {
                                         Text(stringResource(R.string.futox_sticker_panel_native_send))
                                     }
                                 }
                                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    item { TextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                                    item { TextButton(enabled = enabled, onClick = {
+                                    item { CollectionTextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
+                                    item { CollectionTextButton(enabled = enabled, onClick = {
                                         if (authorized()) manager.requestDialog(context.getString(R.string.action_clipboard_manager_remove_item_confirm_dialog_image),
                                             listOf(DialogRequestItem(context.getString(android.R.string.cancel)) {},
                                                 DialogRequestItem(context.getString(R.string.user_dict_settings_context_menu_delete_title)) {
@@ -535,7 +536,7 @@ private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRec
             }
         }
         if (animationControls && record.media.animated) {
-            if (canPlay) TextButton(onClick = { animationFailed = false; playing = !playing }) {
+            if (canPlay) CollectionTextButton(onClick = { animationFailed = false; playing = !playing }) {
                 Text(stringResource(if (playing) R.string.futox_sticker_panel_stop else R.string.futox_sticker_panel_play))
             } else Text(stringResource(R.string.voice_input_settings_animate_bubble) + " " +
                 stringResource(R.string.language_settings_resource_unsupported_indicator))

@@ -28,15 +28,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -122,7 +118,7 @@ fun CollectionScreen(title: String, onBack: () -> Unit, modifier: Modifier = Mod
                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = geometry.spacing.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    IconButton(onClick = onBack) {
+                    CollectionIconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_keyboard_modes_go_back))
                     }
                     Text(title, Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 8.dp)
@@ -163,8 +159,8 @@ fun CollectionNotice(message: String, modifier: Modifier = Modifier) {
 @Composable
 fun CollectionAction(label: String, modifier: Modifier = Modifier, enabled: Boolean = true, primary: Boolean = false, onClick: () -> Unit) {
     val actionModifier = modifier.fillMaxWidth().heightIn(min = 48.dp)
-    if (primary) Button(onClick = onClick, modifier = actionModifier, enabled = enabled) { Text(label) }
-    else OutlinedButton(onClick = onClick, modifier = actionModifier, enabled = enabled) { Text(label) }
+    if (primary) CollectionButton(onClick = onClick, modifier = actionModifier, enabled = enabled) { Text(label) }
+    else CollectionOutlinedButton(onClick = onClick, modifier = actionModifier, enabled = enabled) { Text(label) }
 }
 
 @Composable
@@ -187,8 +183,8 @@ fun CollectionConfirmation(title: String, message: String, confirmLabel: String,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         title = { Text(title) },
         text = { PrivateDialogBody { Text(message, Modifier.verticalScroll(rememberScrollState())) } },
-        confirmButton = { TextButton(onClick = onConfirm, modifier = Modifier.heightIn(min = 48.dp)) { Text(confirmLabel) } },
-        dismissButton = { TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) } }
+        confirmButton = { CollectionTextButton(onClick = onConfirm, modifier = Modifier.heightIn(min = 48.dp)) { Text(confirmLabel) } },
+        dismissButton = { CollectionTextButton(onClick = onCancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) } }
     )
 }
 

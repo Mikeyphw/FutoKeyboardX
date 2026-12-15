@@ -34,12 +34,8 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -107,19 +103,19 @@ internal fun SequenceManagerScreen(
                             FlowRow(Modifier.fillMaxWidth()) {
                                 PrivateSequenceSearch(query, !busy, onQuery, Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp))
                                 Box {
-                                    IconButton(onClick = { actionsOpen = true }, enabled = !busy) {
+                                    CollectionIconButton(onClick = { actionsOpen = true }, enabled = !busy) {
                                         Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
                                     }
                                     DropdownMenu(expanded = actionsOpen && !busy, onDismissRequest = { actionsOpen = false },
                                         properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) },
+                                        CollectionDropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) },
                                             onClick = { actionsOpen = false; onCollections() })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.resource_importer_import_button)) },
+                                        CollectionDropdownMenuItem(text = { Text(stringResource(R.string.resource_importer_import_button)) },
                                             onClick = { actionsOpen = false; onImport() })
                                         // Explicitly export the exact displayed result set, not hidden records.
-                                        DropdownMenuItem(text = { Text("${stringResource(R.string.futox_seq_export)} (${rows.size})") },
+                                        CollectionDropdownMenuItem(text = { Text("${stringResource(R.string.futox_seq_export)} (${rows.size})") },
                                             enabled = rows.isNotEmpty(), onClick = { actionsOpen = false; onExport(rows) })
-                                        if (allowBackup) DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) },
+                                        if (allowBackup) CollectionDropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) },
                                             onClick = { actionsOpen = false; onBackup() })
                                     }
                                 }
@@ -168,13 +164,13 @@ internal fun SequenceManagerScreen(
 @Composable
 private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (String) -> Unit, modifier: Modifier = Modifier) {
     PrivateCollectionInput {
-        OutlinedTextField(
+        CollectionOutlinedTextField(
             value = query, onValueChange = onQuery, modifier = modifier,
             enabled = enabled, singleLine = true,
             label = { Text(stringResource(R.string.settings_search_menu_title)) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = if (query.isNotEmpty()) {
-                { IconButton(onClick = { onQuery("") }, enabled = enabled) {
+                { CollectionIconButton(onClick = { onQuery("") }, enabled = enabled) {
                     Icon(Icons.Default.Clear, stringResource(R.string.futox_panel_clear_search))
                 } }
             } else null,
@@ -189,7 +185,7 @@ private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus:
     CollectionOutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(R.string.user_dict_settings_context_menu_edit_title),
                 onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                 if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.titleSmall,
@@ -199,12 +195,11 @@ private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus:
             }
             val name = record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }
             val favoriteLabel = "${stringResource(if (record.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
-            IconToggleButton(checked = record.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
+            CollectionIconToggleButton(checked = record.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
                 modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 1f }) {
-                Text(if (record.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
-                    color = if (record.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(if (record.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall)
             }
-            IconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 2f }) {
+            CollectionIconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 2f }) {
                 Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name")
             }
         }

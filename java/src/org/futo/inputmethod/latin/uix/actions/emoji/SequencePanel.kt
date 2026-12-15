@@ -1,5 +1,8 @@
 package org.futo.inputmethod.latin.uix.actions.emoji
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionIconButton
+import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
@@ -28,10 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -160,7 +161,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
             Text(stringResource(error ?: R.string.futox_backup_working), color = if (error != null)
                 MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            if (error != null && current && !editingSearch) TextButton(onClick = { refresh() }) {
+            if (error != null && current && !editingSearch) CollectionTextButton(onClick = { refresh() }) {
                 Text(stringResource(R.string.futox_panel_retry))
             }
         }
@@ -175,10 +176,10 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
             verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
             item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small), verticalAlignment = Alignment.CenterVertically) {
-                    item { TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
-                    item { TextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
+                    item { CollectionTextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
+                    item { CollectionTextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
                     if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
-                        TextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+                        CollectionTextButton(onClick = { confirmClear = true }, enabled = enabled) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                     }
                 }
             }
@@ -202,8 +203,8 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                     Column(Modifier.padding(CollectionSpacing.medium)) {
                         Text(stringResource(R.string.futox_panel_clear_confirm))
                         Row {
-                            TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
-                            TextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
+                            CollectionTextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
+                            CollectionTextButton(onClick = { clearRecents() }) { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) }
                         }
                     }
                 }
@@ -233,7 +234,7 @@ private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert
     val manageLabel = "${stringResource(R.string.futox_seq_manage)}: ${record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }}"
     CollectionOutlinedCard(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }, verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = insertLabel, onLongClickLabel = manageLabel, onClick = onInsert, onLongClick = onManage).padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (record.favorite || record.label.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically,
@@ -245,7 +246,7 @@ private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert
                 Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
-            IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f }) { Icon(Icons.Default.MoreVert, manageLabel) }
+            CollectionIconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f }) { Icon(Icons.Default.MoreVert, manageLabel) }
         }
     }
 }

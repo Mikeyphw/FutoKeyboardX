@@ -26,7 +26,7 @@ class CollectionVisualTests(unittest.TestCase):
 
     def test_selection_disabled_and_callbacks(self):
         visuals = (UIX / 'collections/ui/CollectionVisuals.kt').read_text()
-        self.assertIn('.selectable(selected, enabled = enabled, role = Role.Checkbox, onClick = onClick)', visuals)
+        self.assertIn('.selectable(selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)', visuals)
         self.assertIn('if (selected) Text("✓", Modifier.clearAndSetSemantics { })', visuals)
         self.assertIn('if (!enabled) Text("—", Modifier.clearAndSetSemantics { })', visuals)
         self.assertIn('foreground(original.outline, 3.0)', visuals)
@@ -35,3 +35,24 @@ class CollectionVisualTests(unittest.TestCase):
         self.assertNotIn('rememberSaveable', visuals)
         self.assertIn('selected = selected', (UIX / 'stickers/StickerImportScreen.kt').read_text())
         self.assertIn('selected = selected', (UIX / 'stickers/StickerManagerScreen.kt').read_text())
+
+    def test_shared_action_and_field_styles_are_wired(self):
+        import re
+        for name in ('actions/StickerAction.kt', 'actions/emoji/SequencePanel.kt',
+                     'collections/ui/CollectionUi.kt', 'collections/ui/SequenceDialogs.kt', 'collections/ui/SequenceManagerScreen.kt',
+                     'stickers/StickerManagerScreen.kt', 'stickers/StickerDetailsScreen.kt', 'stickers/StickerImportScreen.kt', 'stickers/CollectionBackupScreen.kt'):
+            source = (UIX / name).read_text()
+            self.assertIsNone(re.search(r'\b(?:Button|TextButton|OutlinedButton|IconButton|IconToggleButton|Checkbox|OutlinedTextField|DropdownMenuItem)\(', source), name)
+        visuals = (UIX / 'collections/ui/CollectionVisuals.kt').read_text()
+        for token in ('CollectionButtonImpl(', 'collectionControlState(enabled, pressed)', 'onFocusChanged { focused = it.isFocused }',
+                      'PathEffect.dashPathEffect', 'Color.Black, Color.White', 'disabledContentColor = colors.onSurface',
+                      'CollectionContrast.fieldPalette(', 'focusedContainerColor = fill', 'selectionColors = selection',
+                      'focusedBorderColor = outline', 'disabledBorderColor = outline'):
+            self.assertIn(token, visuals)
+        native = (UIX / 'ActionTextEdit.kt').read_text()
+        for token in ('if (privateText) CollectionContrast.fieldPalette(', 'editText.highlightColor = palette?.selection ?: highlight',
+                      'setColor(palette.background)', 'android.R.attr.state_focused', 'editText.setPadding(pad, pad, pad, pad)'):
+            self.assertIn(token, native)
+        emoji = (UIX / 'actions/EmojiAction.kt').read_text()
+        self.assertIn('CollectionTextButton(onClick = { if (generation == sequenceSearchGeneration)', emoji)
+        self.assertIn('IconButton(onClick = { searching.value = true })', emoji)

@@ -44,6 +44,25 @@ internal object CollectionContrast {
         // Prioritize text readability rather than making the selected text disappear.
         return readable.maxByOrNull { ratio(it, background) } ?: background
     }
+    data class FieldPalette(val background: Int, val ink: Int, val selection: Int, val outline: Int)
+
+    /** A field owns its actual opaque fill. Retain readable colors if selection also works;
+     * otherwise use a neutral fill/ink pair rather than allowing invisible selected text. */
+    fun fieldPalette(preferredBackground: Int, preferredInk: Int, preferredSelection: Int, preferredOutline: Int, backing: Int): FieldPalette {
+        val background = composite(preferredBackground, backing)
+        fun candidate(bg: Int, requestedInk: Int): FieldPalette? {
+            val ink = foreground(requestedInk, listOf(bg))
+            val selection = selectionBackground(preferredSelection, ink, bg)
+            if (ratio(ink, selection) < 4.5 || ratio(selection, bg) < 3.0) return null
+            return FieldPalette(bg, ink, selection, foreground(preferredOutline, listOf(bg), 3.0))
+        }
+        candidate(background, preferredInk)?.let { return it }
+        val neutralInk = foreground(BLACK, listOf(background))
+        candidate(background, neutralInk)?.let { return it }
+        val neutralBackground = if (neutralInk == BLACK) WHITE else BLACK
+        return checkNotNull(candidate(neutralBackground, neutralInk))
+    }
+
     /** Normalize opposing surfaces only when they cannot share the anchor's readable ink. */
     fun surface(preferred: Int, anchor: Int, ink: Int): Int {
         val opaque = composite(preferred, anchor)

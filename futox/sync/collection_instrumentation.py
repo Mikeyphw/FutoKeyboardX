@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 CLASS = 'org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest'
-EXPECTED = {'collectionFilterSelectionSemantics', 'sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions',
+EXPECTED = {'collectionEditorSelectionAndDisabledSave', 'privateSearchAppliedSelectionPalette', 'collectionFilterSelectionSemantics', 'sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions',
             'sequenceImePrivateSearchAndRecipientContinuity', 'stickerImePrivateSearchAndPreviewReturn',
             'privateSearchReleaseRejectsStaleConnections', 'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',
             'privateSearchLargeFontConfiguration', 'stickerImeAutomaticAccessibilityFocusReturn',

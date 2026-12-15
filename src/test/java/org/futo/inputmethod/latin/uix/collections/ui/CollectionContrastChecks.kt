@@ -46,6 +46,26 @@ internal class CollectionContrastChecks {
         val text = c.foreground(0xff888888.toInt(), listOf(bg))
         check(c.ratio(text, c.selectionBackground(0x880000ff.toInt(), text, bg)) >= 4.5)
     }
+    fun fieldPaletteSelectionAndOutline() {
+        val gray = 0xff808080.toInt()
+        val preserved = c.fieldPalette(c.WHITE, c.BLACK, gray, c.BLACK, c.WHITE)
+        check(preserved == CollectionContrast.FieldPalette(c.WHITE, c.BLACK, gray, c.BLACK))
+        val difficult = c.fieldPalette(0xff404040.toInt(), c.WHITE, c.WHITE, c.WHITE, c.BLACK)
+        check(c.ratio(difficult.ink, difficult.background) >= 4.5)
+        check(c.ratio(difficult.ink, difficult.selection) >= 4.5)
+        check(c.ratio(difficult.selection, difficult.background) >= 3.0)
+        val random = Random(11404)
+        repeat(2000) {
+            val backing = random.nextInt() or c.BLACK
+            val palette = c.fieldPalette(random.nextInt(), random.nextInt(), random.nextInt(), random.nextInt(), backing)
+            check(listOf(palette.background, palette.ink, palette.selection, palette.outline).all { it ushr 24 == 255 })
+            check(c.ratio(palette.ink, palette.background) >= 4.5)
+            check(c.ratio(palette.ink, palette.selection) >= 4.5)
+            check(c.ratio(palette.selection, palette.background) >= 3.0)
+            check(c.ratio(palette.outline, palette.background) >= 3.0)
+        }
+        check(runCatching { c.fieldPalette(c.WHITE, c.BLACK, gray, c.BLACK, 0) }.isFailure)
+    }
     fun preserveReadableSurfacesAndRejectConflicts() {
         val dark = 0xff202020.toInt()
         check(c.surface(dark, c.BLACK, c.WHITE) == dark)

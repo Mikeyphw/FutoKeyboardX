@@ -16,11 +16,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,12 +59,12 @@ internal fun PrivateDialog(
         title = { Text(title, maxLines = 3, overflow = TextOverflow.Ellipsis) },
         text = { PrivateDialogBody(content) },
         confirmButton = {
-            if (confirmLabel != null) Button(onClick = confirm, enabled = confirmEnabled,
+            if (confirmLabel != null) CollectionButton(onClick = confirm, enabled = confirmEnabled,
                 modifier = Modifier.heightIn(min = 48.dp)) { Text(confirmLabel) }
-            else TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
+            else CollectionTextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
         },
         dismissButton = {
-            if (confirmLabel != null) TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
+            if (confirmLabel != null) CollectionTextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
         }
     )
 }
@@ -78,7 +75,7 @@ internal fun SequencePromptContent(prompt: SequencePrompt, cancel: () -> Unit, s
         is SequencePrompt.Choice -> PrivateDialog(prompt.title, cancel) {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
                 items(prompt.options) { (label, action) ->
-                    TextButton(onClick = { submit(action, false) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    CollectionTextButton(onClick = { submit(action, false) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(label, Modifier.fillMaxWidth(), maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
                 }
@@ -92,7 +89,7 @@ internal fun SequencePromptContent(prompt: SequencePrompt, cancel: () -> Unit, s
             PrivateDialog(stringResource(R.string.futox_seq_collections), cancel,
                 stringResource(R.string.futox_editor_save), valid, { submit({ prompt.accept(name) }, true) }) {
                 PrivateCollectionInput {
-                    OutlinedTextField(value = name, onValueChange = { if (it.length <= 80) name = it },
+                    CollectionOutlinedTextField(value = name, onValueChange = { if (it.length <= 80) name = it },
                         modifier = Modifier.fillMaxWidth(), singleLine = true,
                         label = { Text(stringResource(R.string.futox_seq_label)) },
                         isError = name.isNotEmpty() && !valid,
@@ -136,14 +133,14 @@ private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, su
     ) {
         CollectionBody(Modifier.weight(1f)) {
             PrivateCollectionInput {
-                OutlinedTextField(value = label, onValueChange = { if (it.length <= 120) label = it },
+                CollectionOutlinedTextField(value = label, onValueChange = { if (it.length <= 120) label = it },
                     modifier = Modifier.fillMaxWidth(), singleLine = true,
                     label = { Text(stringResource(R.string.futox_seq_label)) }, isError = !validLabel,
                     supportingText = { Text(if (!validLabel) stringResource(R.string.futox_editor_invalid) else "${label.length} / 120") },
                     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
             }
             PrivateCollectionInput {
-                OutlinedTextField(value = text, onValueChange = { if (it.length <= SequenceRecord.MAX_TEXT) text = it },
+                CollectionOutlinedTextField(value = text, onValueChange = { if (it.length <= SequenceRecord.MAX_TEXT) text = it },
                     modifier = Modifier.fillMaxWidth(), minLines = 3, maxLines = 8,
                     label = { Text(stringResource(R.string.futox_seq_text)) }, isError = text.isNotEmpty() && !validText,
                     supportingText = { Text(if (text.isNotEmpty() && !validText) stringResource(R.string.futox_editor_invalid) else "${text.length} / ${SequenceRecord.MAX_TEXT}") },
@@ -173,8 +170,8 @@ private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, su
                 }
             }
             FlowRow(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
-                Button(enabled = valid, modifier = Modifier.heightIn(min = 48.dp), onClick = {
+                CollectionTextButton(onClick = cancel, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(android.R.string.cancel)) }
+                CollectionButton(enabled = valid, modifier = Modifier.heightIn(min = 48.dp), onClick = {
                     // Only the exact editor contents reach the store; the bounded preview is display-only.
                     submit({ prompt.accept(SequenceDraft(label, text, prompt.record?.favorite ?: false), collection) }, true)
                 }) { Text(stringResource(R.string.futox_editor_save)) }

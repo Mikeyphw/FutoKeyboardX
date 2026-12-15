@@ -1,5 +1,12 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionDropdownMenuItem
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedTextField
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionIconToggleButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionIconButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionCheckbox
+import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionPreviewSurface
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
@@ -49,17 +56,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -131,8 +132,8 @@ internal fun StickerManagerScreen(
                         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                             Text(stringResource(R.string.futox_sticker_selected, selectedIds.size), style = MaterialTheme.typography.titleMedium)
                             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
-                                TextButton(onClick = onSelectAll, enabled = enabled) { Text(stringResource(R.string.futox_sticker_select_all)) }
-                                TextButton(onClick = onClearSelection, enabled = enabled) { Text(stringResource(android.R.string.cancel)) }
+                                CollectionTextButton(onClick = onSelectAll, enabled = enabled) { Text(stringResource(R.string.futox_sticker_select_all)) }
+                                CollectionTextButton(onClick = onClearSelection, enabled = enabled) { Text(stringResource(android.R.string.cancel)) }
                             }
                             CollectionAction(stringResource(R.string.futox_sticker_batch_actions), enabled = enabled, primary = true, onClick = onBatch)
                         }
@@ -141,28 +142,28 @@ internal fun StickerManagerScreen(
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             FlowRow(Modifier.fillMaxWidth()) {
                                 PrivateCollectionInput {
-                                    OutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp),
+                                    CollectionOutlinedTextField(value = query, onValueChange = onQuery, modifier = Modifier.width(geometry.searchFieldWidth(maxWidth.value).dp),
                                         enabled = enabled, singleLine = true,
                                         label = { Text(stringResource(R.string.settings_search_menu_title)) },
                                         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                                         trailingIcon = if (query.isNotEmpty()) {
-                                            { IconButton(onClick = { onQuery("") }, enabled = enabled) {
+                                            { CollectionIconButton(onClick = { onQuery("") }, enabled = enabled) {
                                                 Icon(Icons.Default.Clear, stringResource(R.string.futox_sticker_panel_clear))
                                             } }
                                         } else null,
                                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
                                 }
                                 Box {
-                                    IconButton(onClick = { menu = true }, enabled = enabled) {
+                                    CollectionIconButton(onClick = { menu = true }, enabled = enabled) {
                                         Icon(Icons.Default.MoreVert, stringResource(R.string.futox_seq_manage))
                                     }
                                     DropdownMenu(expanded = menu && enabled, onDismissRequest = { menu = false },
                                         properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_sticker_select_all)) },
+                                        CollectionDropdownMenuItem(text = { Text(stringResource(R.string.futox_sticker_select_all)) },
                                             enabled = rows.isNotEmpty(), onClick = { menu = false; onSelectAll() })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) }, onClick = { menu = false; onCollections() })
-                                        DropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) }, onClick = { menu = false; onBackup() })
-                                        if (filter == StickerFilter.RECENT) DropdownMenuItem(text = { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) },
+                                        CollectionDropdownMenuItem(text = { Text(stringResource(R.string.futox_seq_collections)) }, onClick = { menu = false; onCollections() })
+                                        CollectionDropdownMenuItem(text = { Text(stringResource(R.string.futox_backup_title)) }, onClick = { menu = false; onBackup() })
+                                        if (filter == StickerFilter.RECENT) CollectionDropdownMenuItem(text = { Text(stringResource(R.string.action_emoji_clear_recent_emojis_clear)) },
                                             onClick = { menu = false; onClearRecent() })
                                     }
                                 }
@@ -189,10 +190,10 @@ internal fun StickerManagerScreen(
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Text(stringResource(R.string.futox_sticker_panel_count, rows.size), Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge)
                             Box {
-                                TextButton(onClick = { sortMenu = true }, enabled = enabled) { Text("${stringResource(R.string.futox_sticker_sort)}: ${stringResource(sort.label())}") }
+                                CollectionTextButton(onClick = { sortMenu = true }, enabled = enabled) { Text("${stringResource(R.string.futox_sticker_sort)}: ${stringResource(sort.label())}") }
                                 DropdownMenu(expanded = sortMenu && enabled, onDismissRequest = { sortMenu = false },
                                     properties = PopupProperties(focusable = true, securePolicy = SecureFlagPolicy.SecureOn)) {
-                                    StickerSort.entries.forEach { next -> DropdownMenuItem(text = { Text(stringResource(next.label())) },
+                                    StickerSort.entries.forEach { next -> CollectionDropdownMenuItem(text = { Text(stringResource(next.label())) },
                                         onClick = { sortMenu = false; onSort(next) }) }
                                 }
                             }
@@ -200,7 +201,7 @@ internal fun StickerManagerScreen(
                     }
                     catalog?.library?.collections?.firstOrNull { it.id == group }?.let { pack ->
                         item(key = "active-pack", span = { GridItemSpan(maxLineSpan) }) {
-                            TextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${pack.name}") }
+                            CollectionTextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${pack.name}") }
                         }
                     }
                     if (catalog == null) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
@@ -227,7 +228,7 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
     CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected) {
         Column(Modifier.padding(CollectionSpacing.medium).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
-            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(if (selecting) R.string.futox_sticker_select else R.string.futox_sticker_details),
                 onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -241,16 +242,15 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
                     color = MaterialTheme.colorScheme.primary)
             }
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Checkbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
+                CollectionCheckbox(checked = selected, onCheckedChange = { onSelect() }, enabled = enabled,
                     modifier = Modifier.semantics { contentDescription = selectionLabel; traversalIndex = 1f })
                 if (!selecting) {
                     val favoriteLabel = "${stringResource(if (info.favorite) R.string.futox_sticker_batch_unfavorite else R.string.futox_sticker_batch_favorite)}: $name"
-                    IconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
+                    CollectionIconToggleButton(checked = info.favorite, onCheckedChange = { onFavorite() }, enabled = enabled,
                         modifier = Modifier.semantics { contentDescription = favoriteLabel; traversalIndex = 2f }) {
-                        Text(if (info.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall,
-                            color = if (info.favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(if (info.favorite) "★" else "☆", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineSmall)
                     }
-                    IconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 3f }) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
+                    CollectionIconButton(onClick = onMenu, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 3f }) { Icon(Icons.Default.MoreVert, "${stringResource(R.string.futox_seq_manage)}: $name") }
                 }
             }
         }
@@ -292,7 +292,7 @@ internal fun StickerPromptContent(prompt: StickerPrompt, cancel: () -> Unit, sub
     when (prompt) {
         is StickerPrompt.Choice -> PrivateDialog(prompt.title, cancel) {
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
-                items(prompt.options) { (label, action) -> TextButton(onClick = { submit(action) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                items(prompt.options) { (label, action) -> CollectionTextButton(onClick = { submit(action) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(label, Modifier.fillMaxWidth(), maxLines = 3, overflow = TextOverflow.Ellipsis)
                 } }
             }
@@ -302,7 +302,7 @@ internal fun StickerPromptContent(prompt: StickerPrompt, cancel: () -> Unit, sub
             PrivateDialog(prompt.title, cancel, stringResource(R.string.futox_editor_save), value.length <= prompt.limit,
                 { submit { prompt.accept(value) } }) {
                 PrivateCollectionInput {
-                    OutlinedTextField(value = value, onValueChange = { if (it.length <= prompt.limit) value = it },
+                    CollectionOutlinedTextField(value = value, onValueChange = { if (it.length <= prompt.limit) value = it },
                         modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(prompt.title) },
                         supportingText = { Text("${value.length} / ${prompt.limit}") }, keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
                 }

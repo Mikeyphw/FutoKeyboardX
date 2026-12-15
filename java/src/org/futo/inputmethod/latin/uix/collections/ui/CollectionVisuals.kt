@@ -1,6 +1,34 @@
 package org.futo.inputmethod.latin.uix.collections.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
@@ -13,6 +41,7 @@ import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
@@ -109,12 +138,14 @@ internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enable
     val colors = MaterialTheme.colorScheme
     val bg = if (selected && enabled) colors.secondaryContainer else colors.surface
     val fg = if (selected && enabled) colors.onSecondaryContainer else colors.onSurface
-    val border = if (selected) colors.primary else colors.outline
+    val border = Color(CollectionContrast.foreground((if (selected) colors.primary else colors.outline).toArgb(), listOf(bg.toArgb()), 3.0))
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
     val geometry = LocalCollectionGeometry.current
     val limit = geometry?.let { (it.width - 2 * it.spacing).coerceIn(0f, 320f) } ?: 320f
     Surface(modifier = Modifier.widthIn(max = limit.dp), shape = MaterialTheme.shapes.small, color = bg, contentColor = fg,
         border = BorderStroke(if (selected) 2.dp else 1.dp, border)) {
-        Row(Modifier.heightIn(min = CollectionSpacing.target).selectable(selected, enabled = enabled, role = Role.Checkbox, onClick = onClick)
+        Row(Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed).selectable(selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
             .padding(horizontal = CollectionSpacing.medium, vertical = CollectionSpacing.small),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
             if (selected) Text("✓", Modifier.clearAndSetSemantics { })
@@ -127,4 +158,130 @@ internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enable
 @Composable
 internal fun CollectionHeading(label: String, modifier: Modifier = Modifier) {
     Text(label, modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+}
+
+
+/** Draw on the actual action, not its ancestor: adjacent black/white strokes remain visible
+ * on arbitrary fills. Disabled uses a dashed outline, pressed a thin outline, focus a thick one.
+ * No additional focus target or click handler is introduced. */
+@Composable
+internal fun Modifier.collectionControlState(enabled: Boolean = true, pressed: Boolean = false, showFocus: Boolean = true): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    return this.onFocusChanged { focused = it.isFocused }.drawWithContent {
+        drawContent()
+        if (!enabled || (showFocus && focused) || pressed) {
+            val stroke = (if (enabled && focused && showFocus) 2.dp else 1.dp).toPx()
+            val dash = if (!enabled) PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())) else null
+            for ((index, color) in listOf(Color.Black, Color.White).withIndex()) {
+                val inset = (index + 0.5f) * stroke
+                if (size.width > 2 * inset && size.height > 2 * inset) {
+                    drawRoundRect(color, Offset(inset, inset), Size(size.width - 2 * inset, size.height - 2 * inset),
+                        CornerRadius(6.dp.toPx()), style = Stroke(stroke, pathEffect = dash))
+                }
+            }
+        }
+    }
+}
+
+private enum class CollectionButtonStyle { Filled, Outlined, Text }
+
+@Composable
+private fun CollectionButtonImpl(style: CollectionButtonStyle, onClick: () -> Unit, modifier: Modifier, enabled: Boolean, content: @Composable RowScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val target = modifier.sizeIn(minWidth = CollectionSpacing.target, minHeight = CollectionSpacing.target).collectionControlState(enabled, pressed)
+    val filled = style == CollectionButtonStyle.Filled
+    val palette = ButtonDefaults.buttonColors(containerColor = if (filled) colors.primary else Color.Transparent,
+        contentColor = if (filled) colors.onPrimary else colors.primary,
+        disabledContainerColor = if (filled) colors.surface else Color.Transparent, disabledContentColor = colors.onSurface)
+    when (style) {
+        CollectionButtonStyle.Filled -> Button(onClick, target, enabled, shape = MaterialTheme.shapes.small, colors = palette,
+            interactionSource = interaction, content = content)
+        CollectionButtonStyle.Outlined -> OutlinedButton(onClick, target, enabled, shape = MaterialTheme.shapes.small, colors = palette,
+            border = BorderStroke(1.dp, colors.outline), interactionSource = interaction, content = content)
+        CollectionButtonStyle.Text -> TextButton(onClick, target, enabled, shape = MaterialTheme.shapes.small, colors = palette,
+            interactionSource = interaction, content = content)
+    }
+}
+
+@Composable
+internal fun CollectionButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
+    CollectionButtonImpl(CollectionButtonStyle.Filled, onClick, modifier, enabled, content)
+
+@Composable
+internal fun CollectionOutlinedButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
+    CollectionButtonImpl(CollectionButtonStyle.Outlined, onClick, modifier, enabled, content)
+
+@Composable
+internal fun CollectionTextButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
+    CollectionButtonImpl(CollectionButtonStyle.Text, onClick, modifier, enabled, content)
+
+@Composable
+internal fun CollectionIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable () -> Unit) {
+    val ink = LocalContentColor.current
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    IconButton(onClick, modifier.sizeIn(minWidth = CollectionSpacing.target, minHeight = CollectionSpacing.target).collectionControlState(enabled, pressed),
+        enabled, colors = IconButtonDefaults.iconButtonColors(contentColor = ink, disabledContentColor = ink),
+        interactionSource = interaction, content = content)
+}
+
+@Composable
+internal fun CollectionIconToggleButton(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    IconToggleButton(checked, onCheckedChange, modifier.sizeIn(minWidth = CollectionSpacing.target, minHeight = CollectionSpacing.target).collectionControlState(enabled, pressed),
+        enabled, colors = IconButtonDefaults.iconToggleButtonColors(contentColor = colors.onSurface, checkedContentColor = colors.onSecondaryContainer,
+            checkedContainerColor = colors.secondaryContainer, disabledContentColor = colors.onSurface), interactionSource = interaction, content = content)
+}
+
+@Composable
+internal fun CollectionCheckbox(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    Checkbox(checked, onCheckedChange, modifier.sizeIn(minWidth = CollectionSpacing.target, minHeight = CollectionSpacing.target).collectionControlState(enabled, pressed), enabled,
+        colors = CheckboxDefaults.colors(checkedColor = colors.primary, uncheckedColor = colors.outline, checkmarkColor = colors.onPrimary,
+            disabledCheckedColor = colors.primary, disabledUncheckedColor = colors.outline), interactionSource = interaction)
+}
+
+@Composable
+internal fun CollectionDropdownMenuItem(text: @Composable () -> Unit, onClick: () -> Unit, enabled: Boolean = true) {
+    val colors = MaterialTheme.colorScheme
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    DropdownMenuItem(text = text, onClick = onClick, enabled = enabled,
+        modifier = Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed),
+        colors = MenuDefaults.itemColors(textColor = colors.onSurface, disabledTextColor = colors.onSurface),
+        interactionSource = interaction)
+}
+
+/** Keep selection colors bound to the field's actual fill, not the outer card or dialog. */
+@Composable
+internal fun CollectionOutlinedTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier,
+    enabled: Boolean = true, singleLine: Boolean = false, minLines: Int = 1, maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    label: @Composable (() -> Unit)? = null, leadingIcon: @Composable (() -> Unit)? = null, trailingIcon: @Composable (() -> Unit)? = null,
+    supportingText: @Composable (() -> Unit)? = null, isError: Boolean = false, keyboardOptions: KeyboardOptions = KeyboardOptions.Default) {
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(scheme) { CollectionContrast.fieldPalette(scheme.surface.toArgb(), scheme.onSurface.toArgb(),
+        scheme.primary.copy(alpha = 0.4f).toArgb(), scheme.primary.toArgb(), scheme.surface.toArgb()) }
+    val fill = Color(palette.background); val ink = Color(palette.ink)
+    val outline = Color(palette.outline)
+    val errorInk = Color(CollectionContrast.foreground(scheme.error.toArgb(), listOf(palette.background)))
+    val selection = TextSelectionColors(outline, Color(palette.selection))
+    OutlinedTextField(value, onValueChange, modifier.collectionControlState(enabled, showFocus = false), enabled = enabled,
+        singleLine = singleLine, minLines = minLines, maxLines = maxLines, label = label, leadingIcon = leadingIcon, trailingIcon = trailingIcon,
+        supportingText = supportingText, isError = isError, keyboardOptions = keyboardOptions, shape = MaterialTheme.shapes.small,
+        colors = OutlinedTextFieldDefaults.colors(focusedTextColor = ink, unfocusedTextColor = ink, disabledTextColor = ink, errorTextColor = ink,
+            focusedContainerColor = fill, unfocusedContainerColor = fill, disabledContainerColor = fill, errorContainerColor = fill,
+            cursorColor = outline, errorCursorColor = errorInk, selectionColors = selection, focusedBorderColor = outline,
+            unfocusedBorderColor = Color(CollectionContrast.foreground(scheme.outline.toArgb(), listOf(palette.background), 3.0)),
+            disabledBorderColor = outline, errorBorderColor = errorInk,
+            focusedLabelColor = scheme.onSurface, unfocusedLabelColor = scheme.onSurface, disabledLabelColor = scheme.onSurface, errorLabelColor = scheme.error,
+            focusedLeadingIconColor = ink, unfocusedLeadingIconColor = ink, disabledLeadingIconColor = ink, errorLeadingIconColor = errorInk,
+            focusedTrailingIconColor = ink, unfocusedTrailingIconColor = ink, disabledTrailingIconColor = ink, errorTrailingIconColor = errorInk,
+            focusedSupportingTextColor = scheme.onSurface, unfocusedSupportingTextColor = scheme.onSurface, disabledSupportingTextColor = scheme.onSurface,
+            errorSupportingTextColor = scheme.error))
 }

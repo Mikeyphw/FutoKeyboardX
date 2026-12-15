@@ -8,6 +8,8 @@ import org.futo.inputmethod.latin.HideKeyboardWhenHardKeyboardConnected
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import org.futo.inputmethod.latin.uix.ActionBarExpanded
+import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionContrast
 import org.futo.inputmethod.latin.uix.DebugOnly
 import org.futo.inputmethod.latin.uix.UixManagerInstanceForDebug
 import android.view.inputmethod.InputConnection
@@ -93,6 +95,77 @@ class CollectionReturnNavigationTest {
                 assertTrue(filter(R.string.futox_seq_all, false).performAction(AccessibilityNodeInfo.ACTION_CLICK))
                 filter(R.string.futox_seq_all, true)
             }
+        }
+    }
+
+    @Test fun collectionEditorSelectionAndDisabledSave() {
+        val app = AccessibilityWindowInfo.TYPE_APPLICATION
+        val marker = "Visual fixture " + UUID.randomUUID().toString().take(8)
+        val before = store.library().sequences.map { it.id }.toSet()
+        val intent = Intent(context, SequenceManagerActivity::class.java)
+            .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
+        ActivityScenario.launch<SequenceManagerActivity>(intent).use {
+            withInteractiveWindows {
+                fun findVisible(goingDown: Boolean, predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
+                    repeat(12) {
+                        windowNodes(app).firstOrNull(predicate)?.let { return it }
+                        val x = device.displayWidth / 2
+                        val low = device.displayHeight * 3 / 5
+                        val high = device.displayHeight / 4
+                        device.swipe(x, if (goingDown) low else high, x, if (goingDown) high else low, 15)
+                        device.waitForIdle()
+                    }
+                    return windowNode(app, predicate)
+                }
+                fun save(enabled: Boolean) = findVisible(true) {
+                    it.isEnabled == enabled && it.className?.toString() == "android.widget.Button" &&
+                        it.text?.toString() == context.getString(R.string.futox_editor_save)
+                }
+                val disabled = save(false)
+                tap(disabled) // Physical tap cannot dispatch the disabled callback.
+                save(false)
+                assertTrue(store.library().sequences.map { it.id }.toSet() == before)
+                val payload = findVisible(false) {
+                    it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
+                        it.hintText?.toString() == context.getString(R.string.futox_seq_text))
+                }
+                setNodeText(payload, marker)
+                val filled = windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
+                assertTrue(filled.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
+                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
+                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, marker.length)
+                }))
+                windowNode(app) { it.isEditable && it.text?.contains(marker) == true &&
+                    it.textSelectionStart == 0 && it.textSelectionEnd == marker.length }
+                save(true)
+                val editable = findVisible(false) { it.isEditable && it.text?.contains(marker) == true }
+                setNodeText(editable, "")
+                save(false)
+                assertTrue(store.library().sequences.map { it.id }.toSet() == before)
+            }
+        }
+    }
+
+    @OptIn(DebugOnly::class)
+    @Test fun privateSearchAppliedSelectionPalette() {
+        for (sticker in listOf(false, true)) withImeEditor {
+            openCollectionSearch(sticker)
+            val owner = awaitEditor { it.privateConnection is ActionEditTextInputConnection }
+            setNodeText(searchField(), "visual fixture")
+            assertTrue(searchField().performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, 6)
+            }))
+            imeNode { it.isEditable && it.textSelectionStart == 0 && it.textSelectionEnd == 6 }
+            var applied: Triple<Int, Int, Int>? = null
+            instrumentation.runOnMainSync {
+                applied = (owner.privateConnection as ActionEditTextInputConnection).debugPrivateFieldColors()
+            }
+            val (fill, ink, highlight) = requireNotNull(applied)
+            assertTrue(CollectionContrast.ratio(ink, fill) >= 4.5)
+            assertTrue(CollectionContrast.ratio(ink, highlight) >= 4.5)
+            assertTrue(CollectionContrast.ratio(highlight, fill) >= 3.0)
+            assertTrue(hostText() == "recipient sentinel ")
         }
     }
 

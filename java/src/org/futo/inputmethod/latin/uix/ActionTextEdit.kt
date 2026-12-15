@@ -4,6 +4,8 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionContrast
 import android.content.Context
 import android.graphics.RectF
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
@@ -140,6 +142,12 @@ class ActionEditTextInputConnection(private val ic: InputConnection, private val
 
     internal fun revokePrivateEditor() {
         if (view.revokePrivateEditor()) runCatching { ic.closeConnection() }
+    }
+    @DebugOnly
+    internal fun debugPrivateFieldColors(): Triple<Int, Int, Int>? = view.connectionGate.access(null) {
+        if (!view.privateEditor) return@access null
+        val fill = (view.background?.current as? GradientDrawable)?.color?.defaultColor ?: return@access null
+        Triple(fill, view.currentTextColor, view.highlightColor)
     }
     internal val isPrivateEditor: Boolean get() = view.privateEditor
 }
@@ -333,17 +341,40 @@ private fun GenericEditTextCompose(
     val primaryColor = MaterialTheme.colorScheme.primary
 
     val editorSurface = MaterialTheme.colorScheme.surface
-    LaunchedEffect(fgColor, primaryColor, editorSurface, privateText) {
-        editText.setTextColor(fgColor.toArgb())
-        editText.setHintTextColor((if (privateText) fgColor else fgColor.copy(alpha = 0.7f)).toArgb())
+    val outlineColor = MaterialTheme.colorScheme.outline
+    val density = LocalDensity.current.density
+    LaunchedEffect(fgColor, primaryColor, editorSurface, outlineColor, density, privateText) {
         val highlight = primaryColor.copy(alpha = 0.7f).toArgb()
-        editText.highlightColor = if (privateText) CollectionContrast.selectionBackground(highlight,
-            fgColor.toArgb(), editorSurface.toArgb()) else highlight
+        val palette = if (privateText) CollectionContrast.fieldPalette(editorSurface.toArgb(), fgColor.toArgb(), highlight,
+            primaryColor.toArgb(), editorSurface.toArgb()) else null
+        val ink = palette?.ink ?: fgColor.toArgb()
+        val cursor = palette?.outline ?: primaryColor.toArgb()
+        editText.setTextColor(ink)
+        editText.setHintTextColor(palette?.ink ?: fgColor.copy(alpha = 0.7f).toArgb())
+        editText.highlightColor = palette?.selection ?: highlight
+        if (palette != null) {
+            fun background(strokeWidth: Int, strokeColor: Int) = GradientDrawable().apply {
+                setColor(palette.background)
+                cornerRadius = 6 * density
+                setStroke(strokeWidth, strokeColor)
+            }
+            val focusedStroke = (2 * density).toInt().coerceAtLeast(2)
+            val idleStroke = density.toInt().coerceAtLeast(1)
+            val idleColor = CollectionContrast.foreground(outlineColor.toArgb(), listOf(palette.background), 3.0)
+            editText.background = StateListDrawable().apply {
+                addState(intArrayOf(android.R.attr.state_focused), background(focusedStroke, cursor))
+                addState(intArrayOf(), background(idleStroke, idleColor))
+            }
+            val pad = (8 * density).toInt().coerceAtLeast(focusedStroke)
+            editText.setPadding(pad, pad, pad, pad)
+            val metrics = editText.paint.fontMetricsInt
+            editText.minimumHeight = maxOf(height.toInt(), metrics.bottom - metrics.top + editText.compoundPaddingTop + editText.compoundPaddingBottom)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            editText.textCursorDrawable?.setTint(primaryColor.toArgb())
-            editText.textSelectHandle?.setTint(primaryColor.toArgb())
-            editText.textSelectHandleLeft?.setTint(primaryColor.toArgb())
-            editText.textSelectHandleRight?.setTint(primaryColor.toArgb())
+            editText.textCursorDrawable?.setTint(cursor)
+            editText.textSelectHandle?.setTint(cursor)
+            editText.textSelectHandleLeft?.setTint(cursor)
+            editText.textSelectHandleRight?.setTint(cursor)
         }
     }
 

@@ -30,7 +30,7 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
         self.assertIn('val canPlay = animationControls && StickerAnimationPlan.available', panel)
         self.assertIn('if (!canPlay) { playing = false; animation = null; return@LaunchedEffect }', panel)
         self.assertIn('if (canPlay && playing && drawable != null) AndroidView', panel)
-        self.assertIn('if (canPlay) TextButton(onClick = { animationFailed = false; playing = !playing })', panel)
+        self.assertIn('if (canPlay) CollectionTextButton(onClick = { animationFailed = false; playing = !playing })', panel)
         self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', panel)
         self.assertIn('LocalCollections.unlocked(context)', panel)
         view = (STICKERS / 'StickerAnimationView.kt').read_text()

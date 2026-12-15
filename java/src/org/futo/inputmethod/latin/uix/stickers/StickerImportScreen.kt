@@ -1,5 +1,7 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedTextField
+import org.futo.inputmethod.latin.uix.collections.ui.collectionControlState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
@@ -21,7 +23,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -114,7 +115,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
                 item {
                     CollectionHeading(stringResource(R.string.futox_seq_collections))
                     PrivateCollectionInput {
-                        OutlinedTextField(query, { if (it.length <= 80) query = it }, Modifier.fillMaxWidth(), singleLine = true,
+                        CollectionOutlinedTextField(query, { if (it.length <= 80) query = it }, Modifier.fillMaxWidth(), singleLine = true,
                             label = { Text(stringResource(R.string.settings_search_menu_title)) },
                             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false))
                     }
@@ -144,7 +145,7 @@ private fun ReviewActions(review: StickerImportScreenState.Review, onConfirm: ()
 
 @Composable
 private fun DestinationRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    CollectionOutlinedCard(Modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton), selected = selected) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth().collectionControlState().selectable(selected, onClick = onClick, role = Role.RadioButton), selected = selected) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RadioButton(selected = selected, onClick = null)

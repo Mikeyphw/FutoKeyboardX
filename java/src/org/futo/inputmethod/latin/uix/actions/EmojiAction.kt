@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionVisualTheme
 import android.content.Context
 import android.graphics.Typeface
@@ -1236,7 +1237,7 @@ val EmojiAction = Action(
                                             mayAcquirePrivateConnection = { windowOpen && session == sequenceSessionGeneration && generation == sequenceSearchGeneration && sequenceSearchEditing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true },
                                             onConnectionAcquired = { searchConnection = it },
                                             afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
-                                        TextButton(onClick = { if (generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
+                                        CollectionTextButton(onClick = { if (generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
                                     }
                                 }
                                 Box(Modifier.fillMaxWidth().weight(1f)) {

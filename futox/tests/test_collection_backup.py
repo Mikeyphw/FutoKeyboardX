@@ -32,7 +32,7 @@ class CollectionBackupIntegrationTests(unittest.TestCase):
         sequence = (UIX/'collections/SequenceManagerActivity.kt').read_text()
         self.assertIn('allowBackup = !incomingShare', sequence)
         self.assertIn('require(!incomingShare)', sequence)
-        self.assertIn('if (allowBackup) DropdownMenuItem', (UIX/'collections/ui/SequenceManagerScreen.kt').read_text())
+        self.assertIn('if (allowBackup) CollectionDropdownMenuItem', (UIX/'collections/ui/SequenceManagerScreen.kt').read_text())
         self.assertIn('CollectionBackupActivity.launch(this)', (STICKERS/'StickerManagerActivity.kt').read_text())
         self.assertLess(ui.index('output.flush(); raw.fd.sync()'), ui.index('contentResolver.openOutputStream(uri'))
 
