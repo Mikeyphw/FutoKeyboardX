@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">સ્ટિકરની વિગતો</string>
+    <string name="futox_sticker_selected">પસંદ કરેલ: %1$d</string>
+    <string name="futox_sticker_select">સ્ટિકર પસંદ કરો</string>
+    <string name="futox_sticker_select_all">દેખાતા સ્ટિકરો પસંદ કરો</string>
+    <string name="futox_sticker_batch_actions">પસંદગીની ક્રિયાઓ</string>
+    <string name="futox_sticker_batch_favorite">મનપસંદમાં ઉમેરો</string>
+    <string name="futox_sticker_batch_unfavorite">મનપસંદમાંથી દૂર કરો</string>
+    <string name="futox_sticker_batch_add">સંગ્રહમાં ઉમેરો</string>
+    <string name="futox_sticker_batch_remove">આ સંગ્રહમાંથી દૂર કરો</string>
     <string name="futox_sticker_batch_remove_confirm">પસંદ કરેલી વસ્તુઓ આ સંગ્રહમાંથી દૂર કરવી? મૂળ છબીઓ રહેશે. પસંદ કરેલ: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">પસંદ કરેલી મૂળ છબીઓ અને તેમનો મેટાડેટા કાયમ માટે કાઢી નાખવા? સ્ટિકરો એક પછી એક કાઢવામાં આવે છે અને આ ક્રિયા પાછી લઈ શકાતી નથી. પસંદ કરેલ: %1$d.</string>
     <string name="futox_sticker_batch_partial">કાઢી નાખવાની પ્રગતિ: %1$d / %2$d. બાકીના સ્ટિકર્સ ચકાસવા માટે લાઇબ્રેરી ફરી ખોલો.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">એનિમેશન ચલાવો</string>
+    <string name="futox_sticker_stop">પૂર્વદર્શન રોકો</string>
+    <string name="futox_sticker_animation_unavailable">આ ઉપકરણ પર એનિમેટેડ પૂર્વદર્શન ઉપલબ્ધ નથી.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · બાઇટ: %4$d · ફ્રેમ: %5$d</string>
+    <string name="futox_sticker_pack_count">સ્ટિકરો: %1$d</string>
 </resources>

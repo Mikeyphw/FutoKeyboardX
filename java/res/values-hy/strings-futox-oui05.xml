@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Սթիքերի մանրամասներ</string>
+    <string name="futox_sticker_selected">Ընտրված՝ %1$d</string>
+    <string name="futox_sticker_select">Ընտրել սթիքերը</string>
+    <string name="futox_sticker_select_all">Ընտրել տեսանելիները</string>
+    <string name="futox_sticker_batch_actions">Ընտրության գործողություններ</string>
+    <string name="futox_sticker_batch_favorite">Ավելացնել ընտրյալներին</string>
+    <string name="futox_sticker_batch_unfavorite">Հեռացնել ընտրյալներից</string>
+    <string name="futox_sticker_batch_add">Ավելացնել հավաքածուին</string>
+    <string name="futox_sticker_batch_remove">Հեռացնել այս հավաքածուից</string>
     <string name="futox_sticker_batch_remove_confirm">Հեռացնե՞լ ընտրված տարրերն այս հավաքածուից։ Սկզբնական ֆայլերը կմնան։ Ընտրված է՝ %1$d։</string>
     <string name="futox_sticker_batch_delete_confirm">Ընդմիշտ ջնջե՞լ ընտրված սկզբնական ֆայլերն ու դրանց մետատվյալները։ Սթիքերները ջնջվում են մեկ առ մեկ, և ջնջումը հնարավոր չէ հետարկել։ Ընտրված է՝ %1$d։</string>
     <string name="futox_sticker_batch_partial">Ջնջման ընթացքը՝ %1$d / %2$d։ Մնացած սթիքերները ստուգելու համար նորից բացեք գրադարանը։</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Նվագարկել անիմացիան</string>
+    <string name="futox_sticker_stop">Կանգնեցնել նախադիտումը</string>
+    <string name="futox_sticker_animation_unavailable">Անիմացված նախադիտումն այս սարքում հասանելի չէ։</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Բայթեր՝ %4$d · Կադրեր՝ %5$d</string>
+    <string name="futox_sticker_pack_count">Սթիքերներ՝ %1$d</string>
 </resources>

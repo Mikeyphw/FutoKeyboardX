@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">संग्रह का बैकअप</string>
     <string name="futox_backup_warning">बैकअप में निजी स्टिकर और सहेजे गए क्रम एक बिना एन्क्रिप्शन वाली फ़ाइल में होते हैं। उपयोग इतिहास, प्राप्तकर्ता की अनुमतियाँ और लॉगिन संबंधी जानकारी शामिल नहीं होती। भरोसेमंद स्थान चुनें।</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">गुम संदर्भ साफ़ करें</string>
     <string name="futox_backup_cleanup_confirm">क्या अनुपलब्ध आइटम के संदर्भ और अधूरी बैकअप प्रक्रिया की अस्थायी फ़ाइलें हटाएँ? मौजूदा मीडिया और क्रम नहीं मिटाए जाएँगे।</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">कार्रवाई पूरी हुई</string>
+    <string name="futox_backup_working">संग्रह जाँचे या स्थानांतरित किए जा रहे हैं…</string>
     <string name="futox_backup_failed">कार्रवाई पूरी नहीं हुई। मौजूदा डेटा सुरक्षित है; असफल पुनर्स्थापना से बिना समूह वाले स्टिकर बच सकते हैं। फ़ाइल जाँचें और स्वयं फिर से प्रयास करें।</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">संग्रह: %1$d · क्रम: %2$d · स्टिकर: %3$d · मूल मीडिया के बाइट: %4$d</string>
     <string name="futox_backup_restore_confirm">क्या इन सत्यापित संग्रहों को लाइब्रेरी में मिलाएँ? मौजूदा रिकॉर्ड कभी अधिलेखित नहीं होते; टकराव अस्वीकार किए जाते हैं।</string>
 </resources>

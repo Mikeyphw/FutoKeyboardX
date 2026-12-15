@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Mag-import ng mga sticker</string>
+    <string name="futox_import_share_title">I-import ang mga ibinahaging larawan</string>
+    <string name="futox_import_choose">Pumili ng mga larawan</string>
+    <string name="futox_import_choose_notice">Pumili ng hanggang 16 na PNG, WebP, JPEG o GIF na larawan. Maaari mong suriin ang destinasyon bago mag-import.</string>
+    <string name="futox_import_review">Suriin (bilang: %1$d)</string>
     <string name="futox_import_share_notice">Ibinahagi ng ibang app ang mga larawang ito. Walang larawang bubuksan o ii-import hanggang kumpirmahin mo sa ibaba.</string>
     <string name="futox_import_review_notice">Pinananatili ang mga byte ng orihinal na larawan. Pumili ng koleksiyon o mag-import nang hindi idinaragdag sa koleksiyon.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Hindi available ang hiniling na koleksyon. Tahasang pumili ng destinasyon.</string>
+    <string name="futox_import_no_pack">Walang koleksyon</string>
+    <string name="futox_import_destination">Destinasyon: %1$s</string>
+    <string name="futox_import_confirm">Mag-import (bilang: %1$d)</string>
+    <string name="futox_import_running">Ini-import ang mga larawan…</string>
+    <string name="futox_import_stopping">Itinitigil pagkatapos ng kasalukuyang larawan…</string>
+    <string name="futox_import_stop">Itigil pagkatapos ng kasalukuyang larawan</string>
+    <string name="futox_import_progress">Naproseso: %1$d / %2$d</string>
+    <string name="futox_import_result">Mga resulta ng pag-import</string>
+    <string name="futox_import_existing">Nasa library na</string>
+    <string name="futox_import_unconfirmed">Hindi kumpirmado</string>
+    <string name="futox_import_remaining">Natitira</string>
+    <string name="futox_import_not_attempted">Hindi sinubukan</string>
     <string name="futox_import_uncertain_notice">Hindi nakumpirma ang ilang pag-import. Maaaring naroon na ang orihinal o ang pagbabago sa koleksiyon. Suriin ang library ng sticker bago sumubok muli.</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">ଷ୍ଟିକର୍ ଆମଦାନି କରନ୍ତୁ</string>
+    <string name="futox_import_share_title">ସେୟାର୍ ହୋଇଥିବା ଛବି ଆମଦାନି କରନ୍ତୁ</string>
+    <string name="futox_import_choose">ଛବି ବାଛନ୍ତୁ</string>
+    <string name="futox_import_choose_notice">ସର୍ବାଧିକ 16 PNG, WebP, JPEG କିମ୍ବା GIF ଛବି ବାଛନ୍ତୁ। ଆମଦାନି ପୂର୍ବରୁ ଗନ୍ତବ୍ୟ ସମୀକ୍ଷା କରିପାରିବେ।</string>
+    <string name="futox_import_review">ସମୀକ୍ଷା କରନ୍ତୁ (ସଂଖ୍ୟା: %1$d)</string>
     <string name="futox_import_share_notice">ଅନ୍ୟ ଏକ ଆପ୍ ଏହି ଛବିଗୁଡ଼ିକ ଅଂଶୀଦାର କରିଛି। ତଳେ ନିଶ୍ଚିତ ନ କରିବା ପର୍ଯ୍ୟନ୍ତ କୌଣସି ଛବି ଖୋଲା ବା ଆମଦାନି ହେବ ନାହିଁ।</string>
     <string name="futox_import_review_notice">ମୂଳ ଛବିର ବାଇଟ ସଂରକ୍ଷିତ ରହେ। ସଂଗ୍ରହ ବାଛନ୍ତୁ କିମ୍ବା ସଂଗ୍ରହରେ ନ ଯୋଡ଼ି ଆମଦାନି କରନ୍ତୁ।</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">ଅନୁରୋଧିତ ସଂଗ୍ରହ ଉପଲବ୍ଧ ନାହିଁ। ଗନ୍ତବ୍ୟ ସ୍ପଷ୍ଟ ଭାବରେ ବାଛନ୍ତୁ।</string>
+    <string name="futox_import_no_pack">କୌଣସି ସଂଗ୍ରହ ନାହିଁ</string>
+    <string name="futox_import_destination">ଗନ୍ତବ୍ୟ: %1$s</string>
+    <string name="futox_import_confirm">ଆମଦାନି କରନ୍ତୁ (ସଂଖ୍ୟା: %1$d)</string>
+    <string name="futox_import_running">ଛବି ଆମଦାନି କରାଯାଉଛି…</string>
+    <string name="futox_import_stopping">ବର୍ତ୍ତମାନର ଛବି ପରେ ଅଟକାଯାଉଛି…</string>
+    <string name="futox_import_stop">ବର୍ତ୍ତମାନର ଛବି ପରେ ଅଟକାନ୍ତୁ</string>
+    <string name="futox_import_progress">ପ୍ରକ୍ରିୟାକୃତ: %1$d / %2$d</string>
+    <string name="futox_import_result">ଆମଦାନି ଫଳାଫଳ</string>
+    <string name="futox_import_existing">ପୂର୍ବରୁ ଲାଇବ୍ରେରୀରେ ଅଛି</string>
+    <string name="futox_import_unconfirmed">ନିଶ୍ଚିତ ହୋଇନାହିଁ</string>
+    <string name="futox_import_remaining">ଅବଶିଷ୍ଟ</string>
+    <string name="futox_import_not_attempted">ଚେଷ୍ଟା କରାଯାଇନାହିଁ</string>
     <string name="futox_import_uncertain_notice">କିଛି ଆମଦାନି ନିଶ୍ଚିତ କରିହେଲା ନାହିଁ। ମୂଳ ଫାଇଲ କିମ୍ବା ସଂଗ୍ରହର ପରିବର୍ତ୍ତନ ପୂର୍ବରୁ ଥାଇପାରେ। ପୁଣି ଚେଷ୍ଟା ପୂର୍ବରୁ ଷ୍ଟିକର ଲାଇବ୍ରେରୀ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
 </resources>

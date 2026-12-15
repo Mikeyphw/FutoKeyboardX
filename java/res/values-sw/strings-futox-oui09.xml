@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">Futa utafutaji</string>
+    <string name="futox_sticker_panel_done">Imekamilika</string>
+    <string name="futox_sticker_panel_back">Rudi kwenye vibandiko</string>
+    <string name="futox_sticker_panel_finish_search">Maliza utafutaji ili kuonyesha awali, kutuma au kudhibiti vibandiko.</string>
+    <string name="futox_sticker_panel_no_editor">Vinjari vibandiko. Hakuna kihariri kinachofaa kwa uwasilishaji.</string>
+    <string name="futox_sticker_panel_count">Vibandiko: %1$d</string>
+    <string name="futox_sticker_panel_empty">Bado hakuna vibandiko. Leta picha ili kuanza.</string>
+    <string name="futox_sticker_panel_preview">Onyesha kibandiko awali</string>
+    <string name="futox_sticker_panel_animated">Yenye uhuishaji</string>
+    <string name="futox_sticker_panel_standard_ready">Uingizaji wa kawaida wa picha unapatikana</string>
+    <string name="futox_sticker_panel_standard_unavailable">Uingizaji wa kawaida wa picha haupatikani</string>
+    <string name="futox_sticker_panel_native_ready">Njia ya asili ya Instagram inapatikana</string>
+    <string name="futox_sticker_panel_native_unavailable">Njia ya asili ya Instagram haipatikani</string>
     <string name="futox_sticker_panel_native_note">Kukubaliwa na kihariri kunamaanisha uchakataji tu, si uthibitisho wa uwasilishaji kwa mpokeaji.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Tuma kupitia njia ya asili ya Instagram</string>
+    <string name="futox_sticker_panel_stop">Simamisha uhuishaji</string>
+    <string name="futox_sticker_panel_play">Cheza uhuishaji</string>
 </resources>

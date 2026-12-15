@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">စုစည်းမှု အရန်မိတ္တူ</string>
     <string name="futox_backup_warning">အရန်မိတ္တူများတွင် ကိုယ်ပိုင်စတစ်ကာများနှင့် သိမ်းဆည်းထားသော အစဉ်များကို ကုဒ်ဝှက်မထားသည့် ဖိုင်တစ်ခုတွင် ထည့်ထားသည်။ အသုံးပြုမှုမှတ်တမ်း၊ လက်ခံသူများ၏ ခွင့်ပြုချက်များနှင့် အကောင့်ဝင်ရန် အချက်အလက်များ မပါဝင်ပါ။ ယုံကြည်ရသော သိမ်းဆည်းမည့်နေရာကို ရွေးပါ။</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">ပျောက်နေသော အကိုးအကားများကို ရှင်းလင်းရန်</string>
     <string name="futox_backup_cleanup_confirm">မရှိတော့သော အရာများအတွက် ရည်ညွှန်းချက်များနှင့် မပြီးဆုံးဘဲ ရပ်ထားသော အရန်သိမ်းဆည်းမှု၏ ယာယီဖိုင်များကို ဖယ်ရှားမည်လား။ ရှိပြီးသား မီဒီယာနှင့် အစဉ်များကို ဖျက်မည်မဟုတ်ပါ။</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">လုပ်ဆောင်မှု ပြီးဆုံးပြီ</string>
+    <string name="futox_backup_working">စုစည်းမှုများကို စစ်ဆေးနေသည် သို့မဟုတ် လွှဲပြောင်းနေသည်…</string>
     <string name="futox_backup_failed">လုပ်ဆောင်ချက် မပြီးဆုံးပါ။ ရှိပြီးသား ဒေတာကို ထိန်းသိမ်းထားသည်။ ပြန်လည်ရယူမှု မအောင်မြင်ပါက အုပ်စုမဖွဲ့ထားသော စတစ်ကာများ ကျန်နိုင်သည်။ ဖိုင်ကို စစ်ဆေးပြီး ကိုယ်တိုင် ပြန်ကြိုးစားပါ။</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">စုစည်းမှုများ: %1$d · အစဉ်များ: %2$d · စတစ်ကာများ: %3$d · မူရင်းမီဒီယာဘိုက်: %4$d</string>
     <string name="futox_backup_restore_confirm">စစ်ဆေးအတည်ပြုထားသော ဤစုစည်းမှုများကို စာကြည့်တိုက်နှင့် ပေါင်းစည်းမည်လား။ ရှိပြီးသား မှတ်တမ်းများကို မည်သည့်အခါမျှ ထပ်ရေးမည်မဟုတ်ပါ။ ပဋိပက္ခများကို ငြင်းပယ်မည်။</string>
 </resources>

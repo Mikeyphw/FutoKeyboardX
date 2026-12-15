@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">සෙවීම හිස් කරන්න</string>
+    <string name="futox_sticker_panel_done">අවසන්</string>
+    <string name="futox_sticker_panel_back">ස්ටිකර් වෙත ආපසු</string>
+    <string name="futox_sticker_panel_finish_search">ස්ටිකර් පෙරදසුන් කිරීමට, යැවීමට හෝ කළමනාකරණය කිරීමට සෙවීම අවසන් කරන්න.</string>
+    <string name="futox_sticker_panel_no_editor">ස්ටිකර් බලන්න. බෙදාහැරීමට සුදුසු සංස්කාරකයක් නොමැත.</string>
+    <string name="futox_sticker_panel_count">ස්ටිකර්: %1$d</string>
+    <string name="futox_sticker_panel_empty">තවම ස්ටිකර් නැත. ආරම්භ කිරීමට රූපයක් ආයාත කරන්න.</string>
+    <string name="futox_sticker_panel_preview">ස්ටිකර් පෙරදසුන</string>
+    <string name="futox_sticker_panel_animated">සජීවිකරණය කළ</string>
+    <string name="futox_sticker_panel_standard_ready">සම්මත රූප ඇතුළත් කිරීම ලබාගත හැකිය</string>
+    <string name="futox_sticker_panel_standard_unavailable">සම්මත රූප ඇතුළත් කිරීම නොමැත</string>
+    <string name="futox_sticker_panel_native_ready">Instagram නේටිව් මාර්ගය ලබාගත හැකිය</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram නේටිව් මාර්ගය නොමැත</string>
     <string name="futox_sticker_panel_native_note">සංස්කාරකයේ පිළිගැනීම සැකසීම පමණක් දක්වයි, ලබන්නා වෙත ලැබීම තහවුරු කිරීමක් නොවේ.</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Instagram නේටිව් මාර්ගයෙන් යවන්න</string>
+    <string name="futox_sticker_panel_stop">සජීවිකරණය නවත්වන්න</string>
+    <string name="futox_sticker_panel_play">සජීවිකරණය ධාවනය කරන්න</string>
 </resources>

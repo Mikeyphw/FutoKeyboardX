@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ລຳດັບບໍ່ພ້ອມໃຊ້ກັບຕົວແກ້ໄຂນີ້.</string>
+    <string name="futox_panel_retry">ລອງອີກ</string>
+    <string name="futox_panel_results">ລຳດັບ: %1$d</string>
+    <string name="futox_panel_finish_search">ສິ້ນສຸດການຄົ້ນຫາເພື່ອແຊກ ຫຼືຈັດການລຳດັບ.</string>
     <string name="futox_panel_no_history">ການໃຊ້ລຳດັບໃໝ່ຈະບໍ່ຖືກບັນທຶກໃນຕົວແກ້ໄຂນີ້.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">ແຊກແລ້ວ ແຕ່ອັບເດດປະຫວັດຫຼ້າສຸດບໍ່ໄດ້.</string>
+    <string name="futox_panel_empty">ບໍ່ມີລຳດັບທີ່ບັນທຶກໄວ້. ສ້າງໜຶ່ງລຳດັບເພື່ອເລີ່ມ.</string>
+    <string name="futox_panel_insert">ແຊກລຳດັບ</string>
     <string name="futox_panel_clear_confirm">ລຶບປະຫວັດລຳດັບທີ່ໃຊ້ຫຼ້າສຸດບໍ? ລຳດັບທີ່ບັນທຶກໄວ້ ແລະ ລາຍການໂປດຈະຍັງຢູ່.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">ລ້າງການຄົ້ນຫາລຳດັບ</string>
 </resources>

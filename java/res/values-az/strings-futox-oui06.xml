@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Stikerləri idxal et</string>
+    <string name="futox_import_share_title">Paylaşılan şəkilləri idxal et</string>
+    <string name="futox_import_choose">Şəkilləri seç</string>
+    <string name="futox_import_choose_notice">16-dək PNG, WebP, JPEG və ya GIF şəkli seçin. İdxaldan əvvəl təyinatı nəzərdən keçirə bilərsiniz.</string>
+    <string name="futox_import_review">Nəzərdən keçir (say: %1$d)</string>
     <string name="futox_import_share_notice">Başqa tətbiq bu şəkilləri paylaşdı. Aşağıda təsdiqləyənədək heç bir şəkil açılmayacaq və ya idxal edilməyəcək.</string>
     <string name="futox_import_review_notice">Orijinal şəklin baytları qorunur. Kolleksiya seçin və ya kolleksiyaya əlavə etmədən idxal edin.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">İstənilən kolleksiya əlçatan deyil. Təyinatı açıq şəkildə seçin.</string>
+    <string name="futox_import_no_pack">Kolleksiya yoxdur</string>
+    <string name="futox_import_destination">Təyinat: %1$s</string>
+    <string name="futox_import_confirm">İdxal et (say: %1$d)</string>
+    <string name="futox_import_running">Şəkillər idxal olunur…</string>
+    <string name="futox_import_stopping">Cari şəkildən sonra dayandırılır…</string>
+    <string name="futox_import_stop">Cari şəkildən sonra dayandır</string>
+    <string name="futox_import_progress">Emal edilib: %1$d / %2$d</string>
+    <string name="futox_import_result">İdxal nəticələri</string>
+    <string name="futox_import_existing">Artıq kitabxanadadır</string>
+    <string name="futox_import_unconfirmed">Təsdiqlənməyib</string>
+    <string name="futox_import_remaining">Qalan</string>
+    <string name="futox_import_not_attempted">Cəhd edilməyib</string>
     <string name="futox_import_uncertain_notice">Bəzi idxalları təsdiqləmək mümkün olmadı. Orijinal və ya kolleksiya dəyişikliyi artıq mövcud ola bilər. Yenidən cəhddən əvvəl stiker kitabxanasını yoxlayın.</string>
 </resources>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">ព័ត៌មានលម្អិតស្ទីគ័រ</string>
+    <string name="futox_sticker_selected">បានជ្រើស៖ %1$d</string>
+    <string name="futox_sticker_select">ជ្រើសស្ទីគ័រ</string>
+    <string name="futox_sticker_select_all">ជ្រើសធាតុដែលមើលឃើញ</string>
+    <string name="futox_sticker_batch_actions">សកម្មភាពលើធាតុដែលបានជ្រើស</string>
+    <string name="futox_sticker_batch_favorite">បន្ថែមទៅចំណូលចិត្ត</string>
+    <string name="futox_sticker_batch_unfavorite">យកចេញពីចំណូលចិត្ត</string>
+    <string name="futox_sticker_batch_add">បន្ថែមទៅបណ្ដុំ</string>
+    <string name="futox_sticker_batch_remove">យកចេញពីបណ្ដុំនេះ</string>
     <string name="futox_sticker_batch_remove_confirm">យកធាតុដែលបានជ្រើសចេញពីបណ្ដុំនេះមែនទេ? ឯកសារដើមនឹងនៅដដែល។ បានជ្រើស៖ %1$d។</string>
     <string name="futox_sticker_batch_delete_confirm">លុបឯកសារដើមដែលបានជ្រើស និងទិន្នន័យមេតារបស់វាជាអចិន្ត្រៃយ៍មែនទេ? ស្ទីគ័រត្រូវបានលុបម្តងមួយ ហើយមិនអាចត្រឡប់ក្រោយបានទេ។ បានជ្រើស៖ %1$d។</string>
     <string name="futox_sticker_batch_partial">វឌ្ឍនភាពនៃការលុប៖ %1$d / %2$d។ បើកបណ្ណាល័យឡើងវិញដើម្បីផ្ទៀងផ្ទាត់ស្ទីគ័រដែលនៅសល់។</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">ចាក់ចលនា</string>
+    <string name="futox_sticker_stop">បញ្ឈប់ការមើលជាមុន</string>
+    <string name="futox_sticker_animation_unavailable">មិនអាចមើលជាមុនមានចលនាលើឧបករណ៍នេះបានទេ។</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · បៃ៖ %4$d · ស៊ុម៖ %5$d</string>
+    <string name="futox_sticker_pack_count">ស្ទីគ័រ៖ %1$d</string>
 </resources>

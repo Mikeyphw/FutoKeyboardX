@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
-    <string name="futox_panel_no_history">Бұл редакторда тізбектердің жаңа қолданылуы жазылмайды.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
-    <string name="futox_panel_clear_confirm">Соңғы тізбектер тарихы тазартылсын ба? Сақталған тізбектер мен таңдаулылар сақталады.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_unavailable">Бұл өңдегіш үшін реттіліктер қолжетімсіз.</string>
+    <string name="futox_panel_retry">Қайталап көру</string>
+    <string name="futox_panel_results">Реттіліктер: %1$d</string>
+    <string name="futox_panel_finish_search">Реттіліктерді енгізу немесе басқару үшін іздеуді аяқтаңыз.</string>
+    <string name="futox_panel_no_history">Бұл редакторда реттіліктердің жаңа қолданылуы жазылмайды.</string>
+    <string name="futox_panel_history_failed">Енгізілді, бірақ соңғы пайдалану тарихын жаңарту мүмкін болмады.</string>
+    <string name="futox_panel_empty">Сақталған реттіліктер жоқ. Бастау үшін біреуін жасаңыз.</string>
+    <string name="futox_panel_insert">Реттілікті енгізу</string>
+    <string name="futox_panel_clear_confirm">Соңғы реттіліктер тарихы тазартылсын ба? Сақталған реттіліктер мен таңдаулылар сақталады.</string>
+    <string name="futox_panel_clear_search">Реттілік іздеуін тазарту</string>
 </resources>

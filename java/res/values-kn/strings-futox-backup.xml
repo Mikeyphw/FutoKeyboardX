@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">ಸಂಗ್ರಹದ ಬ್ಯಾಕಪ್</string>
     <string name="futox_backup_warning">ಬ್ಯಾಕಪ್‌ಗಳಲ್ಲಿ ಖಾಸಗಿ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಮತ್ತು ಉಳಿಸಿದ ಅನುಕ್ರಮಗಳು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡದ ಕಡತದಲ್ಲಿರುತ್ತವೆ. ಬಳಕೆಯ ಇತಿಹಾಸ, ಸ್ವೀಕರಿಸುವವರ ಅನುಮತಿಗಳು ಮತ್ತು ಲಾಗಿನ್ ರುಜುವಾತುಗಳನ್ನು ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ. ವಿಶ್ವಾಸಾರ್ಹ ಸ್ಥಳವನ್ನು ಆರಿಸಿ.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">ಕಾಣೆಯಾದ ಉಲ್ಲೇಖಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
     <string name="futox_backup_cleanup_confirm">ಕಾಣೆಯಾದ ಐಟಂಗಳ ಉಲ್ಲೇಖಗಳು ಮತ್ತು ಅಪೂರ್ಣ ಬ್ಯಾಕಪ್‌ನ ತಾತ್ಕಾಲಿಕ ಫೈಲ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ? ಈಗಿರುವ ಮಾಧ್ಯಮ ಮತ್ತು ಅನುಕ್ರಮಗಳನ್ನು ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">ಕಾರ್ಯ ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="futox_backup_working">ಸಂಗ್ರಹಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ ಅಥವಾ ವರ್ಗಾಯಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string name="futox_backup_failed">ಕಾರ್ಯ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಈಗಿರುವ ಡೇಟಾವನ್ನು ಉಳಿಸಲಾಗಿದೆ; ವಿಫಲ ಮರುಸ್ಥಾಪನೆಯಿಂದ ಗುಂಪು ಮಾಡದ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಉಳಿಯಬಹುದು. ಫೈಲ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನೀವೇ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">ಸಂಗ್ರಹಗಳು: %1$d · ಅನುಕ್ರಮಗಳು: %2$d · ಸ್ಟಿಕ್ಕರ್‌ಗಳು: %3$d · ಮೂಲ ಮಾಧ್ಯಮದ ಬೈಟ್‌ಗಳು: %4$d</string>
     <string name="futox_backup_restore_confirm">ಪರಿಶೀಲಿಸಿದ ಈ ಸಂಗ್ರಹಗಳನ್ನು ಲೈಬ್ರರಿಯೊಂದಿಗೆ ವಿಲೀನಗೊಳಿಸಬೇಕೇ? ಈಗಿರುವ ದಾಖಲೆಗಳನ್ನು ಎಂದಿಗೂ ಮೇಲ್ಬರೆಯುವುದಿಲ್ಲ; ಸಂಘರ್ಷಗಳನ್ನು ತಿರಸ್ಕರಿಸಲಾಗುತ್ತದೆ.</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">స్టిక్కర్లను దిగుమతి చేయి</string>
+    <string name="futox_import_share_title">భాగస్వామ్యం చేసిన చిత్రాలను దిగుమతి చేయి</string>
+    <string name="futox_import_choose">చిత్రాలను ఎంచుకోండి</string>
+    <string name="futox_import_choose_notice">16 వరకు PNG, WebP, JPEG లేదా GIF చిత్రాలను ఎంచుకోండి. దిగుమతికి ముందు గమ్యస్థానాన్ని సమీక్షించవచ్చు.</string>
+    <string name="futox_import_review">సమీక్షించు (సంఖ్య: %1$d)</string>
     <string name="futox_import_share_notice">మరో యాప్ ఈ చిత్రాలను పంచుకుంది. దిగువన నిర్ధారించే వరకు ఏ చిత్రాన్నీ తెరవరు లేదా దిగుమతి చేయరు.</string>
     <string name="futox_import_review_notice">అసలు చిత్రం బైట్లు భద్రపరచబడతాయి. సేకరణను ఎంచుకోండి లేదా సేకరణకు జోడించకుండా దిగుమతి చేయండి.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">కోరిన సేకరణ అందుబాటులో లేదు. గమ్యస్థానాన్ని స్పష్టంగా ఎంచుకోండి.</string>
+    <string name="futox_import_no_pack">సేకరణ లేదు</string>
+    <string name="futox_import_destination">గమ్యస్థానం: %1$s</string>
+    <string name="futox_import_confirm">దిగుమతి చేయి (సంఖ్య: %1$d)</string>
+    <string name="futox_import_running">చిత్రాలను దిగుమతి చేస్తున్నాము…</string>
+    <string name="futox_import_stopping">ప్రస్తుత చిత్రం తర్వాత ఆపుతున్నాము…</string>
+    <string name="futox_import_stop">ప్రస్తుత చిత్రం తర్వాత ఆపు</string>
+    <string name="futox_import_progress">ప్రాసెస్ చేసినవి: %1$d / %2$d</string>
+    <string name="futox_import_result">దిగుమతి ఫలితాలు</string>
+    <string name="futox_import_existing">ఇప్పటికే లైబ్రరీలో ఉంది</string>
+    <string name="futox_import_unconfirmed">నిర్ధారణ కాలేదు</string>
+    <string name="futox_import_remaining">మిగిలినవి</string>
+    <string name="futox_import_not_attempted">ప్రయత్నించలేదు</string>
     <string name="futox_import_uncertain_notice">కొన్ని దిగుమతులను నిర్ధారించలేకపోయాము. అసలు ఫైలు లేదా సేకరణ మార్పు ఇప్పటికే ఉండవచ్చు. మళ్లీ ప్రయత్నించే ముందు స్టిక్కర్ లైబ్రరీని తనిఖీ చేయండి.</string>
 </resources>

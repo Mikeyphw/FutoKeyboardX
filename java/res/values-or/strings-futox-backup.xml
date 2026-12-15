@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">ସଂଗ୍ରହ ବ୍ୟାକଅପ୍</string>
     <string name="futox_backup_warning">ବ୍ୟାକଅପ୍‌ରେ ବ୍ୟକ୍ତିଗତ ଷ୍ଟିକର୍ ଓ ସଞ୍ଚିତ କ୍ରମ ଏକ ଏନକ୍ରିପ୍ଟ ନ ହୋଇଥିବା ଫାଇଲରେ ରହେ। ବ୍ୟବହାର ଇତିହାସ, ପ୍ରାପକଙ୍କ ଅନୁମତି ଓ ଲଗଇନ୍ ସୂଚନା ଅନ୍ତର୍ଭୁକ୍ତ ହୁଏ ନାହିଁ। ବିଶ୍ୱସ୍ତ ଗନ୍ତବ୍ୟ ବାଛନ୍ତୁ।</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">ନିଖୋଜ ସନ୍ଦର୍ଭ ସଫା କରନ୍ତୁ</string>
     <string name="futox_backup_cleanup_confirm">ନଥିବା ଆଇଟମର ସନ୍ଦର୍ଭ ଏବଂ ଅଧାରୁ ଛାଡ଼ିଥିବା ବ୍ୟାକଅପର ଅସ୍ଥାୟୀ ଫାଇଲ ହଟାଇବେ କି? ବିଦ୍ୟମାନ ମିଡିଆ ଓ କ୍ରମ ବିଲୋପ ହେବ ନାହିଁ।</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା</string>
+    <string name="futox_backup_working">ସଂଗ୍ରହ ଯାଞ୍ଚ କିମ୍ବା ସ୍ଥାନାନ୍ତର କରାଯାଉଛି…</string>
     <string name="futox_backup_failed">କାର୍ଯ୍ୟ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନାହିଁ। ବିଦ୍ୟମାନ ଡାଟା ରଖାଯାଇଛି; ବିଫଳ ପୁନରୁଦ୍ଧାର ଯୋଗୁଁ ଗୋଷ୍ଠୀବିହୀନ ଷ୍ଟିକର ରହିପାରେ। ଫାଇଲ ଯାଞ୍ଚ କରି ନିଜେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">ସଂଗ୍ରହ: %1$d · କ୍ରମ: %2$d · ଷ୍ଟିକର୍: %3$d · ମୂଳ ମିଡିଆ ବାଇଟ୍: %4$d</string>
     <string name="futox_backup_restore_confirm">ଏହି ଯାଞ୍ଚ ହୋଇଥିବା ସଂଗ୍ରହଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ମିଶାଇବେ କି? ବିଦ୍ୟମାନ ରେକର୍ଡ ଉପରେ କେବେ ପୁଣି ଲେଖାଯାଏ ନାହିଁ; ବିବାଦ ପ୍ରତ୍ୟାଖ୍ୟାନ କରାଯାଏ।</string>
 </resources>

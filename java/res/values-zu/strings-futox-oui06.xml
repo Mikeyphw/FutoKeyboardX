@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Ngenisa izitikha</string>
+    <string name="futox_import_share_title">Ngenisa izithombe ezabiwe</string>
+    <string name="futox_import_choose">Khetha izithombe</string>
+    <string name="futox_import_choose_notice">Khetha izithombe ze-PNG, WebP, JPEG noma GIF ezifika ku-16. Ungabuyekeza indawo oya kuyo ngaphambi kokungenisa.</string>
+    <string name="futox_import_review">Buyekeza (inani: %1$d)</string>
     <string name="futox_import_share_notice">Olunye uhlelo lokusebenza lwabelane ngalezi zithombe. Asikho isithombe esizovulwa noma singeniswe uze uqinisekise ngezansi.</string>
     <string name="futox_import_review_notice">Amabhayithi esithombe sangempela ayagcinwa. Khetha iqoqo noma ungenise ngaphandle kokwengeza eqoqweni.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Iqoqo eliceliwe alitholakali. Khetha ngokucacile indawo oya kuyo.</string>
+    <string name="futox_import_no_pack">Alikho iqoqo</string>
+    <string name="futox_import_destination">Indawo oya kuyo: %1$s</string>
+    <string name="futox_import_confirm">Ngenisa (inani: %1$d)</string>
+    <string name="futox_import_running">Kungeniswa izithombe…</string>
+    <string name="futox_import_stopping">Kumiswa ngemva kwesithombe samanje…</string>
+    <string name="futox_import_stop">Misa ngemva kwesithombe samanje</string>
+    <string name="futox_import_progress">Okucutshunguliwe: %1$d / %2$d</string>
+    <string name="futox_import_result">Imiphumela yokungenisa</string>
+    <string name="futox_import_existing">Isivele iselabhulali</string>
+    <string name="futox_import_unconfirmed">Akuqinisekisiwe</string>
+    <string name="futox_import_remaining">Okusele</string>
+    <string name="futox_import_not_attempted">Akuzanywanga</string>
     <string name="futox_import_uncertain_notice">Okunye ukungenisa akukwazanga ukuqinisekiswa. Ifayela langempela noma ushintsho eqoqweni kungenzeka sekukhona. Hlola umtapo wezitikha ngaphambi kokuzama futhi.</string>
 </resources>

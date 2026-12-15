@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_editor_save">Save</string>
-    <string name="futox_editor_preview">Preview</string>
-    <string name="futox_editor_invalid">Invalid input</string>
+    <string name="futox_editor_save">Hifadhi</string>
+    <string name="futox_editor_preview">Onyesho la awali</string>
+    <string name="futox_editor_invalid">Ingizo batili</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Leta vibandiko</string>
+    <string name="futox_import_share_title">Leta picha zilizoshirikiwa</string>
+    <string name="futox_import_choose">Chagua picha</string>
+    <string name="futox_import_choose_notice">Chagua hadi picha 16 za PNG, WebP, JPEG au GIF. Unaweza kukagua mahali pa kuhifadhi kabla ya kuleta.</string>
+    <string name="futox_import_review">Kagua (idadi: %1$d)</string>
     <string name="futox_import_share_notice">Programu nyingine imeshiriki picha hizi. Hakuna picha itakayofunguliwa au kuletwa hadi uthibitishe hapa chini.</string>
     <string name="futox_import_review_notice">Baiti za picha asili zinahifadhiwa. Chagua mkusanyo au leta picha bila kuiongeza kwenye mkusanyo.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Mkusanyo ulioombwa haupatikani. Chagua wazi mahali pa kuhifadhi.</string>
+    <string name="futox_import_no_pack">Hakuna mkusanyo</string>
+    <string name="futox_import_destination">Mahali pa kuhifadhi: %1$s</string>
+    <string name="futox_import_confirm">Leta (idadi: %1$d)</string>
+    <string name="futox_import_running">Inaleta picha…</string>
+    <string name="futox_import_stopping">Inasimama baada ya picha ya sasa…</string>
+    <string name="futox_import_stop">Simamisha baada ya picha ya sasa</string>
+    <string name="futox_import_progress">Zilizochakatwa: %1$d / %2$d</string>
+    <string name="futox_import_result">Matokeo ya kuleta</string>
+    <string name="futox_import_existing">Tayari iko kwenye maktaba</string>
+    <string name="futox_import_unconfirmed">Haijathibitishwa</string>
+    <string name="futox_import_remaining">Zilizobaki</string>
+    <string name="futox_import_not_attempted">Haijajaribiwa</string>
     <string name="futox_import_uncertain_notice">Baadhi ya uletaji haukuweza kuthibitishwa. Faili asili au badiliko la mkusanyo huenda tayari lipo. Kagua maktaba ya vibandiko kabla ya kujaribu tena.</string>
 </resources>

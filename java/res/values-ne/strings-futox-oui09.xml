@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">खोज मेटाउनुहोस्</string>
+    <string name="futox_sticker_panel_done">सकियो</string>
+    <string name="futox_sticker_panel_back">स्टिकरमा फर्कनुहोस्</string>
+    <string name="futox_sticker_panel_finish_search">स्टिकर पूर्वावलोकन, पठाउन वा व्यवस्थापन गर्न खोज पूरा गर्नुहोस्।</string>
+    <string name="futox_sticker_panel_no_editor">स्टिकर ब्राउज गर्नुहोस्। वितरणका लागि योग्य सम्पादक उपलब्ध छैन।</string>
+    <string name="futox_sticker_panel_count">स्टिकर: %1$d</string>
+    <string name="futox_sticker_panel_empty">अहिलेसम्म स्टिकर छैनन्। सुरु गर्न तस्बिर आयात गर्नुहोस्।</string>
+    <string name="futox_sticker_panel_preview">स्टिकर पूर्वावलोकन</string>
+    <string name="futox_sticker_panel_animated">एनिमेटेड</string>
+    <string name="futox_sticker_panel_standard_ready">मानक तस्बिर सम्मिलन उपलब्ध छ</string>
+    <string name="futox_sticker_panel_standard_unavailable">मानक तस्बिर सम्मिलन उपलब्ध छैन</string>
+    <string name="futox_sticker_panel_native_ready">Instagram नेटिभ मार्ग उपलब्ध छ</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram नेटिभ मार्ग उपलब्ध छैन</string>
     <string name="futox_sticker_panel_native_note">सम्पादकको स्वीकृतिले प्रशोधन मात्र जनाउँछ, प्राप्तकर्तासम्म पुगेको पुष्टि गर्दैन।</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">Instagram नेटिभ मार्गबाट पठाउनुहोस्</string>
+    <string name="futox_sticker_panel_stop">एनिमेसन रोक्नुहोस्</string>
+    <string name="futox_sticker_panel_play">एनिमेसन चलाउनुहोस्</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">นำเข้าสติกเกอร์</string>
+    <string name="futox_import_share_title">นำเข้ารูปภาพที่แชร์</string>
+    <string name="futox_import_choose">เลือกรูปภาพ</string>
+    <string name="futox_import_choose_notice">เลือกรูปภาพ PNG, WebP, JPEG หรือ GIF ได้สูงสุด 16 รูป สามารถตรวจทานปลายทางก่อนนำเข้า</string>
+    <string name="futox_import_review">ตรวจทาน (จำนวน: %1$d)</string>
     <string name="futox_import_share_notice">แอปอื่นแชร์รูปเหล่านี้ จะไม่มีการเปิดหรือนำเข้ารูปใดจนกว่าคุณจะยืนยันด้านล่าง</string>
     <string name="futox_import_review_notice">ข้อมูลไบต์ของรูปต้นฉบับจะถูกเก็บรักษาไว้ เลือกคอลเลกชันหรือนำเข้าโดยไม่เพิ่มลงในคอลเลกชัน</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">คอลเล็กชันที่ขอไม่พร้อมใช้งาน เลือกปลายทางอย่างชัดเจน</string>
+    <string name="futox_import_no_pack">ไม่มีคอลเล็กชัน</string>
+    <string name="futox_import_destination">ปลายทาง: %1$s</string>
+    <string name="futox_import_confirm">นำเข้า (จำนวน: %1$d)</string>
+    <string name="futox_import_running">กำลังนำเข้ารูปภาพ…</string>
+    <string name="futox_import_stopping">กำลังหยุดหลังรูปภาพปัจจุบัน…</string>
+    <string name="futox_import_stop">หยุดหลังรูปภาพปัจจุบัน</string>
+    <string name="futox_import_progress">ประมวลผลแล้ว: %1$d / %2$d</string>
+    <string name="futox_import_result">ผลการนำเข้า</string>
+    <string name="futox_import_existing">มีในไลบรารีแล้ว</string>
+    <string name="futox_import_unconfirmed">ยังไม่ยืนยัน</string>
+    <string name="futox_import_remaining">คงเหลือ</string>
+    <string name="futox_import_not_attempted">ยังไม่ได้ลอง</string>
     <string name="futox_import_uncertain_notice">ไม่สามารถยืนยันการนำเข้าบางรายการได้ ไฟล์ต้นฉบับหรือการเปลี่ยนแปลงคอลเลกชันอาจมีอยู่แล้ว โปรดตรวจสอบไลบรารีสติกเกอร์ก่อนลองใหม่</string>
 </resources>

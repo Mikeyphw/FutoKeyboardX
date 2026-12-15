@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ለዚህ አርታዒ ቅደም ተከተሎች አይገኙም።</string>
+    <string name="futox_panel_retry">እንደገና ሞክር</string>
+    <string name="futox_panel_results">ቅደም ተከተሎች፦ %1$d</string>
+    <string name="futox_panel_finish_search">ቅደም ተከተሎችን ለማስገባት ወይም ለማስተዳደር ፍለጋውን ያጠናቅቁ።</string>
     <string name="futox_panel_no_history">በዚህ አርታዒ ውስጥ አዲስ የተከታታይ ጽሑፎች አጠቃቀም አይመዘገብም።</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">ገብቷል፣ ግን የቅርብ ጊዜ ታሪክን ማዘመን አልተቻለም።</string>
+    <string name="futox_panel_empty">የተቀመጡ ቅደም ተከተሎች የሉም። ለመጀመር አንዱን ይፍጠሩ።</string>
+    <string name="futox_panel_insert">ቅደም ተከተል አስገባ</string>
     <string name="futox_panel_clear_confirm">የቅርብ ጊዜ ተከታታይ ጽሑፎች ታሪክ ይጽዳ? የተቀመጡ ተከታታይ ጽሑፎች እና ተወዳጆች ይጠበቃሉ።</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">የቅደም ተከተል ፍለጋን አጽዳ</string>
 </resources>

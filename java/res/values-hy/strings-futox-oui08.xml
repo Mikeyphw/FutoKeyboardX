@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">Հաջորդականություններն այս խմբագրիչում հասանելի չեն։</string>
+    <string name="futox_panel_retry">Կրկին փորձել</string>
+    <string name="futox_panel_results">Հաջորդականություններ՝ %1$d</string>
+    <string name="futox_panel_finish_search">Ավարտեք որոնումը՝ հաջորդականություններ զետեղելու կամ կառավարելու համար։</string>
     <string name="futox_panel_no_history">Այս խմբագրիչում հաջորդականությունների նոր օգտագործումը չի գրանցվում։</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">Զետեղվել է, սակայն չհաջողվեց թարմացնել վերջին օգտագործման պատմությունը։</string>
+    <string name="futox_panel_empty">Պահված հաջորդականություններ չկան։ Սկսելու համար ստեղծեք մեկը։</string>
+    <string name="futox_panel_insert">Զետեղել հաջորդականություն</string>
     <string name="futox_panel_clear_confirm">Մաքրե՞լ վերջին հաջորդականությունների պատմությունը։ Պահված հաջորդականությունները և ընտրյալները պահպանվում են։</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">Մաքրել հաջորդականությունների որոնումը</string>
 </resources>

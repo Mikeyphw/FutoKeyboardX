@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">Чаптаманын чоо-жайы</string>
+    <string name="futox_sticker_selected">Тандалды: %1$d</string>
+    <string name="futox_sticker_select">Чаптаманы тандоо</string>
+    <string name="futox_sticker_select_all">Көрүнгөндөрдү тандоо</string>
+    <string name="futox_sticker_batch_actions">Тандоо аракеттери</string>
+    <string name="futox_sticker_batch_favorite">Тандалмаларга кошуу</string>
+    <string name="futox_sticker_batch_unfavorite">Тандалмалардан алып салуу</string>
+    <string name="futox_sticker_batch_add">Жыйнакка кошуу</string>
+    <string name="futox_sticker_batch_remove">Бул жыйнактан алып салуу</string>
     <string name="futox_sticker_batch_remove_confirm">Тандалган элементтер бул жыйнактан алынып салынсынбы? Түпнуска файлдар калат. Тандалды: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">Тандалган түпнуска файлдар жана алардын метамаалыматтары биротоло өчүрүлсүнбү? Чаптамалар бирден өчүрүлөт, өчүрүүнү артка кайтаруу мүмкүн эмес. Тандалды: %1$d.</string>
     <string name="futox_sticker_batch_partial">Өчүрүү жүрүшү: %1$d / %2$d. Калган чаптамаларды текшерүү үчүн китепкананы кайра ачыңыз.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">Анимацияны ойнотуу</string>
+    <string name="futox_sticker_stop">Алдын ала көрүүнү токтотуу</string>
+    <string name="futox_sticker_animation_unavailable">Бул түзмөктө кыймылдуу алдын ала көрүү жеткиликсиз.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байттар: %4$d · Кадрлар: %5$d</string>
+    <string name="futox_sticker_pack_count">Чаптамалар: %1$d</string>
 </resources>

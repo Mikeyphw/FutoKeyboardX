@@ -12,7 +12,7 @@
     <string name="futox_import_destination">Tujuan: %1$s</string>
     <string name="futox_import_confirm">Impor (jumlah: %1$d)</string>
     <string name="futox_import_running">Mengimpor gambar…</string>
-    <string name="futox_import_stopping">Berhenti setelah gambar saat ini…</string>
+    <string name="futox_import_stopping">Akan berhenti setelah gambar saat ini selesai diproses…</string>
     <string name="futox_import_stop">Berhenti setelah gambar saat ini</string>
     <string name="futox_import_progress">Diproses: %1$d / %2$d</string>
     <string name="futox_import_result">Hasil impor</string>

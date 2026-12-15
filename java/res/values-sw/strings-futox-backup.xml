@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Nakala rudufu ya mkusanyo</string>
     <string name="futox_backup_warning">Nakala rudufu zina vibandiko vya faragha na mifuatano iliyohifadhiwa katika faili isiyosimbwa kwa njia fiche. Historia ya matumizi, ruhusa za wapokeaji na taarifa za kuingia hazijajumuishwa. Chagua mahali pa kuhifadhi panapoaminika.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
+    <string name="futox_backup_cleanup">Safisha marejeleo yaliyokosekana</string>
     <string name="futox_backup_cleanup_confirm">Uondoe marejeleo ya vipengee visivyopatikana na faili za muda za nakala rudufu zilizoachwa? Midia na mifuatano iliyopo haitafutwa.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_done">Operesheni imekamilika</string>
+    <string name="futox_backup_working">Inakagua au kuhamisha mikusanyo…</string>
     <string name="futox_backup_failed">Operesheni haijakamilika. Data iliyopo inahifadhiwa; urejeshaji ulioshindwa unaweza kuacha vibandiko visivyo katika vikundi. Kagua faili na ujaribu tena wewe mwenyewe.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Mikusanyo: %1$d · Mifuatano: %2$d · Vibandiko: %3$d · Baiti za media asili: %4$d</string>
     <string name="futox_backup_restore_confirm">Uunganishe mikusanyo hii iliyothibitishwa na maktaba? Rekodi zilizopo hazitawahi kuandikwa juu; migongano itakataliwa.</string>
 </resources>

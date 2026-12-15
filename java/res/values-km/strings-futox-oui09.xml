@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_sticker_panel_clear">Clear search</string>
-    <string name="futox_sticker_panel_done">Done</string>
-    <string name="futox_sticker_panel_back">Back to stickers</string>
-    <string name="futox_sticker_panel_finish_search">Finish search to preview, send or manage stickers.</string>
-    <string name="futox_sticker_panel_no_editor">Browse stickers. No eligible editor is available for delivery.</string>
-    <string name="futox_sticker_panel_count">Stickers: %1$d</string>
-    <string name="futox_sticker_panel_empty">No stickers yet. Import an image to get started.</string>
-    <string name="futox_sticker_panel_preview">Preview sticker</string>
-    <string name="futox_sticker_panel_animated">Animated</string>
-    <string name="futox_sticker_panel_standard_ready">Standard image insertion available</string>
-    <string name="futox_sticker_panel_standard_unavailable">Standard image insertion unavailable</string>
-    <string name="futox_sticker_panel_native_ready">Instagram native route available</string>
-    <string name="futox_sticker_panel_native_unavailable">Instagram native route unavailable</string>
+    <string name="futox_sticker_panel_clear">សម្អាតការស្វែងរក</string>
+    <string name="futox_sticker_panel_done">រួចរាល់</string>
+    <string name="futox_sticker_panel_back">ត្រឡប់ទៅស្ទីគ័រ</string>
+    <string name="futox_sticker_panel_finish_search">បញ្ចប់ការស្វែងរកដើម្បីមើលជាមុន ផ្ញើ ឬគ្រប់គ្រងស្ទីគ័រ។</string>
+    <string name="futox_sticker_panel_no_editor">រកមើលស្ទីគ័រ។ មិនមានកម្មវិធីកែសម្រួលសមស្របសម្រាប់ការបញ្ជូនទេ។</string>
+    <string name="futox_sticker_panel_count">ស្ទីគ័រ៖ %1$d</string>
+    <string name="futox_sticker_panel_empty">មិនទាន់មានស្ទីគ័រទេ។ នាំចូលរូបភាពដើម្បីចាប់ផ្តើម។</string>
+    <string name="futox_sticker_panel_preview">មើលស្ទីគ័រជាមុន</string>
+    <string name="futox_sticker_panel_animated">មានចលនា</string>
+    <string name="futox_sticker_panel_standard_ready">អាចបញ្ចូលរូបភាពតាមស្តង់ដារ</string>
+    <string name="futox_sticker_panel_standard_unavailable">មិនអាចបញ្ចូលរូបភាពតាមស្តង់ដារ</string>
+    <string name="futox_sticker_panel_native_ready">ផ្លូវ native របស់ Instagram អាចប្រើបាន</string>
+    <string name="futox_sticker_panel_native_unavailable">ផ្លូវ native របស់ Instagram មិនអាចប្រើបាន</string>
     <string name="futox_sticker_panel_native_note">ការទទួលយកដោយកម្មវិធីកែសម្រួលបង្ហាញតែការដំណើរការប៉ុណ្ណោះ មិនមែនការបញ្ជាក់ថាបានបញ្ជូនដល់អ្នកទទួលទេ។</string>
-    <string name="futox_sticker_panel_native_send">Send via Instagram native route</string>
-    <string name="futox_sticker_panel_stop">Stop animation</string>
-    <string name="futox_sticker_panel_play">Play animation</string>
+    <string name="futox_sticker_panel_native_send">ផ្ញើតាមផ្លូវ native របស់ Instagram</string>
+    <string name="futox_sticker_panel_stop">បញ្ឈប់ចលនា</string>
+    <string name="futox_sticker_panel_play">ចាក់ចលនា</string>
 </resources>

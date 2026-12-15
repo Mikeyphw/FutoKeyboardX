@@ -12,7 +12,7 @@
     <string name="futox_import_destination">Местоназначение: %1$s</string>
     <string name="futox_import_confirm">Импортиране (брой: %1$d)</string>
     <string name="futox_import_running">Импортиране на изображения…</string>
-    <string name="futox_import_stopping">Спиране след текущото изображение…</string>
+    <string name="futox_import_stopping">Ще спре след обработката на текущото изображение…</string>
     <string name="futox_import_stop">Спиране след текущото изображение</string>
     <string name="futox_import_progress">Обработени: %1$d / %2$d</string>
     <string name="futox_import_result">Резултати от импортирането</string>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">ນຳເຂົ້າສະຕິກເກີ</string>
+    <string name="futox_import_share_title">ນຳເຂົ້າຮູບທີ່ແບ່ງປັນ</string>
+    <string name="futox_import_choose">ເລືອກຮູບ</string>
+    <string name="futox_import_choose_notice">ເລືອກຮູບ PNG, WebP, JPEG ຫຼື GIF ໄດ້ສູງສຸດ 16 ຮູບ. ທົບທວນປາຍທາງໄດ້ກ່ອນນຳເຂົ້າ.</string>
+    <string name="futox_import_review">ທົບທວນ (ຈຳນວນ: %1$d)</string>
     <string name="futox_import_share_notice">ແອັບອື່ນໄດ້ແບ່ງປັນຮູບເຫຼົ່ານີ້. ຈະບໍ່ເປີດ ຫຼື ນຳເຂົ້າຮູບໃດໆ ຈົນກວ່າທ່ານຈະຢືນຢັນຂ້າງລຸ່ມ.</string>
     <string name="futox_import_review_notice">ໄບຕ໌ຂອງຮູບຕົ້ນສະບັບຈະຖືກເກັບຮັກສາ. ເລືອກຊຸດສະສົມ ຫຼື ນຳເຂົ້າໂດຍບໍ່ເພີ່ມເຂົ້າຊຸດສະສົມ.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">ຊຸດສະສົມທີ່ຂໍບໍ່ພ້ອມໃຊ້. ເລືອກປາຍທາງຢ່າງຊັດເຈນ.</string>
+    <string name="futox_import_no_pack">ບໍ່ມີຊຸດສະສົມ</string>
+    <string name="futox_import_destination">ປາຍທາງ: %1$s</string>
+    <string name="futox_import_confirm">ນຳເຂົ້າ (ຈຳນວນ: %1$d)</string>
+    <string name="futox_import_running">ກຳລັງນຳເຂົ້າຮູບ…</string>
+    <string name="futox_import_stopping">ກຳລັງຢຸດຫຼັງຮູບປັດຈຸບັນ…</string>
+    <string name="futox_import_stop">ຢຸດຫຼັງຮູບປັດຈຸບັນ</string>
+    <string name="futox_import_progress">ປະມວນຜົນແລ້ວ: %1$d / %2$d</string>
+    <string name="futox_import_result">ຜົນການນຳເຂົ້າ</string>
+    <string name="futox_import_existing">ມີໃນຄັງແລ້ວ</string>
+    <string name="futox_import_unconfirmed">ຍັງບໍ່ຢືນຢັນ</string>
+    <string name="futox_import_remaining">ເຫຼືອ</string>
+    <string name="futox_import_not_attempted">ຍັງບໍ່ໄດ້ລອງ</string>
     <string name="futox_import_uncertain_notice">ບໍ່ສາມາດຢືນຢັນການນຳເຂົ້າບາງລາຍການໄດ້. ໄຟລ໌ຕົ້ນສະບັບ ຫຼື ການປ່ຽນແປງຊຸດສະສົມອາດມີຢູ່ແລ້ວ. ກວດເບິ່ງຄັງສະຕິກເກີກ່ອນລອງໃໝ່.</string>
 </resources>

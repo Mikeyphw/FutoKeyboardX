@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Чаптамаларды импорттоо</string>
+    <string name="futox_import_share_title">Бөлүшүлгөн сүрөттөрдү импорттоо</string>
+    <string name="futox_import_choose">Сүрөттөрдү тандоо</string>
+    <string name="futox_import_choose_notice">16га чейин PNG, WebP, JPEG же GIF сүрөт тандаңыз. Импорттоодон мурда сактоо жайын карап чыга аласыз.</string>
+    <string name="futox_import_review">Карап чыгуу (саны: %1$d)</string>
     <string name="futox_import_share_notice">Бул сүрөттөрдү башка колдонмо бөлүштү. Төмөндө ырастамайынча эч бир сүрөт ачылбайт же импорттолбойт.</string>
     <string name="futox_import_review_notice">Түпнуска сүрөттүн байттары сакталат. Жыйнакты тандаңыз же жыйнакка кошпой импорттоңуз.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Суралган жыйнак жеткиликсиз. Сактоо жайын так тандаңыз.</string>
+    <string name="futox_import_no_pack">Жыйнак жок</string>
+    <string name="futox_import_destination">Сактоо жайы: %1$s</string>
+    <string name="futox_import_confirm">Импорттоо (саны: %1$d)</string>
+    <string name="futox_import_running">Сүрөттөр импорттолууда…</string>
+    <string name="futox_import_stopping">Учурдагы сүрөттөн кийин токтотулууда…</string>
+    <string name="futox_import_stop">Учурдагы сүрөттөн кийин токтотуу</string>
+    <string name="futox_import_progress">Иштетилди: %1$d / %2$d</string>
+    <string name="futox_import_result">Импорттун жыйынтыктары</string>
+    <string name="futox_import_existing">Китепканада мурда эле бар</string>
+    <string name="futox_import_unconfirmed">Ырасталган эмес</string>
+    <string name="futox_import_remaining">Калганы</string>
+    <string name="futox_import_not_attempted">Аракет жасалган жок</string>
     <string name="futox_import_uncertain_notice">Айрым импорттор ырасталган жок. Түпнуска же жыйнактагы өзгөрүү мурунтан бар болушу мүмкүн. Кайра аракеттен мурун чаптамалар китепканасын текшериңиз.</string>
 </resources>

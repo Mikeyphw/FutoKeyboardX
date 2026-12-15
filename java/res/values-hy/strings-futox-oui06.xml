@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">Ներմուծել սթիքերներ</string>
+    <string name="futox_import_share_title">Ներմուծել համօգտագործված պատկերները</string>
+    <string name="futox_import_choose">Ընտրել պատկերներ</string>
+    <string name="futox_import_choose_notice">Ընտրեք մինչև 16 PNG, WebP, JPEG կամ GIF պատկեր։ Ներմուծումից առաջ կարող եք վերանայել նպատակակետը։</string>
+    <string name="futox_import_review">Վերանայել (քանակ՝ %1$d)</string>
     <string name="futox_import_share_notice">Մեկ այլ հավելված է տարածել այս պատկերները։ Ոչ մի պատկեր չի բացվի կամ ներմուծվի, մինչև ստորև չհաստատեք։</string>
     <string name="futox_import_review_notice">Բնօրինակ պատկերի բայթերը պահպանվում են։ Ընտրեք հավաքածու կամ ներմուծեք առանց հավաքածուում ավելացնելու։</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">Պահանջված հավաքածուն հասանելի չէ։ Հստակ ընտրեք նպատակակետը։</string>
+    <string name="futox_import_no_pack">Հավաքածու չկա</string>
+    <string name="futox_import_destination">Նպատակակետ՝ %1$s</string>
+    <string name="futox_import_confirm">Ներմուծել (քանակ՝ %1$d)</string>
+    <string name="futox_import_running">Պատկերները ներմուծվում են…</string>
+    <string name="futox_import_stopping">Կանգնեցվում է ընթացիկ պատկերից հետո…</string>
+    <string name="futox_import_stop">Կանգնեցնել ընթացիկ պատկերից հետո</string>
+    <string name="futox_import_progress">Մշակվել է՝ %1$d / %2$d</string>
+    <string name="futox_import_result">Ներմուծման արդյունքներ</string>
+    <string name="futox_import_existing">Արդեն գրադարանում է</string>
+    <string name="futox_import_unconfirmed">Չհաստատված</string>
+    <string name="futox_import_remaining">Մնացածը</string>
+    <string name="futox_import_not_attempted">Փորձ չի կատարվել</string>
     <string name="futox_import_uncertain_notice">Որոշ ներմուծումներ հնարավոր չեղավ հաստատել։ Բնօրինակը կամ հավաքածուի փոփոխությունը կարող է արդեն գոյություն ունենալ։ Կրկին փորձելուց առաջ ստուգեք սթիքերների գրադարանը։</string>
 </resources>

@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">នាំចូលស្ទីគ័រ</string>
+    <string name="futox_import_share_title">នាំចូលរូបភាពដែលបានចែករំលែក</string>
+    <string name="futox_import_choose">ជ្រើសរូបភាព</string>
+    <string name="futox_import_choose_notice">ជ្រើសរូបភាព PNG, WebP, JPEG ឬ GIF រហូតដល់ 16 រូប។ អ្នកអាចពិនិត្យទីតាំងគោលដៅមុននាំចូល។</string>
+    <string name="futox_import_review">ពិនិត្យ (ចំនួន៖ %1$d)</string>
     <string name="futox_import_share_notice">កម្មវិធីផ្សេងបានចែករំលែករូបភាពទាំងនេះ។ មិនមានរូបភាពណាមួយត្រូវបានបើក ឬនាំចូលទេ រហូតដល់អ្នកបញ្ជាក់ខាងក្រោម។</string>
     <string name="futox_import_review_notice">បៃនៃរូបភាពដើមត្រូវបានរក្សាទុក។ ជ្រើសបណ្ដុំ ឬនាំចូលដោយមិនបន្ថែមទៅបណ្ដុំ។</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">បណ្ដុំដែលបានស្នើមិនមានទេ។ ជ្រើសទីតាំងគោលដៅឱ្យច្បាស់។</string>
+    <string name="futox_import_no_pack">គ្មានបណ្ដុំ</string>
+    <string name="futox_import_destination">ទីតាំងគោលដៅ៖ %1$s</string>
+    <string name="futox_import_confirm">នាំចូល (ចំនួន៖ %1$d)</string>
+    <string name="futox_import_running">កំពុងនាំចូលរូបភាព…</string>
+    <string name="futox_import_stopping">កំពុងឈប់បន្ទាប់ពីរូបភាពបច្ចុប្បន្ន…</string>
+    <string name="futox_import_stop">ឈប់បន្ទាប់ពីរូបភាពបច្ចុប្បន្ន</string>
+    <string name="futox_import_progress">បានដំណើរការ៖ %1$d / %2$d</string>
+    <string name="futox_import_result">លទ្ធផលនាំចូល</string>
+    <string name="futox_import_existing">មានក្នុងបណ្ណាល័យរួចហើយ</string>
+    <string name="futox_import_unconfirmed">មិនទាន់បញ្ជាក់</string>
+    <string name="futox_import_remaining">នៅសល់</string>
+    <string name="futox_import_not_attempted">មិនបានព្យាយាម</string>
     <string name="futox_import_uncertain_notice">មិនអាចបញ្ជាក់ការនាំចូលមួយចំនួនបានទេ។ ឯកសារដើម ឬការផ្លាស់ប្ដូរបណ្ដុំអាចមានរួចហើយ។ សូមពិនិត្យបណ្ណាល័យស្ទីគ័រមុននឹងសាកម្ដងទៀត។</string>
 </resources>

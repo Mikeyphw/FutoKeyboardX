@@ -454,6 +454,307 @@ class CollectionReturnNavigationTest {
             R.string.futox_sticker_editor_accepted,
             R.string.futox_sticker_editor_unconfirmed,
             R.string.futox_sticker_pack_delete)
+        val allResourceIds = intArrayOf(
+            R.string.futox_backup_archive_contents,
+            R.string.futox_backup_busy_notice,
+            R.string.futox_backup_byte_limit,
+            R.string.futox_backup_cleaning,
+            R.string.futox_backup_cleanup,
+            R.string.futox_backup_cleanup_confirm,
+            R.string.futox_backup_counts,
+            R.string.futox_backup_discarding,
+            R.string.futox_backup_done,
+            R.string.futox_backup_export_done,
+            R.string.futox_backup_export_uncertain,
+            R.string.futox_backup_failed,
+            R.string.futox_backup_item_limit,
+            R.string.futox_backup_maintenance_title,
+            R.string.futox_backup_missing_counts,
+            R.string.futox_backup_overview_loading,
+            R.string.futox_backup_overview_unavailable,
+            R.string.futox_backup_preparing,
+            R.string.futox_backup_refresh,
+            R.string.futox_backup_restore_action,
+            R.string.futox_backup_restore_confirm,
+            R.string.futox_backup_restore_uncertain,
+            R.string.futox_backup_restoring,
+            R.string.futox_backup_review_bytes,
+            R.string.futox_backup_review_existing,
+            R.string.futox_backup_review_new,
+            R.string.futox_backup_review_notice,
+            R.string.futox_backup_review_title,
+            R.string.futox_backup_storage_scope,
+            R.string.futox_backup_storage_title,
+            R.string.futox_backup_summary_bytes,
+            R.string.futox_backup_summary_counts,
+            R.string.futox_backup_title,
+            R.string.futox_backup_transfer,
+            R.string.futox_backup_transfer_title,
+            R.string.futox_backup_verifying,
+            R.string.futox_backup_warning,
+            R.string.futox_backup_working,
+            R.string.futox_backup_writing,
+            R.string.futox_editor_invalid,
+            R.string.futox_editor_preview,
+            R.string.futox_editor_save,
+            R.string.futox_ig_status_api,
+            R.string.futox_ig_status_build,
+            R.string.futox_ig_status_details,
+            R.string.futox_ig_status_hide,
+            R.string.futox_ig_status_invalid_session,
+            R.string.futox_ig_status_media_animated,
+            R.string.futox_ig_status_media_dimensions,
+            R.string.futox_ig_status_media_format,
+            R.string.futox_ig_status_media_ready,
+            R.string.futox_ig_status_media_size,
+            R.string.futox_ig_status_no_fallback,
+            R.string.futox_ig_status_not_advertised,
+            R.string.futox_ig_status_not_instagram,
+            R.string.futox_ig_status_prepare_failed,
+            R.string.futox_ig_status_ready,
+            R.string.futox_ig_status_requirements,
+            R.string.futox_ig_status_result_error,
+            R.string.futox_ig_status_result_invalid,
+            R.string.futox_ig_status_result_native_accepted,
+            R.string.futox_ig_status_result_rejected,
+            R.string.futox_ig_status_result_unsupported,
+            R.string.futox_ig_status_reviewed_version,
+            R.string.futox_ig_status_stale,
+            R.string.futox_ig_status_standard_api,
+            R.string.futox_ig_status_standard_editor,
+            R.string.futox_ig_status_standard_exact,
+            R.string.futox_ig_status_standard_format,
+            R.string.futox_ig_status_standard_mime,
+            R.string.futox_ig_status_standard_profile,
+            R.string.futox_ig_status_title,
+            R.string.futox_import_choose,
+            R.string.futox_import_choose_notice,
+            R.string.futox_import_confirm,
+            R.string.futox_import_destination,
+            R.string.futox_import_existing,
+            R.string.futox_import_missing_pack,
+            R.string.futox_import_no_pack,
+            R.string.futox_import_not_attempted,
+            R.string.futox_import_progress,
+            R.string.futox_import_remaining,
+            R.string.futox_import_result,
+            R.string.futox_import_review,
+            R.string.futox_import_review_notice,
+            R.string.futox_import_running,
+            R.string.futox_import_share_notice,
+            R.string.futox_import_share_title,
+            R.string.futox_import_stop,
+            R.string.futox_import_stopping,
+            R.string.futox_import_title,
+            R.string.futox_import_uncertain_notice,
+            R.string.futox_import_unconfirmed,
+            R.string.futox_panel_clear_confirm,
+            R.string.futox_panel_clear_search,
+            R.string.futox_panel_empty,
+            R.string.futox_panel_finish_search,
+            R.string.futox_panel_history_failed,
+            R.string.futox_panel_insert,
+            R.string.futox_panel_no_history,
+            R.string.futox_panel_results,
+            R.string.futox_panel_retry,
+            R.string.futox_panel_unavailable,
+            R.string.futox_seq_all,
+            R.string.futox_seq_collections,
+            R.string.futox_seq_duplicate,
+            R.string.futox_seq_export,
+            R.string.futox_seq_favorites,
+            R.string.futox_seq_label,
+            R.string.futox_seq_manage,
+            R.string.futox_seq_move,
+            R.string.futox_seq_new,
+            R.string.futox_seq_share,
+            R.string.futox_seq_text,
+            R.string.futox_seq_title,
+            R.string.futox_sticker_animation_unavailable,
+            R.string.futox_sticker_batch_actions,
+            R.string.futox_sticker_batch_add,
+            R.string.futox_sticker_batch_delete_confirm,
+            R.string.futox_sticker_batch_favorite,
+            R.string.futox_sticker_batch_partial,
+            R.string.futox_sticker_batch_remove,
+            R.string.futox_sticker_batch_remove_confirm,
+            R.string.futox_sticker_batch_unfavorite,
+            R.string.futox_sticker_details,
+            R.string.futox_sticker_editor_accepted,
+            R.string.futox_sticker_editor_unconfirmed,
+            R.string.futox_sticker_media_info,
+            R.string.futox_sticker_order_default,
+            R.string.futox_sticker_order_format,
+            R.string.futox_sticker_order_size,
+            R.string.futox_sticker_pack_count,
+            R.string.futox_sticker_pack_delete,
+            R.string.futox_sticker_panel_animated,
+            R.string.futox_sticker_panel_back,
+            R.string.futox_sticker_panel_clear,
+            R.string.futox_sticker_panel_count,
+            R.string.futox_sticker_panel_done,
+            R.string.futox_sticker_panel_empty,
+            R.string.futox_sticker_panel_finish_search,
+            R.string.futox_sticker_panel_native_note,
+            R.string.futox_sticker_panel_native_ready,
+            R.string.futox_sticker_panel_native_send,
+            R.string.futox_sticker_panel_native_unavailable,
+            R.string.futox_sticker_panel_no_editor,
+            R.string.futox_sticker_panel_play,
+            R.string.futox_sticker_panel_preview,
+            R.string.futox_sticker_panel_standard_ready,
+            R.string.futox_sticker_panel_standard_unavailable,
+            R.string.futox_sticker_panel_stop,
+            R.string.futox_sticker_play,
+            R.string.futox_sticker_select,
+            R.string.futox_sticker_select_all,
+            R.string.futox_sticker_selected,
+            R.string.futox_sticker_send,
+            R.string.futox_sticker_sort,
+            R.string.futox_sticker_stop,
+            R.string.futox_sticker_tags,
+            R.string.futox_sticker_title,
+            R.string.futox_sticker_unsupported,
+        )
+        // Exact accepted shared words, not blanket exceptions to fallback detection.
+        val sharedTerms = mapOf(
+            "az" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "sr-Latn" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "bs" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "ca" to mapOf(
+                R.string.futox_seq_text to "Text",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "cs" to mapOf(
+                R.string.futox_seq_text to "Text",
+            ),
+            "da" to mapOf(
+                R.string.futox_import_destination to "Destination: %1\$s",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "de" to mapOf(
+                R.string.futox_seq_text to "Text",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "es" to mapOf(
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "es-AR" to mapOf(
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "es-ES" to mapOf(
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "es-MX" to mapOf(
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "es-US" to mapOf(
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "fr" to mapOf(
+                R.string.futox_seq_collections to "Collections",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "fr-CA" to mapOf(
+                R.string.futox_seq_collections to "Collections",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "hr" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "id" to mapOf(
+                R.string.futox_seq_label to "Label",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "ms" to mapOf(
+                R.string.futox_seq_label to "Label",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "nb" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "nb-NO" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "nl" to mapOf(
+                R.string.futox_seq_label to "Label",
+                R.string.futox_sticker_pack_count to "Stickers: %1\$d",
+                R.string.futox_sticker_panel_count to "Stickers: %1\$d",
+                R.string.futox_sticker_title to "Stickers",
+            ),
+            "nn-NO" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "pl" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "ro" to mapOf(
+                R.string.futox_seq_text to "Text",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "sk" to mapOf(
+                R.string.futox_seq_text to "Text",
+            ),
+            "sv" to mapOf(
+                R.string.futox_import_destination to "Destination: %1\$s",
+                R.string.futox_seq_text to "Text",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "sv-SE" to mapOf(
+                R.string.futox_import_destination to "Destination: %1\$s",
+                R.string.futox_seq_text to "Text",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "tl" to mapOf(
+                R.string.futox_seq_label to "Label",
+                R.string.futox_sticker_order_format to "Format",
+            ),
+            "uz" to mapOf(
+                R.string.futox_sticker_order_format to "Format",
+            ),
+        )
+        // Every formatted key is exercised with distinguishable values of the correct type.
+        val formatArgs = mapOf(
+            R.string.futox_backup_byte_limit to arrayOf<Any>("sample-1-ملف_😀", "sample-2-ملف_😀"),
+            R.string.futox_backup_counts to arrayOf<Any>(123, 456, 789, 2048),
+            R.string.futox_backup_item_limit to arrayOf<Any>(123, 456),
+            R.string.futox_backup_missing_counts to arrayOf<Any>(123, 456, 789),
+            R.string.futox_backup_review_bytes to arrayOf<Any>("sample-1-ملف_😀"),
+            R.string.futox_backup_review_existing to arrayOf<Any>(123),
+            R.string.futox_backup_review_new to arrayOf<Any>(123, 456, 789),
+            R.string.futox_backup_summary_bytes to arrayOf<Any>("sample-1-ملف_😀"),
+            R.string.futox_backup_summary_counts to arrayOf<Any>(123, 456, 789),
+            R.string.futox_backup_transfer to arrayOf<Any>("sample-1-ملف_😀", "sample-2-ملف_😀"),
+            R.string.futox_ig_status_reviewed_version to arrayOf<Any>("sample-1-ملف_😀"),
+            R.string.futox_import_confirm to arrayOf<Any>(123),
+            R.string.futox_import_destination to arrayOf<Any>("sample-1-ملف_😀"),
+            R.string.futox_import_progress to arrayOf<Any>(123, 456),
+            R.string.futox_import_review to arrayOf<Any>(123),
+            R.string.futox_panel_results to arrayOf<Any>(123),
+            R.string.futox_sticker_batch_delete_confirm to arrayOf<Any>(123),
+            R.string.futox_sticker_batch_partial to arrayOf<Any>(123, 456),
+            R.string.futox_sticker_batch_remove_confirm to arrayOf<Any>(123),
+            R.string.futox_sticker_media_info to arrayOf<Any>("sample-1-ملف_😀", 456, 789, 2048, 1011),
+            R.string.futox_sticker_pack_count to arrayOf<Any>(123),
+            R.string.futox_sticker_panel_count to arrayOf<Any>(123),
+            R.string.futox_sticker_selected to arrayOf<Any>(123),
+        )
         val english = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply {
             setLocale(java.util.Locale.ENGLISH)
         })
@@ -462,6 +763,26 @@ class CollectionReturnNavigationTest {
             val localized = context.createConfigurationContext(android.content.res.Configuration(context.resources.configuration).apply { setLocale(locale) })
             val rtl = tag in listOf("ar", "he", "fa", "ur")
             assertTrue("Layout direction for $tag", localized.resources.configuration.layoutDirection == if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR)
+            assertTrue("Exact collection resource roster", allResourceIds.size == 160 && allResourceIds.toSet().size == 160)
+            val shared = sharedTerms[tag].orEmpty()
+            for (id in allResourceIds) {
+                val raw = localized.getText(id).toString()
+                val source = english.getText(id).toString()
+                val sharedValue = shared[id]
+                assertTrue("Non-empty resource $id for $tag", raw.isNotBlank())
+                if (sharedValue != null) {
+                    assertTrue("Exact shared term $id for $tag", raw == sharedValue && source == sharedValue)
+                } else {
+                    assertTrue("Localized resource $id for $tag", raw != source)
+                }
+            }
+            for ((id, args) in formatArgs) {
+                val formatted = localized.getString(id, *args)
+                for (arg in args) {
+                    val expected = if (arg is Int) String.format(locale, "%d", arg) else arg.toString()
+                    assertTrue("Argument retained for $tag / $id / $expected", formatted.contains(expected))
+                }
+            }
             val expectedWarnings = priorityWarnings + remainingWarnings
             for (id in expectedWarnings) {
                 assertTrue("Localized warning $id for $tag",

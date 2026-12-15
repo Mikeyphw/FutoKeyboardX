@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">ஸ்டிக்கர் விவரங்கள்</string>
+    <string name="futox_sticker_selected">தேர்ந்தெடுத்தவை: %1$d</string>
+    <string name="futox_sticker_select">ஸ்டிக்கரைத் தேர்ந்தெடு</string>
+    <string name="futox_sticker_select_all">தெரிபவற்றைத் தேர்ந்தெடு</string>
+    <string name="futox_sticker_batch_actions">தேர்வுச் செயல்கள்</string>
+    <string name="futox_sticker_batch_favorite">பிடித்தவற்றில் சேர்</string>
+    <string name="futox_sticker_batch_unfavorite">பிடித்தவற்றிலிருந்து அகற்று</string>
+    <string name="futox_sticker_batch_add">தொகுப்பில் சேர்</string>
+    <string name="futox_sticker_batch_remove">இந்தத் தொகுப்பிலிருந்து அகற்று</string>
     <string name="futox_sticker_batch_remove_confirm">தேர்ந்தெடுத்த உருப்படிகளை இந்தத் தொகுப்பிலிருந்து அகற்றவா? அசல் படங்கள் இருக்கும். தேர்ந்தெடுத்தவை: %1$d.</string>
     <string name="futox_sticker_batch_delete_confirm">தேர்ந்தெடுத்த அசல் படங்களையும் அவற்றின் மெட்டாடேட்டாவையும் நிரந்தரமாக நீக்கவா? ஸ்டிக்கர்கள் ஒவ்வொன்றாக நீக்கப்படும்; நீக்கத்தை மீட்டெடுக்க முடியாது. தேர்ந்தெடுத்தவை: %1$d.</string>
     <string name="futox_sticker_batch_partial">நீக்கத்தின் முன்னேற்றம்: %1$d / %2$d. மீதமுள்ள ஸ்டிக்கர்களைச் சரிபார்க்க நூலகத்தை மீண்டும் திறக்கவும்.</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">அசைவூட்டத்தை இயக்கு</string>
+    <string name="futox_sticker_stop">முன்னோட்டத்தை நிறுத்து</string>
+    <string name="futox_sticker_animation_unavailable">இந்தச் சாதனத்தில் அசைவூட்ட முன்னோட்டம் கிடைக்கவில்லை.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · பைட்டுகள்: %4$d · சட்டகங்கள்: %5$d</string>
+    <string name="futox_sticker_pack_count">ஸ்டிக்கர்கள்: %1$d</string>
 </resources>

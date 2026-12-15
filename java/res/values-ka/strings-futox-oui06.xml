@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">სტიკერების იმპორტი</string>
+    <string name="futox_import_share_title">გაზიარებული გამოსახულებების იმპორტი</string>
+    <string name="futox_import_choose">გამოსახულებების არჩევა</string>
+    <string name="futox_import_choose_notice">აირჩიეთ არაუმეტეს 16 PNG, WebP, JPEG ან GIF გამოსახულებისა. იმპორტამდე შეგიძლიათ დანიშნულების ადგილის გადახედვა.</string>
+    <string name="futox_import_review">გადახედვა (რაოდენობა: %1$d)</string>
     <string name="futox_import_share_notice">სხვა აპმა გააზიარა ეს გამოსახულებები. ქვემოთ დადასტურებამდე არცერთი გამოსახულება არ გაიხსნება და არ შემოვა.</string>
     <string name="futox_import_review_notice">ორიგინალი გამოსახულების ბაიტები ინახება. აირჩიეთ კოლექცია ან შემოიტანეთ კოლექციაში დამატების გარეშე.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">მოთხოვნილი კოლექცია მიუწვდომელია. მკაფიოდ აირჩიეთ დანიშნულების ადგილი.</string>
+    <string name="futox_import_no_pack">კოლექციის გარეშე</string>
+    <string name="futox_import_destination">დანიშნულების ადგილი: %1$s</string>
+    <string name="futox_import_confirm">იმპორტი (რაოდენობა: %1$d)</string>
+    <string name="futox_import_running">გამოსახულებების იმპორტი…</string>
+    <string name="futox_import_stopping">შეჩერება მიმდინარე გამოსახულების შემდეგ მიმდინარეობს…</string>
+    <string name="futox_import_stop">შეჩერება მიმდინარე გამოსახულების შემდეგ</string>
+    <string name="futox_import_progress">დამუშავებულია: %1$d / %2$d</string>
+    <string name="futox_import_result">იმპორტის შედეგები</string>
+    <string name="futox_import_existing">უკვე ბიბლიოთეკაშია</string>
+    <string name="futox_import_unconfirmed">დაუდასტურებელი</string>
+    <string name="futox_import_remaining">დარჩენილი</string>
+    <string name="futox_import_not_attempted">მცდელობა არ ყოფილა</string>
     <string name="futox_import_uncertain_notice">ზოგიერთი იმპორტი ვერ დადასტურდა. ორიგინალი ან კოლექციის ცვლილება შეიძლება უკვე არსებობდეს. ხელახლა ცდამდე შეამოწმეთ სტიკერების ბიბლიოთეკა.</string>
 </resources>

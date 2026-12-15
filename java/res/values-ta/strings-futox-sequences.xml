@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_seq_title">தொடர்கள்</string>
+    <string name="futox_seq_title">வரிசைகள்</string>
     <string name="futox_seq_collections">தொகுப்புகள்</string>
     <string name="futox_seq_favorites">பிடித்தவை</string>
     <string name="futox_seq_all">அனைத்தும்</string>

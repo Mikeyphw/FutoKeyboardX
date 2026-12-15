@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ഈ എഡിറ്ററിന് ക്രമങ്ങൾ ലഭ്യമല്ല.</string>
+    <string name="futox_panel_retry">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="futox_panel_results">ക്രമങ്ങൾ: %1$d</string>
+    <string name="futox_panel_finish_search">ക്രമങ്ങൾ ചേർക്കാനോ നിയന്ത്രിക്കാനോ തിരയൽ പൂർത്തിയാക്കുക.</string>
     <string name="futox_panel_no_history">ഈ എഡിറ്ററിൽ ക്രമങ്ങളുടെ പുതിയ ഉപയോഗം രേഖപ്പെടുത്തില്ല.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">ചേർത്തു, എന്നാൽ സമീപകാല ചരിത്രം പുതുക്കാനായില്ല.</string>
+    <string name="futox_panel_empty">സംരക്ഷിച്ച ക്രമങ്ങളില്ല. ആരംഭിക്കാൻ ഒന്ന് സൃഷ്ടിക്കുക.</string>
+    <string name="futox_panel_insert">ക്രമം ചേർക്കുക</string>
     <string name="futox_panel_clear_confirm">സമീപകാല ക്രമങ്ങളുടെ ചരിത്രം മായ്ക്കണോ? സംരക്ഷിച്ച ക്രമങ്ങളും പ്രിയപ്പെട്ടവയും നിലനിർത്തും.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">ക്രമങ്ങളുടെ തിരയൽ മായ്ക്കുക</string>
 </resources>

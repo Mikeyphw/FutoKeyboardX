@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_seq_title">Ырааттуулуктар</string>
+    <string name="futox_seq_title">Тизмектер</string>
     <string name="futox_seq_collections">Жыйнактар</string>
-    <string name="futox_seq_favorites">Тандалгандар</string>
+    <string name="futox_seq_favorites">Тандалмалар</string>
     <string name="futox_seq_all">Баары</string>
     <string name="futox_seq_new">Жаңы</string>
     <string name="futox_seq_duplicate">Кайталоо</string>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ಈ ಸಂಪಾದಕಕ್ಕೆ ಅನುಕ್ರಮಗಳು ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="futox_panel_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="futox_panel_results">ಅನುಕ್ರಮಗಳು: %1$d</string>
+    <string name="futox_panel_finish_search">ಅನುಕ್ರಮಗಳನ್ನು ಸೇರಿಸಲು ಅಥವಾ ನಿರ್ವಹಿಸಲು ಹುಡುಕಾಟವನ್ನು ಮುಗಿಸಿ.</string>
     <string name="futox_panel_no_history">ಈ ಸಂಪಾದಕದಲ್ಲಿ ಅನುಕ್ರಮಗಳ ಹೊಸ ಬಳಕೆಯನ್ನು ದಾಖಲಿಸಲಾಗುವುದಿಲ್ಲ.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">ಸೇರಿಸಲಾಗಿದೆ, ಆದರೆ ಇತ್ತೀಚಿನ ಇತಿಹಾಸವನ್ನು ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="futox_panel_empty">ಉಳಿಸಿದ ಅನುಕ್ರಮಗಳಿಲ್ಲ. ಪ್ರಾರಂಭಿಸಲು ಒಂದನ್ನು ರಚಿಸಿ.</string>
+    <string name="futox_panel_insert">ಅನುಕ್ರಮವನ್ನು ಸೇರಿಸಿ</string>
     <string name="futox_panel_clear_confirm">ಇತ್ತೀಚಿನ ಅನುಕ್ರಮಗಳ ಇತಿಹಾಸವನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೇ? ಉಳಿಸಿದ ಅನುಕ್ರಮಗಳು ಮತ್ತು ಮೆಚ್ಚಿನವುಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">ಅನುಕ್ರಮ ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
 </resources>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ଏହି ସମ୍ପାଦକ ପାଇଁ କ୍ରମ ଉପଲବ୍ଧ ନାହିଁ।</string>
+    <string name="futox_panel_retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="futox_panel_results">କ୍ରମ: %1$d</string>
+    <string name="futox_panel_finish_search">କ୍ରମ ସନ୍ନିବେଶ କିମ୍ବା ପରିଚାଳନା କରିବାକୁ ସନ୍ଧାନ ସମାପ୍ତ କରନ୍ତୁ।</string>
     <string name="futox_panel_no_history">ଏହି ସମ୍ପାଦକରେ କ୍ରମର ନୂଆ ବ୍ୟବହାର ରେକର୍ଡ ହୁଏ ନାହିଁ।</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">ସନ୍ନିବେଶ ହୋଇଛି, କିନ୍ତୁ ସାମ୍ପ୍ରତିକ ଇତିହାସ ଅପଡେଟ୍ କରିହେଲା ନାହିଁ।</string>
+    <string name="futox_panel_empty">ସଞ୍ଚିତ କ୍ରମ ନାହିଁ। ଆରମ୍ଭ କରିବାକୁ ଗୋଟିଏ ତିଆରି କରନ୍ତୁ।</string>
+    <string name="futox_panel_insert">କ୍ରମ ସନ୍ନିବେଶ କରନ୍ତୁ</string>
     <string name="futox_panel_clear_confirm">ସାମ୍ପ୍ରତିକ କ୍ରମ ଇତିହାସ ସଫା କରିବେ କି? ସଞ୍ଚିତ କ୍ରମ ଓ ପସନ୍ଦର ଆଇଟମ ରଖାଯିବ।</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">କ୍ରମ ସନ୍ଧାନ ସଫା କରନ୍ତୁ</string>
 </resources>

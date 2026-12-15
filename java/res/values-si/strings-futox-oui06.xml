@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_import_title">Import stickers</string>
-    <string name="futox_import_share_title">Import shared images</string>
-    <string name="futox_import_choose">Choose images</string>
-    <string name="futox_import_choose_notice">Choose up to 16 PNG, WebP, JPEG or GIF images. You can review the destination before importing.</string>
-    <string name="futox_import_review">Review (count: %1$d)</string>
+    <string name="futox_import_title">ස්ටිකර් ආයාත කරන්න</string>
+    <string name="futox_import_share_title">බෙදාගත් රූප ආයාත කරන්න</string>
+    <string name="futox_import_choose">රූප තෝරන්න</string>
+    <string name="futox_import_choose_notice">PNG, WebP, JPEG හෝ GIF රූප 16 දක්වා තෝරන්න. ආයාත කිරීමට පෙර ගමනාන්තය සමාලෝචනය කළ හැකිය.</string>
+    <string name="futox_import_review">සමාලෝචනය කරන්න (ගණන: %1$d)</string>
     <string name="futox_import_share_notice">වෙනත් යෙදුමක් මෙම රූප බෙදාගෙන ඇත. පහතින් තහවුරු කරන තෙක් කිසිදු රූපයක් විවෘත කිරීම හෝ ආයාත කිරීම සිදු නොවේ.</string>
     <string name="futox_import_review_notice">මුල් රූපයේ බයිට් රඳවා ගනී. එකතුවක් තෝරන්න හෝ එකතුවකට නොඑකතු කර ආයාත කරන්න.</string>
-    <string name="futox_import_missing_pack">The requested collection is unavailable. Choose a destination explicitly.</string>
-    <string name="futox_import_no_pack">No collection</string>
-    <string name="futox_import_destination">Destination: %1$s</string>
-    <string name="futox_import_confirm">Import (count: %1$d)</string>
-    <string name="futox_import_running">Importing images…</string>
-    <string name="futox_import_stopping">Stopping after the current image…</string>
-    <string name="futox_import_stop">Stop after current image</string>
-    <string name="futox_import_progress">Processed: %1$d / %2$d</string>
-    <string name="futox_import_result">Import results</string>
-    <string name="futox_import_existing">Already in library</string>
-    <string name="futox_import_unconfirmed">Unconfirmed</string>
-    <string name="futox_import_remaining">Remaining</string>
-    <string name="futox_import_not_attempted">Not attempted</string>
+    <string name="futox_import_missing_pack">ඉල්ලූ එකතුව නොමැත. ගමනාන්තය පැහැදිලිව තෝරන්න.</string>
+    <string name="futox_import_no_pack">එකතුවක් නැත</string>
+    <string name="futox_import_destination">ගමනාන්තය: %1$s</string>
+    <string name="futox_import_confirm">ආයාත කරන්න (ගණන: %1$d)</string>
+    <string name="futox_import_running">රූප ආයාත කරමින්…</string>
+    <string name="futox_import_stopping">වත්මන් රූපයෙන් පසු නවත්වමින්…</string>
+    <string name="futox_import_stop">වත්මන් රූපයෙන් පසු නවත්වන්න</string>
+    <string name="futox_import_progress">සකස් කළ: %1$d / %2$d</string>
+    <string name="futox_import_result">ආයාත ප්‍රතිඵල</string>
+    <string name="futox_import_existing">දැනටමත් පුස්තකාලයේ ඇත</string>
+    <string name="futox_import_unconfirmed">තහවුරු කර නැත</string>
+    <string name="futox_import_remaining">ඉතිරි</string>
+    <string name="futox_import_not_attempted">උත්සාහ කර නැත</string>
     <string name="futox_import_uncertain_notice">සමහර ආයාත කිරීම් තහවුරු කළ නොහැකි විය. මුල් ගොනුව හෝ එකතුවේ වෙනසක් දැනටමත් තිබිය හැක. නැවත උත්සාහ කිරීමට පෙර ස්ටිකර් පුස්තකාලය පරීක්ෂා කරන්න.</string>
 </resources>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">የተለጣፊ ዝርዝሮች</string>
+    <string name="futox_sticker_selected">የተመረጡ፦ %1$d</string>
+    <string name="futox_sticker_select">ተለጣፊ ምረጥ</string>
+    <string name="futox_sticker_select_all">የሚታዩትን ምረጥ</string>
+    <string name="futox_sticker_batch_actions">የምርጫ ክዋኔዎች</string>
+    <string name="futox_sticker_batch_favorite">ወደ ተወዳጆች አክል</string>
+    <string name="futox_sticker_batch_unfavorite">ከተወዳጆች አስወግድ</string>
+    <string name="futox_sticker_batch_add">ወደ ስብስብ አክል</string>
+    <string name="futox_sticker_batch_remove">ከዚህ ስብስብ አስወግድ</string>
     <string name="futox_sticker_batch_remove_confirm">የተመረጡት ንጥሎች ከዚህ ስብስብ ይወገዱ? ዋናዎቹ ፋይሎች ይቀራሉ። የተመረጡ፦ %1$d።</string>
     <string name="futox_sticker_batch_delete_confirm">የተመረጡት ዋና ፋይሎችና ሜታዳታቸው በቋሚነት ይሰረዙ? ተለጣፊዎች አንድ በአንድ ይሰረዛሉ፣ ስረዛውንም መቀልበስ አይቻልም። የተመረጡ፦ %1$d።</string>
     <string name="futox_sticker_batch_partial">የመሰረዝ ሂደት፦ %1$d / %2$d። የቀሩትን ተለጣፊዎች ለማረጋገጥ ቤተ መጽሐፍቱን እንደገና ይክፈቱ።</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">አኒሜሽን አጫውት</string>
+    <string name="futox_sticker_stop">ቅድመ ዕይታን አቁም</string>
+    <string name="futox_sticker_animation_unavailable">በዚህ መሣሪያ ላይ ተንቀሳቃሽ ቅድመ ዕይታ አይገኝም።</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · ባይቶች፦ %4$d · ፍሬሞች፦ %5$d</string>
+    <string name="futox_sticker_pack_count">ተለጣፊዎች፦ %1$d</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_seq_title">వరుసలు</string>
+    <string name="futox_seq_title">క్రమాలు</string>
     <string name="futox_seq_collections">సేకరణలు</string>
     <string name="futox_seq_favorites">ఇష్టమైనవి</string>
     <string name="futox_seq_all">అన్నీ</string>

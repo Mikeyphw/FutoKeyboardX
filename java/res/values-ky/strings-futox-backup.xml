@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending a reviewed translation. -->
-    <string name="futox_backup_title">Collection backup</string>
+    <string name="futox_backup_title">Жыйнактын камдык көчүрмөсү</string>
     <string name="futox_backup_warning">Камдык көчүрмөлөрдө жеке чаптамалар жана сакталган тизмектер шифрленбеген файлда болот. Колдонуу таржымалы, алуучулардын уруксаттары жана кирүү маалыматтары камтылбайт. Ишенимдүү сактоо жайын тандаңыз.</string>
-    <string name="futox_backup_cleanup">Clean missing references</string>
-    <string name="futox_backup_cleanup_confirm">Жок элементтерге шилтемелер жана аягына чыкпаган камдык көчүрмөнүн убактылуу файлдары өчүрүлсүнбү? Учурдагы медиа жана ырааттуулуктар өчүрүлбөйт.</string>
-    <string name="futox_backup_done">Operation completed</string>
-    <string name="futox_backup_working">Checking or transferring collections…</string>
+    <string name="futox_backup_cleanup">Жоголгон шилтемелерди тазалоо</string>
+    <string name="futox_backup_cleanup_confirm">Жок элементтерге шилтемелер жана аягына чыкпаган камдык көчүрмөнүн убактылуу файлдары өчүрүлсүнбү? Учурдагы медиа жана тизмектер өчүрүлбөйт.</string>
+    <string name="futox_backup_done">Аракет аяктады</string>
+    <string name="futox_backup_working">Жыйнактар текшерилип же көчүрүлүүдө…</string>
     <string name="futox_backup_failed">Амал аяктаган жок. Учурдагы маалыматтар сакталат; ийгиликсиз калыбына келтирүү топтолбогон чаптамаларды калтырышы мүмкүн. Файлды текшерип, кайра аракетти өзүңүз баштаңыз.</string>
-    <string name="futox_backup_counts">Collections: %1$d · Sequences: %2$d · Stickers: %3$d · Original media bytes: %4$d</string>
+    <string name="futox_backup_counts">Жыйнактар: %1$d · Тизмектер: %2$d · Чаптамалар: %3$d · Түпнуска медианын байттары: %4$d</string>
     <string name="futox_backup_restore_confirm">Бул текшерилген жыйнактар китепканага бириктирилсинби? Учурдагы жазуулар эч качан үстүнөн жазылбайт; карама-каршылыктар четке кагылат.</string>
 </resources>

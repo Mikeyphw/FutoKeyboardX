@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="futox_sticker_details">Sticker details</string>
-    <string name="futox_sticker_selected">Selected: %1$d</string>
-    <string name="futox_sticker_select">Select sticker</string>
-    <string name="futox_sticker_select_all">Select visible</string>
-    <string name="futox_sticker_batch_actions">Selection actions</string>
-    <string name="futox_sticker_batch_favorite">Add to favorites</string>
-    <string name="futox_sticker_batch_unfavorite">Remove from favorites</string>
-    <string name="futox_sticker_batch_add">Add to collection</string>
-    <string name="futox_sticker_batch_remove">Remove from this collection</string>
+    <string name="futox_sticker_details">စတစ်ကာ အသေးစိတ်</string>
+    <string name="futox_sticker_selected">ရွေးထားသည်: %1$d</string>
+    <string name="futox_sticker_select">စတစ်ကာရွေးရန်</string>
+    <string name="futox_sticker_select_all">မြင်ရသော စတစ်ကာများရွေးရန်</string>
+    <string name="futox_sticker_batch_actions">ရွေးထားသည့်အရာများအတွက် လုပ်ဆောင်ချက်များ</string>
+    <string name="futox_sticker_batch_favorite">အကြိုက်ဆုံးများသို့ ထည့်ရန်</string>
+    <string name="futox_sticker_batch_unfavorite">အကြိုက်ဆုံးများမှ ဖယ်ရန်</string>
+    <string name="futox_sticker_batch_add">စုစည်းမှုသို့ ထည့်ရန်</string>
+    <string name="futox_sticker_batch_remove">ဤစုစည်းမှုမှ ဖယ်ရန်</string>
     <string name="futox_sticker_batch_remove_confirm">ရွေးချယ်ထားသော အရာများကို ဤစုစည်းမှုမှ ဖယ်ရှားမလား။ မူလဖိုင်များ ကျန်ရှိမည်။ ရွေးထားသည်: %1$d။</string>
     <string name="futox_sticker_batch_delete_confirm">ရွေးချယ်ထားသော မူလဖိုင်များနှင့် ၎င်းတို့၏ မက်တာဒေတာကို အပြီးတိုင် ဖျက်မလား။ စတစ်ကာများကို တစ်ခုချင်း ဖျက်မည်ဖြစ်ပြီး ဖျက်ခြင်းကို ပြန်ဖျက်၍မရပါ။ ရွေးထားသည်: %1$d။</string>
     <string name="futox_sticker_batch_partial">ဖျက်ခြင်း တိုးတက်မှု: %1$d / %2$d။ ကျန်ရှိသော စတစ်ကာများကို စစ်ဆေးရန် စာကြည့်တိုက်ကို ပြန်ဖွင့်ပါ။</string>
-    <string name="futox_sticker_play">Play animation</string>
-    <string name="futox_sticker_stop">Stop preview</string>
-    <string name="futox_sticker_animation_unavailable">Animated preview is unavailable on this device.</string>
-    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Frames: %5$d</string>
-    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+    <string name="futox_sticker_play">လှုပ်ရှားပုံ ဖွင့်ရန်</string>
+    <string name="futox_sticker_stop">အစမ်းကြည့်မှု ရပ်ရန်</string>
+    <string name="futox_sticker_animation_unavailable">ဤစက်တွင် လှုပ်ရှားပုံ အစမ်းကြည့်မှု မရနိုင်ပါ။</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · ဘိုက်: %4$d · ဖရိမ်: %5$d</string>
+    <string name="futox_sticker_pack_count">စတစ်ကာများ: %1$d</string>
 </resources>

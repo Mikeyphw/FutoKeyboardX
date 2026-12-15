@@ -15,7 +15,8 @@ DRAFT_LOCALES = frozenset('values-' + locale for locale in (
     'ar iw fa ur pt pt-rBR pt-rPT es es-rAR es-rES es-rMX es-rUS '
     'fr fr-rCA de zh-rCN zh-rHK zh-rTW it nl sv sv-rSE ru ja ko in ms tr pl vi uk '
     'b+sr+Latn bg bs cs da el fi hr hu nb nb-rNO nn-rNO ro sk sr '
-    'af be ca et eu gl is lt lv mk sl sq'
+    'af be ca et eu gl is lt lv mk sl sq '
+    'am as az bn gu hi hy ka kk km kn ky lo ml mn mr my ne or pa si sw ta te th tl uz zu'
 ).split())
 
 # Exact locale + resource ID + expected literal; no sentence/locale-wide exemptions.
@@ -47,6 +48,45 @@ SHARED_TERMS = {
     'values-nn-rNO': {'futox_sticker_order_format': 'Format'},
     'values-ro': {'futox_seq_text': 'Text', 'futox_sticker_order_format': 'Format'},
     'values-sk': {'futox_seq_text': 'Text'},
+    'values-az': {'futox_sticker_order_format': 'Format'},
+    'values-uz': {'futox_sticker_order_format': 'Format'},
+    'values-tl': {'futox_seq_label': 'Label', 'futox_sticker_order_format': 'Format'},
+}
+# Localized compounds, hyphenation and French colon spacing can normalize to
+# English. Allow only reviewed, exact source/target pairs (not arbitrary casing).
+SURFACE_SHARED_TERMS = {
+    'values-da': {'futox_ig_status_title': ('Instagram integration', 'Instagram-integration')},
+    'values-de': {'futox_ig_status_title': ('Instagram integration', 'Instagram-Integration'),
+                  'futox_sticker_details': ('Sticker details', 'Stickerdetails')},
+    'values-fr': {'futox_import_destination': ('Destination: %1$s', 'Destination : %1$s')},
+    'values-fr-rCA': {'futox_import_destination': ('Destination: %1$s', 'Destination : %1$s')},
+    'values-nl': {'futox_sticker_details': ('Sticker details', 'Stickerdetails')},
+}
+TITLE_COUNT_PAIRS = (('futox_seq_title', 'futox_panel_results'),
+                     ('futox_sticker_title', 'futox_sticker_pack_count'))
+# Number-neutral count labels may legitimately use a different morphological
+# form from the plural title. Bind such exceptions to the exact two strings.
+TITLE_COUNT_INFLECTIONS = {
+    ('values-as', 'futox_seq_title'): ('ক্ৰমসমূহ', 'ক্ৰম: %1$d'),
+    ('values-bn', 'futox_seq_title'): ('ক্রমসমূহ', 'ক্রম: %1$d'),
+    ('values-gu', 'futox_sticker_title'): ('સ્ટિકર', 'સ્ટિકરો: %1$d'),
+    ('values-mn', 'futox_seq_title'): ('Дарааллууд', 'Дараалал: %1$d'),
+    ('values-ne', 'futox_seq_title'): ('क्रमहरू', 'क्रम: %1$d'),
+    ('values-ne', 'futox_sticker_title'): ('स्टिकरहरू', 'स्टिकर: %1$d'),
+    ('values-or', 'futox_seq_title'): ('କ୍ରମଗୁଡ଼ିକ', 'କ୍ରମ: %1$d'),
+}
+# Script-presence checks are a narrow wrong-language/copy-paste guard, not a
+# language identifier. Latin technical names can coexist with local text.
+EXPECTED_SCRIPTS = {
+    'am': ('ETHIOPIC',), 'as': ('BENGALI',), 'bn': ('BENGALI',),
+    **{loc: ('CYRILLIC',) for loc in 'be bg kk ky mk mn ru sr uk'.split()},
+    'el': ('GREEK',), **{loc: ('ARABIC',) for loc in ('ar', 'fa', 'ur')},
+    'gu': ('GUJARATI',), **{loc: ('DEVANAGARI',) for loc in ('hi', 'mr', 'ne')},
+    'hy': ('ARMENIAN',), 'iw': ('HEBREW',),
+    'ja': ('CJK', 'HIRAGANA', 'KATAKANA'), 'ka': ('GEORGIAN',), 'km': ('KHMER',),
+    'kn': ('KANNADA',), 'ko': ('HANGUL', 'CJK'), 'lo': ('LAO',), 'ml': ('MALAYALAM',),
+    'my': ('MYANMAR',), 'or': ('ORIYA',), 'pa': ('GURMUKHI',), 'si': ('SINHALA',),
+    'ta': ('TAMIL',), 'te': ('TELUGU',), 'th': ('THAI',), 'zh': ('CJK',),
 }
 LIMITS = {'futox_import_choose_notice': ('16',),
           'futox_ig_status_requirements': ('13',),
@@ -77,11 +117,9 @@ PRIORITY_WARNINGS = frozenset((
     'futox_sticker_batch_delete_confirm', 'futox_sticker_batch_remove_confirm',
     'futox_sticker_panel_native_note',
 ))
-# These partially translated locales now have the entire critical warning roster
-# populated; they must not be promoted to DRAFT_LOCALES until all 160 keys are done.
-WARNING_DRAFT_LOCALES = frozenset('values-' + locale for locale in (
-    'am as az bn gu hi hy ka kk km kn ky lo ml mn mr my ne or pa si sw ta te th tl uz zu'
-).split())
+# No warning-only draft sets remain. Keep the separate category so future
+# partial translations cannot be represented as fully populated locale sets.
+WARNING_DRAFT_LOCALES = frozenset()
 
 
 def warning_candidates(identical):
@@ -169,6 +207,53 @@ def resources(directory):
     return rows
 
 
+def normalized_surface(text):
+    """Compare wording despite case, spacing or punctuation, retaining marks."""
+    text = unicodedata.normalize('NFKC', DIRECTION.sub('', text)).casefold()
+    return ''.join(ch for ch in text if unicodedata.category(ch)[0] in 'LMN')
+
+
+def terminology_audit(locale, base, actual):
+    """Triage terminology drift and collapsed distinct actions, not fluency."""
+    near_english, surface_shared, script_findings = [], [], []
+    distinct = {}
+    for key, (_, text) in actual.items():
+        expected = base[key][1]
+        surface = normalized_surface(text)
+        declaration = SURFACE_SHARED_TERMS.get(locale, {}).get(key)
+        if declaration is not None:
+            if (expected, text) != declaration or normalized_surface(expected) != surface or text == expected:
+                raise ValueError(f'Stale normalized shared term: {locale}:{key}')
+            surface_shared.append(key)
+        elif (key not in SHARED_TERMS.get(locale, {}) and text != expected and
+              normalized_surface(expected) == surface):
+            near_english.append(key)
+        distinct.setdefault(surface, []).append(key)
+        prefixes = EXPECTED_SCRIPTS.get(locale.removeprefix('values-').split('-')[0])
+        if prefixes and not any(unicodedata.category(ch).startswith('L') and
+                                unicodedata.name(ch, '').startswith(prefixes) for ch in text):
+            script_findings.append(key)
+    # Several IDs may intentionally have identical English wording. Different
+    # source meanings must not collapse to the same target wording.
+    collisions = [sorted(keys) for keys in distinct.values() if len(keys) > 1 and
+                  len({normalized_surface(base[key][1]) for key in keys}) > 1]
+    drift, inflections = [], []
+    for title, count in TITLE_COUNT_PAIRS:
+        pair = (actual[title][1], actual[count][1])
+        allowed = TITLE_COUNT_INFLECTIONS.get((locale, title))
+        if allowed is not None:
+            if pair != allowed:
+                raise ValueError(f'Stale title/count inflection: {locale}:{title}')
+            inflections.append([title, count])
+        elif normalized_surface(pair[0]) != normalized_surface(FORMAT.sub('', pair[1])):
+            drift.append([title, count])
+    return {'normalized_english_candidates': sorted(near_english),
+            'normalized_shared_terms': sorted(surface_shared),
+            'script_findings': sorted(script_findings),
+            'distinct_action_collisions': sorted(collisions),
+            'title_count_findings': drift, 'title_count_inflections': inflections}
+
+
 def audit(root):
     base = resources(root / 'values')
     if not base:
@@ -193,7 +278,11 @@ def audit(root):
             elif DIRECTION.sub('', text) == DIRECTION.sub('', expected):
                 identical.append(name)
         english = directory.name == 'values' or directory.name.startswith('values-en')
-        critical, priority = warning_candidates([] if english else identical)
+        terminology = (dict.fromkeys(('normalized_english_candidates', 'normalized_shared_terms',
+            'script_findings', 'distinct_action_collisions', 'title_count_findings', 'title_count_inflections'), [])
+            if english else terminology_audit(directory.name, base, actual))
+        critical, priority = warning_candidates([] if english else
+            set(identical) | set(terminology['normalized_english_candidates']))
         results[directory.name] = {
             'english_resource_set': english,
             'draft_translation_authored': directory.name in DRAFT_LOCALES,
@@ -204,10 +293,17 @@ def audit(root):
             'warning_roster_draft_authored': directory.name in DRAFT_LOCALES | WARNING_DRAFT_LOCALES,
             'repeated_label_findings': [[a, b] for a, b in REPEATED_LABELS if actual[a][1] != actual[b][1]],
             'independent_linguistic_review_required': not english,
+            **terminology,
         }
     for locale, declarations in SHARED_TERMS.items():
         if locale not in DRAFT_LOCALES or not declarations.keys() <= base.keys():
             raise ValueError(f'Stale shared-term declaration: {locale}')
+    if not SURFACE_SHARED_TERMS.keys() <= results.keys() or any(
+            not declarations.keys() <= base.keys() for declarations in SURFACE_SHARED_TERMS.values()):
+        raise ValueError('Stale normalized shared-term roster')
+    if any(locale not in results or title not in dict(TITLE_COUNT_PAIRS)
+           for locale, title in TITLE_COUNT_INFLECTIONS):
+        raise ValueError('Stale title/count inflection roster')
     missing_drafts = DRAFT_LOCALES - results.keys()
     if missing_drafts:
         raise ValueError(f'Missing draft locale sets: {sorted(missing_drafts)}')
@@ -229,14 +325,18 @@ def audit(root):
             'sets_without_priority_warning_candidates': sum(not r['english_resource_set'] and not r['priority_warning_candidates'] for r in results.values()),
             'warning_roster_draft_sets': len(DRAFT_LOCALES | WARNING_DRAFT_LOCALES),
             'repeated_label_findings': sum(len(r['repeated_label_findings']) for r in results.values()),
+            **{field: sum(len(r[field]) for r in results.values()) for field in (
+                'normalized_english_candidates', 'normalized_shared_terms', 'script_findings',
+                'distinct_action_collisions', 'title_count_findings', 'title_count_inflections')},
             'locale_sets': results}
 
 
 def acceptance_failed(report, *, require_no_fallback=False, require_no_critical=False,
                       require_no_priority=False):
     """Independent opt-in acceptance thresholds; none certifies fluency."""
-    return bool((require_no_fallback and (report['english_identical_candidates'] or
-                                         report['repeated_label_findings'])) or
+    return bool((require_no_fallback and any(report[field] for field in ('english_identical_candidates',
+                    'repeated_label_findings', 'normalized_english_candidates', 'script_findings',
+                    'distinct_action_collisions', 'title_count_findings'))) or
                 (require_no_critical and report['critical_warning_candidates']) or
                 (require_no_priority and report['priority_warning_candidates']))
 
@@ -244,7 +344,7 @@ def acceptance_failed(report, *, require_no_fallback=False, require_no_critical=
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--res', type=Path, default=Path(__file__).resolve().parents[2] / 'java/res')
-    parser.add_argument('--require-no-fallback-candidates', action='store_true', help='Fail if any untranslated candidate remains; does not establish linguistic acceptance.')
+    parser.add_argument('--require-no-fallback-candidates', action='store_true', help='Fail on untranslated candidates or terminology consistency findings; does not establish linguistic acceptance.')
     parser.add_argument('--require-no-critical-warning-candidates', action='store_true', help='Fail if any critical warning remains English-identical.')
     parser.add_argument('--require-no-priority-warning-candidates', action='store_true', help='Fail if any of the seven priority warnings remains English-identical.')
     args = parser.parse_args()

@@ -12,7 +12,7 @@
     <string name="futox_import_destination">Bestemming: %1$s</string>
     <string name="futox_import_confirm">Voer in (aantal: %1$d)</string>
     <string name="futox_import_running">Voer beelde in…</string>
-    <string name="futox_import_stopping">Stop ná huidige beeld…</string>
+    <string name="futox_import_stopping">Besig om ná die huidige beeld te stop…</string>
     <string name="futox_import_stop">Stop ná huidige beeld</string>
     <string name="futox_import_progress">Verwerk: %1$d / %2$d</string>
     <string name="futox_import_result">Invoerresultate</string>

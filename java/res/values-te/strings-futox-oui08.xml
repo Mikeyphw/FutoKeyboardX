@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- English fallback pending reviewed localization. -->
-    <string name="futox_panel_unavailable">Sequences are unavailable for this editor.</string>
-    <string name="futox_panel_retry">Retry</string>
-    <string name="futox_panel_results">Sequences: %1$d</string>
-    <string name="futox_panel_finish_search">Finish search to insert or manage sequences.</string>
+    <string name="futox_panel_unavailable">ఈ ఎడిటర్‌కు క్రమాలు అందుబాటులో లేవు.</string>
+    <string name="futox_panel_retry">మళ్లీ ప్రయత్నించు</string>
+    <string name="futox_panel_results">క్రమాలు: %1$d</string>
+    <string name="futox_panel_finish_search">క్రమాలను చొప్పించడానికి లేదా నిర్వహించడానికి శోధనను ముగించండి.</string>
     <string name="futox_panel_no_history">ఈ ఎడిటర్‌లో క్రమాల కొత్త వినియోగం నమోదు చేయబడదు.</string>
-    <string name="futox_panel_history_failed">Inserted, but recent history could not be updated.</string>
-    <string name="futox_panel_empty">No saved sequences. Create one to get started.</string>
-    <string name="futox_panel_insert">Insert sequence</string>
+    <string name="futox_panel_history_failed">చొప్పించబడింది, కానీ ఇటీవలి చరిత్రను అప్‌డేట్ చేయలేకపోయాము.</string>
+    <string name="futox_panel_empty">సేవ్ చేసిన క్రమాలు లేవు. ప్రారంభించడానికి ఒకటి సృష్టించండి.</string>
+    <string name="futox_panel_insert">క్రమాన్ని చొప్పించు</string>
     <string name="futox_panel_clear_confirm">ఇటీవలి క్రమాల చరిత్రను తొలగించాలా? సేవ్ చేసిన క్రమాలు, ఇష్టమైనవి అలాగే ఉంటాయి.</string>
-    <string name="futox_panel_clear_search">Clear sequence search</string>
+    <string name="futox_panel_clear_search">క్రమ శోధనను క్లియర్ చేయి</string>
 </resources>
