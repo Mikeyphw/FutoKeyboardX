@@ -23,6 +23,9 @@ SEVERITY = {'hint': 0, 'information': 0, 'warning': 1, 'error': 2, 'fatal': 3}
 TRANSLATION_DEBT = {'MissingTranslation', 'ExtraTranslation'}
 MODULE = 'voiceinput-shared/build.gradle'
 WRAPPER = 'gradle/wrapper/gradle-wrapper.properties'
+SETTINGS = 'settings.gradle'
+CENTRAL_DECLARATION = b"        mavenCentral()\n"
+CENTRAL_MIRROR = b"        maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') }\n"
 WRAPPER_PIN = b'distributionSha256Sum=bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531\n'
 OLD = b"implementation platform('androidx.compose:compose-bom:2024.06.00')"
 NEW = b"implementation platform('androidx.compose:compose-bom:2025.06.00')"
@@ -46,6 +49,14 @@ def messages(rule, message):
             if tokens and ''.join(tokens) == match[2]:
                 return [match[1] + token.removesuffix(', ') for token in tokens]
     return [message]
+
+
+def normalize_settings(raw):
+    """HF10: replace exactly the two reviewed Central declarations; no new fallback."""
+    require(hashlib.sha256(raw).hexdigest() == REVIEWED_UPSTREAM_POLICY[SETTINGS]
+            and raw.count(CENTRAL_DECLARATION) == 2 and CENTRAL_MIRROR not in raw,
+            'Unreviewed upstream repository settings')
+    return raw.replace(CENTRAL_DECLARATION, CENTRAL_MIRROR)
 
 
 def normalize_wrapper(raw):
@@ -158,6 +169,8 @@ def verify_policy(root, upstream, head):
             new = new.replace(COMMENT, b'')
         elif path == WRAPPER:
             old = normalize_wrapper(old)
+        elif path == SETTINGS:
+            old = normalize_settings(old)
         require(old == new, f'Unreviewed build/lint policy drift: {path}')
 
 
@@ -169,7 +182,7 @@ def stage_baseline(root, directory, upstream):
     subprocess.run(['git', '-C', str(directory), 'checkout', '--detach', upstream], check=True, timeout=180)
     require(out('rev-parse', 'HEAD', cwd=directory) == upstream, 'Baseline checkout mismatch')
     changed = []
-    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper)):
+    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
         path = directory / name
         original = path.read_bytes()
         normalized = normalize(original)
@@ -364,7 +377,7 @@ def verify_receipt(root, temp):
             and receipt['normalized_tree'] == out('rev-parse', 'HEAD^{tree}', cwd=baseline),
             'Normalized upstream identity drift')
     expected = {}
-    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper)):
+    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
         original = git_file(root, upstream, name)
         replacement = normalize(original)
         if original != replacement:

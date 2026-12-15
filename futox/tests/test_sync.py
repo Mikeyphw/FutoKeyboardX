@@ -497,6 +497,24 @@ class DifferentialLintTests(unittest.TestCase):
         with self.assertRaises(sync.Refusal):
             lint.normalize_voice(b'unknown BOM')
 
+    def test_maven_mirror_exact_reviewed_normalization(self):
+        settings = (Path(__file__).resolve().parents[2] / lint.SETTINGS).read_bytes()
+        upstream = settings.replace(lint.CENTRAL_MIRROR, lint.CENTRAL_DECLARATION)
+        self.assertEqual(settings.count(lint.CENTRAL_MIRROR), 2)
+        self.assertNotIn(lint.CENTRAL_DECLARATION, settings)
+        self.assertEqual(lint.normalize_settings(upstream), settings)
+        self.assertEqual(settings.count(b'google()'), 2)
+        self.assertEqual(settings.count(b'gradlePluginPortal()'), 1)
+        self.assertIn(b'RepositoriesMode.FAIL_ON_PROJECT_REPOS', settings)
+
+    def test_maven_mirror_refuses_unreviewed_settings(self):
+        settings = (Path(__file__).resolve().parents[2] / lint.SETTINGS).read_bytes()
+        upstream = settings.replace(lint.CENTRAL_MIRROR, lint.CENTRAL_DECLARATION)
+        for altered in (settings, upstream + b'\n', upstream.replace(b'google()', b'mavenLocal()'),
+                        upstream.replace(lint.CENTRAL_DECLARATION, b'', 1)):
+            with self.subTest(altered=altered), self.assertRaises(sync.Refusal):
+                lint.normalize_settings(altered)
+
     def test_real_baseline_checkout_keeps_original_tree(self):
         repo = self.root / 'repo'
         repo.mkdir()
@@ -509,6 +527,10 @@ class DifferentialLintTests(unittest.TestCase):
         wrapper = repo / lint.WRAPPER
         wrapper.parent.mkdir(parents=True)
         wrapper.write_bytes(b'distributionUrl=https://services.gradle.org/distributions/gradle-8.14.3-bin.zip\n')
+        settings = repo / lint.SETTINGS
+        original_settings = (Path(__file__).resolve().parents[2] / lint.SETTINGS).read_bytes().replace(
+            lint.CENTRAL_MIRROR, lint.CENTRAL_DECLARATION)
+        settings.write_bytes(original_settings)
         sync.git('add', '.', cwd=repo)
         sync.git('commit', '-m', 'base', cwd=repo)
         before = sync.out('rev-parse', 'HEAD', cwd=repo)
@@ -517,6 +539,8 @@ class DifferentialLintTests(unittest.TestCase):
         self.assertEqual(voice.read_bytes(), lint.OLD + b'\n')
         self.assertEqual((staged / lint.MODULE).read_bytes(), lint.NEW + b'\n')
         self.assertEqual((staged / lint.WRAPPER).read_bytes(), wrapper.read_bytes() + lint.WRAPPER_PIN)
+        self.assertEqual(settings.read_bytes(), original_settings)
+        self.assertEqual((staged / lint.SETTINGS).read_bytes(), lint.normalize_settings(original_settings))
         self.assertEqual(sync.out('rev-parse', 'HEAD', cwd=repo), before)
 
 
