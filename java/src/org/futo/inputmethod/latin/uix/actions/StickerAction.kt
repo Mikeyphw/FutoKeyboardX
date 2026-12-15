@@ -13,7 +13,6 @@ import org.futo.inputmethod.latin.uix.collections.ui.restoreCollectionRecord
 import org.futo.inputmethod.latin.uix.collections.ui.collectionRecordFocus
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
-import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.net.Uri
@@ -103,6 +102,7 @@ import org.futo.inputmethod.latin.uix.DialogRequestItem
 import org.futo.inputmethod.latin.uix.KeyboardManagerForAction
 import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
+import org.futo.inputmethod.latin.uix.stickers.rememberStickerPreview
 import org.futo.inputmethod.latin.uix.stickers.LocalStickers
 import org.futo.inputmethod.latin.uix.stickers.StickerImportActivity
 import org.futo.inputmethod.latin.uix.stickers.StickerLimits
@@ -408,7 +408,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); selected = item } }, onLongClick = { manage(item) })) {
                             Column(Modifier.padding(5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 StickerPreview(manager, item, StickerLimits.THUMBNAIL_EDGE, Modifier.fillMaxWidth(),
-                                    previewHeight = geometry.previewEdge(104f, geometry.gridCell(104f)).dp)
+                                    previewHeight = geometry.previewEdge(104f, geometry.gridCell(104f)).dp, authorized = ::sessionAuthorized)
                                 Text((if (detail?.favorite == true) "★ " else "") + previewLabel, maxLines = 2,
                                     overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium)
                                 if (item.media.animated) Text(stringResource(R.string.futox_sticker_panel_animated),
@@ -424,7 +424,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                     modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(stickerDescription(record), style = MaterialTheme.typography.labelMedium)
                                 StickerPreview(manager, record, StickerLimits.PREVIEW_EDGE, Modifier.fillMaxWidth(),
-                                    previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled, decorative = false)
+                                    previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled, decorative = false, authorized = ::sessionAuthorized)
                                 val supported = enabled && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)
                                 val compatibility = target?.takeIf { !searchActive() && manager.isStickerTargetCurrent(it) }
                                     ?.compatibility(record.media.format.mime, record.media.animated)
@@ -490,19 +490,9 @@ private fun stickerDescription(record: StickerRecord) = "${record.media.format.n
 
 @Composable
 private fun StickerPreview(manager: KeyboardManagerForAction, record: StickerRecord, edge: Int, modifier: Modifier = Modifier,
-                           previewHeight: Dp, animationControls: Boolean = false, decorative: Boolean = true) {
+                           previewHeight: Dp, animationControls: Boolean = false, decorative: Boolean = true, authorized: () -> Boolean) {
     val context = manager.getContext()
-    var bitmap by remember(record, edge) { mutableStateOf<Bitmap?>(null) }
-    var failed by remember(record, edge) { mutableStateOf(false) }
-    LaunchedEffect(context, record, edge) {
-        var pending: Bitmap? = null
-        try {
-            withContext(Dispatchers.IO) { pending = LocalStickers.preview(context, record, edge) }
-            if (LocalCollections.unlocked(context)) { bitmap = pending; pending = null }
-        } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { failed = true }
-        finally { pending?.recycle() }
-    }
+    val (bitmap, failed) = rememberStickerPreview(context, record, edge, authorized)
     var playing by remember(record, edge) { mutableStateOf(false) }
     var animation by remember(record, edge) { mutableStateOf<Drawable?>(null) }
     var animationFailed by remember(record, edge) { mutableStateOf(false) }

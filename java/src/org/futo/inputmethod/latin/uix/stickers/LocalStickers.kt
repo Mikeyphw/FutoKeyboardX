@@ -1,6 +1,10 @@
 package org.futo.inputmethod.latin.uix.stickers
 
 import android.content.Context
+import android.content.ComponentCallbacks2
+import android.content.res.Configuration
+import android.os.PowerManager
+import org.futo.inputmethod.latin.uix.collections.SequenceLockObserver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -16,10 +20,39 @@ import java.nio.ByteBuffer
 /** App-owned original bytes are excluded from backup and never registered as public content. */
 object LocalStickers {
     private var instance: StickerRepository? = null
+    private var lockObserver: SequenceLockObserver? = null
+    private data class PreviewKey(val record: StickerRecord, val edge: Int)
+    private val previews = StickerPreviewCache<PreviewKey, Bitmap>(8L * 1024 * 1024, 128) { it.allocationByteCount.toLong() }
+    // Suspended waiters do not occupy decoder threads. Only one preview can verify/decode at once.
+    private val previewLoader = StickerPreviewLoader<PreviewKey, File, Bitmap>(previews)
+
+    private fun previewAllowed(context: Context): Boolean =
+        LocalCollections.unlocked(context) && context.getSystemService(PowerManager::class.java)?.isInteractive == true
+
+    @Synchronized private fun installPreviewObservers(app: Context) {
+        if (lockObserver != null) return
+        val observer = SequenceLockObserver(app) { previews.clear() }
+        try {
+            app.registerComponentCallbacks(object : ComponentCallbacks2 {
+                override fun onConfigurationChanged(newConfig: Configuration) = Unit
+                override fun onLowMemory() { previews.clear() }
+                override fun onTrimMemory(level: Int) {
+                    // A hidden activity is not itself memory pressure: the IME can still use
+                    // these previews. All actual trim-pressure levels drop retained references.
+                    if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) previews.clear()
+                }
+            })
+            lockObserver = observer
+        } catch (failure: RuntimeException) {
+            observer.close()
+            throw failure
+        }
+    }
 
     @Synchronized fun get(context: Context): StickerRepository {
         val app = context.applicationContext
         check(!app.isDeviceProtectedStorage && LocalCollections.unlocked(app))
+        installPreviewObservers(app)
         return instance ?: StickerRepository(
             File(app.noBackupFilesDir, "futox-stickers-v1"),
             { LocalCollections.unlocked(app) },
@@ -34,15 +67,26 @@ object LocalStickers {
                     check(OsConstants.S_ISDIR(Os.fstat(fd).st_mode))
                     Os.fsync(fd)
                 } finally { Os.close(fd) }
-            }
+            },
+            onDeleted = { id -> previews.invalidate { it.record.id == id } }
         ).also { instance = it }
     }
 
-    /** Only sampled still previews, including the first frame of animations. No persistent bitmap cache. */
-    fun preview(context: Context, record: StickerRecord, edge: Int): Bitmap {
+    /** Still previews share a bounded process cache. Original verification is mandatory even on hits.
+     * The ticket is captured before queueing and checked again on UI publication. */
+    internal suspend fun preview(context: Context, record: StickerRecord, edge: Int,
+                                 authorized: () -> Boolean, deliver: (Bitmap) -> Unit): Boolean {
         require(edge in 1..StickerLimits.PREVIEW_EDGE)
-        return get(context).read(record) { decode(it, record.media, edge) }
+        val app = context.applicationContext
+        return previewLoader.load(PreviewKey(record, edge), { authorized() && previewAllowed(app) },
+            // Verify under the same repository lock as lookup, decode and delete.
+            readVerified = { permitted, consume -> get(app).read(record, permitted, consume) },
+            decode = { original -> decode(original, record.media, edge) }, deliver = deliver)
     }
+
+    internal fun clearPreviewCache() = previews.clear()
+    internal fun previewCacheSnapshot() = previews.snapshot()
+    internal fun previewCacheEntry(record: StickerRecord, edge: Int) = previews.entryState(PreviewKey(record, edge))
 
     /** Explicit selected-item playback only. The decoder retains a bounded copy, not an open
      * repository file or external URI; import, preview and send never rewrite the original. */

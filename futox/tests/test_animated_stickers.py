@@ -23,7 +23,7 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
         # the panel is idle and the temporary search connection has been released.
         self.assertEqual(panel.count('animationControls = enabled'), 1)
         self.assertIn('val enabled = !busy && !searchActive()', panel)
-        self.assertRegex(panel, r'(?s)StickerPreview\(manager, record, StickerLimits\.PREVIEW_EDGE,.*?animationControls = enabled, decorative = false\)')
+        self.assertRegex(panel, r'(?s)StickerPreview\(manager, record, StickerLimits\.PREVIEW_EDGE,.*?animationControls = enabled, decorative = false, authorized = ::sessionAuthorized\)')
         self.assertRegex(panel, r'StickerPreview\(manager, item, StickerLimits\.THUMBNAIL_EDGE, [^\n]+\)')
         self.assertNotIn('animationControls = true', panel)
         self.assertIn('animationControls: Boolean = false', panel)

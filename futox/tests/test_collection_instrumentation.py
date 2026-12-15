@@ -69,7 +69,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('false to 3f, true to 4f', test)
 
     def test_real_ime_scenarios_required_and_privacy_guards(self):
-        self.assertEqual(EXPECTED, {'collectionEditorSelectionAndDisabledSave', 'privateSearchAppliedSelectionPalette', 'collectionFilterSelectionSemantics', 'sequenceEditorReturnAfterReorderAndDeletion',
+        self.assertEqual(EXPECTED, {'sharedStickerPreviewCacheAcrossSurfaces', 'sharedStickerPreviewCacheIntegrityAndRevocation', 'collectionEditorSelectionAndDisabledSave', 'privateSearchAppliedSelectionPalette', 'collectionFilterSelectionSemantics', 'sequenceEditorReturnAfterReorderAndDeletion',
             'stickerDetailsReturnAndIndependentActions', 'sequenceImePrivateSearchAndRecipientContinuity',
             'stickerImePrivateSearchAndPreviewReturn', 'privateSearchReleaseRejectsStaleConnections',
             'privateSearchConfigurationAndScreenOff', 'privateSearchHardwareKeysAndNavigation',

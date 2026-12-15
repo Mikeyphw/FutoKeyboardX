@@ -32,6 +32,14 @@ import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.stickers.StickerLibrary
 import org.futo.inputmethod.latin.uix.stickers.StickerManagerActivity
 import org.futo.inputmethod.latin.uix.stickers.StickerRecord
+import org.futo.inputmethod.latin.uix.stickers.LocalStickers
+import org.futo.inputmethod.latin.uix.stickers.StickerLimits
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import android.app.Application
+import android.content.ComponentCallbacks2
+import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -76,6 +84,134 @@ class CollectionReturnNavigationTest {
         val bounds = control.visibleBounds
         assertTrue("Action target width", bounds.width() >= minimum)
         assertTrue("Action target height", bounds.height() >= minimum)
+    }
+
+    @Test fun sharedStickerPreviewCacheIntegrityAndRevocation() {
+        // Synthetic fixture, large enough to request distinct sampled sizes.
+        val source = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888)
+        val bytes = try {
+            val random = SecureRandom()
+            source.setPixels(IntArray(192 * 192) { random.nextInt() or 0xff000000.toInt() }, 0, 192, 0, 0, 192, 192)
+            ByteArrayOutputStream().use { out -> check(source.compress(Bitmap.CompressFormat.PNG, 100, out)); out.toByteArray() }
+        } finally { source.recycle() }
+        val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+        assertFalse(imported.duplicate)
+        val record = imported.record
+        val original = File(context.noBackupFilesDir, "futox-stickers-v1/${record.id}/original")
+        suspend fun load(edge: Int): Bitmap {
+            var result: Bitmap? = null
+            check(LocalStickers.preview(context, record, edge, { true }) { result = it })
+            return requireNotNull(result)
+        }
+        fun assertEmpty() {
+            val snapshot = LocalStickers.previewCacheSnapshot()
+            check(snapshot.entries == 0 && snapshot.bytes == 0L)
+        }
+        try {
+            LocalStickers.clearPreviewCache()
+            val retained = runBlocking {
+                withTimeout(20_000L) {
+                    val a = async { load(StickerLimits.THUMBNAIL_EDGE) }
+                    val b = async { load(StickerLimits.THUMBNAIL_EDGE) }
+                    val first = a.await()
+                    check(first === b.await()) // same actual Bitmap, not duplicate decode
+                    val detail = load(StickerLimits.PREVIEW_EDGE)
+                    check(detail !== first && detail.width > first.width)
+                    check(first.width <= StickerLimits.THUMBNAIL_EDGE)
+                    val snapshot = LocalStickers.previewCacheSnapshot()
+                    check(snapshot.entries == 2 && snapshot.bytes == first.allocationByteCount.toLong() + detail.allocationByteCount)
+                    check(snapshot.bytes <= 8L * 1024 * 1024)
+                    check(original.readBytes().contentEquals(bytes))
+                    // Same length, different bytes: an existing cache hit must not bypass verification.
+                    try {
+                        original.writeBytes(bytes.copyOf().also { it[40] = (it[40].toInt() xor 1).toByte() })
+                        check(runCatching { load(StickerLimits.THUMBNAIL_EDGE) }.isFailure)
+                    } finally { original.writeBytes(bytes) }
+                    check(!first.isRecycled && load(StickerLimits.THUMBNAIL_EDGE) === first)
+                    var delivered = false
+                    check(runCatching { LocalStickers.preview(context, record, StickerLimits.THUMBNAIL_EDGE, { false }) { delivered = true } }.isFailure)
+                    check(!delivered)
+                    first
+                }
+            }
+            // Application-level callbacks must clear the shared cache even without an active panel.
+            instrumentation.runOnMainSync {
+                (context.applicationContext as Application).onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN)
+            }
+            check(LocalStickers.previewCacheSnapshot().entries == 2)
+            instrumentation.runOnMainSync {
+                (context.applicationContext as Application).onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW)
+            }
+            assertEmpty(); check(!retained.isRecycled)
+            runBlocking { check(load(StickerLimits.THUMBNAIL_EDGE) !== retained) }
+            try {
+                device.sleep()
+                val deadline = android.os.SystemClock.uptimeMillis() + 5000L
+                while (LocalStickers.previewCacheSnapshot().entries != 0 && android.os.SystemClock.uptimeMillis() < deadline) {
+                    android.os.SystemClock.sleep(50)
+                }
+                assertEmpty()
+                runBlocking { check(runCatching { load(StickerLimits.THUMBNAIL_EDGE) }.isFailure) }
+            } finally { device.wakeUp(); device.executeShellCommand("wm dismiss-keyguard") }
+            val deadline = android.os.SystemClock.uptimeMillis() + 5000L
+            while (!LocalCollections.unlocked(context) && android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(50)
+            val afterWake = runBlocking { load(StickerLimits.THUMBNAIL_EDGE) }
+            check(afterWake !== retained && !afterWake.isRecycled)
+            StickerLibrary.delete(context, record, { true })
+            assertEmpty()
+            runBlocking { check(runCatching { load(StickerLimits.THUMBNAIL_EDGE) }.isFailure) }
+            check(!afterWake.isRecycled && !original.exists())
+        } finally {
+            if (original.exists()) {
+                original.writeBytes(bytes)
+                StickerLibrary.delete(context, record, { true })
+            }
+            LocalStickers.clearPreviewCache()
+        }
+    }
+
+    @Test fun sharedStickerPreviewCacheAcrossSurfaces() {
+        val token = "cache" + UUID.randomUUID().toString().replace("-", "").take(8)
+        val group = store.create(token)
+        var record: StickerRecord? = null
+        try {
+            val source = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+            val bytes = try {
+                val random = SecureRandom()
+                source.setPixels(IntArray(4096) { random.nextInt() or 0xff000000.toInt() }, 0, 64, 0, 0, 64, 64)
+                ByteArrayOutputStream().use { out -> check(source.compress(Bitmap.CompressFormat.PNG, 100, out)); out.toByteArray() }
+            } finally { source.recycle() }
+            val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+            assertFalse(imported.duplicate); record = imported.record
+            StickerLibrary.edit(context, imported.record, { true }) {
+                it.labelSticker(imported.record.id, token + "a")
+                it.add(group, CollectionEntry(CollectionKind.STICKER, imported.record.id))
+            }
+            LocalStickers.clearPreviewCache()
+            fun entry() = LocalStickers.previewCacheEntry(imported.record, StickerLimits.THUMBNAIL_EDGE)
+            ActivityScenario.launch<StickerManagerActivity>(Intent(context, StickerManagerActivity::class.java)
+                .putExtra("sticker_group", group)).use {
+                visibleCard(token + "a")
+                val deadline = android.os.SystemClock.uptimeMillis() + 10_000L
+                while (entry() == null && android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(50)
+                val managerEntry = requireNotNull(entry())
+                withImeEditor {
+                    openCollectionSearch(true)
+                    searchWithRealKey(token)
+                    tap(imeAction(R.string.futox_sticker_panel_done))
+                    imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    val limit = android.os.SystemClock.uptimeMillis() + 10_000L
+                    while ((entry()?.hits ?: -1) <= managerEntry.hits && android.os.SystemClock.uptimeMillis() < limit) android.os.SystemClock.sleep(50)
+                    val keyboardEntry = requireNotNull(entry())
+                    check(keyboardEntry.identity === managerEntry.identity && keyboardEntry.hits > managerEntry.hits)
+                    check(hostText() == "recipient sentinel ")
+                }
+            }
+        } finally {
+            record?.let { StickerLibrary.delete(context, it, { true }) }
+            store.delete(group)
+            LocalStickers.clearPreviewCache()
+        }
     }
 
     @Test fun collectionFilterSelectionSemantics() {

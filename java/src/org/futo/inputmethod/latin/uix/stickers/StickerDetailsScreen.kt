@@ -55,7 +55,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionStatus
 internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog, busy: Boolean,
                                   onBack: () -> Unit, onFavorite: () -> Unit, onManage: () -> Unit,
                                   onMembership: () -> Unit, onEditLabel: () -> Unit, onEditTags: () -> Unit,
-                                  onRemovePack: (KeyboardCollection) -> Unit) {
+                                  onRemovePack: (KeyboardCollection) -> Unit, authorized: () -> Boolean) {
     val info = catalog.details(record.id)
     val mediaDescription = stringResource(R.string.futox_sticker_media_info, record.media.format.name, record.media.width,
         record.media.height, record.size, record.media.frames)
@@ -96,7 +96,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                                         }
                                         AndroidView(factory = { StickerAnimationView(it).apply { contentDescription = previewDescription } },
                                             update = { it.contentDescription = previewDescription; it.show(drawable) }, modifier = Modifier.fillMaxSize())
-                                    } else ManagerThumbnail(record, previewDescription, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE)
+                                    } else ManagerThumbnail(record, previewDescription, Modifier.fillMaxSize(), StickerLimits.PREVIEW_EDGE, authorized)
                                 }
                             }
                         }

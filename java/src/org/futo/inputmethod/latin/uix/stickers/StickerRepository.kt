@@ -28,7 +28,8 @@ class StickerRepository(
     private val validateDecode: (File, StickerMediaInfo) -> Unit,
     private val syncDirectory: (File) -> Unit,
     private val maxLibraryBytes: Long = StickerLimits.MAX_LIBRARY_BYTES,
-    private val maxItems: Int = StickerLimits.MAX_ITEMS
+    private val maxItems: Int = StickerLimits.MAX_ITEMS,
+    private val onDeleted: (String) -> Unit = {}
 ) {
     private val root = directory.canonicalFile
     private val pending = Regex("\\.(pending|deleted)-[0-9a-f-]{36}")
@@ -98,19 +99,23 @@ class StickerRepository(
         return hash.digest().hex()
     }
 
-    private fun verify(record: StickerRecord): File {
+    private fun verify(record: StickerRecord, authorized: () -> Boolean = { true }): File {
         val dir = entry(record.id)
         check(metadata(dir) == record) { "Sticker record changed" }
         val original = member(dir, "original")
-        check(digest(original) == record.id && StickerMedia.inspect(original) == record.media) { "Sticker integrity mismatch" }
+        check(digest(original, authorized) == record.id && StickerMedia.inspect(original, authorized = authorized) == record.media) { "Sticker integrity mismatch" }
         return original
     }
 
     /** The callback may decode/read but must never retain a file handle beyond this scope. */
-    @Synchronized internal fun <T> read(record: StickerRecord, block: (File) -> T): T {
-        checkAccess()
-        val result = block(verify(record))
-        checkAccess()
+    internal fun <T> read(record: StickerRecord, block: (File) -> T): T = read(record, { true }, block)
+
+    @Synchronized internal fun <T> read(record: StickerRecord, authorized: () -> Boolean, block: (File) -> T): T {
+        checkAccess(); check(authorized())
+        val original = verify(record, authorized)
+        checkAccess(); check(authorized())
+        val result = block(original)
+        checkAccess(); check(authorized())
         return result
     }
 
@@ -194,6 +199,8 @@ class StickerRepository(
         check(!deleted.exists())
         checkDelete()
         check(dir.renameTo(deleted)) { "Cannot delete sticker" }
+        // Invalidate immediately at the deletion linearization point, even if cleanup fails.
+        onDeleted(record.id)
         syncDirectory(root)
         removeStaging(deleted)
         syncDirectory(root)

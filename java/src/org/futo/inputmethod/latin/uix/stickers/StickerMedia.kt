@@ -3,6 +3,7 @@ package org.futo.inputmethod.latin.uix.stickers
 import java.io.BufferedInputStream
 import java.io.DataInputStream
 import java.io.File
+import java.io.FilterInputStream
 import java.util.zip.CRC32
 
 /** Import limits apply to encoded bytes, canvas size and every declared animation frame.
@@ -58,10 +59,17 @@ object StickerMedia {
         }
     }
 
-    fun inspect(file: File, declaredMime: String? = null): StickerMediaInfo {
+    fun inspect(file: File, declaredMime: String? = null, authorized: () -> Boolean = { true }): StickerMediaInfo {
+        fun guard() { check(authorized() && !Thread.currentThread().isInterrupted) { "Sticker inspection revoked" } }
+        guard()
         val size = file.length()
         require(size in 12..StickerLimits.MAX_FILE_BYTES) { "Sticker size outside limits" }
-        val info = DataInputStream(BufferedInputStream(file.inputStream())).use { input ->
+        val guarded = object : FilterInputStream(file.inputStream()) {
+            override fun read(): Int { guard(); return super.read() }
+            override fun read(b: ByteArray, off: Int, len: Int): Int { guard(); return super.read(b, off, len) }
+            override fun skip(n: Long): Long { guard(); return super.skip(n) }
+        }
+        val info = DataInputStream(BufferedInputStream(guarded)).use { input ->
             input.mark(12)
             val magic = input.exact(12)
             input.reset()
@@ -73,6 +81,7 @@ object StickerMedia {
                 else -> throw IllegalArgumentException("Unsupported sticker format")
             }.also { require(input.read() == -1) { "Unexpected trailing bytes" } }
         }
+        guard()
         require(declaredMime == null || declaredMime in setOf("application/octet-stream", "image/*", "*/*", info.format.mime)) {
             "Sticker MIME does not match content"
         }

@@ -74,7 +74,7 @@ class StickerManagerActivity : PrivateCollectionActivity() {
                     { managerAction { favorite(detail) } }, { managerAction { recordMenu(detail) } },
                     { managerAction { membership(detail, null) } },
                     { managerAction { editLabel(detail) } }, { managerAction { editTags(detail) } },
-                    { pack -> managerAction { removeFromPack(detail, pack) } })
+                    { pack -> managerAction { removeFromPack(detail, pack) } }, ::available)
             } else if (detailId != null && data == null) {
                 CollectionScreen(stringResource(R.string.futox_sticker_details), { navigateBack() }) {
                     CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)

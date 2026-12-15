@@ -46,7 +46,9 @@ class StickerPanelUiTests(unittest.TestCase):
         self.assertIn('animationControls: Boolean = false', self.ui)
         self.assertIn('if (!canPlay) { playing = false; animation = null; return@LaunchedEffect }', self.ui)
         self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', self.ui)
-        self.assertIn('finally { pending?.recycle() }', self.ui)
+        self.assertIn('rememberStickerPreview(context, record, edge, authorized)', self.ui)
+        self.assertEqual(self.ui.count('authorized = ::sessionAuthorized)'), 2)
+        self.assertNotIn('pending?.recycle()', self.ui)
 
     def test_delete_requires_selected_and_current_session(self):
         self.assertEqual(self.ui.count('StickerLibrary.delete('), 1)

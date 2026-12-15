@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
-import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
@@ -79,12 +78,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.window.SecureFlagPolicy
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.uix.collections.KeyboardCollection
-import org.futo.inputmethod.latin.uix.collections.LocalCollections
 import org.futo.inputmethod.latin.uix.collections.StickerDetails
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionAction
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionConfirmation
@@ -212,7 +207,7 @@ internal fun StickerManagerScreen(
                     items(rows, key = { "sticker-${it.id}" }) { record ->
                         StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
                             selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp,
-                            collectionRecordFocus(restoration, ready, record.id, enabled, authorized), { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
+                            collectionRecordFocus(restoration, ready, record.id, enabled, authorized), authorized, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
                     }
                 }
             }
@@ -222,7 +217,7 @@ internal fun StickerManagerScreen(
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
-private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, focus: Modifier, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
+private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, focus: Modifier, authorized: () -> Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
@@ -233,7 +228,7 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
                 onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     CollectionPreviewSurface(Modifier.size(minOf(maxWidth, previewLimit))) {
-                        Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, null, Modifier.fillMaxSize()) }
+                        Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, null, Modifier.fillMaxSize(), authorized = authorized) }
                     }
                 }
                 Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -257,21 +252,11 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
     }
 }
 
-/** Decode only visible, bounded still thumbnails; no persistent cache or animation in the grid. */
+/** Only visible, bounded still thumbnails; shared memory cache, no grid animation. */
 @Composable
-internal fun ManagerThumbnail(record: StickerRecord, description: String?, modifier: Modifier = Modifier, edge: Int = StickerLimits.THUMBNAIL_EDGE) {
+internal fun ManagerThumbnail(record: StickerRecord, description: String?, modifier: Modifier = Modifier, edge: Int = StickerLimits.THUMBNAIL_EDGE, authorized: () -> Boolean) {
     val context = LocalContext.current
-    var bitmap by remember(record, edge) { mutableStateOf<Bitmap?>(null) }
-    var failed by remember(record, edge) { mutableStateOf(false) }
-    LaunchedEffect(context, record, edge) {
-        var pending: Bitmap? = null
-        try {
-            withContext(Dispatchers.IO) { pending = LocalStickers.preview(context, record, edge) }
-            if (LocalCollections.unlocked(context)) { bitmap = pending; pending = null }
-        } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { failed = true }
-        finally { pending?.recycle() }
-    }
+    val (bitmap, failed) = rememberStickerPreview(context, record, edge, authorized)
     Box(modifier, contentAlignment = Alignment.Center) {
         val image = bitmap
         if (image != null) Image(image.asImageBitmap(), contentDescription = description, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
