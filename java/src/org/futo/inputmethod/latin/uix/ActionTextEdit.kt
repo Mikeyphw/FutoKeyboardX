@@ -240,7 +240,7 @@ private fun GenericEditTextCompose(
             )
 
             privateImeOptions = StringBuilder().apply {
-                if(!autocorrect) append("org.futo.inputmethod.latin.NoSuggestions=1,")
+                if(!autocorrect || privateText) append("org.futo.inputmethod.latin.NoSuggestions=1,")
                 if(forceQwerty) append("org.futo.inputmethod.latin.ForceLayout=qwerty,org.futo.inputmethod.latin.ForceLocale=zz,")
                 if(forcedLayout != null) append(forcedLayout)
             }.toString()

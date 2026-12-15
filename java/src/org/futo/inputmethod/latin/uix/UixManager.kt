@@ -321,6 +321,10 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         return StickerDelivery.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch, latinIME)
     }
 
+    // Search may temporarily own the current connection, but never owns the recipient identity.
+    override fun isStickerSearchTargetCurrent(target: StickerTarget): Boolean = LocalCollections.unlocked(latinIME) &&
+        target.matchesBase(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+
     override fun isStickerTargetCurrent(target: StickerTarget): Boolean = captureStickerTarget()?.let(target::matches) == true
 
     override fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =

@@ -4,7 +4,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 CLASS = 'org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest'
-EXPECTED = {'sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions'}
+EXPECTED = {'sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions',
+            'sequenceImePrivateSearchAndRecipientContinuity', 'stickerImePrivateSearchAndPreviewReturn'}
 
 
 def verify(directory):

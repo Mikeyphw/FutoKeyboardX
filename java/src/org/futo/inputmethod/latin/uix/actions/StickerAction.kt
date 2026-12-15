@@ -158,8 +158,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     fun authorized() = sessionOpen.get() && !revoked && !manager.isDeviceLocked() && LocalCollections.unlocked(context)
     // The private search field temporarily owns the editor connection; never use it for delivery.
     val current = target?.let(manager::isStickerTargetCurrent) == true
-    LaunchedEffect(current, editingSearch, searchReleasing, allowed) {
-        if (!allowed || (!searchActive() && target != null && !manager.isStickerTargetCurrent(target))) revoke()
+    val baseCurrent = target == null || manager.isStickerSearchTargetCurrent(target)
+    LaunchedEffect(current, baseCurrent, editingSearch, searchReleasing, allowed) {
+        if (!allowed || !baseCurrent || (!searchActive() && target != null && !manager.isStickerTargetCurrent(target))) revoke()
     }
     DisposableEffect(context) {
         val observer = try {
@@ -246,7 +247,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
             finally { if (!accepted) capability.get()?.let { StickerShareProvider.revoke(context, it) }; busy = false }
         }
     }
-    if (!allowed || (!searchActive() && target != null && !current)) return
+    if (!allowed || (!searchActive() && target != null && !current) || !baseCurrent) return
     val data = catalog
     val term = search.value
     val records = remember(data, filter, collection, term, sort) { data?.query(filter, collection, term, sort).orEmpty() }

@@ -29,8 +29,10 @@ class StickerTarget internal constructor(internal val editor: EditorInfo, intern
     fun compatibility(mime: String, animated: Boolean) = capability.compatibility(mime, animated)
     fun accepts(mime: String, animated: Boolean): Boolean = capability.accepts(mime, animated)
     fun acceptsNative(record: StickerRecord): Boolean = capability.acceptsNative(record)
-    fun matches(latest: StickerTarget): Boolean = epoch == latest.epoch && editor === latest.editor &&
-        connection === latest.connection && packageName == latest.packageName
+    fun matchesBase(editor: EditorInfo?, connection: InputConnection?, epoch: Long): Boolean =
+        this.epoch == epoch && this.editor === editor && this.connection === connection &&
+            packageName == editor?.packageName
+    fun matches(latest: StickerTarget): Boolean = matchesBase(latest.editor, latest.connection, latest.epoch)
     fun matchesNative(latest: StickerTarget): Boolean = matches(latest) && nativeStickerAvailable &&
         latest.nativeStickerAvailable && nativeToken == latest.nativeToken
     private var consumed = false

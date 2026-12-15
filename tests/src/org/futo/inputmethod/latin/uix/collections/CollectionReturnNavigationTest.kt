@@ -1,6 +1,14 @@
 package org.futo.inputmethod.latin.uix.collections
 
 import android.content.Intent
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
+import org.futo.inputmethod.latin.uix.ActionBarExpanded
+import org.futo.inputmethod.latin.uix.actions.FavoriteActions
+import org.futo.inputmethod.latin.uix.getSettingBlocking
+import org.futo.inputmethod.latin.uix.setSettingBlocking
+import org.futo.inputmethod.latin.uix.settings.SettingsActivity
+import org.futo.inputmethod.latin.uix.settings.pages.ActionBarDisplayedSetting
 import android.graphics.Bitmap
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -150,5 +158,205 @@ class CollectionReturnNavigationTest {
             record?.let { StickerLibrary.delete(context, it, { true }) }
             store.delete(group)
         }
+    }
+    /** Exercise the real installed IME against a production settings text editor. The
+     * disposable emulator gate selects this IME; restore settings even on assertion failure. */
+    private fun withImeEditor(block: () -> Unit) {
+        val imm = requireNotNull(context.getSystemService(android.view.inputmethod.InputMethodManager::class.java))
+        val ime = imm.inputMethodList.single { it.packageName == context.packageName }.id
+        val previous = android.provider.Settings.Secure.getString(context.contentResolver,
+            android.provider.Settings.Secure.DEFAULT_INPUT_METHOD)
+        require(!previous.isNullOrBlank()) { "No previous IME to restore" }
+        val wasEnabled = imm.enabledInputMethodList.any { it.id == ime }
+        val favorites = context.getSettingBlocking(FavoriteActions)
+        val expanded = context.getSettingBlocking(ActionBarExpanded)
+        val displayed = context.getSettingBlocking(ActionBarDisplayedSetting)
+        val automation = instrumentation.uiAutomation
+        val info = requireNotNull(automation.serviceInfo)
+        val previousFlags = info.flags
+        try {
+            info.flags = previousFlags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+            automation.serviceInfo = info
+            context.setSettingBlocking(FavoriteActions.key, "stickers,emoji")
+            context.setSettingBlocking(ActionBarExpanded.key, true)
+            context.setSettingBlocking(ActionBarDisplayedSetting.key, true)
+            device.executeShellCommand("ime enable $ime")
+            device.executeShellCommand("ime set $ime")
+            check(android.provider.Settings.Secure.getString(context.contentResolver,
+                android.provider.Settings.Secure.DEFAULT_INPUT_METHOD) == ime)
+            ActivityScenario.launch<SettingsActivity>(Intent(context, SettingsActivity::class.java)
+                .putExtra("navDest", "devtextedit")).use {
+                val host = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) {
+                    it.isEditable && (it.hintText?.toString() == "multi lines none" || it.text?.toString() == "multi lines none")
+                }
+                tap(host)
+                setNodeText(windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.isFocused }, "recipient sentinel ")
+                val recipient = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel " }
+                check(recipient.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
+                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, "recipient sentinel ".length)
+                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, "recipient sentinel ".length)
+                }))
+                windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD) { it.isVisibleToUser }
+                block()
+            }
+        } finally {
+            device.executeShellCommand("ime set $previous")
+            if (!wasEnabled) device.executeShellCommand("ime disable $ime")
+            context.setSettingBlocking(FavoriteActions.key, favorites)
+            context.setSettingBlocking(ActionBarExpanded.key, expanded)
+            context.setSettingBlocking(ActionBarDisplayedSetting.key, displayed)
+            info.flags = previousFlags
+            automation.serviceInfo = info
+        }
+    }
+
+    private fun tree(node: AccessibilityNodeInfo): Sequence<AccessibilityNodeInfo> = sequence {
+        yield(node)
+        for (index in 0 until node.childCount) node.getChild(index)?.let { yieldAll(tree(it)) }
+    }
+
+    private fun windowNodes(type: Int): List<AccessibilityNodeInfo> =
+        instrumentation.uiAutomation.windows.filter { it.type == type }.flatMap { window ->
+            window.root?.let { tree(it).filter { n -> n.packageName?.toString() == context.packageName && n.isVisibleToUser }.toList() }.orEmpty()
+        }
+
+    private fun windowNode(type: Int, predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
+        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        do {
+            windowNodes(type).firstOrNull(predicate)?.let { return it }
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        error("Required visible node missing from window type $type")
+    }
+
+    private fun imeNode(predicate: (AccessibilityNodeInfo) -> Boolean) = windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD, predicate)
+    private fun hostText() = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.startsWith("recipient sentinel ") == true }.text.toString()
+    private fun label(node: AccessibilityNodeInfo) = listOfNotNull(node.text, node.contentDescription).joinToString(" ")
+    private fun imeAction(resource: Int) = imeNode { it.isEnabled && it.isClickable &&
+        (it.text?.toString() == context.getString(resource) || it.contentDescription?.toString() == context.getString(resource)) }
+    private fun tap(node: AccessibilityNodeInfo) {
+        val bounds = android.graphics.Rect().also(node::getBoundsInScreen)
+        check(!bounds.isEmpty)
+        check(device.click(bounds.centerX(), bounds.centerY()))
+    }
+    private fun setNodeText(node: AccessibilityNodeInfo, text: String) {
+        check(node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, android.os.Bundle().apply {
+            putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
+        }))
+    }
+    private fun openAction(resource: Int) {
+        val visible = windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any {
+            it.isEnabled && it.isClickable && it.contentDescription?.toString() == context.getString(resource)
+        }
+        if (!visible) tap(imeAction(R.string.keyboard_actionbar_expand_actions_talkback))
+        tap(imeAction(resource))
+    }
+    private fun searchField() = imeNode { it.isEditable && it.isFocused &&
+        it.hintText?.toString() == context.getString(R.string.settings_search_menu_title) }
+    private fun searchWithRealKey(prefix: String) {
+        setNodeText(searchField(), prefix)
+        val before = hostText()
+        // Use the real keyboard key's accessibility bounds, not injected recipient text.
+        val key = imeNode { it.className?.toString() == "android.inputmethodservice.Keyboard\$Key" &&
+            it.contentDescription?.toString()?.equals("a", ignoreCase = true) == true }
+        tap(key)
+        imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(prefix + "a", ignoreCase = true) == true }
+        assertTrue("Search key must not reach recipient", hostText() == before)
+    }
+    private fun assertImeActionTarget(node: AccessibilityNodeInfo) {
+        val bounds = android.graphics.Rect().also(node::getBoundsInScreen)
+        val minimum = (48 * context.resources.displayMetrics.density).roundToInt()
+        assertTrue(node.isClickable && node.isEnabled && bounds.width() >= minimum && bounds.height() >= minimum)
+    }
+    private fun assertAccessibilityFocus(node: AccessibilityNodeInfo, predicate: (AccessibilityNodeInfo) -> Boolean) {
+        // A real accessibility action and observed focus, not a synthesized event or TalkBack claim.
+        if (!node.isAccessibilityFocused) assertTrue(node.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
+        imeNode { it.isAccessibilityFocused && predicate(it) }
+    }
+
+    @Test fun sequenceImePrivateSearchAndRecipientContinuity() {
+        val token = "seq" + UUID.randomUUID().toString().replace("-", "").take(8)
+        val record = store.createSequence(token + "a", "fixture insertion")
+        try {
+            withImeEditor {
+                openAction(R.string.action_emoji_title)
+                tap(imeAction(R.string.futox_seq_title))
+                tap(imeAction(R.string.label_search_key))
+                searchWithRealKey(token)
+                assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any {
+                    it.isClickable && it.isEnabled && label(it).contains(record.label) && label(it).contains("fixture insertion")
+                })
+                tap(imeAction(R.string.label_done_key))
+                val recordNode = imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                val manage = imeNode { it.isEnabled && it.isClickable && it.contentDescription?.toString() ==
+                    "${context.getString(R.string.futox_seq_manage)}: ${record.label}" }
+                assertImeActionTarget(recordNode)
+                assertImeActionTarget(manage)
+                assertTrue(recordNode.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
+                    it.label?.toString() == context.getString(R.string.futox_panel_insert) })
+                assertAccessibilityFocus(recordNode) { label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                assertAccessibilityFocus(manage) { it.contentDescription?.toString() == manage.contentDescription?.toString() }
+                assertTrue("Traversal targets must be distinct", recordNode != manage)
+                assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any {
+                    it.isAccessibilityFocused && label(it).contains(record.label) && label(it).contains("fixture insertion")
+                })
+                imeNode { it.isHeading && it.liveRegion == android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE &&
+                    label(it).contains(context.getString(R.string.futox_panel_results, 1)) }
+                // Reopen search: the existing private query is retained, never copied to the host.
+                tap(imeAction(R.string.label_search_key))
+                imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
+                tap(imeAction(R.string.label_done_key))
+                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") })
+                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel fixture insertion" }
+            }
+        } finally { store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
+    }
+
+    @Test fun stickerImePrivateSearchAndPreviewReturn() {
+        val token = "sticker" + UUID.randomUUID().toString().replace("-", "").take(8)
+        val bitmap = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+        val bytes = try {
+            val random = SecureRandom()
+            bitmap.setPixels(IntArray(1024) { random.nextInt() or 0xff000000.toInt() }, 0, 32, 0, 0, 32, 32)
+            ByteArrayOutputStream().use { output -> check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)); output.toByteArray() }
+        } finally { bitmap.recycle() }
+        val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/png", { true })
+        assertFalse(imported.duplicate)
+        try {
+            StickerLibrary.edit(context, imported.record, { true }) { it.labelSticker(imported.record.id, token + "a") }
+            withImeEditor {
+                openAction(R.string.futox_sticker_title)
+                tap(imeAction(R.string.settings_search_menu_title))
+                searchWithRealKey(token)
+                tap(imeAction(R.string.futox_sticker_panel_done))
+                val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                assertImeActionTarget(card)
+                assertTrue(card.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
+                    it.label?.toString() == context.getString(R.string.futox_sticker_panel_preview) })
+                assertAccessibilityFocus(card) { label(it).contains(token + "a") }
+                tap(card)
+                imeNode { it.isHeading && label(it).contains(token + "a") }
+                tap(imeAction(R.string.futox_sticker_panel_back))
+                imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }
+                tap(imeAction(R.string.settings_search_menu_title))
+                imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
+                tap(imeAction(R.string.futox_sticker_panel_done))
+                assertTrue(hostText() == "recipient sentinel ")
+                // A different host editor invalidates the captured recipient even while search owns input.
+                tap(imeAction(R.string.settings_search_menu_title))
+                imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
+                val other = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
+                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
+                tap(other)
+                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.isFocused &&
+                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
+                imeNode { it.isClickable && it.contentDescription?.toString() == context.getString(R.string.futox_sticker_title) }
+                assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEditable || label(it).contains(token + "a") })
+                openAction(R.string.futox_sticker_title)
+                tap(imeAction(R.string.settings_search_menu_title))
+                imeNode { it.isEditable && it.isFocused && (it.text.isNullOrEmpty() || it.text?.toString() == context.getString(R.string.settings_search_menu_title)) }
+                assertTrue(hostText() == "recipient sentinel ")
+            }
+        } finally { StickerLibrary.delete(context, imported.record, { true }) }
     }
 }

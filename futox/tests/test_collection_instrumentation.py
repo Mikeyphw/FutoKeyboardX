@@ -42,3 +42,24 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('while (!isVisible(request.recordId, index))', focus)
         self.assertIn('onFocusChanged { focused = it.isFocused }', focus)
         self.assertIn('if (focused) break', focus)
+
+    def test_real_ime_scenarios_required_and_privacy_guards(self):
+        self.assertEqual(EXPECTED, {'sequenceEditorReturnAfterReorderAndDeletion',
+            'stickerDetailsReturnAndIndependentActions', 'sequenceImePrivateSearchAndRecipientContinuity',
+            'stickerImePrivateSearchAndPreviewReturn'})
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        for name in EXPECTED:
+            self.assertIn('@Test fun ' + name + '()', test)
+        for token in ('TYPE_INPUT_METHOD', 'TYPE_APPLICATION', 'ime enable', 'ime set',
+                      'searchWithRealKey', 'ACTION_ACCESSIBILITY_FOCUS', 'isAccessibilityFocused',
+                      'recipient sentinel fixture insertion', 'multi lines send'):
+            self.assertIn(token, test)
+        uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
+        editor = (uix / 'ActionTextEdit.kt').read_text()
+        self.assertIn('if(!autocorrect || privateText) append("org.futo.inputmethod.latin.NoSuggestions=1,")', editor)
+        panel = (uix / 'actions/StickerAction.kt').read_text()
+        self.assertIn('val baseCurrent = target == null || manager.isStickerSearchTargetCurrent(target)', panel)
+        self.assertIn('if (!allowed || !baseCurrent ||', panel)
+        manager = (uix / 'UixManager.kt').read_text()
+        self.assertIn('target.matchesBase(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)', manager)
+        self.assertIn('if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null', manager)

@@ -70,6 +70,7 @@ interface KeyboardManagerForAction {
     fun typeTextSurroundedByWhitespace(v: String)
     fun typeUri(uri: Uri, mimeTypes: List<String>, ignoreConnectionOverride: Boolean = false): Boolean
     fun captureStickerTarget(): StickerTarget?
+    fun isStickerSearchTargetCurrent(target: StickerTarget): Boolean
     fun isStickerTargetCurrent(target: StickerTarget): Boolean
     fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult
     fun deliverNativeSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult
