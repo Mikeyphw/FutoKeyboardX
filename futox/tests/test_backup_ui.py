@@ -49,8 +49,10 @@ class BackupUiChecks(unittest.TestCase):
     def test_storage_overview_limits_and_accessibility(self):
         for marker in ('StickerLimits.MAX_LIBRARY_BYTES', 'StickerLimits.MAX_ITEMS', 'summary.danglingEntries',
                        'summary.danglingDetails', 'summary.danglingRecents', 'liveRegion = LiveRegionMode.Polite',
-                       'semantics { heading() }', 'Formatter.formatShortFileSize', 'CollectionBody(Modifier.weight(1f))'):
+                       'CollectionHeading(label)', 'Formatter.formatShortFileSize', 'CollectionBody(Modifier.weight(1f))'):
             self.assertIn(marker, SCREEN)
+        visuals = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/collections/ui/CollectionVisuals.kt').read_text()
+        self.assertIn('modifier.semantics { heading() }', visuals)
         self.assertIn('store.cleanDanglingEntries(', ACTIVITY)
         self.assertIn('BackupStaging.open(cacheDir).use { guard() }', ACTIVITY)
 

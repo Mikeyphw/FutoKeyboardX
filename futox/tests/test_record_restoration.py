@@ -36,7 +36,7 @@ class RecordRestorationIntegrationTests(unittest.TestCase):
         sticker = (UIX / 'stickers/StickerManagerScreen.kt').read_text()
         self.assertIn('ManagerThumbnail(record, null,', sticker)
         self.assertIn('Checkbox(checked = selected', sticker)
-        self.assertIn('OutlinedCard(Modifier.fillMaxWidth())', sticker)
+        self.assertIn('CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected)', sticker)
         for file in ('stickers/StickerManagerScreen.kt', 'collections/ui/SequenceManagerScreen.kt'):
             s = (UIX / file).read_text()
             self.assertIn('then(focus).semantics { traversalIndex = 0f }.combinedClickable', s)

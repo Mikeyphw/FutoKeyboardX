@@ -76,6 +76,26 @@ class CollectionReturnNavigationTest {
         assertTrue("Action target height", bounds.height() >= minimum)
     }
 
+    @Test fun collectionFilterSelectionSemantics() {
+        val app = AccessibilityWindowInfo.TYPE_APPLICATION
+        ActivityScenario.launch<SequenceManagerActivity>(Intent(context, SequenceManagerActivity::class.java)).use {
+            withInteractiveWindows {
+                fun filter(resource: Int, selected: Boolean) = windowNode(app) { node ->
+                    node.isEnabled && node.isClickable && node.isSelected == selected &&
+                        node.text?.contains(context.getString(resource)) == true
+                }
+                filter(R.string.futox_seq_all, true)
+                val favorites = filter(R.string.futox_seq_favorites, false)
+                val bounds = Rect().also { favorites.getBoundsInScreen(it) }
+                assertTrue("Shared filter target height", bounds.height() >= (48 * context.resources.displayMetrics.density).roundToInt())
+                assertTrue(favorites.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                filter(R.string.futox_seq_favorites, true)
+                assertTrue(filter(R.string.futox_seq_all, false).performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                filter(R.string.futox_seq_all, true)
+            }
+        }
+    }
+
     @Test fun sequenceEditorReturnAfterReorderAndDeletion() {
         assertTrue("Test device must be unlocked", LocalCollections.unlocked(context))
         val token = UUID.randomUUID().toString().take(8)

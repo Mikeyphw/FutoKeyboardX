@@ -1,5 +1,9 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionPreviewSurface
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
@@ -49,14 +53,11 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -127,9 +128,9 @@ internal fun StickerManagerScreen(
                     verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)
                 ) {
                     if (selectedIds.isNotEmpty()) item(key = "batch-actions", span = { GridItemSpan(maxLineSpan) }) {
-                        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                             Text(stringResource(R.string.futox_sticker_selected, selectedIds.size), style = MaterialTheme.typography.titleMedium)
-                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                                 TextButton(onClick = onSelectAll, enabled = enabled) { Text(stringResource(R.string.futox_sticker_select_all)) }
                                 TextButton(onClick = onClearSelection, enabled = enabled) { Text(stringResource(android.R.string.cancel)) }
                             }
@@ -172,14 +173,14 @@ internal fun StickerManagerScreen(
                         CollectionAction(stringResource(R.string.resource_importer_import_button), enabled = enabled, primary = true, onClick = onImport)
                     }
                     item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                             items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
                                 StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                                FilterChip(selected = filter == next, onClick = { onFilter(next, null) }, enabled = enabled,
+                                CollectionFilterChip(selected = filter == next, onClick = { onFilter(next, null) }, enabled = enabled,
                                     label = { Text(stringResource(label)) })
                             }
                             items(catalog?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { pack ->
-                                FilterChip(selected = filter == StickerFilter.COLLECTION && group == pack.id, onClick = { onFilter(StickerFilter.COLLECTION, pack.id) },
+                                CollectionFilterChip(selected = filter == StickerFilter.COLLECTION && group == pack.id, onClick = { onFilter(StickerFilter.COLLECTION, pack.id) },
                                     enabled = enabled, label = { Text(pack.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp)) })
                             }
                         }
@@ -224,14 +225,13 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
     val dimensions = "${record.media.format.name} · ${record.media.width} × ${record.media.height}"
     val name = info.label.ifBlank { dimensions }
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: $name"
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(8.dp).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected) {
+        Column(Modifier.padding(CollectionSpacing.medium).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
             Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(if (selecting) R.string.futox_sticker_select else R.string.futox_sticker_details),
                 onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Surface(Modifier.size(minOf(maxWidth, previewLimit)), shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.surfaceVariant) {
+                    CollectionPreviewSurface(Modifier.size(minOf(maxWidth, previewLimit))) {
                         Box(Modifier.padding(8.dp)) { ManagerThumbnail(record, null, Modifier.fillMaxSize()) }
                     }
                 }

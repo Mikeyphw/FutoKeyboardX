@@ -1,5 +1,8 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,7 +21,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -101,8 +103,8 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
     val packs = remember(review.packs, query) { review.packs.filter { it.name.contains(query.trim(), ignoreCase = true) } }
     BoxWithConstraints(Modifier.widthIn(max = 680.dp).fillMaxSize().padding(12.dp)) {
         // Keep the confirmation reachable on landscape, with the IME up, and at large font sizes.
-        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                 item {
                     Text(stringResource(R.string.futox_import_review, review.count), style = MaterialTheme.typography.titleLarge)
                     CollectionNotice(stringResource(if (externalShare) R.string.futox_import_share_notice else R.string.futox_import_review_notice))
@@ -110,7 +112,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
                 if (review.mustChoose) item { CollectionNotice(stringResource(R.string.futox_import_missing_pack)) }
                 item(key = "review-actions") { ReviewActions(review, onConfirm, onCancel) }
                 item {
-                    Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleMedium)
+                    CollectionHeading(stringResource(R.string.futox_seq_collections))
                     PrivateCollectionInput {
                         OutlinedTextField(query, { if (it.length <= 80) query = it }, Modifier.fillMaxWidth(), singleLine = true,
                             label = { Text(stringResource(R.string.settings_search_menu_title)) },
@@ -133,7 +135,7 @@ private fun ReviewImport(review: StickerImportScreenState.Review, externalShare:
 private fun ReviewActions(review: StickerImportScreenState.Review, onConfirm: () -> Unit, onCancel: () -> Unit) {
     val destinationName = if (review.mustChoose) stringResource(R.string.futox_import_missing_pack)
         else review.packs.firstOrNull { it.id == review.destination }?.name ?: stringResource(R.string.futox_import_no_pack)
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
         Text(stringResource(R.string.futox_import_destination, destinationName), style = MaterialTheme.typography.bodyMedium)
         CollectionAction(stringResource(R.string.futox_import_confirm, review.count), enabled = !review.mustChoose, primary = true, onClick = onConfirm)
         CollectionAction(stringResource(android.R.string.cancel), onClick = onCancel)
@@ -142,7 +144,7 @@ private fun ReviewActions(review: StickerImportScreenState.Review, onConfirm: ()
 
 @Composable
 private fun DestinationRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    OutlinedCard(Modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton)) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton), selected = selected) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RadioButton(selected = selected, onClick = null)
@@ -153,8 +155,8 @@ private fun DestinationRow(label: String, selected: Boolean, onClick: () -> Unit
 
 @Composable
 private fun ImportCounts(progress: StickerImportProgress, finished: Boolean) {
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(CollectionSpacing.large), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
             CountRow(stringResource(R.string.language_settings_resource_imported_indicator), progress.imported)
             CountRow(stringResource(R.string.futox_import_existing), progress.duplicates)
             CountRow(stringResource(R.string.futox_import_unconfirmed), progress.unconfirmed)

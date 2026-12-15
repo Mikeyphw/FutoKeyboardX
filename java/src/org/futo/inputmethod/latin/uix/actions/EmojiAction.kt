@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionVisualTheme
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
@@ -1223,22 +1224,24 @@ val EmojiAction = Action(
             override fun WindowContents(keyboardShown: Boolean) {
                 if (sequences.value) {
                     val session = sequenceSessionGeneration
-                    CollectionViewport { geometry ->
-                        Column(Modifier.fillMaxSize()) {
-                            if (sequenceSearchEditing.value) {
-                                val generation = sequenceSearchGeneration
-                                Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
-                                    val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
-                                    ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
-                                        privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == sequenceSearchGeneration) finishSequenceSearch() },
-                                        mayAcquirePrivateConnection = { windowOpen && session == sequenceSessionGeneration && generation == sequenceSearchGeneration && sequenceSearchEditing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true },
-                                        onConnectionAcquired = { searchConnection = it },
-                                        afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
-                                    TextButton(onClick = { if (generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
+                    CollectionVisualTheme {
+                        CollectionViewport { geometry ->
+                            Column(Modifier.fillMaxSize()) {
+                                if (sequenceSearchEditing.value) {
+                                    val generation = sequenceSearchGeneration
+                                    Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
+                                        val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
+                                        ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
+                                            privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (generation == sequenceSearchGeneration) finishSequenceSearch() },
+                                            mayAcquirePrivateConnection = { windowOpen && session == sequenceSessionGeneration && generation == sequenceSearchGeneration && sequenceSearchEditing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true },
+                                            onConnectionAcquired = { searchConnection = it },
+                                            afterUnOverride = { if (generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
+                                        TextButton(onClick = { if (generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
+                                    }
                                 }
-                            }
-                            Box(Modifier.fillMaxWidth().weight(1f)) {
-                                SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, { windowOpen && sequences.value && session == sequenceSessionGeneration }, ::clearSequenceState)
+                                Box(Modifier.fillMaxWidth().weight(1f)) {
+                                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, { windowOpen && sequences.value && session == sequenceSessionGeneration }, ::clearSequenceState)
+                                }
                             }
                         }
                     }

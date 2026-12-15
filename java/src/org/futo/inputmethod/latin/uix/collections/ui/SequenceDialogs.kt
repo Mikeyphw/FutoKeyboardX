@@ -17,9 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -107,10 +105,10 @@ internal fun SequencePromptContent(prompt: SequencePrompt, cancel: () -> Unit, s
         is SequencePrompt.ImportPreview -> PrivateDialog(
             "${stringResource(R.string.resource_importer_import_button)} (${prompt.drafts.size})", cancel,
             stringResource(R.string.resource_importer_import_button), confirm = { submit(prompt.accept, false) }) {
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                 items(prompt.drafts) { draft ->
-                    OutlinedCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    CollectionOutlinedCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                             if (draft.label.isNotEmpty()) Text(draft.label, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(SequenceManagerActivity.shortPreview(draft.text), style = MaterialTheme.typography.bodyLarge, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         }
@@ -153,7 +151,7 @@ private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, su
             }
             if (validText) {
                 Text(stringResource(R.string.futox_editor_preview), style = MaterialTheme.typography.titleSmall)
-                OutlinedCard(Modifier.fillMaxWidth()) {
+                CollectionOutlinedCard(Modifier.fillMaxWidth()) {
                     Text(SequenceManagerActivity.shortPreview(text), Modifier.padding(16.dp),
                         style = MaterialTheme.typography.headlineSmall, maxLines = 6, overflow = TextOverflow.Ellipsis)
                 }
@@ -163,13 +161,13 @@ private fun SequenceEditor(prompt: SequencePrompt.Editor, cancel: () -> Unit, su
                 Text(stringResource(R.string.futox_seq_collections), style = MaterialTheme.typography.titleSmall)
                 Text(prompt.groups.firstOrNull { it.id == collection }?.name ?: stringResource(R.string.language_settings_resource_none),
                     style = MaterialTheme.typography.bodyMedium)
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                     item(key = "none") {
-                        FilterChip(selected = collection == null, onClick = { collection = null },
+                        CollectionFilterChip(selected = collection == null, onClick = { collection = null },
                             label = { Text(stringResource(R.string.language_settings_resource_none)) })
                     }
                     items(prompt.groups, key = { "group-${it.id}" }) { group ->
-                        FilterChip(selected = collection == group.id, onClick = { collection = group.id },
+                        CollectionFilterChip(selected = collection == group.id, onClick = { collection = group.id },
                             label = { Text(group.name, Modifier.widthIn(max = 180.dp), maxLines = 1, overflow = TextOverflow.Ellipsis) })
                     }
                 }

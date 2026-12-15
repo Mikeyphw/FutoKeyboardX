@@ -1,5 +1,6 @@
 package org.futo.inputmethod.latin.uix
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionContrast
 import android.content.Context
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -331,10 +332,13 @@ private fun GenericEditTextCompose(
     val fgColor = LocalContentColor.current
     val primaryColor = MaterialTheme.colorScheme.primary
 
-    LaunchedEffect(fgColor, primaryColor) {
+    val editorSurface = MaterialTheme.colorScheme.surface
+    LaunchedEffect(fgColor, primaryColor, editorSurface, privateText) {
         editText.setTextColor(fgColor.toArgb())
-        editText.setHintTextColor(fgColor.copy(alpha = 0.7f).toArgb())
-        editText.highlightColor = primaryColor.copy(alpha = 0.7f).toArgb()
+        editText.setHintTextColor((if (privateText) fgColor else fgColor.copy(alpha = 0.7f)).toArgb())
+        val highlight = primaryColor.copy(alpha = 0.7f).toArgb()
+        editText.highlightColor = if (privateText) CollectionContrast.selectionBackground(highlight,
+            fgColor.toArgb(), editorSurface.toArgb()) else highlight
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             editText.textCursorDrawable?.setTint(primaryColor.toArgb())
             editText.textSelectHandle?.setTint(primaryColor.toArgb())

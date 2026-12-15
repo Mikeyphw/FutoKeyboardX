@@ -1,5 +1,8 @@
 package org.futo.inputmethod.latin.uix.actions.emoji
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
@@ -24,11 +27,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -173,7 +174,7 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
             contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
             verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
             item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small), verticalAlignment = Alignment.CenterVertically) {
                     item { TextButton(onClick = { launch(SequenceManagerActivity.MODE_NEW) }, enabled = enabled) { Text(stringResource(R.string.futox_seq_new)) } }
                     item { TextButton(onClick = { launch() }, enabled = enabled) { Text(stringResource(R.string.futox_seq_manage)) } }
                     if (presentation.selection.filter == SequenceFilter.RECENT && presentation.hasRecents) item {
@@ -185,20 +186,20 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
                         SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
-                        FilterChip(selected = presentation.selection.filter == filter, onClick = {
+                        CollectionFilterChip(selected = presentation.selection.filter == filter, onClick = {
                             selection = SequencePanelSelection(filter); confirmClear = false
                         }, label = { Text(stringResource(label), maxLines = 1) })
                     }
                     items(presentation.collections, key = { "collection-${it.id}" }) { group ->
-                        FilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
+                        CollectionFilterChip(selected = presentation.selection == SequencePanelSelection(SequenceFilter.COLLECTION, group.id),
                             onClick = { selection = SequencePanelSelection(SequenceFilter.COLLECTION, group.id); confirmClear = false },
                             label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 144.dp)) })
                     }
                 }
             }
             if (confirmClear && enabled && presentation.selection.filter == SequenceFilter.RECENT) item(key = "confirm", span = { GridItemSpan(maxLineSpan) }) {
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(8.dp)) {
+                CollectionOutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(CollectionSpacing.medium)) {
                         Text(stringResource(R.string.futox_panel_clear_confirm))
                         Row {
                             TextButton(onClick = { confirmClear = false }) { Text(stringResource(android.R.string.cancel)) }
@@ -230,13 +231,13 @@ fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, qu
 private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert: () -> Unit, onManage: () -> Unit) {
     val insertLabel = stringResource(R.string.futox_panel_insert)
     val manageLabel = "${stringResource(R.string.futox_seq_manage)}: ${record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }}"
-    OutlinedCard(Modifier.fillMaxWidth()) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = insertLabel, onLongClickLabel = manageLabel, onClick = onInsert, onLongClick = onManage).padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (record.favorite || record.label.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                     if (record.favorite) Icon(Icons.Default.Star, stringResource(R.string.futox_seq_favorites), tint = MaterialTheme.colorScheme.primary)
                     if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.labelMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)

@@ -83,15 +83,17 @@ abstract class PrivateCollectionActivity : ComponentActivity() {
                 DataStoreCacheProvider {
                     SharedPrefsCacheProvider {
                         UixThemeAuto {
-                            val light = MaterialTheme.colorScheme.background.luminance() > 0.179f
-                            LaunchedEffect(light) {
-                                // Dark navigation scrim on older APIs that lack dark navigation icons.
-                                val style = if (light) SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.BLACK)
-                                else SystemBarStyle.dark(AndroidColor.TRANSPARENT)
-                                enableEdgeToEdge(style, style)
-                            }
-                            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                                Box(Modifier.safeDrawingPadding()) { content() }
+                            CollectionVisualTheme {
+                                val light = MaterialTheme.colorScheme.background.luminance() > 0.179f
+                                LaunchedEffect(light) {
+                                    // Dark navigation scrim on older APIs that lack dark navigation icons.
+                                    val style = if (light) SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.BLACK)
+                                    else SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                                    enableEdgeToEdge(style, style)
+                                }
+                                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                                    Box(Modifier.safeDrawingPadding()) { content() }
+                                }
                             }
                         }
                     }

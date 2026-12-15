@@ -1,5 +1,9 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionPreviewSurface
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import android.graphics.drawable.Drawable
@@ -17,8 +21,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -85,8 +87,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                 LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            Surface(Modifier.size(geometry.previewEdge(360f).dp), shape = MaterialTheme.shapes.large,
-                                color = MaterialTheme.colorScheme.surfaceVariant) {
+                            CollectionPreviewSurface(Modifier.size(geometry.previewEdge(360f).dp)) {
                                 Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
                                     val drawable = animation
                                     if (playing && drawable != null && !busy) key(drawable) {
@@ -117,7 +118,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                         CollectionAction(stringResource(R.string.futox_sticker_tags), enabled = !busy, onClick = onEditTags)
                     }
                     item {
-                        Text(stringResource(R.string.futox_seq_collections), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                        CollectionHeading(stringResource(R.string.futox_seq_collections))
                         packs.forEach { pack ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Text(pack.name, Modifier.weight(1f))
@@ -144,13 +145,13 @@ internal fun StickerPacksScreen(catalog: StickerCatalog?, busy: Boolean, onBack:
         CollectionAction(stringResource(R.string.futox_seq_new), enabled = !busy && catalog != null, primary = true,
             modifier = Modifier.padding(12.dp), onClick = onCreate)
         if (catalog == null) CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
-        else LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        else LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(12.dp), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
             items(catalog.library.collections, key = { it.id }) { pack ->
-                OutlinedCard(Modifier.fillMaxWidth()) {
+                CollectionOutlinedCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp)) {
                         Text(pack.name, style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(R.string.futox_sticker_pack_count, pack.entries.count { it.kind == CollectionKind.STICKER && it.id in live }))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                             TextButton(onClick = { onOpen(pack) }, enabled = !busy) { Text(stringResource(R.string.futox_sticker_title)) }
                             TextButton(onClick = { onManage(pack) }, enabled = !busy) { Text(stringResource(R.string.futox_seq_manage)) }
                         }

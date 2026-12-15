@@ -35,12 +35,10 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -129,21 +127,21 @@ internal fun SequenceManagerScreen(
                         }
                     }
                     item(key = "filters") {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                             item(key = "all") {
-                                FilterChip(selected = filter == SequenceFilter.ALL, onClick = { onFilter(SequenceFilter.ALL, null) },
+                                CollectionFilterChip(selected = filter == SequenceFilter.ALL, onClick = { onFilter(SequenceFilter.ALL, null) },
                                     label = { Text(stringResource(R.string.futox_seq_all)) }, enabled = !busy)
                             }
                             item(key = "favorites") {
-                                FilterChip(selected = filter == SequenceFilter.FAVORITES, onClick = { onFilter(SequenceFilter.FAVORITES, null) },
+                                CollectionFilterChip(selected = filter == SequenceFilter.FAVORITES, onClick = { onFilter(SequenceFilter.FAVORITES, null) },
                                     label = { Text(stringResource(R.string.futox_seq_favorites)) }, enabled = !busy)
                             }
                             item(key = "recent") {
-                                FilterChip(selected = filter == SequenceFilter.RECENT, onClick = { onFilter(SequenceFilter.RECENT, null) },
+                                CollectionFilterChip(selected = filter == SequenceFilter.RECENT, onClick = { onFilter(SequenceFilter.RECENT, null) },
                                     label = { Text(stringResource(R.string.action_emoji_category_most_recently_used)) }, enabled = !busy)
                             }
                             items(library.collections, key = { "collection-${it.id}" }) { group ->
-                                FilterChip(selected = filter == SequenceFilter.COLLECTION && collection == group.id,
+                                CollectionFilterChip(selected = filter == SequenceFilter.COLLECTION && collection == group.id,
                                     onClick = { onFilter(SequenceFilter.COLLECTION, group.id) }, enabled = !busy,
                                     label = { Text(group.name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 180.dp)) })
                             }
@@ -188,12 +186,12 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, focus: Modifier, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+    CollectionOutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(R.string.user_dict_settings_context_menu_edit_title),
-                onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                 if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.titleSmall,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,

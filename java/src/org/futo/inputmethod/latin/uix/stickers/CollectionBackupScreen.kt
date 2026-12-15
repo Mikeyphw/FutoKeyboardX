@@ -1,5 +1,8 @@
 package org.futo.inputmethod.latin.uix.stickers
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionHeading
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -55,8 +57,8 @@ internal fun CollectionBackupScreen(
             } else if (review != null) {
                 BackupHeading(stringResource(R.string.futox_backup_review_title))
                 CollectionNotice(stringResource(R.string.futox_backup_restore_confirm))
-                OutlinedCard(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CollectionOutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(CollectionSpacing.large), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
                         BackupHeading(stringResource(R.string.futox_backup_archive_contents))
                         Text(stringResource(R.string.futox_backup_counts, review.incoming.packs, review.incoming.sequences,
                             review.incoming.stickers, review.incoming.bytes))
@@ -89,7 +91,7 @@ internal fun CollectionBackupScreen(
 
 @Composable
 private fun BackupHeading(label: String) {
-    Text(label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    CollectionHeading(label)
 }
 
 @Composable
@@ -103,8 +105,8 @@ private fun SummaryCounts(summary: BackupSummary) {
 
 @Composable
 private fun StorageOverview(summary: BackupSummary) {
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    CollectionOutlinedCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(CollectionSpacing.large), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.medium)) {
             SummaryCounts(summary)
             Text(stringResource(R.string.futox_backup_byte_limit, sizeLabel(summary.bytes), sizeLabel(StickerLimits.MAX_LIBRARY_BYTES)))
             LinearProgressIndicator(progress = { summary.byteFraction }, modifier = Modifier.fillMaxWidth())
