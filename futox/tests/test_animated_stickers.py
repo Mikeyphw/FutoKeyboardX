@@ -1,5 +1,6 @@
 """Production wiring; JVM behavior and hosted/device acceptance are separate."""
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,8 +19,18 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
         self.assertIn('drawable.repeatCount = 0', local)
         self.assertNotIn('.compress(', local)
         panel = (UIX / 'actions/StickerAction.kt').read_text()
-        self.assertEqual(panel.count('animationControls = true'), 1)
+        # OUI09 allows animation only in the selected detail, and only while
+        # the panel is idle and the temporary search connection has been released.
+        self.assertEqual(panel.count('animationControls = enabled'), 1)
+        self.assertIn('val enabled = !busy && !searchActive()', panel)
+        self.assertRegex(panel, r'(?s)StickerPreview\(manager, record, StickerLimits\.PREVIEW_EDGE,.*?animationControls = enabled\)')
+        self.assertRegex(panel, r'StickerPreview\(manager, item, StickerLimits\.THUMBNAIL_EDGE, [^\n]+\)')
+        self.assertNotIn('animationControls = true', panel)
         self.assertIn('animationControls: Boolean = false', panel)
+        self.assertIn('val canPlay = animationControls && StickerAnimationPlan.available', panel)
+        self.assertIn('if (!canPlay) { playing = false; animation = null; return@LaunchedEffect }', panel)
+        self.assertIn('if (canPlay && playing && drawable != null) AndroidView', panel)
+        self.assertIn('if (canPlay) TextButton(onClick = { animationFailed = false; playing = !playing })', panel)
         self.assertIn('delay(StickerAnimationPlan.MAX_PLAYBACK_MS)', panel)
         self.assertIn('LocalCollections.unlocked(context)', panel)
         view = (STICKERS / 'StickerAnimationView.kt').read_text()
@@ -38,15 +49,30 @@ class AnimatedStickerIntegrationTests(unittest.TestCase):
 
     def test_hf01_static_compatibility_message(self):
         panel = (UIX / 'actions/StickerAction.kt').read_text()
-        self.assertIn('target?.takeIf { !editingSearch && manager.isStickerTargetCurrent(it) }', panel)
-        self.assertRegex(panel, r'(?s)Compatibility\.API_UNSUPPORTED,\s*'
-                         r'StickerDeliveryPolicy\.Compatibility\.FORMAT_UNSUPPORTED,\s*'
-                         r'StickerDeliveryPolicy\.Compatibility\.MIME_UNSUPPORTED ->\s*'
-                         r'if \(!record\.media\.animated && record\.media\.format\.mime != "image/gif"\)\s*'
-                         r'stringResource\(R\.string\.futox_sticker_unsupported\)\s*else stringResource')
-        self.assertEqual(panel.count('stringResource(R.string.futox_sticker_unsupported)'), 1)
-        self.assertIn('Compatibility.EXACT_MIME_REQUIRED ->', panel)
-        self.assertIn('TextButton(enabled = supported && !busy, onClick = { send(record) })', panel)
+        # OUI10 distinguishes each standard-route refusal instead of reusing
+        # the former generic static-image warning. Search teardown is included.
+        self.assertIn('fun searchActive() = editingSearch || searchReleasing', panel)
+        self.assertIn('val enabled = !busy && !searchActive()', panel)
+        self.assertIn('target?.takeIf { !searchActive() && manager.isStickerTargetCurrent(it) }', panel)
+        self.assertIn('?.compatibility(record.media.format.mime, record.media.animated)', panel)
+        self.assertIn('if (compatibility != StickerDeliveryPolicy.Compatibility.SUPPORTED)', panel)
+        self.assertIn('stringResource(standardCompatibilityLabel(compatibility))', panel)
+        self.assertIn('val supported = enabled && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)', panel)
+        self.assertIn('Button(enabled = supported, onClick = { send(record) }', panel)
+        labels = (UIX / 'actions/InstagramRouteLabels.kt').read_text()
+        resources = ET.parse(ROOT / 'java/res/values/strings-futox-oui10.xml').getroot()
+        strings = {row.get('name'): row.text for row in resources.findall('string')}
+        for reason, suffix in (
+            ('NO_EDITOR', 'editor'), ('API_UNSUPPORTED', 'api'),
+            ('FORMAT_UNSUPPORTED', 'format'), ('PROFILE_UNSUPPORTED', 'profile'),
+            ('EXACT_MIME_REQUIRED', 'exact'), ('MIME_UNSUPPORTED', 'mime'),
+        ):
+            resource = 'futox_ig_status_standard_' + suffix
+            self.assertIn(f'Compatibility.{reason} -> R.string.{resource}', labels)
+            self.assertTrue(strings[resource].strip())
+        self.assertIn('Compatibility.SUPPORTED -> R.string.futox_sticker_panel_standard_ready', labels)
+        self.assertIn('explicitly advertise', strings['futox_ig_status_standard_exact'])
+        self.assertIn('original image MIME type', strings['futox_ig_status_standard_mime'])
 
     def test_capability_snapshot_and_actual_original_binding(self):
         provider = (STICKERS / 'StickerShareProvider.kt').read_text()

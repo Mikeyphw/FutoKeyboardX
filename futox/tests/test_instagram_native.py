@@ -37,7 +37,21 @@ class InstagramNativeIntegrationTests(unittest.TestCase):
         self.assertIn('onClick = { send(record, native = true) }', panel)
         self.assertIn('onClick = { send(record) }', panel)
         self.assertIn('if (accepted && !native && target.recordRecent', panel)
-        self.assertIn('manager.captureStickerTarget()?.let(target::matchesNative) == true', panel)
+        # OUI10 uses fail-closed negative guards before preparation and
+        # immediately before dispatch; a diagnostic READY label is not authority.
+        start = panel.index('fun send(record:')
+        prepare = panel.index('StickerShareProvider.prepare(', start)
+        dispatch = panel.index('val result = if (native)', prepare)
+        before_prepare = panel[start:prepare]
+        before_dispatch = panel[prepare:dispatch]
+        self.assertIn('!target.acceptsNative(record)', before_prepare)
+        self.assertIn('if (manager.captureStickerTarget()?.let(target::matchesNative) != true)', before_prepare)
+        self.assertIn('revoke(); return', before_prepare)
+        self.assertIn('(native && manager.captureStickerTarget()?.let(target::matchesNative) != true)', before_dispatch)
+        self.assertIn('!manager.isStickerTargetCurrent(target)', before_dispatch)
+        self.assertIn('revoke(); return@launch', before_dispatch)
+        self.assertIn('manager.captureStickerTarget()?.let(captured::matchesNative) == true', panel)
+        self.assertIn('mediaStatus == NativeMediaStatus.READY && target?.acceptsNative(record) == true', panel)
         self.assertIn('sessionOpen::get, native', panel)
         self.assertRegex(panel, r'(?s)if \(native\) manager\.deliverNativeSticker\(.*?\)\s+else manager\.deliverSticker\(')
         delivery = (STICKERS / 'StickerDelivery.kt').read_text()
