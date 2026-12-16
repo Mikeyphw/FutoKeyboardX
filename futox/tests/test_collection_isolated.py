@@ -1,5 +1,6 @@
 """HF18 coverage: exact single-case protocol, reset replay and campaign isolation."""
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -9,6 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sync"))
 import collection_isolated as isolated
 import collection_direct as direct
+import collection_profiles as profiles
 import test_collection_direct as previous
 
 IME = "com.android.inputmethod.latin/.LatinIME"
@@ -39,6 +41,9 @@ class IsolationTests(unittest.TestCase):
         self.fail = None
         self.timeout = None
         self.bad_clear = False
+        self.display = {"size": "1080x2400", "density": "420"}
+        self.system = {"font_scale": "1.0", "screen_off_timeout": "1800000",
+                       "accelerometer_rotation": "0", "user_rotation": "0"}
 
     def command(self, *args, **kwargs):
         text, rc = "", 0
@@ -57,15 +62,23 @@ class IsolationTests(unittest.TestCase):
             text = "Failed\n" if self.bad_clear else "Success\n"
         elif args[:2] == ("shell", "pidof"):
             rc = 1
+        elif args == ("shell", "getprop", "ro.build.version.sdk"):
+            text = str(profiles.selected()[1].api) + "\n"
+        elif args[:4] == ("shell", "settings", "get", "system"):
+            text = self.system[args[-1]] + "\n"
+        elif args[:4] == ("shell", "settings", "put", "system"):
+            self.system[args[-2]] = args[-1]
         elif args[:3] == ("shell", "settings", "get"):
-            text = {"font_scale": "1.0", "screen_off_timeout": "1800000",
-                    "accelerometer_rotation": "0", "user_rotation": "0",
-                    "wifi_on": "0", "mobile_data": "null",
+            text = {"wifi_on": "0", "mobile_data": "null",
                     "stay_on_while_plugged_in": "3"}.get(args[-1], "0.0") + "\n"
-        elif args == ("shell", "wm", "size"):
-            text = "Physical size: 1080x2400\n"
-        elif args == ("shell", "wm", "density"):
-            text = "Physical density: 420\n"
+        elif args[:3] == ("shell", "wm", "user-rotation"):
+            assert args[3] == "lock"
+            self.system.update(accelerometer_rotation="0", user_rotation=args[4])
+        elif args[:2] == ("shell", "wm") and args[2] in self.display:
+            if len(args) == 4:
+                self.display[args[2]] = args[3]
+            else:
+                text = f"Override {args[2]}: {self.display[args[2]]}\n"
         elif args == ("shell", "am", "start", "-W", "-a", "android.settings.SETTINGS"):
             text = "Status: ok\n"
         elif args == ("shell", "dumpsys", "window"):
@@ -139,6 +152,27 @@ class IsolationTests(unittest.TestCase):
         directory = self.evidence / "direct-execution"
         self.assertFalse((directory / "receipt.json").exists())
         self.assertEqual(json.loads((directory / "initial-reset.json").read_text())["status"], "FAIL")
+
+    def test_all_profile_resets_execute_and_replay_exact_configuration(self):
+        baseline = {"enabled": [IME], "default": IME}
+        for name, profile in profiles.PROFILES.items():
+            with self.subTest(profile=name), patch.dict(os.environ, {"FUTOX_COMPAT_PROFILE": name}):
+                self.selected = TARGET
+                self.imes = [IME, TARGET]
+                path = self.evidence / (name + "-reset.json")
+                isolated.record_reset(path, self.command, baseline, "fixture/fingerprint",
+                                      sleep=lambda _: None)
+                self.assertEqual(self.selected, IME)
+                self.assertEqual(self.imes, [IME])
+                self.assertEqual(self.display, {"size": f"{profile.width}x{profile.height}",
+                                                "density": str(profile.density)})
+                self.assertEqual(self.system["font_scale"], profile.font)
+                self.assertEqual(self.system["user_rotation"], str(profile.rotation))
+                isolated.verify_reset(path, baseline, "fixture/fingerprint")
+                wrong_profile = "api36" if name == "api35" else "api35"
+                with patch.dict(os.environ, {"FUTOX_COMPAT_PROFILE": wrong_profile}):
+                    with self.assertRaises(ValueError):
+                        isolated.verify_reset(path, baseline, "fixture/fingerprint")
 
     def test_wrong_ime_baseline_refused(self):
         with self.assertRaises(ValueError):

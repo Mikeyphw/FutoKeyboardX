@@ -8,14 +8,14 @@ from pathlib import Path
 
 import collection_direct as direct
 from collection_instrumentation import EXPECTED
-from collection_profiles import selected
+from collection_profiles import selected as selected_profile
 from emulator_admission import healthy, identity, verify as verify_admission
 
 ROSTER = tuple(sorted(EXPECTED))
 
 
 def roster():
-    return selected()[1].roster
+    return selected_profile()[1].roster
 CASE_TIMEOUT = 180
 CAMPAIGN_TIMEOUT = 7200
 IME_COMPONENT = re.compile(r"[A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+")
@@ -61,16 +61,16 @@ def baseline_ime(command):
 def reset_device(command, baseline, fingerprint, *, sleep=time.sleep):
     """Restore the isolated hosted device, not a physical or shared device."""
     validate_baseline(baseline)
-    _, profile = selected()
+    _, profile = selected_profile()
     size = f"{profile.width}x{profile.height}"
     density, rotation = str(profile.density), str(profile.rotation)
     require(direct.verify_device(command) == fingerprint, "Device identity changed before reset")
     require(direct.output(command("shell", "am", "get-current-user")).strip() == "0",
             "Unexpected Android user")
     # Restore the non-Futo keyboard before stopping or clearing either package.
-    selected = default_ime(command)
-    if selected != baseline["default"]:
-        require(selected.split("/")[0] in direct.PACKAGES, "Unrelated default IME changed")
+    current_ime = default_ime(command)
+    if current_ime != baseline["default"]:
+        require(current_ime.split("/")[0] in direct.PACKAGES, "Unrelated default IME changed")
         direct.output(command("shell", "ime", "set", baseline["default"]))
     for name in enabled_imes(command):
         if name.split("/")[0] in direct.PACKAGES:
