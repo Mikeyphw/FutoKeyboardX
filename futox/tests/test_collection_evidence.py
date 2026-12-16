@@ -62,7 +62,7 @@ class ManifestTests(unittest.TestCase):
                 self.assertIn("steps.seal_evidence.outputs.manifest_sha256", producer)
                 self.assertIn("needs.collection-instrumentation.outputs.manifest_sha256", consumer)
                 self.assertIn("collection_evidence.py verify", consumer)
-                self.assertIn("collection-evidence]", aggregate)
+                self.assertIn("collection-evidence, collection-compatibility]", aggregate)
                 self.assertNotIn("continue-on-error:", producer + consumer)
                 if final == "required":
                     self.assertIn('test "$EVIDENCE_RESULT" = success', aggregate)

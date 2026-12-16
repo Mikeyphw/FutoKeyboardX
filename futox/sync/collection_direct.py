@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 
 from collection_instrumentation import CLASS, EXPECTED
+from collection_profiles import selected
 from emulator_admission import identity, verify as verify_admission, SERIAL
 
 APP = "org.futo.inputmethod.latin.unstable"
@@ -125,7 +126,7 @@ def output(result):
 def verify_device(command):
     lines = output(command("devices", serial=False)).strip().splitlines()
     require(lines == ["List of devices attached", SERIAL + "\tdevice"], "Wrong device roster")
-    props = {"ro.kernel.qemu": "1", "ro.build.version.sdk": "35",
+    props = {"ro.kernel.qemu": "1", "ro.build.version.sdk": str(selected()[1].api),
              "ro.product.cpu.abi": "x86_64", "sys.boot_completed": "1"}
     for key, value in props.items():
         require(output(command("shell", "getprop", key)).strip() == value, "Wrong device property")
@@ -180,7 +181,7 @@ def instrumentation_args(name=None):
     require(name is None or name in EXPECTED, "Unknown scenario")
     selector = CLASS if name is None else CLASS + "#" + name
     return ("shell", "am", "instrument", "-w", "-r", "-e", "class", selector,
-            "-e", "futoxHostedEmulator", "true", RUNNER)
+            "-e", "futoxHostedEmulator", "true", "-e", "futoxCompatibilityProfile", selected()[0], RUNNER)
 
 
 def prepare_execution(evidence, attempt, *, command=adb):

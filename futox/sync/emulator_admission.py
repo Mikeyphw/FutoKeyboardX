@@ -6,6 +6,7 @@ import re
 import subprocess
 import time
 from pathlib import Path
+from collection_profiles import selected, settings
 
 SERIAL = "emulator-5554"
 PACKAGE = "com.android.settings"
@@ -48,8 +49,8 @@ def identity(attempt):
     require(attempt in (1, 2), "Unsupported admission attempt")
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, timeout=10).strip()
     require(actual == source, "Source drift")
-    return {"source": source, "run": run, "run_attempt": run_attempt,
-            "admission_attempt": attempt, "serial": SERIAL, "api": 35, "image": "default"}
+    return dict(settings(), source=source, run=run, run_attempt=run_attempt,
+                admission_attempt=attempt, serial=SERIAL, image="default")
 
 
 def adb(*args, timeout=15):
@@ -73,7 +74,7 @@ def admit(directory, attempt, *, command=adb, sleep=time.sleep):
     # These checks must precede any mutation. Do not admit a different device
     # or silently fall back to a Google image with the known launcher failure.
     require(command("shell", "getprop", "ro.kernel.qemu").strip() == "1", "Not an emulator")
-    require(command("shell", "getprop", "ro.build.version.sdk").strip() == "35", "Wrong API")
+    require(command("shell", "getprop", "ro.build.version.sdk").strip() == str(selected()[1].api), "Wrong API")
     require(command("shell", "getprop", "ro.product.cpu.abi").strip() == "x86_64", "Wrong ABI")
     require(command("shell", "id", "-u").strip() == "2000", "Wrong shell UID")
     require(not command("shell", "pm", "list", "packages", "com.google.android.apps.nexuslauncher").strip(),

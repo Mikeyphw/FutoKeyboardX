@@ -8,9 +8,14 @@ from pathlib import Path
 
 import collection_direct as direct
 from collection_instrumentation import EXPECTED
+from collection_profiles import selected
 from emulator_admission import healthy, identity, verify as verify_admission
 
 ROSTER = tuple(sorted(EXPECTED))
+
+
+def roster():
+    return selected()[1].roster
 CASE_TIMEOUT = 180
 CAMPAIGN_TIMEOUT = 7200
 IME_COMPONENT = re.compile(r"[A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+")
@@ -56,6 +61,9 @@ def baseline_ime(command):
 def reset_device(command, baseline, fingerprint, *, sleep=time.sleep):
     """Restore the isolated hosted device, not a physical or shared device."""
     validate_baseline(baseline)
+    _, profile = selected()
+    size = f"{profile.width}x{profile.height}"
+    density, rotation = str(profile.density), str(profile.rotation)
     require(direct.verify_device(command) == fingerprint, "Device identity changed before reset")
     require(direct.output(command("shell", "am", "get-current-user")).strip() == "0",
             "Unexpected Android user")
@@ -77,9 +85,9 @@ def reset_device(command, baseline, fingerprint, *, sleep=time.sleep):
         require(p.returncode == 1 and not p.stdout.strip() and not p.stderr.strip(),
                 "Package process still present after reset")
     for args in (("input", "keyevent", "KEYCODE_WAKEUP"), ("wm", "dismiss-keyguard"),
-                 ("cmd", "statusbar", "collapse"), ("wm", "size", "1080x2400"),
-                 ("wm", "density", "420"), ("wm", "user-rotation", "lock", "0"),
-                 ("settings", "put", "system", "font_scale", "1.0"),
+                 ("cmd", "statusbar", "collapse"), ("wm", "size", size),
+                 ("wm", "density", density), ("wm", "user-rotation", "lock", rotation),
+                 ("settings", "put", "system", "font_scale", profile.font),
                  ("settings", "put", "system", "screen_off_timeout", "1800000"),
                  ("svc", "power", "stayon", "true"), ("svc", "wifi", "disable"),
                  ("svc", "data", "disable")):
@@ -88,11 +96,11 @@ def reset_device(command, baseline, fingerprint, *, sleep=time.sleep):
         direct.output(command("shell", "settings", "put", "global", key, "0"))
         require(direct.output(command("shell", "settings", "get", "global", key)).strip()
                 in ("0", "0.0"), "Animation scale reset refused")
-    for key, value in (("font_scale", "1.0"), ("screen_off_timeout", "1800000"),
-                       ("accelerometer_rotation", "0"), ("user_rotation", "0")):
+    for key, value in (("font_scale", profile.font), ("screen_off_timeout", "1800000"),
+                       ("accelerometer_rotation", "0"), ("user_rotation", rotation)):
         require(direct.output(command("shell", "settings", "get", "system", key)).strip() == value,
                 "System setting reset refused: " + key)
-    for key, value in (("size", "1080x2400"), ("density", "420")):
+    for key, value in (("size", size), ("density", density)):
         lines = direct.output(command("shell", "wm", key)).strip().splitlines()
         require(lines and lines[-1] in (f"Physical {key}: {value}", f"Override {key}: {value}"),
                 "Display reset refused")
@@ -212,7 +220,7 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
     results = []
     started = time.monotonic()
     record_reset(directory / "initial-reset.json", command, baseline, fingerprint, sleep=sleep)
-    for name in ROSTER:
+    for name in roster():
         require(time.monotonic() - started + CASE_TIMEOUT <= CAMPAIGN_TIMEOUT, "Campaign budget exhausted")
         case = cases / name
         case.mkdir()
@@ -234,7 +242,7 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
     passed = [record["name"] for record in results if record["status"] == "PASS"]
     data = dict(binding, fingerprint=fingerprint, apks=expected, before=initial, after=final,
                 baseline=baseline, records=results, passed=passed,
-                status="PASS" if passed == list(ROSTER) else "FAIL")
+                status="PASS" if passed == list(roster()) else "FAIL")
     direct.write_json(directory / "receipt.json", data)
     require(data["status"] == "PASS", "One or more isolated scenarios failed")
 
@@ -263,16 +271,16 @@ def verify(evidence, attempt, *, apk_root=Path('.')):
     require(data.get("baseline") == baseline, "IME baseline evidence mismatch")
     verify_reset(directory / "initial-reset.json", baseline, fingerprint)
     cases = directory / "cases"
-    require(sorted(p.name for p in cases.iterdir()) == list(ROSTER), "Wrong isolated scenario roster")
+    require(sorted(p.name for p in cases.iterdir()) == list(roster()), "Wrong isolated scenario roster")
     results = []
-    for name in ROSTER:
+    for name in roster():
         case = cases / name
         require(case.is_dir() and not case.is_symlink(), "Unsafe scenario directory")
         require(direct.replay_snapshot(case, "before", expected) ==
                 direct.replay_snapshot(case, "after", expected) == before, "Scenario APK evidence mismatch")
         results.append(verify_case(case, name))
         verify_reset(case / "cleanup.json", baseline, fingerprint)
-    require(results == data.get("records") and data.get("passed") == list(ROSTER),
+    require(results == data.get("records") and data.get("passed") == list(roster()),
             "Aggregate scenario receipt mismatch")
     print("ISOLATED_INSTRUMENTATION_VERIFIED", len(results))
 

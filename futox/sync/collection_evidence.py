@@ -237,9 +237,9 @@ def verify_bundle(bundle, manifest_sha, receipt):
     require(files(bundle, skip_manifest=True) == records and direct.digest(path) == manifest_sha,
             "Artifact changed during independent verification")
     direct.write_json(receipt, {"schema": 1, "binding": expected, "manifest_sha256": manifest_sha,
-                               "apks": pair, "scenarios": list(isolated.ROSTER),
+                               "apks": pair, "scenarios": list(isolated.roster()),
                                "status": "PASS_INDEPENDENT_EVIDENCE"})
-    print("PASS_INDEPENDENT_EVIDENCE", len(isolated.ROSTER))
+    print("PASS_INDEPENDENT_EVIDENCE", len(isolated.roster()))
 
 
 if __name__ == "__main__":

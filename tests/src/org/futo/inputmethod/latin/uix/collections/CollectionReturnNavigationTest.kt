@@ -167,6 +167,34 @@ class CollectionReturnNavigationTest {
             android.os.SystemClock.sleep(100)
         }
         check(foregroundReady()) { "Test device is not interactive and unlocked; " + windowSummary() }
+        if (hostedEmulator) {
+            val profile = requireNotNull(InstrumentationRegistry.getArguments().getString("futoxCompatibilityProfile"))
+            val api = when (profile) {
+                "api35", "compact-large" -> 35
+                "api36", "landscape" -> 36
+                else -> error("Unknown hosted compatibility profile")
+            }
+            check(android.os.Build.VERSION.SDK_INT == api)
+            val compact = profile == "compact-large"
+            val expectedOrientation = if (profile == "landscape")
+                android.content.res.Configuration.ORIENTATION_LANDSCAPE
+            else android.content.res.Configuration.ORIENTATION_PORTRAIT
+            fun configurationMatches(): Boolean {
+                val config = context.resources.configuration
+                return config.orientation == expectedOrientation &&
+                    config.densityDpi == (if (compact) 320 else 420)
+            }
+            val configDeadline = android.os.SystemClock.uptimeMillis() + 10000L
+            while ((!configurationMatches() ||
+                    kotlin.math.abs(context.resources.configuration.fontScale - (if (compact) 1.5f else 1f)) >= 0.01f) &&
+                android.os.SystemClock.uptimeMillis() < configDeadline) {
+                android.os.SystemClock.sleep(100)
+            }
+            val observed = context.resources.configuration
+            check(configurationMatches()) { "Compatibility orientation or density not applied" }
+            check(kotlin.math.abs(observed.fontScale - (if (compact) 1.5f else 1f)) < 0.01f)
+            if (compact) check(observed.smallestScreenWidthDp in 1..360)
+        }
         // Enable multi-window observation consistently, before any ActivityScenario
         // launch, including tests using UiDevice rather than windowNode.
         val automation = instrumentation.uiAutomation

@@ -47,6 +47,20 @@ verify_pair() {
     sha256sum "$app" "$test"
 }
 
+profile_config() {
+    local config
+    config=$(python3 -B futox/sync/collection_profiles.py)
+    mapfile -t values <<< "$config"
+    [[ ${#values[@]} == 5 ]]
+    api="${values[0]#api=}"
+    size="${values[1]#size=}"
+    density="${values[2]#density=}"
+    font="${values[3]#font=}"
+    rotation="${values[4]#rotation=}"
+    [[ "$api" =~ ^(35|36)$ && "$size" =~ ^[0-9]+x[0-9]+$ && "$density" =~ ^[0-9]+$ &&
+       "$font" =~ ^[0-9]+[.][0-9]+$ && "$rotation" =~ ^[01]$ ]]
+}
+
 case "${1:-}" in
     prepare)
         mkdir "$evidence"
@@ -62,21 +76,22 @@ case "${1:-}" in
         ;;
     preflight)
         version_metadata | cmp "$evidence/version-metadata.txt" -
+        profile_config
         [[ -c /dev/kvm ]]
         if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
         [[ -r /dev/kvm && -w /dev/kvm ]]
         sdkmanager="$root/cmdline-tools/latest/bin/sdkmanager"
         [[ -x "$sdkmanager" ]]
         for attempt in 1 2 3; do
-            if "$sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64' 2>&1 | tee "$evidence/sdk-install-$attempt.log"; then
+            if "$sdkmanager" --install 'platform-tools' 'emulator' "system-images;android-$api;default;x86_64" 2>&1 | tee "$evidence/sdk-install-$attempt.log"; then
                 break
             fi
             [[ "$attempt" != 3 ]] || exit 1
             sleep 10
         done
-        image_properties="$root/system-images/android-35/default/x86_64/source.properties"
+        image_properties="$root/system-images/android-$api/default/x86_64/source.properties"
         [[ -s "$image_properties" ]]
-        grep -Fx 'AndroidVersion.ApiLevel=35' "$image_properties"
+        grep -Fx "AndroidVersion.ApiLevel=$api" "$image_properties"
         grep -Fx 'SystemImage.TagId=default' "$image_properties"
         grep -Fx 'SystemImage.Abi=x86_64' "$image_properties"
         cp "$image_properties" "$evidence/system-image.properties"
@@ -92,6 +107,7 @@ case "${1:-}" in
         ;;
     run)
         version_metadata | cmp "$evidence/version-metadata.txt" -
+        profile_config
         attempt="${2:-1}"
         [[ "$attempt" == 1 || "$attempt" == 2 ]]
         if [[ "$attempt" == 1 ]]; then
@@ -107,7 +123,7 @@ case "${1:-}" in
         # Runner waits for boot; independently refuse the wrong or extra devices.
         [[ "$("$adb" devices | awk 'NR>1 && NF {print $1, $2}')" == 'emulator-5554 device' ]]
         [[ "$(timeout 15 "$adb" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
-        [[ "$(timeout 15 "$adb" shell getprop ro.build.version.sdk | tr -d '\r')" == 35 ]]
+        [[ "$(timeout 15 "$adb" shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
         [[ "$(timeout 15 "$adb" shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
         [[ "$(timeout 15 "$adb" shell getprop ro.product.cpu.abi | tr -d '\r')" == x86_64 ]]
         [[ "$(timeout 15 "$adb" shell id -u | tr -d '\r')" == 2000 ]]
@@ -138,16 +154,17 @@ case "${1:-}" in
         timeout 15 "$adb" shell wm dismiss-keyguard
         timeout 15 "$adb" shell cmd statusbar collapse
         # StudyFlow's offline test environment; leave platform security intact.
-        timeout 15 "$adb" shell wm size 1080x2400
-        timeout 15 "$adb" shell wm density 420
+        timeout 15 "$adb" shell wm size "$size"
+        timeout 15 "$adb" shell wm density "$density"
+        timeout 15 "$adb" shell wm user-rotation lock "$rotation"
         timeout 15 "$adb" shell wm size | tr -d '\r' | tee "$attempt_dir/display-size.txt"
         timeout 15 "$adb" shell wm density | tr -d '\r' | tee "$attempt_dir/display-density.txt"
         # wm omits the Override line when the requested value equals the physical default.
         # The last reported size/density is the effective value in either case.
-        tail -n 1 "$attempt_dir/display-size.txt" | grep -Ex '(Physical|Override) size: 1080x2400'
-        tail -n 1 "$attempt_dir/display-density.txt" | grep -Ex '(Physical|Override) density: 420'
-        timeout 15 "$adb" shell settings put system font_scale 1.0
-        [[ "$(timeout 15 "$adb" shell settings get system font_scale | tr -d '\r')" == 1.0 ]]
+        tail -n 1 "$attempt_dir/display-size.txt" | grep -Ex "(Physical|Override) size: $size"
+        tail -n 1 "$attempt_dir/display-density.txt" | grep -Ex "(Physical|Override) density: $density"
+        timeout 15 "$adb" shell settings put system font_scale "$font"
+        [[ "$(timeout 15 "$adb" shell settings get system font_scale | tr -d '\r')" == "$font" ]]
         timeout 15 "$adb" shell svc wifi disable
         timeout 15 "$adb" shell svc data disable
         capture_foreground before
@@ -177,6 +194,7 @@ case "${1:-}" in
         ;;
     verify)
         version_metadata | cmp "$evidence/version-metadata.txt" -
+        profile_config
         [[ "$(cat "$evidence/state.txt")" == EXECUTED ]]
         attempt=$(cat "$evidence/admitted-attempt.txt")
         [[ "$attempt" == 1 || "$attempt" == 2 ]]

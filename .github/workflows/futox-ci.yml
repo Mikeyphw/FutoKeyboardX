@@ -393,10 +393,32 @@ jobs:
           path: ${{ runner.temp }}/collection-independent-receipt.json
           if-no-files-found: error
 
+  collection-compatibility:
+    needs: collection-evidence
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - profile: api36
+            api: 36
+          - profile: compact-large
+            api: 35
+          - profile: landscape
+            api: 36
+    uses: ./.github/workflows/futox-collection-compat.yml
+    with:
+      source: ${{ github.event.pull_request.head.sha || github.sha }}
+      checkout_ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      upstream: false
+      profile: ${{ matrix.profile }}
+      api: ${{ matrix.api }}
+
+
   required:
     name: FutoKeyboardX required CI
     if: always()
-    needs: [source, android, warm, collection-instrumentation, collection-evidence]
+    needs: [source, android, warm, collection-instrumentation, collection-evidence, collection-compatibility]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -406,10 +428,11 @@ jobs:
       WARM_RESULT: ${{ needs.warm.result }}
       COLLECTION_RESULT: ${{ needs.collection-instrumentation.result }}
       EVIDENCE_RESULT: ${{ needs.collection-evidence.result }}
+      COMPATIBILITY_RESULT: ${{ needs.collection-compatibility.result }}
     steps:
       - name: Require every declared gate
         run: |
-          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success && test "$EVIDENCE_RESULT" = success || exit 1
+          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success && test "$EVIDENCE_RESULT" = success && test "$COMPATIBILITY_RESULT" = success || exit 1
           case "$CACHE_STATE:$WARM_RESULT" in
             warm:skipped|cold:success) exit 0 ;;
             *) exit 1 ;;

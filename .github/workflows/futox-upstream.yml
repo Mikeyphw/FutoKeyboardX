@@ -442,13 +442,37 @@ jobs:
           path: ${{ runner.temp }}/collection-independent-receipt.json
           if-no-files-found: error
 
+  collection-compatibility:
+    needs: [prepare, collection-evidence]
+    if: needs.prepare.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - profile: api36
+            api: 36
+          - profile: compact-large
+            api: 35
+          - profile: landscape
+            api: 36
+    uses: ./.github/workflows/futox-collection-compat.yml
+    with:
+      source: ${{ needs.prepare.outputs.candidate }}
+      checkout_ref: ${{ github.sha }}
+      upstream: true
+      profile: ${{ matrix.profile }}
+      api: ${{ matrix.api }}
+
+
   publish:
-    needs: [prepare, build, warm, collection-instrumentation, collection-evidence]
+    needs: [prepare, build, warm, collection-instrumentation, collection-evidence, collection-compatibility]
     if: >-
       always() && !cancelled() && needs.prepare.result == 'success' &&
       needs.prepare.outputs.changed == 'true' && needs.build.result == 'success' &&
       needs.collection-instrumentation.result == 'success' &&
       needs.collection-evidence.result == 'success' &&
+      needs.collection-compatibility.result == 'success' &&
       ((needs.build.outputs.cache_state == 'warm' && needs.warm.result == 'skipped') ||
        (needs.build.outputs.cache_state == 'cold' && needs.warm.result == 'success'))
     permissions:

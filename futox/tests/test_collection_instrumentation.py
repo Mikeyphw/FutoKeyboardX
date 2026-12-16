@@ -37,7 +37,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
 
     def test_required_gate_and_focus_observation(self):
         workflow = (ROOT / '.github/workflows/futox-ci.yml').read_text()
-        self.assertIn('needs: [source, android, warm, collection-instrumentation, collection-evidence]', workflow)
+        self.assertIn('needs: [source, android, warm, collection-instrumentation, collection-evidence, collection-compatibility]', workflow)
         self.assertIn('test "$COLLECTION_RESULT" = success', workflow)
         self.assertIn('test "$EVIDENCE_RESULT" = success', workflow)
         self.assertIn('collection-instrumentation.sh', workflow)
@@ -202,7 +202,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
             self.assertNotIn('continue-on-error:', job)
         script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
         run = script.split('\n    run)', 1)[1].split('\n    verify)', 1)[0]
-        self.assertIn('system-images;android-35;default;x86_64', script)
+        self.assertIn('system-images;android-$api;default;x86_64', script)
         self.assertLess(run.index('emulator_admission.py admit'), run.index('> "$evidence/test-started.txt"') if '> "$evidence/test-started.txt"' in run else run.index('>"$evidence/test-started.txt"'))
         self.assertIn('[[ "$rc" != 42 ]]', run)
         self.assertIn('exit 42', run)
