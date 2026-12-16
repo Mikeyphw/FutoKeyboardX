@@ -338,8 +338,8 @@ class ComposeCompatibilityTests(unittest.TestCase):
         pattern = r"androidx\.compose:compose-bom:([0-9.]+)"
         app = re.findall(pattern, (root / 'build.gradle').read_text())
         voice = re.findall(pattern, (root / 'voiceinput-shared/build.gradle').read_text())
-        self.assertEqual(len(app), 1)
-        self.assertEqual(voice, app, 'Compose and lint dependencies must remain aligned')
+        self.assertEqual(len(app), 2)
+        self.assertEqual(app, voice * 2, 'App, instrumentation and voice Compose BOMs must remain aligned')
 
     def test_hosted_lint_remains_required(self):
         root = Path(__file__).resolve().parents[2]
@@ -498,6 +498,17 @@ class DifferentialLintTests(unittest.TestCase):
         with self.assertRaises(sync.Refusal):
             lint.normalize_voice(b'unknown BOM')
 
+    def test_hf19_only_reviewed_test_dependencies_normalized(self):
+        candidate = (Path(__file__).resolve().parents[2] / lint.APP_BUILD).read_bytes()
+        upstream = candidate.replace(lint.NEW_TEST_DEPS, lint.OLD_TEST_DEPS)
+        self.assertEqual(candidate.count(lint.NEW_TEST_DEPS), 1)
+        self.assertEqual(lint.normalize_app_tests(upstream), candidate)
+        for altered in (candidate, upstream + b'\n',
+                        upstream.replace(b'minSdk 24', b'minSdk 23'),
+                        upstream.replace(lint.OLD_TEST_DEPS, b'')):
+            with self.subTest(altered=altered), self.assertRaises(sync.Refusal):
+                lint.normalize_app_tests(altered)
+
     def test_maven_mirror_exact_reviewed_normalization(self):
         settings = (Path(__file__).resolve().parents[2] / lint.SETTINGS).read_bytes()
         upstream = settings.replace(lint.CENTRAL_MIRROR, lint.CENTRAL_DECLARATION)
@@ -528,6 +539,10 @@ class DifferentialLintTests(unittest.TestCase):
         wrapper = repo / lint.WRAPPER
         wrapper.parent.mkdir(parents=True)
         wrapper.write_bytes(b'distributionUrl=https://services.gradle.org/distributions/gradle-8.14.3-bin.zip\n')
+        application = repo / lint.APP_BUILD
+        original_application = (Path(__file__).resolve().parents[2] / lint.APP_BUILD).read_bytes().replace(
+            lint.NEW_TEST_DEPS, lint.OLD_TEST_DEPS)
+        application.write_bytes(original_application)
         settings = repo / lint.SETTINGS
         original_settings = (Path(__file__).resolve().parents[2] / lint.SETTINGS).read_bytes().replace(
             lint.CENTRAL_MIRROR, lint.CENTRAL_DECLARATION)
@@ -540,6 +555,8 @@ class DifferentialLintTests(unittest.TestCase):
         self.assertEqual(voice.read_bytes(), lint.OLD + b'\n')
         self.assertEqual((staged / lint.MODULE).read_bytes(), lint.NEW + b'\n')
         self.assertEqual((staged / lint.WRAPPER).read_bytes(), wrapper.read_bytes() + lint.WRAPPER_PIN)
+        self.assertEqual(application.read_bytes(), original_application)
+        self.assertEqual((staged / lint.APP_BUILD).read_bytes(), lint.normalize_app_tests(original_application))
         self.assertEqual(settings.read_bytes(), original_settings)
         self.assertEqual((staged / lint.SETTINGS).read_bytes(), lint.normalize_settings(original_settings))
         self.assertEqual(sync.out('rev-parse', 'HEAD', cwd=repo), before)

@@ -24,6 +24,36 @@ import org.futo.inputmethod.latin.uix.settings.SettingsActivity
 import org.futo.inputmethod.latin.uix.settings.pages.ActionBarDisplayedSetting
 import android.graphics.Bitmap
 import androidx.test.core.app.ActivityScenario
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.unit.dp
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click as nativeClick
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withHint
+import org.hamcrest.Matchers.allOf
+import org.junit.Rule
+import org.junit.rules.TestRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -71,6 +101,45 @@ class CollectionReturnNavigationTest {
     private val store get() = LocalCollections.get(context)
     private fun privateActivityIntent(activity: Class<out android.app.Activity>) =
         org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity.preparePrivateLaunch(Intent(context, activity))
+
+    // The empty rule observes the admitted production ActivityScenario, never a
+    // synthetic setContent tree. Leave Compose synchronization off IME-only,
+    // hardware, real accessibility-focus and wall-clock animation scenarios.
+    private val compose by lazy { createEmptyComposeRule() }
+    private val composeScenarios = setOf(
+        "privateActivityRecreationDiscardsDraft", "sequenceDraftSurvivesLiveRotation",
+        "collectionFilterSelectionSemantics", "sequenceCreateEntryPoints",
+        "collectionEditorSelectionAndDisabledSave", "sequenceEditorReturnAfterReorderAndDeletion",
+        "stickerDetailsReturnAndIndependentActions"
+    )
+    @get:Rule val composeScope = TestRule { base, description ->
+        if (description.methodName in composeScenarios) compose.apply(base, description) else base
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    private fun composeNode(matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        // Refuse absent or ambiguous targets; never fall back to a different control.
+        compose.waitUntil(15000L) {
+            compose.onAllNodes(matcher).fetchSemanticsNodes(atLeastOneRootRequired = false).size == 1
+        }
+        return compose.onNode(matcher)
+    }
+
+    private fun composeButton(resource: Int) =
+        composeNode(hasText(context.getString(resource)) and hasClickAction())
+
+    private fun composeField(resource: Int): SemanticsNodeInteraction {
+        val label = hasText(context.getString(resource))
+        return composeNode(hasSetTextAction() and (label or hasAnyDescendant(label)))
+    }
+
+    private fun replacePayload(text: String) {
+        composeField(R.string.futox_seq_text).performScrollTo().assertIsDisplayed()
+            .assertIsEnabled().performTextReplacement(text)
+        if (text.isNotEmpty()) {
+            composeNode(hasSetTextAction() and hasText(text)).assertIsDisplayed()
+        }
+    }
 
     private var originalAutomationFlags: Int? = null
     private val hostedEmulator get() =
@@ -644,9 +713,7 @@ class CollectionReturnNavigationTest {
             scenario.onActivity { original = it }
             withInteractiveWindows {
                 val app = AccessibilityWindowInfo.TYPE_APPLICATION
-                val editor = windowNode(app) { it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
-                    it.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
-                setNodeText(editor, marker)
+                replacePayload(marker)
                 windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
             }
             val monitor = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
@@ -681,9 +748,7 @@ class CollectionReturnNavigationTest {
                 scenario.onActivity { original = it; orientation = it.resources.configuration.orientation }
                 withInteractiveWindows {
                     val app = AccessibilityWindowInfo.TYPE_APPLICATION
-                    val editor = windowNode(app) { it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
-                        it.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
-                    setNodeText(editor, marker)
+                    replacePayload(marker)
                     windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
                     device.setOrientationLeft()
                     var changed = false
@@ -711,13 +776,18 @@ class CollectionReturnNavigationTest {
                     node.isEnabled && node.isClickable && node.isSelected == selected &&
                         node.text?.contains(context.getString(resource)) == true
                 }
+                composeButton(R.string.futox_seq_all).assertIsDisplayed().assertIsSelected()
                 filter(R.string.futox_seq_all, true)
                 val favorites = filter(R.string.futox_seq_favorites, false)
                 val bounds = Rect().also { favorites.getBoundsInScreen(it) }
                 assertTrue("Shared filter target height", bounds.height() >= (48 * context.resources.displayMetrics.density).roundToInt())
-                assertTrue(favorites.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                composeButton(R.string.futox_seq_favorites).assertIsDisplayed().assertIsEnabled()
+                    .assertIsNotSelected().assertHeightIsAtLeast(48.dp).performClick()
+                composeButton(R.string.futox_seq_favorites).assertIsSelected()
                 filter(R.string.futox_seq_favorites, true)
-                assertTrue(filter(R.string.futox_seq_all, false).performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                filter(R.string.futox_seq_all, false)
+                composeButton(R.string.futox_seq_all).assertIsNotSelected().performClick()
+                composeButton(R.string.futox_seq_all).assertIsSelected()
                 filter(R.string.futox_seq_all, true)
             }
         }
@@ -735,28 +805,17 @@ class CollectionReturnNavigationTest {
                 if (direct) intent.putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
                 ActivityScenario.launch<SequenceManagerActivity>(intent).use {
                     withInteractiveWindows {
-                        if (!direct) tap(windowNode(app) { n -> n.isEnabled && n.isClickable &&
-                            n.text?.toString() == context.getString(R.string.futox_seq_new) })
-                        val payload = windowNode(app) { n -> n.isEditable &&
-                            (label(n).contains(context.getString(R.string.futox_seq_text)) ||
-                                n.hintText?.toString() == context.getString(R.string.futox_seq_text)) }
-                        setNodeText(payload, "$token $direct")
+                        if (!direct) composeButton(R.string.futox_seq_new).assertIsDisplayed()
+                            .assertIsEnabled().performClick()
+                        replacePayload("$token $direct")
                         windowNode(app) { n -> n.isEditable && n.text?.contains("$token $direct") == true }
                         // Opening or editing a draft must not implicitly persist it.
                         check(store.library() == before)
                         // Scroll to the actual Save/Cancel controls even on a compact screen.
                         val action = if (direct) R.string.futox_editor_save else android.R.string.cancel
-                        val predicate: (AccessibilityNodeInfo) -> Boolean = { n -> n.isEnabled && n.isClickable &&
-                            n.text?.toString() == context.getString(action) }
-                        repeat(12) {
-                            if (windowNodes(app).none(predicate)) {
-                                val x = device.displayWidth / 2
-                                device.swipe(x, device.displayHeight * 3 / 5, x, device.displayHeight / 4, 15)
-                                device.waitForIdle()
-                            }
-                        }
-                        tap(windowNode(app, predicate))
-                        node(By.text(context.getString(R.string.futox_seq_title)))
+                        composeButton(action).performScrollTo().assertIsDisplayed()
+                            .assertIsEnabled().performClick()
+                        composeNode(hasText(context.getString(R.string.futox_seq_title))).assertIsDisplayed()
                         if (direct) {
                             val created = store.library().sequences.single { it.text == "$token true" }
                             check(store.library().collections.single { it.id == group }.entries.contains(created.entry))
@@ -779,30 +838,14 @@ class CollectionReturnNavigationTest {
             .putExtra(SequenceManagerActivity.EXTRA_MODE, SequenceManagerActivity.MODE_NEW)
         ActivityScenario.launch<SequenceManagerActivity>(intent).use {
             withInteractiveWindows {
-                fun findVisible(goingDown: Boolean, predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
-                    repeat(12) {
-                        windowNodes(app).firstOrNull(predicate)?.let { return it }
-                        val x = device.displayWidth / 2
-                        val low = device.displayHeight * 3 / 5
-                        val high = device.displayHeight / 4
-                        device.swipe(x, if (goingDown) low else high, x, if (goingDown) high else low, 15)
-                        device.waitForIdle()
-                    }
-                    return windowNode(app, predicate)
+                fun save(enabled: Boolean): SemanticsNodeInteraction {
+                    val control = composeButton(R.string.futox_editor_save).performScrollTo().assertIsDisplayed()
+                    return if (enabled) control.assertIsEnabled() else control.assertIsNotEnabled()
                 }
-                fun save(enabled: Boolean) = findVisible(true) {
-                    it.isEnabled == enabled && it.className?.toString() == "android.widget.Button" &&
-                        it.text?.toString() == context.getString(R.string.futox_editor_save)
-                }
-                val disabled = save(false)
-                tap(disabled) // Physical tap cannot dispatch the disabled callback.
+                save(false).performTouchInput { click() } // Real tap must not dispatch a disabled callback.
                 save(false)
                 assertTrue(store.library().sequences.map { it.id }.toSet() == before)
-                val payload = findVisible(false) {
-                    it.isEditable && (label(it).contains(context.getString(R.string.futox_seq_text)) ||
-                        it.hintText?.toString() == context.getString(R.string.futox_seq_text))
-                }
-                setNodeText(payload, marker)
+                replacePayload(marker)
                 val filled = windowNode(app) { it.isEditable && it.text?.contains(marker) == true }
                 assertTrue(filled.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
                     putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 0)
@@ -811,8 +854,7 @@ class CollectionReturnNavigationTest {
                 windowNode(app) { it.isEditable && it.text?.contains(marker) == true &&
                     it.textSelectionStart == 0 && it.textSelectionEnd == marker.length }
                 save(true)
-                val editable = findVisible(false) { it.isEditable && it.text?.contains(marker) == true }
-                setNodeText(editable, "")
+                replacePayload("")
                 save(false)
                 assertTrue(store.library().sequences.map { it.id }.toSet() == before)
             }
@@ -1299,14 +1341,16 @@ class CollectionReturnNavigationTest {
                 val action = visibleCard(first.label)
                 assertTouchTarget(action)
                 assertTouchTarget(node(By.descContains("${context.getString(R.string.futox_seq_manage)}: ${first.label}")))
-                action.click()
-                node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
+                composeNode(hasText(first.label) and hasClickAction()).assertIsDisplayed()
+                    .assertIsEnabled().performClick()
+                composeNode(hasText(context.getString(R.string.user_dict_settings_context_menu_edit_title))).assertIsDisplayed()
                 store.reorderEntry(group, first.entry, created.lastIndex)
                 check(store.library().query(SequenceFilter.COLLECTION, group).last().id == first.id)
                 device.pressBack()
                 node(By.textContains(first.label).clickable(true).focused(true))
-                visibleCard(first.label).click()
-                node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
+                visibleCard(first.label)
+                composeNode(hasText(first.label) and hasClickAction()).assertIsDisplayed().performClick()
+                composeNode(hasText(context.getString(R.string.user_dict_settings_context_menu_edit_title))).assertIsDisplayed()
                 store.deleteSequence(first)
                 device.pressBack()
                 visibleCard(second.label)
@@ -1466,17 +1510,22 @@ class CollectionReturnNavigationTest {
                 val manage = node(By.descContains("${context.getString(R.string.futox_seq_manage)}: $label"))
                 assertTouchTarget(manage)
                 // Independent actions must not accidentally invoke the primary preview.
-                favorite.click()
+                composeNode(hasContentDescription("${context.getString(R.string.futox_sticker_batch_favorite)}: $label") and hasClickAction())
+                    .assertIsDisplayed().assertIsEnabled().performClick()
                 val unfavorite = node(By.descContains("${context.getString(R.string.futox_sticker_batch_unfavorite)}: $label"))
                 assertTrue("Favorite state is exposed", unfavorite.isCheckable && unfavorite.isChecked)
-                unfavorite.click()
+                composeNode(hasContentDescription("${context.getString(R.string.futox_sticker_batch_unfavorite)}: $label") and hasClickAction())
+                    .assertIsDisplayed().performClick()
                 node(By.descContains("${context.getString(R.string.futox_sticker_batch_favorite)}: $label"))
                 val checkbox = node(By.descContains("${context.getString(R.string.futox_sticker_select)}: $label"))
                 assertTrue("Selection is independently checkable", checkbox.isCheckable && !checkbox.isChecked)
-                checkbox.click()
-                node(By.descContains("${context.getString(R.string.futox_sticker_select)}: $label").checked(true)).click()
-                visibleCard(label).click()
-                node(By.text(context.getString(R.string.futox_sticker_details)))
+                val selectMatcher = hasContentDescription("${context.getString(R.string.futox_sticker_select)}: $label") and hasClickAction()
+                composeNode(selectMatcher).assertIsDisplayed().performClick()
+                node(By.descContains("${context.getString(R.string.futox_sticker_select)}: $label").checked(true))
+                composeNode(selectMatcher).assertIsDisplayed().performClick()
+                visibleCard(label)
+                composeNode(hasText(label) and hasClickAction()).assertIsDisplayed().performClick()
+                composeNode(hasText(context.getString(R.string.futox_sticker_details))).assertIsDisplayed()
                 device.pressBack()
                 node(By.textContains(label).clickable(true).focused(true))
             }
@@ -1514,11 +1563,10 @@ class CollectionReturnNavigationTest {
                 android.provider.Settings.Secure.DEFAULT_INPUT_METHOD) == ime)
             ActivityScenario.launch<SettingsActivity>(Intent(context, SettingsActivity::class.java)
                 .putExtra("navDest", "devtextedit")).use { scenario ->
-                val host = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) {
-                    it.isEditable && (it.hintText?.toString() == "multi lines none" || it.text?.toString() == "multi lines none")
-                }
-                tap(host)
-                setNodeText(windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.isFocused }, "recipient sentinel ")
+                // Only fixture initialization uses Espresso. All keyboard actions and
+                // recipient continuity assertions below still exercise the real IME.
+                onView(allOf(isAssignableFrom(EditText::class.java), withHint("multi lines none"), isDisplayed()))
+                    .perform(nativeClick(), replaceText("recipient sentinel "))
                 windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel " }
                 // The recipient is the real native EditText on the existing dev
                 // settings route. Cursor placement is fixture setup, not the

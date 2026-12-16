@@ -22,6 +22,9 @@ TASK = ':lintUnstableDebug'
 SEVERITY = {'hint': 0, 'information': 0, 'warning': 1, 'error': 2, 'fatal': 3}
 TRANSLATION_DEBT = {'MissingTranslation', 'ExtraTranslation'}
 MODULE = 'voiceinput-shared/build.gradle'
+APP_BUILD = 'build.gradle'
+OLD_TEST_DEPS = b"    androidTestImplementation 'androidx.test.ext:junit:1.1.5'\n    androidTestImplementation 'androidx.test:rules:1.5.0'\n"
+NEW_TEST_DEPS = b"    // HF19: align instrumented Compose with the existing application BOM.\n    androidTestImplementation platform('androidx.compose:compose-bom:2025.06.00')\n    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'\n    androidTestImplementation 'androidx.test:runner:1.6.2'\n    androidTestImplementation 'androidx.test.ext:junit:1.2.1'\n    androidTestImplementation 'androidx.test:rules:1.6.1'\n    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'\n"
 WRAPPER = 'gradle/wrapper/gradle-wrapper.properties'
 SETTINGS = 'settings.gradle'
 CENTRAL_DECLARATION = b"        mavenCentral()\n"
@@ -49,6 +52,14 @@ def messages(rule, message):
             if tokens and ''.join(tokens) == match[2]:
                 return [match[1] + token.removesuffix(', ') for token in tokens]
     return [message]
+
+
+def normalize_app_tests(raw):
+    """HF19: admit only the reviewed instrumentation dependency stanza."""
+    require(hashlib.sha256(raw).hexdigest() == REVIEWED_UPSTREAM_POLICY[APP_BUILD]
+            and raw.count(OLD_TEST_DEPS) == 1 and NEW_TEST_DEPS not in raw,
+            'Unreviewed upstream application build policy')
+    return raw.replace(OLD_TEST_DEPS, NEW_TEST_DEPS)
 
 
 def normalize_settings(raw):
@@ -164,7 +175,9 @@ def verify_policy(root, upstream, head):
         old, new = git_file(root, upstream, path), git_file(root, head, path)
         require(hashlib.sha256(old).hexdigest() == REVIEWED_UPSTREAM_POLICY[path],
                 f'Upstream policy bytes changed; review required: {path}')
-        if path == MODULE:
+        if path == APP_BUILD:
+            old = normalize_app_tests(old)
+        elif path == MODULE:
             old = normalize_voice(old)
             new = new.replace(COMMENT, b'')
         elif path == WRAPPER:
@@ -182,7 +195,7 @@ def stage_baseline(root, directory, upstream):
     subprocess.run(['git', '-C', str(directory), 'checkout', '--detach', upstream], check=True, timeout=180)
     require(out('rev-parse', 'HEAD', cwd=directory) == upstream, 'Baseline checkout mismatch')
     changed = []
-    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
+    for name, normalize in ((APP_BUILD, normalize_app_tests), (MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
         path = directory / name
         original = path.read_bytes()
         normalized = normalize(original)
@@ -377,7 +390,7 @@ def verify_receipt(root, temp):
             and receipt['normalized_tree'] == out('rev-parse', 'HEAD^{tree}', cwd=baseline),
             'Normalized upstream identity drift')
     expected = {}
-    for name, normalize in ((MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
+    for name, normalize in ((APP_BUILD, normalize_app_tests), (MODULE, normalize_voice), (WRAPPER, normalize_wrapper), (SETTINGS, normalize_settings)):
         original = git_file(root, upstream, name)
         replacement = normalize(original)
         if original != replacement:

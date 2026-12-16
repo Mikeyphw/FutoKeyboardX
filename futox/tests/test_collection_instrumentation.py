@@ -141,7 +141,8 @@ class CollectionInstrumentationTests(unittest.TestCase):
     def test_native_recipient_fixture_and_structural_diagnostics(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         body = test.split('private fun withImeEditor(', 1)[1].split('private fun tree(', 1)[0]
-        for token in ('tap(host)', 'setNodeText(', 'activity.currentFocus as? EditText',
+        for token in ('onView(allOf(isAssignableFrom(EditText::class.java)', 'withHint("multi lines none")',
+                      '.perform(nativeClick(), replaceText("recipient sentinel "))', 'activity.currentFocus as? EditText',
                       'editor.hint?.toString() == "multi lines none"',
                       'editor.text.toString() == "recipient sentinel "',
                       'editor.setSelection(editor.text.length)',
@@ -209,6 +210,54 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('svc wifi disable', run)
         self.assertIn('svc data disable', run)
         self.assertIn('emulator_admission.py verify', script.split('\n    verify)', 1)[1])
+
+    def test_hybrid_compose_is_scoped_and_retains_real_interactions(self):
+        build = (ROOT / 'build.gradle').read_text()
+        for dependency in ("androidTestImplementation platform('androidx.compose:compose-bom:2025.06.00')",
+                           "androidTestImplementation 'androidx.compose.ui:ui-test-junit4'",
+                           "androidTestImplementation 'androidx.test:runner:1.6.2'",
+                           "androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'",
+                           "androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'"):
+            self.assertIn(dependency, build)
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        scope = test.split('private val composeScenarios = setOf(', 1)[1].split('\n    )', 1)[0]
+        names = set(__import__('re').findall(r'"(\w+)"', scope))
+        expected = {'privateActivityRecreationDiscardsDraft', 'sequenceDraftSurvivesLiveRotation',
+                    'collectionFilterSelectionSemantics', 'sequenceCreateEntryPoints',
+                    'collectionEditorSelectionAndDisabledSave', 'sequenceEditorReturnAfterReorderAndDeletion',
+                    'stickerDetailsReturnAndIndependentActions'}
+        self.assertEqual(names, expected)
+        self.assertTrue(names < EXPECTED)
+        self.assertIn('createEmptyComposeRule()', test)
+        self.assertIn('if (description.methodName in composeScenarios) compose.apply(base, description) else base', test)
+        self.assertNotIn('compose.setContent', test)
+        self.assertNotIn('createAndroidComposeRule<', test)
+        self.assertIn('fetchSemanticsNodes(atLeastOneRootRequired = false).size == 1', test)
+        for name in names:
+            with self.subTest(name=name):
+                body = test.split('@Test fun ' + name + '()', 1)[1].split('\n    }', 1)[0]
+                self.assertIn('ActivityScenario.launch<', body)
+                self.assertTrue(any(token in body for token in ('composeNode(', 'composeButton(', 'replacePayload(')))
+        editor = test.split('@Test fun collectionEditorSelectionAndDisabledSave()', 1)[1].split('\n    }', 1)[0]
+        for token in ('assertIsNotEnabled()', 'performTouchInput { click() }',
+                      'AccessibilityNodeInfo.ACTION_SET_SELECTION', 'textSelectionStart == 0',
+                      'textSelectionEnd == marker.length', 'save(true)', 'save(false)',
+                      'replacePayload("")', 'store.library().sequences'):
+            self.assertIn(token, editor)
+        filters = test.split('@Test fun collectionFilterSelectionSemantics()', 1)[1].split('\n    }', 1)[0]
+        for token in ('assertIsSelected()', 'assertIsNotSelected()', 'assertHeightIsAtLeast(48.dp)',
+                      'node.isSelected == selected', 'getBoundsInScreen', 'filter(R.string.futox_seq_all, true)'):
+            self.assertIn(token, filters)
+        for name in ('sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions'):
+            body = test.split('@Test fun ' + name + '()', 1)[1].split('\n    }', 1)[0]
+            self.assertIn('device.pressBack()', body)
+            self.assertIn('.focused(true)', body)
+            self.assertIn('assertTouchTarget(', body)
+        for name in ('stickerDocumentPickerRejectsObsoleteResult', 'sequenceDocumentPickerCancellationAndStaleResults',
+                     'backupDocumentPickerCancellationAndStaleResults', 'privateSearchConfigurationAndScreenOff',
+                     'sequenceManagerHardwareNavigationAfterReturn', 'stickerImeAutomaticAccessibilityFocusReturn',
+                     'sequenceManagerAutomaticAccessibilityFocusReturn', 'stickerManagerAutomaticAccessibilityFocusReturn'):
+            self.assertNotIn(name, names)
 
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
