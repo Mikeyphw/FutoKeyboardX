@@ -60,7 +60,7 @@ import org.futo.inputmethod.latin.uix.collections.SequenceManagerActivity
 import org.futo.inputmethod.latin.uix.collections.SequenceRecord
 
 /** Presentation only: callers own exact records, private state, validation and all mutations. */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun SequenceManagerScreen(
     library: SequenceLibrary,
@@ -92,7 +92,9 @@ internal fun SequenceManagerScreen(
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
             CollectionViewport(Modifier.widthIn(max = 680.dp).fillMaxSize()) { viewport ->
                 LazyColumn(
-                    Modifier.fillMaxSize(), state = browseState,
+                    Modifier.fillMaxSize().semantics {
+                        testTag = "FutoxManagerResults"; testTagsAsResourceId = true
+                    }, state = browseState,
                     contentPadding = PaddingValues(viewport.spacing.dp),
                     verticalArrangement = Arrangement.spacedBy(viewport.spacing.dp)
                 ) {

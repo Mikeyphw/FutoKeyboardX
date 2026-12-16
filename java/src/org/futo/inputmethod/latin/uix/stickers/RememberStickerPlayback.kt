@@ -45,7 +45,11 @@ internal class StickerPlayback(private val owner: Any, private val record: Stick
 
     fun toggle() {
         if (playing) { stop(); return }
-        if (!previewVisible || !allowed() || !authorized()) return
+        if (!previewVisible || !allowed() || !authorized()) {
+            android.util.Log.i("FutoXPlayback", "toggle denied visible=$previewVisible enabled=${allowed()} authorized=${authorized()}")
+            return
+        }
+        android.util.Log.i("FutoXPlayback", "toggle admitted")
         failed = false
         val ticket = LocalStickers.playbackRequests.begin(owner, record.id) { revoked ->
             if (Looper.myLooper() == Looper.getMainLooper()) finish(revoked)
@@ -61,12 +65,14 @@ internal class StickerPlayback(private val owner: Any, private val record: Stick
         decoder = scope.launch {
             try {
                 val result = LocalStickers.animatedPreview(context, record, edge, permitted)
+                android.util.Log.i("FutoXPlayback", "decode complete")
                 if (request === ticket && permitted() && allowed() && previewVisible) drawable = result
                 else LocalStickers.playbackRequests.stop(ticket)
             } catch (cancelled: CancellationException) {
                 LocalStickers.playbackRequests.stop(ticket)
                 throw cancelled
-            } catch (_: Exception) {
+            } catch (failure: Exception) {
+                android.util.Log.i("FutoXPlayback", "decode failed type=${failure.javaClass.simpleName}")
                 if (request === ticket && permitted()) failed = true
                 LocalStickers.playbackRequests.stop(ticket)
             }
@@ -78,6 +84,7 @@ internal class StickerPlayback(private val owner: Any, private val record: Stick
         if (drawable !== next || !LocalStickers.playbackRequests.current(ticket) || !allowed() || !authorized() || !previewVisible) {
             LocalStickers.playbackRequests.stop(ticket); return
         }
+        android.util.Log.i("FutoXPlayback", "view bound")
         view = target
         target.show(next, { LocalStickers.playbackRequests.current(ticket) && authorized() }) {
             LocalStickers.playbackRequests.stop(ticket)

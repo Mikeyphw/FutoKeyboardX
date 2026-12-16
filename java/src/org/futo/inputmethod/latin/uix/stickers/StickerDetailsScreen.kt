@@ -61,7 +61,7 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                 LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     item {
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            CollectionPreviewSurface(Modifier.size(geometry.previewEdge(360f).dp).stickerPlaybackVisibility(playback)) {
+                            CollectionPreviewSurface(Modifier.size(geometry.previewEdge(minOf(360f, geometry.height * 0.55f)).dp).stickerPlaybackVisibility(playback)) {
                                 Box(Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
                                     val drawable = playback.drawable
                                     if (playback.playing && drawable != null && !busy) key(drawable) {
@@ -71,12 +71,12 @@ internal fun StickerDetailsScreen(record: StickerRecord, catalog: StickerCatalog
                                 }
                             }
                         }
-                    }
-                    if (record.media.animated) item {
-                        if (canPlay) CollectionAction(stringResource(if (playback.playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
-                            enabled = !busy && playback.previewVisible, onClick = playback::toggle)
-                        else CollectionNotice(stringResource(R.string.futox_sticker_animation_unavailable))
-                        if (playback.failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
+                        if (record.media.animated) {
+                            if (canPlay) CollectionAction(stringResource(if (playback.playing) R.string.futox_sticker_stop else R.string.futox_sticker_play),
+                                enabled = !busy && playback.previewVisible, onClick = playback::toggle)
+                            else CollectionNotice(stringResource(R.string.futox_sticker_animation_unavailable))
+                            if (playback.failed) CollectionNotice(stringResource(R.string.settings_unknown_error_title))
+                        }
                     }
                     item {
                         Text(info.label.ifBlank { record.media.format.name }, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)

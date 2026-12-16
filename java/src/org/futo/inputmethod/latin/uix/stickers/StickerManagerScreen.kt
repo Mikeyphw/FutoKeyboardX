@@ -94,7 +94,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionInput
 import org.futo.inputmethod.latin.uix.collections.ui.PrivateDialog
 
 /** No private selection, text or image state is saved beyond this composition. */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun StickerManagerScreen(
     catalog: StickerCatalog?, filter: StickerFilter, group: String?, query: String, sort: StickerSort, busy: Boolean, selectedIds: Set<String>,
@@ -125,7 +125,9 @@ internal fun StickerManagerScreen(
                 if (catalog == null) CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
                 else LazyVerticalGrid(
                     columns = GridCells.Adaptive(geometry.gridCell(148f).dp), state = browseState,
-                    modifier = Modifier.widthIn(max = 960.dp).fillMaxSize(),
+                    modifier = Modifier.widthIn(max = 960.dp).fillMaxSize().semantics {
+                        testTag = "FutoxManagerResults"; testTagsAsResourceId = true
+                    },
                     contentPadding = PaddingValues(geometry.spacing.dp),
                     horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
                     verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)

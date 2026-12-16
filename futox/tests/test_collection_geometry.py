@@ -37,8 +37,8 @@ class GeometryIntegrationTests(unittest.TestCase):
         self.assertIn('size(minOf(maxWidth, previewLimit))', manager)
         panel = (UIX / 'actions/StickerAction.kt').read_text()
         self.assertIn('size(minOf(maxWidth, previewHeight))', panel)
-        self.assertIn('previewHeight = geometry.previewEdge(220f).dp', panel)
-        self.assertIn('size(geometry.previewEdge(360f).dp)', (UIX / 'stickers/StickerDetailsScreen.kt').read_text())
+        self.assertIn('previewHeight = geometry.previewEdge(minOf(220f, geometry.height * 0.45f)).dp', panel)
+        self.assertIn('size(geometry.previewEdge(minOf(360f, geometry.height * 0.55f)).dp)', (UIX / 'stickers/StickerDetailsScreen.kt').read_text())
         self.assertIn('heightIn(max = geometry.headingLimit.dp)', (UIX / 'collections/ui/CollectionUi.kt').read_text())
 
     def test_private_editor_exact_release_and_search_gate(self):

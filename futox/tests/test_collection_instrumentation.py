@@ -354,13 +354,31 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('withoutBidiControls', test)
         self.assertIn('completeBackIfKeyboardDismissed(hadKeyboard, detailTitle)', test)
         back = test.split('private fun completeBackIfKeyboardDismissed(', 1)[1].split('private fun assertManagerAutomaticReturn(', 1)[0]
-        self.assertIn('if (!wasVisible) return', back)
+        self.assertIn('if (wasVisible && windowNodes', back)
         self.assertIn('TYPE_INPUT_METHOD).isEmpty()', back)
         self.assertNotIn('requestFocus(', back)
         self.assertNotIn('ACTION_ACCESSIBILITY_FOCUS', back)
+        self.assertIn('appAction(R.string.action_keyboard_modes_go_back)', back)
         screen = (uix / 'stickers/StickerManagerScreen.kt').read_text()
         self.assertIn('if (catalog == null) CollectionStatus', screen)
         self.assertIn('else LazyVerticalGrid(', screen)
+
+    def test_hf22_hf06_accessible_filter_and_bounded_diagnostics(self):
+        uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
+        for path in ('actions/emoji/SequencePanel.kt', 'actions/StickerAction.kt'):
+            self.assertIn('FutoxImeFilter_', (uix / path).read_text())
+        for path in ('collections/ui/SequenceManagerScreen.kt', 'stickers/StickerManagerScreen.kt'):
+            self.assertIn('FutoxManagerResults', (uix / path).read_text())
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        self.assertIn('FutoxImeFilter_FAVORITES', test)
+        self.assertIn('input keycombination', test)
+        self.assertIn('FutoxImeRecordManage', test)
+        self.assertIn('hardware stage=shift', test)
+        self.assertIn('font stage=recipient', test)
+        isolated = (ROOT / 'futox/sync/collection_isolated.py').read_text()
+        self.assertIn('phase-log.txt', isolated)
+        self.assertIn('FutoXCollectionScenario:I', isolated)
+        self.assertIn('FutoXPlayback:I', isolated)
 
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()

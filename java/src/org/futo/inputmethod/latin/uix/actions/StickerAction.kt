@@ -427,7 +427,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             items(listOf(StickerFilter.ALL to R.string.futox_seq_all, StickerFilter.FAVORITES to R.string.futox_seq_favorites,
                                 StickerFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (next, label) ->
-                                CollectionFilterChip(selected = filter == next, enabled = !busy, onClick = { if (authorized() && !busy) { restoration.clear(); filter = next; collection = null } },
+                                CollectionFilterChip(selected = filter == next, enabled = !busy, modifier = Modifier.semantics {
+                                    testTag = "FutoxImeFilter_${next.name}"; testTagsAsResourceId = true
+                                }, onClick = { if (authorized() && !busy) { restoration.clear(); filter = next; collection = null } },
                                     label = { Text(stringResource(label)) })
                             }
                             items(data?.library?.collections.orEmpty(), key = { "pack-${it.id}" }) { group ->
@@ -479,7 +481,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                                     modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(collectionDisplayFragment(stickerDescription(record)), style = MaterialTheme.typography.labelMedium)
                                 StickerPreview(manager, record, StickerLimits.PREVIEW_EDGE, Modifier.fillMaxWidth(),
-                                    previewHeight = geometry.previewEdge(220f).dp, animationControls = enabled, decorative = false, authorized = ::sessionAuthorized, playbackOwner = parentOpen)
+                                    previewHeight = geometry.previewEdge(minOf(220f, geometry.height * 0.45f)).dp, animationControls = enabled, decorative = false, authorized = ::sessionAuthorized, playbackOwner = parentOpen)
                                 val supported = enabled && target != null && manager.isStickerTargetCurrent(target) && target.accepts(record.media.format.mime, record.media.animated)
                                 val compatibility = target?.takeIf { !searchActive() && manager.isStickerTargetCurrent(it) }
                                     ?.compatibility(record.media.format.mime, record.media.animated)

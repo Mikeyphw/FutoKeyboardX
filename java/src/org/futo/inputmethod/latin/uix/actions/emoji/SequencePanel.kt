@@ -7,6 +7,7 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -204,7 +205,9 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(listOf(SequenceFilter.ALL to R.string.futox_seq_all, SequenceFilter.FAVORITES to R.string.futox_seq_favorites,
                         SequenceFilter.RECENT to R.string.action_emoji_category_most_recently_used), key = { it.first.name }) { (filter, label) ->
-                        CollectionFilterChip(selected = presentation.selection.filter == filter, onClick = {
+                        CollectionFilterChip(selected = presentation.selection.filter == filter, modifier = Modifier.semantics {
+                            testTag = "FutoxImeFilter_${filter.name}"; testTagsAsResourceId = true
+                        }, onClick = {
                             if (childAuthorized() && interactionCurrent() && target?.let(manager::isSequenceTargetCurrent) == true) { selection = SequencePanelSelection(filter); confirmClear = false }
                         }, label = { Text(stringResource(label), maxLines = 1) })
                     }
@@ -265,7 +268,10 @@ private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert
                 Text(SequenceManagerActivity.shortPreview(record.text), style = MaterialTheme.typography.bodyLarge,
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
-            CollectionIconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f }) { Icon(Icons.Default.MoreVert, manageLabel) }
+            CollectionIconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics {
+                traversalIndex = 1f; contentDescription = manageLabel
+                testTag = "FutoxImeRecordManage"; testTagsAsResourceId = true
+            }) { Icon(Icons.Default.MoreVert, null) }
         }
     }
 }

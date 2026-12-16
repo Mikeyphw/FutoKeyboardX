@@ -51,7 +51,13 @@ internal class StickerAnimationView(context: Context) : AppCompatImageView(conte
             animation.registerAnimationCallback(callback)
         }
         started = true
-        try { animation.start() } catch (_: RuntimeException) { finish(); return }
+        try {
+            animation.start()
+            android.util.Log.i("FutoXPlayback", "view start running=${animation.isRunning}")
+        } catch (failure: RuntimeException) {
+            android.util.Log.i("FutoXPlayback", "view start failed type=${failure.javaClass.simpleName}")
+            finish(); return
+        }
         if (!started || drawable !== animation) return
         timer.removeCallbacks(expire)
         if (!timer.postDelayed(expire, StickerAnimationPlan.MAX_PLAYBACK_MS)) finish()

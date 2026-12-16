@@ -26,7 +26,7 @@ class CollectionVisualTests(unittest.TestCase):
 
     def test_selection_disabled_and_callbacks(self):
         visuals = (UIX / 'collections/ui/CollectionVisuals.kt').read_text()
-        self.assertIn('.selectable(selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)', visuals)
+        self.assertIn('.then(modifier).semantics { this.selected = selected }.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onValueChange = { onClick() })', visuals)
         self.assertIn('if (selected) Text("✓", Modifier.clearAndSetSemantics { })', visuals)
         self.assertIn('if (!enabled) Text("—", Modifier.clearAndSetSemantics { })', visuals)
         self.assertIn('foreground(original.outline, 3.0)', visuals)

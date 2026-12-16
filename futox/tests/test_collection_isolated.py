@@ -98,6 +98,8 @@ class IsolationTests(unittest.TestCase):
             text = single(name)
             if name == self.fail:
                 text = text.replace("INSTRUMENTATION_STATUS_CODE: 0", "INSTRUMENTATION_STATUS_CODE: -2")
+        elif args[:2] == ("shell", "logcat"):
+            text = "FutoXCollectionScenario: fixture stage\n"
         elif args[:3] in (("shell", "am", "force-stop"), ("shell", "settings", "put")) or \
                 args[:2] in (("shell", "input"), ("shell", "cmd"), ("shell", "wm"), ("shell", "svc")):
             pass

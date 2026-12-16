@@ -239,6 +239,15 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
         before = direct.snapshot(command, case, "before", expected)
         require(before == initial and direct.pair(evidence) == expected, "Pre-scenario APK continuity failure")
         record = run_case(case, name, command)
+        # Keep bounded, structural-only diagnostics per case, including timeouts.
+        # The global emulator log can roll over before the campaign finishes.
+        try:
+            diagnostic = command("shell", "logcat", "-d", "-t", "200", "-s",
+                                 "FutoXCollectionScenario:I", "FutoXPlayback:I", "*:S", timeout=10)
+            if diagnostic.returncode == 0:
+                (case / "phase-log.txt").write_text(diagnostic.stdout, encoding="utf-8")
+        except (OSError, subprocess.TimeoutExpired):
+            pass  # Diagnostic capture never changes the case outcome.
         results.append(record)
         print(name, record["status"], flush=True)
         # Assertion/transport failures do not erase evidence or retry a case.

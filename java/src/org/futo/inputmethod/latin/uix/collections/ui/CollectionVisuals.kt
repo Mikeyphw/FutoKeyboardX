@@ -36,7 +36,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.CardDefaults
@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 
 internal object CollectionSpacing {
@@ -134,7 +135,8 @@ internal fun CollectionPreviewSurface(modifier: Modifier = Modifier, content: @C
 
 /** Selection has a visible check mark as well as semantic state; disabled chips keep a distinct dash. */
 @Composable
-internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enabled: Boolean = true, label: @Composable () -> Unit) {
+internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enabled: Boolean = true,
+                                  modifier: Modifier = Modifier, label: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val bg = if (selected && enabled) colors.secondaryContainer else colors.surface
     val fg = if (selected && enabled) colors.onSecondaryContainer else colors.onSurface
@@ -145,7 +147,7 @@ internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enable
     val limit = geometry?.let { (it.width - 2 * it.spacing).coerceIn(0f, 320f) } ?: 320f
     Surface(modifier = Modifier.widthIn(max = limit.dp), shape = MaterialTheme.shapes.small, color = bg, contentColor = fg,
         border = BorderStroke(if (selected) 2.dp else 1.dp, border)) {
-        Row(Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed).selectable(selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onClick = onClick)
+        Row(Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed).then(modifier).semantics { this.selected = selected }.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onValueChange = { onClick() })
             .padding(horizontal = CollectionSpacing.medium, vertical = CollectionSpacing.small),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
             if (selected) Text("✓", Modifier.clearAndSetSemantics { })
