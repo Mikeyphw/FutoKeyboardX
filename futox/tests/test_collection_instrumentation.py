@@ -251,18 +251,40 @@ class CollectionInstrumentationTests(unittest.TestCase):
             self.assertIn(token, editor)
         filters = test.split('@Test fun collectionFilterSelectionSemantics()', 1)[1].split('\n    }', 1)[0]
         for token in ('assertIsSelected()', 'assertIsNotSelected()', 'assertHeightIsAtLeast(48.dp)',
-                      'node.isSelected == selected', 'getBoundsInScreen', 'filter(R.string.futox_seq_all, true)'):
+                      'node.isSelected == selected', 'node.isChecked == selected', 'getBoundsInScreen', 'filter(R.string.futox_seq_all, true)'):
             self.assertIn(token, filters)
         for name in ('sequenceEditorReturnAfterReorderAndDeletion', 'stickerDetailsReturnAndIndependentActions'):
             body = test.split('@Test fun ' + name + '()', 1)[1].split('\n    }', 1)[0]
             self.assertIn('device.pressBack()', body)
-            self.assertIn('.focused(true)', body)
+            self.assertIn('recordOwner(', body)
+            self.assertIn('{ it.isFocused }', body)
             self.assertIn('assertTouchTarget(', body)
         for name in ('stickerDocumentPickerRejectsObsoleteResult', 'sequenceDocumentPickerCancellationAndStaleResults',
                      'backupDocumentPickerCancellationAndStaleResults', 'privateSearchConfigurationAndScreenOff',
                      'sequenceManagerHardwareNavigationAfterReturn', 'stickerImeAutomaticAccessibilityFocusReturn',
                      'sequenceManagerAutomaticAccessibilityFocusReturn', 'stickerManagerAutomaticAccessibilityFocusReturn'):
             self.assertNotIn(name, names)
+
+    def test_labeled_action_owner_preserves_scope_and_real_focus(self):
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        owner = test.split('private fun labeledOwners(', 1)[1].split('private fun exactLabel(', 1)[0]
+        for token in ('windowNodes(type).filter(matches)', 'for (depth in 0..6)',
+                      'candidate.packageName?.toString() != context.packageName',
+                      'candidate.windowId != source.windowId', '!candidate.isVisibleToUser',
+                      '!candidate.isEnabled', 'candidate.isClickable',
+                      'AccessibilityNodeInfo.ACTION_CLICK', 'current = candidate.parent',
+                      '}.distinct()', 'owners.size == 1 && state(owners.single())'):
+            self.assertIn(token, owner)
+        opening = test.split('private fun openAction(', 1)[1].split('private fun searchField(', 1)[0]
+        self.assertIn('tap(owners.single())', opening)
+        self.assertIn('owners.isEmpty() && expansion.size == 1', opening)
+        self.assertIn('expanded = true', opening)
+        self.assertNotIn('performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS)', owner + opening)
+        manager = test.split('private fun assertManagerAutomaticReturn(', 1)[1].split('@Test fun ', 1)[0]
+        returned = manager.split('device.pressBack()', 1)[1]
+        self.assertIn('recordOwner(recordLabel) { it.isFocused }', returned)
+        self.assertIn('recordOwner(recordLabel) { it.isAccessibilityFocused }', returned)
+        self.assertNotIn('performAction(', returned)
 
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
