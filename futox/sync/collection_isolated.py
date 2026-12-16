@@ -22,7 +22,13 @@ def roster():
         return tuple(recovery["scenarios"])
     return selected_profile()[1].roster
 CASE_TIMEOUT = 180
+RTL_CASE_TIMEOUT = 300  # Four independent locale/IME sessions in one existing scenario.
 CAMPAIGN_TIMEOUT = 7200
+
+
+def case_timeout(name):
+    return RTL_CASE_TIMEOUT if name == "privateSearchRtlDirectionAndQueryIntegrity" else CASE_TIMEOUT
+
 IME_COMPONENT = re.compile(r"[A-Za-z0-9_.$]+/[A-Za-z0-9_.$]+")
 
 
@@ -182,7 +188,7 @@ def run_case(directory, name, command):
     timed_out = False
     started = time.monotonic_ns()
     try:
-        p = command(*args, timeout=CASE_TIMEOUT)
+        p = command(*args, timeout=case_timeout(name))
         raw, stderr, rc = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         timed_out = True
@@ -193,7 +199,7 @@ def run_case(directory, name, command):
     for filename, text in (("stdout.txt", raw), ("stderr.txt", stderr)):
         with (directory / filename).open("x", encoding="utf-8") as f:
             f.write(text)
-    record = {"name": name, "args": list(args), "timeout": CASE_TIMEOUT, "timed_out": timed_out,
+    record = {"name": name, "args": list(args), "timeout": case_timeout(name), "timed_out": timed_out,
               "returncode": rc, "elapsed_ns": elapsed, "status": outcome(raw, stderr, rc, timed_out, name),
               "stdout_sha256": direct.digest(directory / "stdout.txt"),
               "stderr_sha256": direct.digest(directory / "stderr.txt")}
@@ -204,7 +210,7 @@ def run_case(directory, name, command):
 def verify_case(directory, name):
     record = load(directory / "process.json")
     require(record.get("name") == name and record.get("args") == list(direct.instrumentation_args(name))
-            and record.get("timeout") == CASE_TIMEOUT and type(record.get("returncode")) is int
+            and record.get("timeout") == case_timeout(name) and type(record.get("returncode")) is int
             and type(record.get("timed_out")) is bool and type(record.get("elapsed_ns")) is int
             and record["elapsed_ns"] >= 0, "Invalid per-scenario process receipt")
     for filename, field in (("stdout.txt", "stdout_sha256"), ("stderr.txt", "stderr_sha256")):
@@ -226,7 +232,7 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
     started = time.monotonic()
     record_reset(directory / "initial-reset.json", command, baseline, fingerprint, sleep=sleep)
     for name in roster():
-        require(time.monotonic() - started + CASE_TIMEOUT <= CAMPAIGN_TIMEOUT, "Campaign budget exhausted")
+        require(time.monotonic() - started + case_timeout(name) <= CAMPAIGN_TIMEOUT, "Campaign budget exhausted")
         case = cases / name
         case.mkdir()
         require(direct.verify_device(command) == fingerprint, "Device changed before scenario")

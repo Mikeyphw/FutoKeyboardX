@@ -110,6 +110,7 @@ import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.common.Constants
 import org.futo.inputmethod.latin.uix.Action
 import org.futo.inputmethod.latin.uix.ActionTextEditor
+import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import org.futo.inputmethod.latin.uix.ActionHeaderSearch
 import org.futo.inputmethod.latin.uix.ActionWindow
@@ -1205,6 +1206,10 @@ val EmojiAction = Action(
 
             private fun finishSequenceSearch() {
                 if (!windowOpen || !sequenceSearchEditing.value) return
+                if (sequences.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                    (searchConnection as? ActionEditTextInputConnection)?.takeIf(manager::ownsInputConnection)
+                        ?.snapshotPrivateQuery()?.let { sequenceSearch.value = it }
+                }
                 sequenceSearchReleasing.value = true
                 sequenceSearchEditing.value = false
                 searchConnection?.let { manager.unsetInputConnection(it) }

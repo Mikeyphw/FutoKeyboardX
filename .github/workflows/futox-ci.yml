@@ -1,15 +1,15 @@
-name: FutoKeyboardX qualification
+name: FutoKeyboardX development CI
 on:
   pull_request:
     branches: [custom]
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       mode:
-        description: 'fast / recovery / full (only full qualifies)'
+        description: 'fast / recovery (full uses futox-qualification.yml)'
         type: choice
-        options: [fast, recovery, full]
-        default: full
+        options: [fast, recovery]
+        default: fast
       recovery_run:
         description: 'Prior failed run ID (optional; automatically select latest if no scenarios supplied)'
         type: string
@@ -28,10 +28,11 @@ defaults:
   run:
     shell: bash {0}
 concurrency:
-  group: futox-ci-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
+  group: futox-development-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   source:
+    name: FutoKeyboardX development source
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -41,229 +42,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 -m unittest discover -s futox/tests -v
-  android:
-    needs: source
-    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'qualify-full')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    outputs:
-      cache_state: ${{ steps.cache_verification.outputs.state }}
-      cache_key: ${{ steps.preflight.outputs.key }}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Verify exact source and provision toolchain
-        id: preflight
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]] || exit 1
-          [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]] || exit 1
-          export JAVA_HOME="$JAVA_HOME_21_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-gradle"
-          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV" || exit 1
-          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH" || exit 1
-          python3 -B futox/sync/android_sdk.py || exit 1
-          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
-          python3 -B futox/sync/dependency_cache.py key
-      - name: Restore exact-input dependency downloads
-        id: dependency_cache
-        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
-        with:
-          path: |
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/files-2.1
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/metadata-2.*
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/*.lock
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/gc.properties
-            ${{ runner.temp }}/futox-gradle/futox-dependencies.json
-          key: ${{ steps.preflight.outputs.key }}
-          restore-keys: ${{ steps.preflight.outputs.prefix }}
-      - name: Verify restored download bytes
-        id: cache_verification
-        env:
-          FUTOX_CACHE_MATCH: ${{ steps.dependency_cache.outputs.cache-matched-key }}
-        run: python3 -B futox/sync/dependency_cache.py verify
-      - name: Verify pinned Gradle distribution before analysis
-        run: |
-          ./gradlew --no-daemon --version > "$RUNNER_TEMP/gradle-version.txt" || exit 1
-          cat "$RUNNER_TEMP/gradle-version.txt" || exit 1
-          grep -Fx 'Gradle 8.14.3' "$RUNNER_TEMP/gradle-version.txt"
-      - name: Strict upstream and candidate lint, compare complete reports
-        run: python3 -B futox/sync/lint_gate.py
-      - name: Independently recompute lint gate
-        run: python3 -B futox/sync/lint_gate.py verify
-      - name: Android unit test task and actual test roster
-        run: bash futox/sync/hosted-build.sh test
-      - name: Assemble APK and verify exact build inputs
-        run: bash futox/sync/hosted-build.sh assemble
-      - name: Record exact dependency download inventory
-        run: python3 -B futox/sync/dependency_cache.py snapshot
-      - name: Save verified dependency downloads
-        if: steps.dependency_cache.outputs.cache-matched-key == ''
-        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
-        with:
-          path: |
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/files-2.1
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/metadata-2.*
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/*.lock
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/gc.properties
-            ${{ runner.temp }}/futox-gradle/futox-dependencies.json
-          key: ${{ steps.preflight.outputs.key }}
-      - name: Require offline stage receipts on a verified warm hit
-        if: steps.cache_verification.outputs.state == 'warm'
-        run: python3 -B futox/sync/dependency_cache.py verify-offline
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        if: steps.cache_verification.outputs.state == 'warm'
-        with:
-          name: qualified-debug-apks
-          path: |
-            build/outputs/apk/unstable/debug/*.apk
-            ${{ runner.temp }}/build-inputs.json
-            ${{ runner.temp }}/build-receipt.json
-            ${{ runner.temp }}/futox-lint/receipt.json
-            ${{ runner.temp }}/futox-stages/test.json
-            ${{ runner.temp }}/futox-stages/assemble.json
-            ${{ runner.temp }}/futox-restored-dependencies.json
-            ${{ runner.temp }}/futox-cache-restore.json
-            ${{ runner.temp }}/futox-dependency-receipt.json
-          if-no-files-found: error
-      # Keep the complete reports even when differential lint rejects the build.
-      # Diagnostic artifacts are never treated as qualified APKs.
-      - name: Retain Android lint diagnostics
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: android-lint-diagnostics
-          path: |
-            build/reports/lint-results-unstableDebug.xml
-            build/reports/lint-results-unstableDebug.html
-            build/reports/lint-results-unstableDebug.txt
-            build/intermediates/lint_intermediate_text_report/unstableDebug/lintReportUnstableDebug/lint-results-unstableDebug.txt
-            voiceinput-shared/build/reports/lint-results-debug.xml
-            voiceinput-shared/build/reports/lint-results-debug.html
-            voiceinput-shared/build/reports/lint-results-debug.txt
-            voiceinput-shared/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
-            ${{ runner.temp }}/build-inputs.json
-            ${{ runner.temp }}/build-receipt.json
-            ${{ runner.temp }}/post-build-inputs.json
-            ${{ runner.temp }}/futox-lint/
-            ${{ runner.temp }}/futox-stages/
-            ${{ runner.temp }}/gradle-version.txt
-            build/test-results/
-            build/reports/tests/
-            ${{ runner.temp }}/futox-restored-dependencies.json
-            ${{ runner.temp }}/futox-cache-restore.json
-            ${{ runner.temp }}/futox-dependency-receipt.json
-          if-no-files-found: warn
-  warm:
-    needs: [source, android]
-    if: needs.android.result == 'success' && needs.android.outputs.cache_state == 'cold'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Verify exact source and provision toolchain
-        id: preflight
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]] || exit 1
-          [[ -n "${JAVA_HOME_21_X64:-}" && -x "$JAVA_HOME_21_X64/bin/java" ]] || exit 1
-          export JAVA_HOME="$JAVA_HOME_21_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-gradle"
-          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV" || exit 1
-          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH" || exit 1
-          python3 -B futox/sync/android_sdk.py || exit 1
-          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/build-inputs.json" || exit 1
-          python3 -B futox/sync/dependency_cache.py key
-      - name: Restore exact-input dependency downloads
-        id: dependency_cache
-        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
-        with:
-          path: |
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/files-2.1
-            ${{ runner.temp }}/futox-gradle/caches/modules-2/metadata-2.*
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/*.lock
-            !${{ runner.temp }}/futox-gradle/caches/modules-2/**/gc.properties
-            ${{ runner.temp }}/futox-gradle/futox-dependencies.json
-          key: ${{ needs.android.outputs.cache_key }}
-          fail-on-cache-miss: true
-      - name: Require exact producer cache and verified bytes
-        env:
-          FUTOX_CACHE_MATCH: ${{ steps.dependency_cache.outputs.cache-matched-key }}
-          EXPECTED_CACHE: ${{ needs.android.outputs.cache_key }}
-        run: |
-          [[ -n "$EXPECTED_CACHE" && "$FUTOX_CACHE_MATCH" == "$EXPECTED_CACHE" ]] || exit 1
-          python3 -B futox/sync/dependency_cache.py require-warm
-      - name: Verify pinned Gradle distribution before analysis
-        run: |
-          ./gradlew --no-daemon --version > "$RUNNER_TEMP/gradle-version.txt" || exit 1
-          cat "$RUNNER_TEMP/gradle-version.txt" || exit 1
-          grep -Fx 'Gradle 8.14.3' "$RUNNER_TEMP/gradle-version.txt"
-      - name: Strict upstream and candidate lint, compare complete reports
-        run: python3 -B futox/sync/lint_gate.py
-      - name: Independently recompute lint gate
-        run: python3 -B futox/sync/lint_gate.py verify
-      - name: Android unit test task and actual test roster
-        run: bash futox/sync/hosted-build.sh test
-      - name: Assemble APK and verify exact build inputs
-        run: bash futox/sync/hosted-build.sh assemble
-      - name: Record exact dependency download inventory
-        run: python3 -B futox/sync/dependency_cache.py snapshot
-      - name: Require offline stage receipts
-        run: python3 -B futox/sync/dependency_cache.py verify-offline
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: qualified-debug-apks
-          path: |
-            build/outputs/apk/unstable/debug/*.apk
-            ${{ runner.temp }}/build-inputs.json
-            ${{ runner.temp }}/build-receipt.json
-            ${{ runner.temp }}/futox-lint/receipt.json
-            ${{ runner.temp }}/futox-stages/test.json
-            ${{ runner.temp }}/futox-stages/assemble.json
-            ${{ runner.temp }}/futox-restored-dependencies.json
-            ${{ runner.temp }}/futox-cache-restore.json
-            ${{ runner.temp }}/futox-dependency-receipt.json
-          if-no-files-found: error
-      # Keep the complete reports even when differential lint rejects the build.
-      # Diagnostic artifacts are never treated as qualified APKs.
-      - name: Retain warm-cache Android lint diagnostics
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: android-warm-lint-diagnostics
-          path: |
-            build/reports/lint-results-unstableDebug.xml
-            build/reports/lint-results-unstableDebug.html
-            build/reports/lint-results-unstableDebug.txt
-            build/intermediates/lint_intermediate_text_report/unstableDebug/lintReportUnstableDebug/lint-results-unstableDebug.txt
-            voiceinput-shared/build/reports/lint-results-debug.xml
-            voiceinput-shared/build/reports/lint-results-debug.html
-            voiceinput-shared/build/reports/lint-results-debug.txt
-            voiceinput-shared/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
-            ${{ runner.temp }}/build-inputs.json
-            ${{ runner.temp }}/build-receipt.json
-            ${{ runner.temp }}/post-build-inputs.json
-            ${{ runner.temp }}/futox-lint/
-            ${{ runner.temp }}/futox-stages/
-            ${{ runner.temp }}/gradle-version.txt
-            build/test-results/
-            build/reports/tests/
-            ${{ runner.temp }}/futox-restored-dependencies.json
-            ${{ runner.temp }}/futox-cache-restore.json
-            ${{ runner.temp }}/futox-dependency-receipt.json
-          if-no-files-found: warn
+
   collection-build:
+    name: FutoKeyboardX development collection build
     needs: source
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -399,17 +180,15 @@ jobs:
             ${{ runner.temp }}/collection-inputs.json
           if-no-files-found: warn
 
-
   collection-instrumentation:
+    name: FutoKeyboardX recovery instrumentation
     needs: collection-build
-    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'qualify-full') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery')
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
-    outputs:
-      manifest_sha256: ${{ steps.seal_evidence.outputs.manifest_sha256 }}
     env:
       SHARED_BUILD_SHA: ${{ needs.collection-build.outputs.manifest_sha256 }}
-      FUTOX_CI_MODE: ${{ inputs.mode == 'recovery' && 'recovery' || 'full' }}
+      FUTOX_CI_MODE: recovery
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -565,23 +344,6 @@ jobs:
           script: bash futox/sync/collection-instrumentation.sh run 2
       - name: Independently verify isolated scenarios, reset evidence, APKs and source inputs
         run: bash futox/sync/collection-instrumentation.sh verify
-      - name: Seal exact APK pair and verified evidence
-        if: env.FUTOX_CI_MODE == 'full'
-        id: seal_evidence
-        run: |
-          set -euo pipefail
-          python3 -B futox/sync/collection_evidence.py seal "$RUNNER_TEMP" "$RUNNER_TEMP/collection-qualified"
-          digest=$(sha256sum "$RUNNER_TEMP/collection-qualified/manifest.json" | cut -d' ' -f1)
-          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
-          printf 'manifest_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
-      - name: Transfer qualification inputs to independent verifier
-        if: env.FUTOX_CI_MODE == 'full'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: collection-qualification-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/collection-qualified/
-          if-no-files-found: error
-          compression-level: 0
       - name: Retain collection instrumentation reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -593,96 +355,22 @@ jobs:
             ${{ runner.temp }}/collection-post-inputs.json
           if-no-files-found: warn
 
-  collection-evidence:
-    needs: [collection-build, collection-instrumentation]
-    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'qualify-full')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      SHARED_BUILD_SHA: ${{ needs.collection-build.outputs.manifest_sha256 }}
-      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-      PRODUCER_MANIFEST_SHA: ${{ needs.collection-instrumentation.outputs.manifest_sha256 }}
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Download same-run and same-attempt qualification evidence
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
-        with:
-          name: collection-qualification-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/collection-qualified
-      - name: Independently reverify source, APKs and every raw scenario
-        run: |
-          set -euo pipefail
-          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
-          [[ "$PRODUCER_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
-          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
-          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
-          export JAVA_HOME="$JAVA_HOME_21_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt" || ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;35.0.0'
-          fi
-          python3 -B futox/sync/collection_evidence.py verify "$RUNNER_TEMP/collection-qualified" "$PRODUCER_MANIFEST_SHA" "$RUNNER_TEMP/collection-independent-receipt.json"
-      - name: Retain independent verification receipt
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: collection-independent-verification-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/collection-independent-receipt.json
-          if-no-files-found: error
-
-  collection-compatibility:
-    needs: [collection-build, collection-evidence]
-    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'full') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'qualify-full')
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        include:
-          - profile: api36
-            api: 36
-          - profile: compact-large
-            api: 35
-          - profile: landscape
-            api: 36
-    uses: ./.github/workflows/futox-collection-compat.yml
-    with:
-      source: ${{ github.event.pull_request.head.sha || github.sha }}
-      checkout_ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      upstream: false
-      profile: ${{ matrix.profile }}
-      api: ${{ matrix.api }}
-      shared_sha: ${{ needs.collection-build.outputs.manifest_sha256 }}
-
-
-  required:
-    name: FutoKeyboardX required CI
+  development:
+    name: FutoKeyboardX development CI
     if: always()
-    needs: [source, android, warm, collection-build, collection-instrumentation, collection-evidence, collection-compatibility]
+    needs: [source, collection-build, collection-instrumentation]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
-      FULL_MODE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.mode == 'full') || (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name == 'qualify-full')) && 'true' || 'false' }}
-      COLLECTION_BUILD_RESULT: ${{ needs.collection-build.result }}
+      MODE: ${{ github.event_name == 'pull_request' && 'fast' || inputs.mode }}
       SOURCE_RESULT: ${{ needs.source.result }}
-      ANDROID_RESULT: ${{ needs.android.result }}
-      CACHE_STATE: ${{ needs.android.outputs.cache_state }}
-      WARM_RESULT: ${{ needs.warm.result }}
+      BUILD_RESULT: ${{ needs.collection-build.result }}
       COLLECTION_RESULT: ${{ needs.collection-instrumentation.result }}
-      EVIDENCE_RESULT: ${{ needs.collection-evidence.result }}
-      COMPATIBILITY_RESULT: ${{ needs.collection-compatibility.result }}
     steps:
-      - name: Require every declared gate
+      - name: Evaluate only the requested development gates
         run: |
-          if [[ "$FULL_MODE" != true ]]; then
-            echo "Partial development run; full qualification is required before merge." >&2
-            exit 1
-          fi
-          test "$COLLECTION_BUILD_RESULT" = success || exit 1
-          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success && test "$EVIDENCE_RESULT" = success && test "$COMPATIBILITY_RESULT" = success || exit 1
-          case "$CACHE_STATE:$WARM_RESULT" in
-            warm:skipped|cold:success) exit 0 ;;
-            *) exit 1 ;;
+          test "$SOURCE_RESULT" = success && test "$BUILD_RESULT" = success || exit 1
+          case "$MODE:$COLLECTION_RESULT" in
+            fast:skipped|recovery:success) exit 0 ;;
+            *) echo "Development gates failed or mode unsupported" >&2; exit 1 ;;
           esac

@@ -120,7 +120,10 @@ internal fun StickerManagerScreen(
     CollectionScreen(stringResource(R.string.futox_sticker_title), onBack, Modifier.imePadding()) {
         Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopCenter) {
             CollectionViewport(Modifier.widthIn(max = 960.dp).fillMaxSize()) { geometry ->
-                LazyVerticalGrid(
+                // A provisional empty catalog must not clamp the retained browse state
+                // to the headers while the authorized refresh is still running.
+                if (catalog == null) CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
+                else LazyVerticalGrid(
                     columns = GridCells.Adaptive(geometry.gridCell(148f).dp), state = browseState,
                     modifier = Modifier.widthIn(max = 960.dp).fillMaxSize(),
                     contentPadding = PaddingValues(geometry.spacing.dp),
@@ -204,9 +207,7 @@ internal fun StickerManagerScreen(
                             CollectionTextButton(onClick = { onPack(pack) }, enabled = enabled) { Text("${stringResource(R.string.futox_seq_manage)}: ${collectionDisplayFragment(pack.name)}") }
                         }
                     }
-                    if (catalog == null) item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
-                        CollectionStatus(stringResource(R.string.futox_backup_working), busy = true)
-                    } else if (rows.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                    if (rows.isEmpty()) item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
                         CollectionNotice(stringResource(R.string.action_emoji_search_no_results_found))
                     }
                     items(rows, key = { "sticker-${it.id}" }) { record ->

@@ -244,14 +244,16 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun SequencePanelCard(record: SequenceRecord, enabled: Boolean, onInsert: () -> Unit, onManage: () -> Unit) {
     val insertLabel = stringResource(R.string.futox_panel_insert)
     val manageLabel = "${stringResource(R.string.futox_seq_manage)}: ${record.label.ifBlank { SequenceManagerActivity.shortPreview(record.text) }}"
     CollectionOutlinedCard(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }, verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                traversalIndex = 0f; testTag = "FutoxImeRecordPrimary"; testTagsAsResourceId = true
+            }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = insertLabel, onLongClickLabel = manageLabel, onClick = onInsert, onLongClick = onManage).padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (record.favorite || record.label.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically,

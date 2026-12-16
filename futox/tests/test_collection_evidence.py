@@ -49,7 +49,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_both_workflows_require_independent_job_and_same_attempt_artifact(self):
         root = Path(__file__).resolve().parents[2]
-        for filename, final in (("futox-ci.yml", "required"), ("futox-upstream.yml", "publish")):
+        for filename, final in (("futox-qualification.yml", "required"), ("futox-upstream.yml", "publish")):
             with self.subTest(filename=filename):
                 workflow = (root / ".github/workflows" / filename).read_text()
                 producer, consumer = workflow.split("\n  collection-instrumentation:", 1)[1].split(

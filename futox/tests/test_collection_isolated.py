@@ -88,13 +88,13 @@ class IsolationTests(unittest.TestCase):
         elif args[:3] == ("shell", "am", "instrument"):
             name = args[args.index("class") + 1].split("#", 1)[1]
             assert args == direct.instrumentation_args(name)
-            assert kwargs["timeout"] == isolated.CASE_TIMEOUT
+            assert kwargs["timeout"] == isolated.case_timeout(name)
             assert self.imes == [IME] and self.selected == IME
             self.cases.append(name)
             self.imes.append(TARGET)
             self.selected = TARGET
             if name == self.timeout:
-                raise subprocess.TimeoutExpired(args, isolated.CASE_TIMEOUT, output=b"partial")
+                raise subprocess.TimeoutExpired(args, isolated.case_timeout(name), output=b"partial")
             text = single(name)
             if name == self.fail:
                 text = text.replace("INSTRUMENTATION_STATUS_CODE: 0", "INSTRUMENTATION_STATUS_CODE: -2")
@@ -107,6 +107,11 @@ class IsolationTests(unittest.TestCase):
 
     def run_campaign(self):
         isolated.run(self.evidence, 1, command=self.command, sleep=lambda _: None)
+
+    def test_only_four_locale_case_has_extended_timeout(self):
+        self.assertEqual(isolated.case_timeout("privateSearchRtlDirectionAndQueryIntegrity"), 300)
+        self.assertTrue(all(isolated.case_timeout(name) == 180 for name in isolated.ROSTER
+                            if name != "privateSearchRtlDirectionAndQueryIntegrity"))
 
     def test_single_case_parser_and_selector(self):
         first, second = isolated.ROSTER[:2]

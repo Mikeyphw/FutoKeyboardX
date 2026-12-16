@@ -351,7 +351,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
         self.assertIn('lint = verify_receipt(root, temp)', (root / 'futox/sync/hosted_stage.py').read_text())
         self.assertNotIn('CoroutineCreationDuringComposition',
                          (root / 'voiceinput-shared/build.gradle').read_text())
-        for name in ('futox-ci.yml', 'futox-upstream.yml'):
+        for name in ('futox-qualification.yml', 'futox-upstream.yml'):
             workflow = (root / '.github/workflows' / name).read_text()
             self.assertLess(workflow.index('futox/sync/lint_gate.py'),
                             workflow.index('futox/sync/hosted-build.sh'))
@@ -359,7 +359,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
 
     def test_both_hosted_routes_retain_failed_lint_reports(self):
         root = Path(__file__).resolve().parents[2]
-        for workflow in ('futox-ci.yml', 'futox-upstream.yml'):
+        for workflow in ('futox-qualification.yml', 'futox-upstream.yml'):
             with self.subTest(workflow=workflow):
                 body = (root / '.github/workflows' / workflow).read_text()
                 diagnostic = body.split('- name: Retain Android lint diagnostics', 1)[1]
@@ -378,7 +378,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
 
     def test_warm_qualification_required_in_both_routes(self):
         root = Path(__file__).resolve().parents[2]
-        for filename, producer in (('futox-ci.yml', 'android'), ('futox-upstream.yml', 'build')):
+        for filename, producer in (('futox-qualification.yml', 'android'), ('futox-upstream.yml', 'build')):
             with self.subTest(filename=filename):
                 body = (root / '.github/workflows' / filename).read_text()
                 primary, warm = body.split('\n  warm:', 1)

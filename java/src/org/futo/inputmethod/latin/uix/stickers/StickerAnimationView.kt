@@ -38,7 +38,7 @@ internal class StickerAnimationView(context: Context) : AppCompatImageView(conte
     }
 
     private fun startIfVisible() {
-        if (started || !isAttachedToWindow || windowVisibility != View.VISIBLE || !isShown || revoked || observer == null) return
+        if (started || !isAttachedToWindow || windowVisibility != View.VISIBLE || !isShown || width <= 0 || height <= 0 || revoked || observer == null) return
         val animation = drawable as? Animatable ?: return
         if (permitted?.invoke() != true || !LocalCollections.unlocked(context)) { finish(); return }
         if (animation is Animatable2) {
@@ -79,6 +79,8 @@ internal class StickerAnimationView(context: Context) : AppCompatImageView(conte
 
     override fun onDraw(canvas: Canvas) {
         if (drawable != null && permitted?.invoke() != true) finish()
+        // AndroidView may bind before the first measured, visible layout.
+        startIfVisible()
         super.onDraw(canvas)
     }
 
@@ -94,12 +96,12 @@ internal class StickerAnimationView(context: Context) : AppCompatImageView(conte
         if (!isAttachedToWindow) return
         // AndroidView can report its initial hidden layout before update binds
         // a playback ticket. Only loss of visibility of a bound request revokes it.
-        if (visibility != View.VISIBLE) { if (completion != null) finish() } else startIfVisible()
+        if (visibility != View.VISIBLE) { if (started && completion != null) finish() } else startIfVisible()
     }
     override fun onVisibilityAggregated(isVisible: Boolean) {
         super.onVisibilityAggregated(isVisible)
         if (!isAttachedToWindow) return
-        if (!isVisible) { if (completion != null) finish() } else startIfVisible()
+        if (!isVisible) { if (started && completion != null) finish() } else startIfVisible()
     }
     override fun onDetachedFromWindow() {
         finish()

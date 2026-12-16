@@ -36,7 +36,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
                     verify(path)
 
     def test_required_gate_and_focus_observation(self):
-        workflow = (ROOT / '.github/workflows/futox-ci.yml').read_text()
+        workflow = (ROOT / '.github/workflows/futox-qualification.yml').read_text()
         self.assertIn('needs: [source, android, warm, collection-build, collection-instrumentation, collection-evidence, collection-compatibility]', workflow)
         self.assertIn('test "$COLLECTION_RESULT" = success', workflow)
         self.assertIn('test "$EVIDENCE_RESULT" = success', workflow)
@@ -47,7 +47,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('if (focused) break', focus)
 
     def test_managed_emulator_and_independent_gate_in_both_routes(self):
-        for filename, following in (('futox-ci.yml', 'required'), ('futox-upstream.yml', 'publish')):
+        for filename, following in (('futox-qualification.yml', 'required'), ('futox-upstream.yml', 'publish')):
             with self.subTest(filename=filename):
                 workflow = (ROOT / '.github/workflows' / filename).read_text()
                 build, rest = workflow.split('\n  collection-build:', 1)[1].split('\n  collection-instrumentation:', 1)
@@ -194,7 +194,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
             self.assertIn(token, summary)
 
     def test_aosp_admission_and_bounded_fresh_recovery(self):
-        for filename, following in (('futox-ci.yml', 'required'), ('futox-upstream.yml', 'publish')):
+        for filename, following in (('futox-qualification.yml', 'required'), ('futox-upstream.yml', 'publish')):
             workflow = (ROOT / '.github/workflows' / filename).read_text()
             job = workflow.split('\n  collection-instrumentation:', 1)[1].split('\n  ' + following + ':', 1)[0]
             self.assertEqual(job.count('target: default'), 2)
@@ -304,7 +304,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
         actionbar = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/ActionBar.kt').read_text()
         self.assertEqual(actionbar.count('testTag = "FutoxAction_${action.name}"'), 2)
         view = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/stickers/StickerAnimationView.kt').read_text()
-        self.assertEqual(view.count('if (completion != null) finish()'), 2)
+        self.assertEqual(view.count('if (started && completion != null) finish()'), 2)
         self.assertIn('override fun onDetachedFromWindow() {\n        finish()', view)
 
     def test_hf22_search_release_returns_to_full_results_and_scoped_discovery(self):
@@ -335,6 +335,32 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('LocalConfiguration provides uiConfiguration', manager)
         self.assertIn('LocalResources provides resources', manager)
         self.assertIn('uiLocale.value = locale', manager)
+
+    def test_hf22_hf05_exact_search_snapshot_and_action_discovery(self):
+        uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
+        editor = (uix / 'ActionTextEdit.kt').read_text()
+        self.assertIn('snapshotPrivateQuery(): String? = view.connectionGate.access(null)', editor)
+        for path in ('actions/EmojiAction.kt', 'actions/StickerAction.kt'):
+            body = (uix / path).read_text()
+            self.assertIn('takeIf(manager::ownsInputConnection)', body)
+            self.assertIn('snapshotPrivateQuery()?.let', body)
+        for path in ('actions/emoji/SequencePanel.kt', 'actions/StickerAction.kt'):
+            self.assertIn('testTag = "FutoxImeRecordPrimary"; testTagsAsResourceId = true', (uix / path).read_text())
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        self.assertIn('primary.size == 1', test)
+        self.assertIn('currentRecipient === priorRecipient || retained', test)
+        self.assertIn('hostText() == recipientBaseline', test)
+        self.assertIn('KeyEvent.KEYCODE_SHIFT_LEFT', test)
+        self.assertIn('withoutBidiControls', test)
+        self.assertIn('completeBackIfKeyboardDismissed(hadKeyboard, detailTitle)', test)
+        back = test.split('private fun completeBackIfKeyboardDismissed(', 1)[1].split('private fun assertManagerAutomaticReturn(', 1)[0]
+        self.assertIn('if (!wasVisible) return', back)
+        self.assertIn('TYPE_INPUT_METHOD).isEmpty()', back)
+        self.assertNotIn('requestFocus(', back)
+        self.assertNotIn('ACTION_ACCESSIBILITY_FOCUS', back)
+        screen = (uix / 'stickers/StickerManagerScreen.kt').read_text()
+        self.assertIn('if (catalog == null) CollectionStatus', screen)
+        self.assertIn('else LazyVerticalGrid(', screen)
 
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()

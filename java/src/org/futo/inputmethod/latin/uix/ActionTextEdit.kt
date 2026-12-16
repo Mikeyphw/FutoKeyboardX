@@ -141,6 +141,12 @@ class ActionEditTextInputConnection(private val ic: InputConnection, private val
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun commitText(text: CharSequence, newCursorPosition: Int, textAttribute: TextAttribute?): Boolean = view.connectionGate.access(false) { ic.commitText(text, newCursorPosition, textAttribute) }
 
+    // Only the active private editor owner may snapshot its live query before release.
+    // Never expose it after revocation or from a background thread.
+    internal fun snapshotPrivateQuery(): String? = view.connectionGate.access(null) {
+        if (view.privateEditor && android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) view.text?.toString() else null
+    }
+
     internal fun revokePrivateEditor() {
         if (view.revokePrivateEditor()) runCatching { ic.closeConnection() }
     }

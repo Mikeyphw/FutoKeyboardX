@@ -21,6 +21,7 @@ import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import org.futo.inputmethod.latin.uix.ActionTextEditor
+import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
 import org.futo.inputmethod.latin.uix.stickers.StickerCatalog
 import org.futo.inputmethod.latin.uix.stickers.StickerFilter
 import org.futo.inputmethod.latin.uix.stickers.StickerSort
@@ -187,6 +188,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
     fun sessionAuthorized() = parentOpen.get() && sessionOpen.get() && searchState.mounts.isCurrent(mount) && LocalCollections.unlocked(context)
     fun finishSearch() {
         if (!sessionAuthorized() || !editingSearch) return
+        if (target == null || manager.isStickerSearchTargetCurrent(target)) {
+            (searchConnection as? ActionEditTextInputConnection)?.takeIf(manager::ownsInputConnection)
+                ?.snapshotPrivateQuery()?.let { search.value = it }
+        }
         searchReleasing = true; editingSearch = false
         searchConnection?.let { manager.unsetInputConnection(it) }
         searchConnection = null
@@ -450,7 +455,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         val detail = data?.details(item.id)
                         val previewLabel = detail?.label.orEmpty().ifBlank { stickerDescription(item) }
                         val focus = Modifier.collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)
-                        CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
+                        CollectionOutlinedCard(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics {
+                            testTag = "FutoxImeRecordPrimary"; testTagsAsResourceId = true
+                        }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                             onClickLabel = stringResource(R.string.futox_sticker_panel_preview),
                             onLongClickLabel = stringResource(R.string.futox_seq_manage),
                             onClick = { if (!busy && !searchActive() && canRestore() && catalog?.query(filter, collection, search.value, sort)?.contains(item) == true) { restoration.clear(); searchState.detailGrid.value = LazyGridState(); selected = item } }, onLongClick = { manage(item) })) {

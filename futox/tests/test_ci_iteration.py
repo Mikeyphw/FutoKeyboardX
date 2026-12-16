@@ -194,10 +194,11 @@ class CacheTests(unittest.TestCase):
 class WorkflowTests(unittest.TestCase):
     def test_only_shared_builder_compiles_and_full_gate_is_mandatory(self):
         workflows = ROOT / ".github/workflows"
-        ci = (workflows / "futox-ci.yml").read_text()
+        ci = (workflows / "futox-qualification.yml").read_text()
+        development = (workflows / "futox-ci.yml").read_text()
         upstream = (workflows / "futox-upstream.yml").read_text()
         reusable = (workflows / "futox-collection-compat.yml").read_text()
-        for text in (ci, upstream):
+        for text in (ci, development, upstream):
             self.assertEqual(text.count("collection-instrumentation.sh prepare"), 1)
             builder, executor = text.split("\n  collection-build:", 1)[1].split("\n  collection-instrumentation:", 1)
             self.assertIn("collection_build.py seal", builder)
@@ -206,18 +207,33 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("collection_cache.py deps-verify", builder)
             self.assertIn("collection_cache.py wrapper-restore", builder)
             self.assertNotIn("collection-instrumentation.sh prepare", executor)
+        full_builder = ci.split("\n  collection-build:\n", 1)[1].split("\n  collection-instrumentation:", 1)[0]
+        dev_builder = development.split("\n  collection-build:\n", 1)[1].split("\n  collection-instrumentation:", 1)[0]
+        self.assertEqual(full_builder, dev_builder.replace("    name: FutoKeyboardX development collection build\n", "", 1))
         self.assertNotIn("collection-instrumentation.sh prepare", reusable)
         self.assertIn("collection_build.py restore", reusable)
         self.assertIn("inputs.shared_sha", reusable)
         self.assertIn("collection_build.py attach", reusable)
         self.assertIn("collection_cache.py tasks-verify", ci)
         self.assertIn("collection_cache.py tasks-verify", upstream)
-        self.assertIn('if [[ "$FULL_MODE" != true ]]; then', ci)
-        self.assertIn("options: [fast, recovery, full]", ci)
-        self.assertIn("collection_recovery.py", ci)
+        self.assertNotIn("pull_request:", ci)
+        self.assertIn("branches: ['qualification/**']", ci)
+        self.assertIn("workflow_dispatch:", ci)
+        self.assertIn("name: FutoKeyboardX required CI", ci)
+        self.assertIn("FUTOX_CI_MODE: full", ci)
+        self.assertNotIn("collection_recovery.py", ci)
+        self.assertIn('test "$COMPATIBILITY_RESULT" = success', ci)
+        self.assertNotIn("name: FutoKeyboardX required CI", development)
+        self.assertNotIn("\n  required:", development)
+        self.assertNotIn("collection_evidence.py seal", development)
+        self.assertIn("options: [fast, recovery]", development)
+        self.assertIn("collection_recovery.py", development)
+        self.assertIn("fast:skipped|recovery:success) exit 0", development)
+        self.assertIn('test "$SOURCE_RESULT" = success && test "$BUILD_RESULT" = success || exit 1', development)
         self.assertIn("needs.collection-build.result == 'success'", upstream)
-        self.assertIn("cancel-in-progress: true", ci)
-        for text in (ci, upstream, reusable):
+        self.assertIn("cancel-in-progress: false", ci)
+        self.assertIn("github.run_id", development.split("jobs:", 1)[0])
+        for text in (ci, development, upstream, reusable):
             self.assertIn("collection_cache.py image-verify", text)
             self.assertIn("-no-snapshot -wipe-data", text)
             self.assertNotIn("continue-on-error:", text)

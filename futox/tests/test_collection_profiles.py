@@ -63,7 +63,7 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_both_routes_require_all_compatibility_jobs(self):
         workflows = ROOT / ".github/workflows"
-        for filename, final in (("futox-ci.yml", "required"), ("futox-upstream.yml", "publish")):
+        for filename, final in (("futox-qualification.yml", "required"), ("futox-upstream.yml", "publish")):
             body = (workflows / filename).read_text()
             matrix, aggregate = body.split("\n  collection-compatibility:", 1)[1].split("\n  " + final + ":", 1)
             for name in profiles.EXTRA:
