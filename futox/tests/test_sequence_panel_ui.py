@@ -25,7 +25,11 @@ class SequencePanelUiTests(unittest.TestCase):
     def test_explicit_insertion_and_separate_management(self):
         self.assertEqual(self.panel.count('manager.insertSequence(target, record.text)'), 1)
         self.assertIn('onClick = onInsert, onLongClick = onManage', self.panel)
-        self.assertIn('IconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics { traversalIndex = 1f })', self.panel)
+        management = self.panel.split('private fun SequencePanelCard(', 1)[1].split('CollectionIconButton(onClick = onManage, enabled = enabled, modifier = Modifier.semantics {', 1)[1].split('}) { Icon(Icons.Default.MoreVert, null) }', 1)[0]
+        for token in ('traversalIndex = 1f', 'contentDescription = manageLabel',
+                      'testTag = "FutoxImeRecordManage"', 'testTagsAsResourceId = true'):
+            self.assertIn(token, management)
+        self.assertNotIn('onInsert', management)
         self.assertIn('SequenceManagerActivity.MODE_MENU', self.panel)
         insert = self.panel.split('fun insert(record:', 1)[1].split('fun clearRecents()', 1)[0]
         for guard in ('if (!actionAuthorized() || target == null || revoked) return',
