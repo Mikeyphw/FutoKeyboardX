@@ -278,13 +278,13 @@ jobs:
             ${{ runner.temp }}/futox-cache-restore.json
             ${{ runner.temp }}/futox-dependency-receipt.json
           if-no-files-found: warn
-  collection-instrumentation:
-    needs: [prepare, build]
+  collection-build:
+    needs: prepare
     if: needs.prepare.outputs.changed == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 90
     outputs:
-      manifest_sha256: ${{ steps.seal_evidence.outputs.manifest_sha256 }}
+      manifest_sha256: ${{ steps.seal_build.outputs.manifest_sha256 }}
     env:
       EXPECTED_SHA: ${{ needs.prepare.outputs.candidate }}
     steps:
@@ -313,10 +313,193 @@ jobs:
           printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
           python3 -B futox/sync/android_sdk.py
           python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Compute wrapper cache key
+        id: wrapper_key
+        run: python3 -B futox/sync/collection_cache.py wrapper-key
+      - name: Restore checksum-pinned Gradle distribution
+        id: wrapper_cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: ${{ runner.temp }}/futox-wrapper-zip
+          key: ${{ steps.wrapper_key.outputs.key }}
+      - name: Verify wrapper ZIP and seed Gradle
+        run: python3 -B futox/sync/collection_cache.py wrapper-restore
+      - name: Save verified wrapper ZIP
+        if: steps.wrapper_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: ${{ runner.temp }}/futox-wrapper-zip
+          key: ${{ steps.wrapper_key.outputs.key }}
+      - name: Compute instrumentation dependency cache key
+        id: collection_cache
+        run: python3 -B futox/sync/collection_cache.py deps-key
+      - name: Restore verified instrumentation downloads
+        id: collection_cache_restore
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-deps.json
+          key: ${{ steps.collection_cache.outputs.key }}
+          restore-keys: ${{ steps.collection_cache.outputs.prefix }}
+      - name: Verify restored dependency bytes
+        env:
+          CACHE_MATCH: ${{ steps.collection_cache_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py deps-verify
+      - name: Compute exact-source Gradle task cache key
+        id: task_cache
+        run: python3 -B futox/sync/collection_cache.py tasks-key
+      - name: Restore exact-source Gradle task cache
+        id: task_cache_restore
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-tasks.json
+          key: ${{ steps.task_cache.outputs.key }}
+      - name: Verify restored task cache
+        env:
+          CACHE_MATCH: ${{ steps.task_cache_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py tasks-verify
       - name: Compile and verify exact application and instrumentation APKs
         run: bash futox/sync/collection-instrumentation.sh prepare
+      - name: Snapshot exact-source task cache
+        id: task_cache_save
+        if: steps.task_cache_restore.outputs.cache-hit != 'true'
+        run: python3 -B futox/sync/collection_cache.py tasks-snapshot
+      - name: Save verified exact-source Gradle task cache
+        if: steps.task_cache_save.outputs.save == 'true' && steps.task_cache_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-tasks.json
+          key: ${{ steps.task_cache.outputs.key }}
+      - name: Snapshot successful instrumentation dependency resolution
+        id: collection_cache_save
+        run: python3 -B futox/sync/collection_cache.py deps-snapshot
+      - name: Save verified instrumentation downloads
+        if: steps.collection_cache_save.outputs.save == 'true' && steps.collection_cache_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-deps.json
+          key: ${{ steps.collection_cache.outputs.key }}
+      - name: Seal the single shared APK build
+        id: seal_build
+        run: |
+          set -euo pipefail
+          python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
+          cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
+          python3 -B futox/sync/collection_build.py seal "$RUNNER_TEMP" "$RUNNER_TEMP/collection-shared-build"
+          digest=$(sha256sum "$RUNNER_TEMP/collection-shared-build/manifest.json" | cut -d' ' -f1)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Upload exact shared build for all profiles
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Retain collection build diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-build-diagnostics-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/collection-evidence/
+            ${{ runner.temp }}/collection-inputs.json
+          if-no-files-found: warn
+
+
+  collection-instrumentation:
+    needs: [prepare, collection-build]
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      manifest_sha256: ${{ steps.seal_evidence.outputs.manifest_sha256 }}
+    env:
+      SHARED_BUILD_SHA: ${{ needs.collection-build.outputs.manifest_sha256 }}
+      EXPECTED_SHA: ${{ needs.prepare.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Verify and check out instrumentation candidate
+        run: |
+          set -euo pipefail
+          python3 futox/sync/upstream.py import "$RUNNER_TEMP/futox-candidate" --expected-candidate "$EXPECTED_SHA"
+          git checkout --detach "$EXPECTED_SHA"
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Download exact same-attempt shared APK build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build
+      - name: Restore and verify shared APK pair without compiling
+        run: |
+          set -euo pipefail
+          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
+          python3 -B futox/sync/collection_build.py restore "$RUNNER_TEMP" "$RUNNER_TEMP/collection-shared-build" "$SHARED_BUILD_SHA"
+      - name: Discover SDK system-image revision
+        id: sdk_image
+        run: python3 -B futox/sync/collection_cache.py image-key
+      - name: Restore immutable SDK image only
+        id: sdk_image_restore
+        if: steps.sdk_image.outputs.key != ''
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
+      - name: Verify cached system-image bytes
+        if: steps.sdk_image.outputs.key != ''
+        env:
+          CACHE_MATCH: ${{ steps.sdk_image_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py image-verify
       - name: Require KVM, SDK image and sufficient AVD storage
         run: bash futox/sync/collection-instrumentation.sh preflight
+      - name: Snapshot SDK image before emulator startup
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        run: python3 -B futox/sync/collection_cache.py image-snapshot
+      - name: Save verified SDK image, never AVD state
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
       - name: Execute isolated collection scenarios on a fresh API 35 emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
@@ -398,10 +581,11 @@ jobs:
           if-no-files-found: warn
 
   collection-evidence:
-    needs: [prepare, collection-instrumentation]
+    needs: [prepare, collection-build, collection-instrumentation]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
+      SHARED_BUILD_SHA: ${{ needs.collection-build.outputs.manifest_sha256 }}
       EXPECTED_SHA: ${{ needs.prepare.outputs.candidate }}
       PRODUCER_MANIFEST_SHA: ${{ needs.collection-instrumentation.outputs.manifest_sha256 }}
     steps:
@@ -428,6 +612,7 @@ jobs:
           set -euo pipefail
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
           [[ "$PRODUCER_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
           [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
           export JAVA_HOME="$JAVA_HOME_21_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
@@ -443,7 +628,7 @@ jobs:
           if-no-files-found: error
 
   collection-compatibility:
-    needs: [prepare, collection-evidence]
+    needs: [prepare, collection-build, collection-evidence]
     if: needs.prepare.outputs.changed == 'true'
     strategy:
       fail-fast: false
@@ -463,13 +648,15 @@ jobs:
       upstream: true
       profile: ${{ matrix.profile }}
       api: ${{ matrix.api }}
+      shared_sha: ${{ needs.collection-build.outputs.manifest_sha256 }}
 
 
   publish:
-    needs: [prepare, build, warm, collection-instrumentation, collection-evidence, collection-compatibility]
+    needs: [prepare, build, warm, collection-build, collection-instrumentation, collection-evidence, collection-compatibility]
     if: >-
       always() && !cancelled() && needs.prepare.result == 'success' &&
       needs.prepare.outputs.changed == 'true' && needs.build.result == 'success' &&
+      needs.collection-build.result == 'success' &&
       needs.collection-instrumentation.result == 'success' &&
       needs.collection-evidence.result == 'success' &&
       needs.collection-compatibility.result == 'success' &&

@@ -49,6 +49,8 @@ def read_json(path):
 
 
 def attempt_for(evidence):
+    require(os.environ.get("FUTOX_CI_MODE", "full") == "full"
+            and not os.environ.get("FUTOX_RECOVERY_PLAN"), "Partial campaign cannot qualify")
     require((evidence / "state.txt").read_text() == "PASS_HOSTED_INSTRUMENTATION\n",
             "Producer did not complete verification")
     raw = (evidence / "admitted-attempt.txt").read_text()
@@ -186,6 +188,9 @@ def replay(bundle, expected, *, initialize):
     pair = direct.pair(evidence, bundle)
     check_roots(files(bundle, skip_manifest=True), pair)
     verify_apks(bundle, pair)
+    if os.environ.get("SHARED_BUILD_SHA"):
+        from collection_build import verify_binding
+        verify_binding(bundle, os.environ["SHARED_BUILD_SHA"])
     isolated.verify(evidence, attempt, apk_root=bundle)
     return pair
 

@@ -70,7 +70,8 @@ case "${1:-}" in
         [[ ! -e build/outputs/androidTest-results/connected ]]
         ./gradlew --no-daemon --version | tee "$evidence/gradle-version.txt"
         grep -Fx 'Gradle 8.14.3' "$evidence/gradle-version.txt"
-        ./gradlew "${args[@]}" :assembleUnstableDebug :assembleUnstableDebugAndroidTest 2>&1 | tee "$evidence/assemble.log"
+        # Local task cache; no cross-source compiled output is restored.
+        ./gradlew "${args[@]}" --build-cache :assembleUnstableDebug :assembleUnstableDebugAndroidTest 2>&1 | tee "$evidence/assemble.log"
         verify_pair >"$evidence/apk-pair.txt"
         [[ "$(sed -n '1p' "$evidence/apk-pair.txt")" == "$(sed -n '2p' "$evidence/apk-pair.txt")" ]]
         ;;
@@ -208,7 +209,12 @@ case "${1:-}" in
         [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
         python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
         cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
-        printf '%s\n' PASS_HOSTED_INSTRUMENTATION >"$evidence/state.txt"
+        if [[ "${FUTOX_CI_MODE:-full}" == recovery ]]; then
+            printf '%s\n' PASS_RECOVERY_ONLY >"$evidence/state.txt"
+        else
+            [[ "${FUTOX_CI_MODE:-full}" == full ]]
+            printf '%s\n' PASS_HOSTED_INSTRUMENTATION >"$evidence/state.txt"
+        fi
         ;;
     *) echo 'Expected prepare, preflight, run or verify' >&2; exit 2 ;;
 esac

@@ -7,6 +7,8 @@ import subprocess
 import time
 from pathlib import Path
 from collection_profiles import selected, settings
+from collection_recovery import plan as recovery_plan
+import hashlib
 
 SERIAL = "emulator-5554"
 PACKAGE = "com.android.settings"
@@ -49,8 +51,13 @@ def identity(attempt):
     require(attempt in (1, 2), "Unsupported admission attempt")
     actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, timeout=10).strip()
     require(actual == source, "Source drift")
-    return dict(settings(), source=source, run=run, run_attempt=run_attempt,
-                admission_attempt=attempt, serial=SERIAL, image="default")
+    binding = dict(settings(), source=source, run=run, run_attempt=run_attempt,
+                   admission_attempt=attempt, serial=SERIAL, image="default")
+    recovery = recovery_plan()
+    if recovery is not None:
+        binding["recovery_plan_sha256"] = hashlib.sha256(
+            Path(os.environ["FUTOX_RECOVERY_PLAN"]).read_bytes()).hexdigest()
+    return binding
 
 
 def adb(*args, timeout=15):

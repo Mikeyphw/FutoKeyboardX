@@ -9,12 +9,17 @@ from pathlib import Path
 import collection_direct as direct
 from collection_instrumentation import EXPECTED
 from collection_profiles import selected as selected_profile
+from collection_recovery import plan as recovery_plan
 from emulator_admission import healthy, identity, verify as verify_admission
 
 ROSTER = tuple(sorted(EXPECTED))
 
 
 def roster():
+    recovery = recovery_plan()
+    if recovery is not None:
+        require(selected_profile()[0] == "api35", "Recovery is API 35 only")
+        return tuple(recovery["scenarios"])
     return selected_profile()[1].roster
 CASE_TIMEOUT = 180
 CAMPAIGN_TIMEOUT = 7200

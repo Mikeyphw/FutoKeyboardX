@@ -382,7 +382,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 body = (root / '.github/workflows' / filename).read_text()
                 primary, warm = body.split('\n  warm:', 1)
-                warm, gate = re.split(r'\n  (?:required|publish):', warm, maxsplit=1)
+                warm, gate = warm.split('\n  collection-build:', 1)
                 self.assertIn("steps.cache_verification.outputs.state == 'warm'", primary)
                 self.assertIn(f'needs.{producer}.outputs.cache_key', warm)
                 self.assertIn('fail-on-cache-miss: true', warm)
@@ -400,7 +400,7 @@ class ComposeCompatibilityTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         body = (root / '.github/workflows/futox-upstream.yml').read_text()
         publish = body.split('\n  publish:', 1)[1]
-        self.assertIn('needs: [prepare, build, warm, collection-instrumentation, collection-evidence, collection-compatibility]', publish)
+        self.assertIn('needs: [prepare, build, warm, collection-build, collection-instrumentation, collection-evidence, collection-compatibility]', publish)
         self.assertIn("needs.collection-instrumentation.result == 'success'", publish)
         self.assertIn("needs.collection-evidence.result == 'success'", publish)
         self.assertIn("needs.build.result == 'success'", publish)

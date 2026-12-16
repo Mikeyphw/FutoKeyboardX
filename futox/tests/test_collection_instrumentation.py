@@ -37,7 +37,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
 
     def test_required_gate_and_focus_observation(self):
         workflow = (ROOT / '.github/workflows/futox-ci.yml').read_text()
-        self.assertIn('needs: [source, android, warm, collection-instrumentation, collection-evidence, collection-compatibility]', workflow)
+        self.assertIn('needs: [source, android, warm, collection-build, collection-instrumentation, collection-evidence, collection-compatibility]', workflow)
         self.assertIn('test "$COLLECTION_RESULT" = success', workflow)
         self.assertIn('test "$EVIDENCE_RESULT" = success', workflow)
         self.assertIn('collection-instrumentation.sh', workflow)
@@ -50,13 +50,17 @@ class CollectionInstrumentationTests(unittest.TestCase):
         for filename, following in (('futox-ci.yml', 'required'), ('futox-upstream.yml', 'publish')):
             with self.subTest(filename=filename):
                 workflow = (ROOT / '.github/workflows' / filename).read_text()
-                job, gate = workflow.split('\n  collection-instrumentation:', 1)[1].split('\n  ' + following + ':', 1)
+                build, rest = workflow.split('\n  collection-build:', 1)[1].split('\n  collection-instrumentation:', 1)
+                job, gate = rest.split('\n  ' + following + ':', 1)
+                self.assertIn('collection-instrumentation.sh prepare', build)
+                self.assertIn('collection_build.py seal', build)
                 for token in ('ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d',
                               'api-level: 35', 'force-avd-creation: true', 'emulator-boot-timeout: 600',
-                              'collection-instrumentation.sh prepare', 'collection-instrumentation.sh preflight',
+                              'collection_build.py restore', 'collection-instrumentation.sh preflight',
                               'collection-instrumentation.sh run', 'collection-instrumentation.sh verify'):
                     self.assertIn(token, job)
-                self.assertLess(job.index('collection-instrumentation.sh prepare'), job.index('android-emulator-runner@'))
+                self.assertNotIn('collection-instrumentation.sh prepare', job)
+                self.assertLess(job.index('collection_build.py restore'), job.index('android-emulator-runner@'))
                 self.assertLess(job.index('collection-instrumentation.sh run'), job.index('collection-instrumentation.sh verify'))
                 self.assertIn('collection-instrumentation', gate)
         script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
