@@ -37,8 +37,9 @@ class CollectionInstrumentationTests(unittest.TestCase):
 
     def test_required_gate_and_focus_observation(self):
         workflow = (ROOT / '.github/workflows/futox-ci.yml').read_text()
-        self.assertIn('needs: [source, android, warm, collection-instrumentation]', workflow)
+        self.assertIn('needs: [source, android, warm, collection-instrumentation, collection-evidence]', workflow)
         self.assertIn('test "$COLLECTION_RESULT" = success', workflow)
+        self.assertIn('test "$EVIDENCE_RESULT" = success', workflow)
         self.assertIn('collection-instrumentation.sh', workflow)
         focus = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/collections/ui/CollectionRestoration.kt').read_text()
         self.assertIn('while (!isVisible(request.recordId, index))', focus)

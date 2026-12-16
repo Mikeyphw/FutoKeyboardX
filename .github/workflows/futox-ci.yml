@@ -250,6 +250,8 @@ jobs:
     needs: [source, android]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    outputs:
+      manifest_sha256: ${{ steps.seal_evidence.outputs.manifest_sha256 }}
     env:
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -328,6 +330,21 @@ jobs:
           script: bash futox/sync/collection-instrumentation.sh run 2
       - name: Independently verify isolated scenarios, reset evidence, APKs and source inputs
         run: bash futox/sync/collection-instrumentation.sh verify
+      - name: Seal exact APK pair and verified evidence
+        id: seal_evidence
+        run: |
+          set -euo pipefail
+          python3 -B futox/sync/collection_evidence.py seal "$RUNNER_TEMP" "$RUNNER_TEMP/collection-qualified"
+          digest=$(sha256sum "$RUNNER_TEMP/collection-qualified/manifest.json" | cut -d' ' -f1)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Transfer qualification inputs to independent verifier
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-qualified/
+          if-no-files-found: error
+          compression-level: 0
       - name: Retain collection instrumentation reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -339,10 +356,47 @@ jobs:
             ${{ runner.temp }}/collection-post-inputs.json
           if-no-files-found: warn
 
+  collection-evidence:
+    needs: collection-instrumentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PRODUCER_MANIFEST_SHA: ${{ needs.collection-instrumentation.outputs.manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download same-run and same-attempt qualification evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-qualified
+      - name: Independently reverify source, APKs and every raw scenario
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ "$PRODUCER_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt" || ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;35.0.0'
+          fi
+          python3 -B futox/sync/collection_evidence.py verify "$RUNNER_TEMP/collection-qualified" "$PRODUCER_MANIFEST_SHA" "$RUNNER_TEMP/collection-independent-receipt.json"
+      - name: Retain independent verification receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-independent-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-independent-receipt.json
+          if-no-files-found: error
+
   required:
     name: FutoKeyboardX required CI
     if: always()
-    needs: [source, android, warm, collection-instrumentation]
+    needs: [source, android, warm, collection-instrumentation, collection-evidence]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
@@ -351,10 +405,11 @@ jobs:
       CACHE_STATE: ${{ needs.android.outputs.cache_state }}
       WARM_RESULT: ${{ needs.warm.result }}
       COLLECTION_RESULT: ${{ needs.collection-instrumentation.result }}
+      EVIDENCE_RESULT: ${{ needs.collection-evidence.result }}
     steps:
       - name: Require every declared gate
         run: |
-          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success || exit 1
+          test "$SOURCE_RESULT" = success && test "$ANDROID_RESULT" = success && test "$COLLECTION_RESULT" = success && test "$EVIDENCE_RESULT" = success || exit 1
           case "$CACHE_STATE:$WARM_RESULT" in
             warm:skipped|cold:success) exit 0 ;;
             *) exit 1 ;;

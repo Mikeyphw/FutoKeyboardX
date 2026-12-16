@@ -38,7 +38,7 @@ def write_json(path, value):
         stream.write("\n")
 
 
-def pair(evidence):
+def pair(evidence, apk_root=Path('.')):
     result = {}
     paths = [Path("build/outputs/apk/unstable/debug"),
              Path("build/outputs/apk/androidTest/unstable/debug")]
@@ -46,12 +46,13 @@ def pair(evidence):
     require(len(lines) == 4 and SHA.fullmatch(lines[0].lower()) and
             lines[0].lower() == lines[1].lower(), "Invalid prepared signing receipt")
     for package, directory, line in zip(PACKAGES, paths, lines[2:]):
-        files = sorted(directory.glob("*.apk"))
+        files = sorted((apk_root / directory).glob("*.apk"))
         require(len(files) == 1, "Expected one APK per package")
         apk = files[0]
         hash_ = digest(apk)
-        require(line == hash_ + "  " + str(apk), "Prepared APK identity mismatch")
-        result[package] = {"path": str(apk), "sha256": hash_, "signer": lines[0].lower()}
+        relative = apk.relative_to(apk_root).as_posix()
+        require(line == hash_ + "  " + relative, "Prepared APK identity mismatch")
+        result[package] = {"path": relative, "sha256": hash_, "signer": lines[0].lower()}
     return result
 
 

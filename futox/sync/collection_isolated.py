@@ -239,7 +239,7 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
     require(data["status"] == "PASS", "One or more isolated scenarios failed")
 
 
-def verify(evidence, attempt):
+def verify(evidence, attempt, *, apk_root=Path('.')):
     binding = identity(attempt)
     verify_admission(evidence / f"attempt-{attempt}" / "admission", attempt)
     directory = evidence / "direct-execution"
@@ -248,7 +248,7 @@ def verify(evidence, attempt):
             "Campaign did not qualify or identity changed")
     fingerprint = (evidence / f"attempt-{attempt}" / "device.txt").read_text().strip()
     require(data.get("fingerprint") == fingerprint, "Device evidence mismatch")
-    expected = direct.pair(evidence)
+    expected = direct.pair(evidence, apk_root)
     require(data.get("apks") == expected, "Prepared APK evidence mismatch")
     for pkg in direct.PACKAGES:
         require((directory / f"install-{pkg}.txt").read_text().strip().splitlines()[-1:] == ["Success"],
