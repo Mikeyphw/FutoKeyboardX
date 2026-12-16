@@ -10,6 +10,20 @@ args=(--no-daemon --no-parallel --max-workers=2 --console=plain "-Pandroid.testI
 adb="$root/platform-tools/adb"
 tools="$root/build-tools/35.0.0"
 
+# Match lint_gate.py and hosted_stage.py: never rely on a local master branch,
+# tags or the detached checkout's branch name. Recompute for every stage.
+VERSION_CODE=$(git rev-list --first-parent --count HEAD)
+[[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ && "${#VERSION_CODE}" -le 10 ]]
+(( VERSION_CODE <= 2100000000 ))
+export VERSION_CODE
+export VERSION_NAME='0.0.0-futox-ci'
+export BRANCH_NAME='custom'
+
+version_metadata() {
+    printf 'source=%s\nVERSION_CODE=%s\nVERSION_NAME=%s\nBRANCH_NAME=%s\n' \
+        "$EXPECTED_SHA" "$VERSION_CODE" "$VERSION_NAME" "$BRANCH_NAME"
+}
+
 verify_pair() {
     local app test apk package signer
     local -a apps tests
@@ -37,6 +51,8 @@ verify_pair() {
 case "${1:-}" in
     prepare)
         mkdir "$evidence"
+        version_metadata >"$evidence/version-metadata.txt"
+        cat "$evidence/version-metadata.txt"
         printf '%s\n' NOT_RUN >"$evidence/state.txt"
         [[ ! -e build/outputs/androidTest-results/connected ]]
         ./gradlew --no-daemon --version | tee "$evidence/gradle-version.txt"
@@ -46,6 +62,7 @@ case "${1:-}" in
         [[ "$(sed -n '1p' "$evidence/apk-pair.txt")" == "$(sed -n '2p' "$evidence/apk-pair.txt")" ]]
         ;;
     preflight)
+        version_metadata | cmp "$evidence/version-metadata.txt" -
         [[ -c /dev/kvm ]]
         if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo chmod a+rw /dev/kvm; fi
         [[ -r /dev/kvm && -w /dev/kvm ]]
@@ -67,6 +84,7 @@ case "${1:-}" in
         (( available >= 4*1024*1024 ))
         ;;
     run)
+        version_metadata | cmp "$evidence/version-metadata.txt" -
         export ANDROID_SERIAL=emulator-5554
         # Runner waits for boot; independently refuse the wrong or extra devices.
         [[ "$("$adb" devices | awk 'NR>1 && NF {print $1, $2}')" == 'emulator-5554 device' ]]
@@ -89,6 +107,7 @@ case "${1:-}" in
         printf '%s\n' EXECUTED >"$evidence/state.txt"
         ;;
     verify)
+        version_metadata | cmp "$evidence/version-metadata.txt" -
         [[ "$(cat "$evidence/state.txt")" == EXECUTED ]]
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"

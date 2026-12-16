@@ -1,3 +1,5 @@
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -63,6 +65,46 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('collection_instrumentation.py build/outputs/androidTest-results/connected', script)
         self.assertIn('cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"', script)
         self.assertIn('cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"', script)
+
+    def test_detached_checkout_passes_exact_version_metadata_to_gradle(self):
+        script = ROOT / 'futox/sync/collection-instrumentation.sh'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repo = root / 'repo'
+            repo.mkdir()
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=repo, text=True).strip()
+            git('init', '-b', 'fixture')
+            git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                '-c', 'commit.gpgsign=false', 'commit', '--allow-empty', '-m', 'fixture')
+            sha = git('rev-parse', 'HEAD')
+            git('checkout', '--detach', sha)
+            gradle = repo / 'gradlew'
+            gradle.write_text('#!/bin/sh\n'
+                              'if [ "$2" = "--version" ]; then printf "Gradle 8.14.3\\n"; exit 0; fi\n'
+                              'printf "%s|%s|%s\\n" "$VERSION_CODE" "$VERSION_NAME" "$BRANCH_NAME"\n'
+                              'exit 7\n')
+            gradle.chmod(0o755)
+            env = dict(os.environ, GITHUB_ACTIONS='true', RUNNER_OS='Linux',
+                       TERMUX_VERSION='', EXPECTED_SHA=sha, ANDROID_HOME=str(root / 'sdk'),
+                       RUNNER_TEMP=str(root), VERSION_CODE='-1',
+                       VERSION_NAME='ambient', BRANCH_NAME='ambient')
+            result = subprocess.run(['bash', str(script), 'prepare'], cwd=repo, env=env,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 7, result.stderr)
+            evidence = root / 'collection-evidence'
+            self.assertIn('1|0.0.0-futox-ci|custom', (evidence / 'assemble.log').read_text())
+            self.assertEqual((evidence / 'version-metadata.txt').read_text(),
+                             f'source={sha}\nVERSION_CODE=1\nVERSION_NAME=0.0.0-futox-ci\nBRANCH_NAME=custom\n')
+            self.assertEqual((evidence / 'state.txt').read_text(), 'NOT_RUN\n')
+            # A mismatched receipt must fail before ADB, Gradle or verification.
+            (evidence / 'version-metadata.txt').write_text('incorrect metadata\n')
+            for action in ('preflight', 'run', 'verify'):
+                with self.subTest(action=action):
+                    result = subprocess.run(['bash', str(script), action], cwd=repo, env=env,
+                                            capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('differ', result.stderr + result.stdout)
 
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
