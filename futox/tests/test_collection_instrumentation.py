@@ -185,6 +185,29 @@ class CollectionInstrumentationTests(unittest.TestCase):
         for token in ('interactive=', 'keyguardLocked=', 'deviceLocked=', 'activeRootIsTarget=', 'automationFlags='):
             self.assertIn(token, summary)
 
+    def test_aosp_admission_and_bounded_fresh_recovery(self):
+        for filename, following in (('futox-ci.yml', 'required'), ('futox-upstream.yml', 'publish')):
+            workflow = (ROOT / '.github/workflows' / filename).read_text()
+            job = workflow.split('\n  collection-instrumentation:', 1)[1].split('\n  ' + following + ':', 1)[0]
+            self.assertEqual(job.count('target: default'), 2)
+            self.assertEqual(job.count('ram-size: 4096M'), 2)
+            self.assertIn('avd-name: futox-collection-hf16-1', job)
+            self.assertIn('avd-name: futox-collection-hf16-2', job)
+            self.assertIn("if: steps.admission_recovery.outputs.retry == 'true'", job)
+            self.assertIn('test ! -e "$evidence/test-started.txt"', job)
+            self.assertNotIn('continue-on-error:', job)
+        script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
+        run = script.split('\n    run)', 1)[1].split('\n    verify)', 1)[0]
+        self.assertIn('system-images;android-35;default;x86_64', script)
+        self.assertLess(run.index('emulator_admission.py admit'), run.index('> "$evidence/test-started.txt"') if '> "$evidence/test-started.txt"' in run else run.index('>"$evidence/test-started.txt"'))
+        self.assertIn('[[ "$rc" != 42 ]]', run)
+        self.assertIn('exit 42', run)
+        self.assertIn('INFRASTRUCTURE_BLOCKED', run)
+        self.assertIn('EXECUTION_STARTED', run)
+        self.assertIn('svc wifi disable', run)
+        self.assertIn('svc data disable', run)
+        self.assertIn('emulator_admission.py verify', script.split('\n    verify)', 1)[1])
+
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
         for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:

@@ -69,12 +69,20 @@ case "${1:-}" in
         sdkmanager="$root/cmdline-tools/latest/bin/sdkmanager"
         [[ -x "$sdkmanager" ]]
         for attempt in 1 2 3; do
-            if "$sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64' 2>&1 | tee "$evidence/sdk-install-$attempt.log"; then
+            if "$sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;default;x86_64' 2>&1 | tee "$evidence/sdk-install-$attempt.log"; then
                 break
             fi
             [[ "$attempt" != 3 ]] || exit 1
             sleep 10
         done
+        image_properties="$root/system-images/android-35/default/x86_64/source.properties"
+        [[ -s "$image_properties" ]]
+        grep -Fx 'AndroidVersion.ApiLevel=35' "$image_properties"
+        grep -Fx 'SystemImage.TagId=default' "$image_properties"
+        grep -Fx 'SystemImage.Abi=x86_64' "$image_properties"
+        cp "$image_properties" "$evidence/system-image.properties"
+        awk '/^MemAvailable:/ {found=1; if ($2 < 5*1024*1024) exit 1} END {if (!found) exit 1}' /proc/meminfo
+        grep '^MemAvailable:' /proc/meminfo >"$evidence/memory.txt"
         "$root/emulator/emulator" -accel-check | tee "$evidence/acceleration.txt"
         avd_root="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
         mkdir -p "$avd_root"
@@ -85,6 +93,17 @@ case "${1:-}" in
         ;;
     run)
         version_metadata | cmp "$evidence/version-metadata.txt" -
+        attempt="${2:-1}"
+        [[ "$attempt" == 1 || "$attempt" == 2 ]]
+        if [[ "$attempt" == 1 ]]; then
+            [[ "$(cat "$evidence/state.txt")" == NOT_RUN ]]
+        else
+            [[ "$(cat "$evidence/state.txt")" == INFRASTRUCTURE_BLOCKED ]]
+        fi
+        [[ ! -e "$evidence/test-started.txt" && ! -e build/outputs/androidTest-results/connected ]]
+        printf '%s\n' ADMISSION_PENDING >"$evidence/state.txt"
+        attempt_dir="$evidence/attempt-$attempt"
+        mkdir "$attempt_dir"
         export ANDROID_SERIAL=emulator-5554
         # Runner waits for boot; independently refuse the wrong or extra devices.
         [[ "$("$adb" devices | awk 'NR>1 && NF {print $1, $2}')" == 'emulator-5554 device' ]]
@@ -95,16 +114,17 @@ case "${1:-}" in
         [[ "$(timeout 15 "$adb" shell id -u | tr -d '\r')" == 2000 ]]
         timeout 15 "$adb" shell pm path android >"$evidence/package-manager.txt"
         grep -q '^package:' "$evidence/package-manager.txt"
-        timeout 15 "$adb" shell getprop ro.build.fingerprint >"$evidence/device.txt"
+        timeout 15 "$adb" shell getprop ro.build.fingerprint >"$attempt_dir/device.txt"
+        cp "$attempt_dir/device.txt" "$evidence/device.txt"
         capture_foreground() {
             local phase="$1"
             # Collect only device/power state and window identities on this synthetic runner.
             {
                 timeout 15 "$adb" shell dumpsys power | grep -E 'mWakefulness=|mStayOn=|mIsPowered=' || true
                 timeout 15 "$adb" shell dumpsys window | grep -E 'mCurrentFocus=|mFocusedApp=|mShowingLockscreen=|mKeyguardShowing=' || true
-            } >"$evidence/foreground-$phase.txt" 2>&1
+            } >"$attempt_dir/foreground-$phase.txt" 2>&1
         }
-        trap 'capture_foreground after; timeout 30 "$adb" logcat -d -t 3000 >"$evidence/logcat.txt" 2>&1 || true' EXIT
+        trap 'capture_foreground after; timeout 30 "$adb" logcat -d -t 3000 >"$attempt_dir/logcat.txt" 2>&1 || true' EXIT
         [[ ! -e build/outputs/androidTest-results/connected ]]
         verify_pair >"$evidence/apk-pair-before.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
@@ -118,10 +138,39 @@ case "${1:-}" in
         timeout 15 "$adb" shell input keyevent KEYCODE_WAKEUP
         timeout 15 "$adb" shell wm dismiss-keyguard
         timeout 15 "$adb" shell cmd statusbar collapse
+        # StudyFlow's offline test environment; leave platform security intact.
+        timeout 15 "$adb" shell wm size 1080x2400
+        timeout 15 "$adb" shell wm density 420
+        timeout 15 "$adb" shell wm size | tr -d '\r' | tee "$attempt_dir/display-size.txt"
+        timeout 15 "$adb" shell wm density | tr -d '\r' | tee "$attempt_dir/display-density.txt"
+        # wm omits the Override line when the requested value equals the physical default.
+        # The last reported size/density is the effective value in either case.
+        tail -n 1 "$attempt_dir/display-size.txt" | grep -Ex '(Physical|Override) size: 1080x2400'
+        tail -n 1 "$attempt_dir/display-density.txt" | grep -Ex '(Physical|Override) density: 420'
+        timeout 15 "$adb" shell settings put system font_scale 1.0
+        [[ "$(timeout 15 "$adb" shell settings get system font_scale | tr -d '\r')" == 1.0 ]]
+        timeout 15 "$adb" shell svc wifi disable
+        timeout 15 "$adb" shell svc data disable
         capture_foreground before
+        # Real Settings activity foreground proof, not just boot_completed.
+        if python3 -B futox/sync/emulator_admission.py admit "$attempt_dir/admission" "$attempt"; then
+            python3 -B futox/sync/emulator_admission.py verify "$attempt_dir/admission" "$attempt"
+        else
+            rc=$?
+            if [[ "$rc" != 42 ]]; then exit "$rc"; fi
+            printf '%s\n' INFRASTRUCTURE_BLOCKED >"$evidence/state.txt"
+            echo "Emulator admission blocked before any test execution (attempt $attempt)" >&2
+            # Return control to the workflow only for the first admission failure;
+            # required CI still demands actual execution and independent verification.
+            if [[ "$attempt" == 1 ]]; then exit 0; fi
+            exit 42
+        fi
+        printf '%s\n' "$attempt" >"$evidence/admitted-attempt.txt"
         for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
             "$adb" shell settings put global "$setting" 0
         done
+        printf '%s\n' "$attempt" >"$evidence/test-started.txt"
+        printf '%s\n' EXECUTION_STARTED >"$evidence/state.txt"
         ./gradlew "${args[@]}" -Pandroid.testInstrumentationRunnerArguments.futoxHostedEmulator=true :connectedUnstableDebugAndroidTest 2>&1 | tee "$evidence/connected.log"
         verify_pair >"$evidence/apk-pair-after.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
@@ -130,6 +179,10 @@ case "${1:-}" in
     verify)
         version_metadata | cmp "$evidence/version-metadata.txt" -
         [[ "$(cat "$evidence/state.txt")" == EXECUTED ]]
+        attempt=$(cat "$evidence/admitted-attempt.txt")
+        [[ "$attempt" == 1 || "$attempt" == 2 ]]
+        [[ "$(cat "$evidence/test-started.txt")" == "$attempt" ]]
+        python3 -B futox/sync/emulator_admission.py verify "$evidence/attempt-$attempt/admission" "$attempt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         verify_pair >"$evidence/apk-pair-verified.txt"

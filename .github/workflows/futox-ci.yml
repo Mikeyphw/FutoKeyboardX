@@ -249,7 +249,7 @@ jobs:
   collection-instrumentation:
     needs: [source, android]
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 110
     env:
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -278,18 +278,53 @@ jobs:
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
           cores: 2
-          ram-size: 2048M
+          ram-size: 4096M
           disk-size: 3072M
           force-avd-creation: true
+          avd-name: futox-collection-hf16-1
           emulator-port: 5554
           emulator-boot-timeout: 600
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
           script: bash futox/sync/collection-instrumentation.sh run
+      - name: Decide fresh emulator recovery
+        id: admission_recovery
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/collection-evidence"
+          case "$(cat "$evidence/state.txt")" in
+            EXECUTED)
+              printf 'retry=false\n' >> "$GITHUB_OUTPUT"
+              ;;
+            INFRASTRUCTURE_BLOCKED)
+              test ! -e "$evidence/test-started.txt"
+              test ! -e build/outputs/androidTest-results/connected
+              printf 'retry=true\n' >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo "Unexpected instrumentation state" >&2; exit 1 ;;
+          esac
+      - name: Recover one fresh AOSP emulator after blocked admission
+        if: steps.admission_recovery.outputs.retry == 'true'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 3072M
+          force-avd-creation: true
+          avd-name: futox-collection-hf16-2
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run 2
       - name: Independently verify collection roster and exact source inputs
         run: bash futox/sync/collection-instrumentation.sh verify
       - name: Retain collection instrumentation reports
