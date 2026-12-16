@@ -106,6 +106,21 @@ class CollectionInstrumentationTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn('differ', result.stderr + result.stdout)
 
+    def test_debug_palette_observation_requires_local_opt_in(self):
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        marker = '    @Test fun privateSearchAppliedSelectionPalette() {'
+        self.assertEqual(test.count(marker), 1)
+        self.assertIn('    @OptIn(DebugOnly::class)\n' + marker, test)
+        body = test.split(marker, 1)[1].split('@Test fun ', 1)[0]
+        self.assertIn('.debugPrivateFieldColors()', body)
+        for assertion in ('CollectionContrast.ratio(ink, fill) >= 4.5',
+                          'CollectionContrast.ratio(ink, highlight) >= 4.5',
+                          'CollectionContrast.ratio(highlight, fill) >= 3.0'):
+            self.assertIn(assertion, body)
+        self.assertNotIn('@file:OptIn(DebugOnly::class)', test)
+        source = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/ActionTextEdit.kt').read_text()
+        self.assertIn('@DebugOnly\n    internal fun debugPrivateFieldColors()', source)
+
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
         for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:

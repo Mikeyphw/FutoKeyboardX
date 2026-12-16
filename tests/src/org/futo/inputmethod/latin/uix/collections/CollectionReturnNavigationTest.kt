@@ -1159,6 +1159,7 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    @OptIn(DebugOnly::class)
     @Test fun privateSearchAppliedSelectionPalette() {
         for (sticker in listOf(false, true)) withImeEditor {
             openCollectionSearch(sticker)
