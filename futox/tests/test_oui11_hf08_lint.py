@@ -23,7 +23,7 @@ class Hf08LintRegressionTests(unittest.TestCase):
             screen = (UIX / path).read_text()
             self.assertNotIn('focus: Modifier', screen)
             self.assertIn('val focus = Modifier.collectionRecordFocus(restoration, ready, record.id, enabled, authorized)', screen)
-            self.assertIn('then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable', screen)
+            self.assertIn('then(focus).semantics { traversalIndex = 0f; testTag = "FutoxRecordPrimary"; testTagsAsResourceId = true }.collectionControlState(enabled).combinedClickable', screen)
         panel = (UIX / 'actions/StickerAction.kt').read_text()
         self.assertIn('Modifier.collectionRecordFocus(restoration, ready, item.id, enabled, ::canRestore, requireWindowFocus = false)', panel)
 
