@@ -61,8 +61,10 @@ class CollectionInstrumentationTests(unittest.TestCase):
         script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
         self.assertNotIn('avdmanager', script)
         self.assertNotIn('wait-for-device', script)
-        self.assertIn(':connectedUnstableDebugAndroidTest', script)
-        self.assertIn('collection_instrumentation.py build/outputs/androidTest-results/connected', script)
+        self.assertNotIn(':connectedUnstableDebugAndroidTest', script)
+        self.assertIn('collection_direct.py run "$evidence" "$attempt"', script)
+        self.assertIn('collection_direct.py verify "$evidence" "$attempt"', script)
+        self.assertNotIn('./gradlew', script.split('\n    run)', 1)[1].split('\n    verify)', 1)[0])
         self.assertIn('cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"', script)
         self.assertIn('cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"', script)
 
@@ -164,10 +166,10 @@ class CollectionInstrumentationTests(unittest.TestCase):
                       'svc power stayon true', 'screen_off_timeout 1800000',
                       'settings get global stay_on_while_plugged_in', 'KEYCODE_WAKEUP',
                       'wm dismiss-keyguard', 'cmd statusbar collapse',
-                      'futoxHostedEmulator=true', 'capture_foreground before'):
+                      'collection_direct.py run', 'capture_foreground before'):
             self.assertIn(token, run)
         self.assertLess(run.index('getprop ro.kernel.qemu'), run.index('svc power stayon true'))
-        self.assertLess(run.index('capture_foreground before'), run.index(':connectedUnstableDebugAndroidTest'))
+        self.assertLess(run.index('capture_foreground before'), run.index('collection_direct.py run'))
         self.assertNotIn('locksettings', run)
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         setup = test.split('@Before fun prepareInteractiveTest()', 1)[1].split('@After fun restoreInteractiveTest()', 1)[0]

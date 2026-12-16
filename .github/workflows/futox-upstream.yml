@@ -343,6 +343,7 @@ jobs:
               ;;
             INFRASTRUCTURE_BLOCKED)
               test ! -e "$evidence/test-started.txt"
+              test ! -e "$evidence/direct-execution"
               test ! -e build/outputs/androidTest-results/connected
               printf 'retry=true\n' >> "$GITHUB_OUTPUT"
               ;;
@@ -366,7 +367,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
           script: bash futox/sync/collection-instrumentation.sh run 2
-      - name: Independently verify collection roster and exact source inputs
+      - name: Independently verify direct instrumentation protocol, installed APKs and source inputs
         run: bash futox/sync/collection-instrumentation.sh verify
       - name: Retain collection instrumentation reports
         if: ${{ !cancelled() }}
@@ -374,8 +375,6 @@ jobs:
         with:
           name: collection-instrumentation-diagnostics
           path: |
-            build/outputs/androidTest-results/connected/
-            build/reports/androidTests/connected/
             ${{ runner.temp }}/collection-evidence/
             ${{ runner.temp }}/collection-inputs.json
             ${{ runner.temp }}/collection-post-inputs.json

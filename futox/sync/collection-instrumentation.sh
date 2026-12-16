@@ -5,8 +5,7 @@ set -euo pipefail
 [[ "$(git rev-parse HEAD)" == "${EXPECTED_SHA:?}" ]]
 root="${ANDROID_HOME:?}"
 evidence="${RUNNER_TEMP:?}/collection-evidence"
-class='org.futo.inputmethod.latin.uix.collections.CollectionReturnNavigationTest'
-args=(--no-daemon --no-parallel --max-workers=2 --console=plain "-Pandroid.testInstrumentationRunnerArguments.class=$class")
+args=(--no-daemon --no-parallel --max-workers=2 --console=plain)
 adb="$root/platform-tools/adb"
 tools="$root/build-tools/35.0.0"
 
@@ -100,7 +99,7 @@ case "${1:-}" in
         else
             [[ "$(cat "$evidence/state.txt")" == INFRASTRUCTURE_BLOCKED ]]
         fi
-        [[ ! -e "$evidence/test-started.txt" && ! -e build/outputs/androidTest-results/connected ]]
+        [[ ! -e "$evidence/test-started.txt" && ! -e "$evidence/direct-execution" && ! -e build/outputs/androidTest-results/connected ]]
         printf '%s\n' ADMISSION_PENDING >"$evidence/state.txt"
         attempt_dir="$evidence/attempt-$attempt"
         mkdir "$attempt_dir"
@@ -171,7 +170,7 @@ case "${1:-}" in
         done
         printf '%s\n' "$attempt" >"$evidence/test-started.txt"
         printf '%s\n' EXECUTION_STARTED >"$evidence/state.txt"
-        ./gradlew "${args[@]}" -Pandroid.testInstrumentationRunnerArguments.futoxHostedEmulator=true :connectedUnstableDebugAndroidTest 2>&1 | tee "$evidence/connected.log"
+        python3 -B futox/sync/collection_direct.py run "$evidence" "$attempt" 2>&1 | tee "$evidence/direct.log"
         verify_pair >"$evidence/apk-pair-after.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         printf '%s\n' EXECUTED >"$evidence/state.txt"
@@ -187,7 +186,7 @@ case "${1:-}" in
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         verify_pair >"$evidence/apk-pair-verified.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-verified.txt"
-        python3 -B futox/sync/collection_instrumentation.py build/outputs/androidTest-results/connected | tee "$evidence/roster.txt"
+        python3 -B futox/sync/collection_direct.py verify "$evidence" "$attempt" | tee "$evidence/roster.txt"
         [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
         python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
         cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
