@@ -307,6 +307,35 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertEqual(view.count('if (completion != null) finish()'), 2)
         self.assertIn('override fun onDetachedFromWindow() {\n        finish()', view)
 
+    def test_hf22_search_release_returns_to_full_results_and_scoped_discovery(self):
+        uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
+        for path, start, end, current in (
+            ('actions/EmojiAction.kt', 'private fun finishSequenceSearch()', 'private val sequenceTarget', 'manager::isSequenceTargetCurrent'),
+            ('actions/StickerAction.kt', 'fun finishSearch()', 'fun searchActive()', 'manager.isStickerTargetCurrent(target)'),
+        ):
+            source = (uix / path).read_text()
+            body = source.split(start, 1)[1].split(end, 1)[0]
+            self.assertLess(body.index('manager.unsetInputConnection(it)'), body.index('manager.forceActionWindowAboveKeyboard(false)'))
+            self.assertIn(current, body)
+        for path in ('actions/emoji/SequencePanel.kt', 'actions/StickerAction.kt'):
+            self.assertIn('testTag = "FutoxImeResults"; testTagsAsResourceId = true', (uix / path).read_text())
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        discovery = test.split('private fun imeResult(', 1)[1].split('private fun hostText()', 1)[0]
+        self.assertIn('FutoxImeResults', discovery)
+        self.assertIn('ACTION_SCROLL_FORWARD', discovery)
+        self.assertIn('ACTION_SCROLL_BACKWARD', discovery)
+        self.assertIn('attempts < 12', discovery)
+        returned = test.split('@Test fun stickerImeAutomaticAccessibilityFocusReturn()', 1)[1].split('check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))', 1)[1].split('@Test fun ', 1)[0]
+        self.assertNotIn('imeResult(', returned)
+        self.assertIn('it.isAccessibilityFocused', returned)
+        self.assertEqual(test.count('animationFixture(100, cycles = 12)'), 2)
+        self.assertIn('KEYCODE_MOVE_END', test)
+        manager = (uix / 'UixManager.kt').read_text()
+        self.assertIn('Configuration(frameworkConfiguration).apply { if (locale != null) setLocale(locale) }', manager)
+        self.assertIn('LocalConfiguration provides uiConfiguration', manager)
+        self.assertIn('LocalResources provides resources', manager)
+        self.assertIn('uiLocale.value = locale', manager)
+
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         owner = test.split('private fun labeledOwners(', 1)[1].split('private fun exactLabel(', 1)[0]
@@ -315,7 +344,7 @@ class CollectionInstrumentationTests(unittest.TestCase):
                       'candidate.windowId != source.windowId', '!candidate.isVisibleToUser',
                       '!candidate.isEnabled', 'candidate.isClickable',
                       'AccessibilityNodeInfo.ACTION_CLICK', 'current = candidate.parent',
-                      '}.distinct()', 'owners.size == 1 && state(owners.single())'):
+                      '}.distinct()', 'owners.size == 1', 'owner.refresh() && state(owner)'):
             self.assertIn(token, owner)
         opening = test.split('private fun openAction(', 1)[1].split('private fun searchField(', 1)[0]
         self.assertIn('tap(owners.single())', opening)

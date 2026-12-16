@@ -111,6 +111,17 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
             attach = ::mountLibrary
         )
         if (failure != null) failStartup(failure.stage.name, failure.cause)
+        else {
+            // Activity-owned fallback for system Back while an editor is mounted.
+            // Do not depend on a transient composition's callback registration.
+            onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (!available()) { revoke(); return }
+                    val current = prompt
+                    if (current != null) cancelPrompt(current) else revoke()
+                }
+            })
+        }
     }
 
     private fun logFailure(stage: String, failure: Exception) {

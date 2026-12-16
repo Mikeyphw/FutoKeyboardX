@@ -7,6 +7,8 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionSpacing
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionFilterChip
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -69,6 +71,7 @@ internal class SequencePanelBrowseState {
 }
 
 /** Embedded emoji category. No saved private state and no insertion from a management action. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTarget?, query: String, editingSearch: Boolean,
                   sessionOpen: () -> Boolean, onRevoked: () -> Unit, browse: SequencePanelBrowseState,
@@ -183,7 +186,9 @@ internal fun SequencePanel(manager: KeyboardManagerForAction, target: SequenceTa
     val enabled = !editingSearch
     // All header content participates in the vertical scroll, including in short landscape IME windows.
     CollectionViewport { geometry ->
-        LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(160f).dp), state = browse.grid, modifier = Modifier.fillMaxSize(),
+        LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(160f).dp), state = browse.grid, modifier = Modifier.fillMaxSize().semantics {
+                testTag = "FutoxImeResults"; testTagsAsResourceId = true
+            },
             contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
             verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
             item(key = "actions", span = { GridItemSpan(maxLineSpan) }) {

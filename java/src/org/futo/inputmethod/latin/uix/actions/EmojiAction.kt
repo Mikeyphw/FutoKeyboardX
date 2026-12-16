@@ -1210,6 +1210,11 @@ val EmojiAction = Action(
                 searchConnection?.let { manager.unsetInputConnection(it) }
                 searchConnection = null
                 sequenceSearchReleasing.value = false
+                // Search temporarily docks the panel to expose the real keyboard.
+                // Return to the full results surface only for the same live recipient.
+                if (windowOpen && sequences.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                    manager.forceActionWindowAboveKeyboard(false)
+                }
             }
             private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
 

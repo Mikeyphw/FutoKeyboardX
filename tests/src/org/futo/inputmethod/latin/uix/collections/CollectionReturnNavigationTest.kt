@@ -420,7 +420,7 @@ class CollectionReturnNavigationTest {
                     openCollectionSearch(true)
                     searchWithRealKey(token)
                     tap(imeAction(R.string.futox_sticker_panel_done))
-                    imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
                     val limit = android.os.SystemClock.uptimeMillis() + 10_000L
                     while ((entry()?.hits ?: -1) <= managerEntry.hits && android.os.SystemClock.uptimeMillis() < limit) android.os.SystemClock.sleep(50)
                     val keyboardEntry = requireNotNull(entry())
@@ -436,15 +436,27 @@ class CollectionReturnNavigationTest {
     }
 
     // Existing two-frame GIF fixture with unique comment and explicit frame timing.
-    private fun animationFixture(delayCs: Int): ByteArray {
+    private fun animationFixture(delayCs: Int, cycles: Int = 1): ByteArray {
+        require(cycles in 1..16 && delayCs in 1..1200)
         val raw = android.util.Base64.decode("R0lGODlhIAAQAIEAAAD/AAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQBBQABACwAAAAAIAAQAAAIKAADABhIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyAhBgQAIfkEAQoAAQAsAAAAACAAEACB/wAAAAAAAAAAAAAACCcAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48QAwIAOw==", android.util.Base64.DEFAULT)
         var frames = 0
         for (i in 0 until raw.size - 7) if (raw[i] == 0x21.toByte() && raw[i+1] == 0xf9.toByte() && raw[i+2] == 4.toByte()) {
             raw[i+4] = delayCs.toByte(); raw[i+5] = (delayCs shr 8).toByte(); frames++
         }
         check(frames == 2 && raw.last() == 0x3b.toByte())
+        val firstFrame = (0 until raw.size - 2).first { index ->
+            raw[index] == 0x21.toByte() && raw[index + 1] == 0xf9.toByte() && raw[index + 2] == 4.toByte()
+        }
+        val framePair = raw.copyOfRange(firstFrame, raw.size - 1)
         val comment = UUID.randomUUID().toString().toByteArray(Charsets.US_ASCII)
-        return raw.copyOf(raw.size - 1) + byteArrayOf(0x21, 0xfe.toByte(), comment.size.toByte()) + comment + byteArrayOf(0, 0x3b)
+        return ByteArrayOutputStream().use { output ->
+            output.write(raw, 0, firstFrame)
+            repeat(cycles) { output.write(framePair) }
+            output.write(byteArrayOf(0x21, 0xfe.toByte(), comment.size.toByte()))
+            output.write(comment)
+            output.write(byteArrayOf(0, 0x3b))
+            output.toByteArray()
+        }
     }
 
     private fun waitPlayback(timeout: Long = 10_000L, condition: () -> Boolean) {
@@ -464,7 +476,7 @@ class CollectionReturnNavigationTest {
 
     @Test fun stickerManagerAnimationLifecycle() {
         val short = animationFixture(100)
-        val long = animationFixture(1200) // longer than the hard playback deadline
+        val long = animationFixture(100, cycles = 12) // 24 real frames, 24 seconds: longer than the hard playback deadline
         val records = mutableListOf<StickerRecord>()
         fun import(bytes: ByteArray): StickerRecord = StickerLibrary.importSticker(context, bytes.inputStream(), "image/gif", { true }).also {
             check(!it.duplicate); records.add(it.record)
@@ -510,7 +522,7 @@ class CollectionReturnNavigationTest {
     @OptIn(DebugOnly::class)
     @Test fun stickerImeAnimationLifecycle() {
         val token = "animate" + UUID.randomUUID().toString().replace("-", "").take(8)
-        val bytes = animationFixture(1200)
+        val bytes = animationFixture(100, cycles = 12)
         val imported = StickerLibrary.importSticker(context, bytes.inputStream(), "image/gif", { true })
         check(!imported.duplicate)
         val record = imported.record
@@ -520,7 +532,7 @@ class CollectionReturnNavigationTest {
                 openCollectionSearch(true)
                 searchWithRealKey(token)
                 tap(imeAction(R.string.futox_sticker_panel_done))
-                fun openPreview() { tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }) }
+                fun openPreview() { tap(imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") }) }
                 fun currentAnimation(): Animatable? {
                     var found: Animatable? = null
                     instrumentation.runOnMainSync {
@@ -555,10 +567,12 @@ class CollectionReturnNavigationTest {
                 tap(imeAction(R.string.futox_sticker_panel_back)); stopped(second)
                 openPreview(); val third = play()
                 // Switching the actual recipient terminates the private action before a successor can play.
-                tap(windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
-                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") })
+                val recipient = awaitEditor { it.privateConnection == null }
+                check(withNativeRecipient("multi lines send") { other -> other.requestFocus() })
+                check(withNativeRecipient("multi lines send") { other -> other.isFocused })
+                awaitEditor { it.epoch != recipient.epoch && it.privateConnection == null }
                 stopped(third)
-                check(windowNodes(AccessibilityWindowInfo.TYPE_APPLICATION).any { it.isEditable && it.text?.toString() == "recipient sentinel " })
+                check(hostText() == "recipient sentinel ")
                 check(LocalStickers.get(context).read(record) { it.readBytes() }.contentEquals(bytes))
             }
         } finally { StickerLibrary.delete(context, record, { true }) }
@@ -1578,10 +1592,12 @@ class CollectionReturnNavigationTest {
                 // Independent actions must not accidentally invoke the primary preview.
                 composeNode(hasContentDescription("${context.getString(R.string.futox_sticker_batch_favorite)}: $label") and hasClickAction())
                     .assertIsDisplayed().assertIsEnabled().performClick()
+                visibleCard(label, recordPrimary = true)
                 val unfavorite = describedOwner("${context.getString(R.string.futox_sticker_batch_unfavorite)}: $label")
                 assertTrue("Favorite state is exposed", unfavorite.isCheckable && unfavorite.isChecked)
                 composeNode(hasContentDescription("${context.getString(R.string.futox_sticker_batch_unfavorite)}: $label") and hasClickAction())
                     .assertIsDisplayed().performClick()
+                visibleCard(label, recordPrimary = true)
                 node(By.descContains("${context.getString(R.string.futox_sticker_batch_favorite)}: $label"))
                 val checkbox = describedOwner("${context.getString(R.string.futox_sticker_select)}: $label")
                 assertTrue("Selection is independently checkable", checkbox.isCheckable && !checkbox.isChecked)
@@ -1699,6 +1715,32 @@ class CollectionReturnNavigationTest {
     }
 
     private fun imeNode(predicate: (AccessibilityNodeInfo) -> Boolean) = windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD, predicate)
+
+    // Scroll only the real results grid, and only for initial discovery.
+    // Automatic return/focus assertions deliberately continue using imeNode.
+    private fun imeResult(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
+        val type = AccessibilityWindowInfo.TYPE_INPUT_METHOD
+        val deadline = android.os.SystemClock.uptimeMillis() + 20000L
+        var nextScroll = android.os.SystemClock.uptimeMillis() + 1200L
+        var backwards = false
+        var attempts = 0
+        do {
+            val nodes = windowNodes(type)
+            nodes.firstOrNull(predicate)?.let { return it }
+            val now = android.os.SystemClock.uptimeMillis()
+            if (now >= nextScroll && attempts < 12) {
+                val grid = nodes.filter { it.viewIdResourceName?.substringAfterLast('/') == "FutoxImeResults" }.singleOrNull()
+                if (grid != null) {
+                    val action = if (backwards) AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                    if (!grid.performAction(action)) backwards = true
+                    attempts++
+                }
+                nextScroll = now + 650L
+            }
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        error("Required visible result missing from the private collection grid; " + windowSummary())
+    }
     // The installed IME can cover every accessibility-visible host node. Read
     // the actual, current native recipient by fixture identity, not by its
     // expected contents or visibility, including after activity recreation.
@@ -1759,7 +1801,10 @@ class CollectionReturnNavigationTest {
         var last = "no samples"
         do {
             val owners = labeledOwners(type, matches)
-            if (owners.size == 1 && state(owners.single())) return owners.single()
+            if (owners.size == 1) {
+                val owner = owners.single()
+                if (owner.refresh() && state(owner)) return owner
+            }
             // Structural diagnostics only: never emit a private record label or payload.
             last = "owners=${owners.size}/inputFocused=${owners.count { it.isFocused }}" +
                 "/accessibilityFocused=${owners.count { it.isAccessibilityFocused }}"
@@ -1773,7 +1818,8 @@ class CollectionReturnNavigationTest {
 
     private fun imeAction(resource: Int, expected: String = context.getString(resource)) =
         labeledOwner(AccessibilityWindowInfo.TYPE_INPUT_METHOD, "IME resource $resource",
-            { exactLabel(it, expected) })
+            { if (resource == R.string.futox_seq_favorites) it.text?.toString() == expected
+                else exactLabel(it, expected) })
 
     private fun appAction(resource: Int) =
         labeledOwner(AccessibilityWindowInfo.TYPE_APPLICATION, "application resource $resource",
@@ -1935,7 +1981,7 @@ class CollectionReturnNavigationTest {
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
                 tap(imeAction(R.string.label_done_key))
                 imeNode { it.isSelected && label(it).contains(context.getString(R.string.futox_seq_favorites)) }
-                imeNode { it.isClickable && label(it).contains(record.label) }
+                imeResult { it.isClickable && label(it).contains(record.label) }
                 check(hostText() == "recipient sentinel ")
             }
         } finally { store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
@@ -1960,7 +2006,7 @@ class CollectionReturnNavigationTest {
                 tap(imeAction(R.string.settings_search_menu_title))
                 searchWithRealKey(token)
                 tap(imeAction(R.string.futox_sticker_panel_done))
-                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
+                tap(imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
                 imeNode { it.isHeading && label(it).contains(token + "a") }
                 val before = awaitEditor { it.privateConnection == null }
                 remountImeComposition()
@@ -1993,9 +2039,8 @@ class CollectionReturnNavigationTest {
             assertTrue(first.privateConnection !== second.privateConnection)
             assertRevoked(requireNotNull(first.privateConnection))
             assertTrue(editorSnapshot()?.privateConnection === second.privateConnection)
-            val other = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
-                (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
-            tap(other)
+            check(withNativeRecipient("multi lines send") { other -> other.requestFocus() })
+            check(withNativeRecipient("multi lines send") { other -> other.isFocused })
             awaitEditor { it.epoch != second.epoch && it.privateConnection == null }
             assertRevoked(requireNotNull(second.privateConnection))
             assertTrue(hostText() == "recipient sentinel ")
@@ -2071,20 +2116,22 @@ class CollectionReturnNavigationTest {
             val owner = awaitEditor { it.privateConnection != null }
             setNodeText(searchField(), "abc")
             val field = searchField()
-            check(field.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
-                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 3)
-                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, 3)
-            }))
+            // An accessibility selection action can reject an already-current range.
+            if (field.textSelectionStart != 3 || field.textSelectionEnd != 3) {
+                check(device.pressKeyCode(KeyEvent.KEYCODE_MOVE_END))
+            }
+            imeNode { it.isEditable && it.isFocused && it.textSelectionStart == 3 && it.textSelectionEnd == 3 }
             check(device.pressKeyCode(KeyEvent.KEYCODE_DPAD_LEFT))
             imeNode { it.isEditable && it.isFocused && it.textSelectionStart == 2 && it.textSelectionEnd == 2 }
             check(device.pressKeyCode(KeyEvent.KEYCODE_DEL))
             assertPrivateQuery("ac")
             check(device.pressKeyCode(KeyEvent.KEYCODE_B))
             assertPrivateQuery("abc")
-            check(searchField().performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
-                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, 3)
-                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, 3)
-            }))
+            val restored = searchField()
+            if (restored.textSelectionStart != 3 || restored.textSelectionEnd != 3) {
+                check(device.pressKeyCode(KeyEvent.KEYCODE_MOVE_END))
+            }
+            imeNode { it.isEditable && it.isFocused && it.textSelectionStart == 3 && it.textSelectionEnd == 3 }
             check(device.pressKeyCode(KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.META_SHIFT_ON))
             imeNode { it.isEditable && it.isFocused && minOf(it.textSelectionStart, it.textSelectionEnd) == 2 &&
                 maxOf(it.textSelectionStart, it.textSelectionEnd) == 3 }
@@ -2135,6 +2182,15 @@ class CollectionReturnNavigationTest {
                         awaitEditor { it.privateConnection == null }
                         assertRevoked(requireNotNull(before.privateConnection))
                         assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEditable && label(it).contains("fonta") })
+                        // A configuration restart may hide the real IME while retaining the host.
+                        if (windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).isEmpty()) {
+                            withNativeRecipient("multi lines none") { editor ->
+                                check(editor.requestFocus())
+                                val imm = requireNotNull(editor.context.getSystemService(android.view.inputmethod.InputMethodManager::class.java))
+                                imm.showSoftInput(editor, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+                            }
+                            imeNode { it.isVisibleToUser }
+                        }
                         // Re-enter at the *new* font scale; a fresh session must be usable and empty.
                         openCollectionSearch(sticker)
                         val fresh = searchField()
@@ -2166,7 +2222,7 @@ class CollectionReturnNavigationTest {
                 searchWithRealKey(token)
                 tap(imeAction(R.string.futox_sticker_panel_done))
                 withTouchExploration {
-                    val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    val card = imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
                     assertAccessibilityFocus(card) { label(it).contains(token + "a") }
                     check(card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
                     imeNode { it.isHeading && label(it).contains(token + "a") }
@@ -2196,7 +2252,7 @@ class CollectionReturnNavigationTest {
                     it.isClickable && it.isEnabled && label(it).contains(record.label) && label(it).contains("fixture insertion")
                 })
                 tap(imeAction(R.string.label_done_key))
-                val recordNode = imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                val recordNode = imeResult { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
                 val manage = imeNode { it.isEnabled && it.isClickable && it.contentDescription?.toString() ==
                     "${context.getString(R.string.futox_seq_manage)}: ${record.label}" }
                 assertImeActionTarget(recordNode)
@@ -2205,7 +2261,7 @@ class CollectionReturnNavigationTest {
                 assertTrue(recordNode.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
                     it.label?.toString() == context.getString(R.string.futox_panel_insert) })
                 withTouchExploration {
-                    val currentRecord = imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                    val currentRecord = imeResult { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
                     val currentManage = imeNode { it.isEnabled && it.isClickable && it.contentDescription?.toString() ==
                         "${context.getString(R.string.futox_seq_manage)}: ${record.label}" }
                     assertAccessibilityFocus(currentRecord) { label(it).contains(record.label) && label(it).contains("fixture insertion") }
@@ -2221,7 +2277,7 @@ class CollectionReturnNavigationTest {
                 tap(imeAction(R.string.label_search_key))
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
                 tap(imeAction(R.string.label_done_key))
-                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") })
+                tap(imeResult { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") })
                 awaitRecipientText("recipient sentinel fixture insertion")
             }
         } finally { store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
@@ -2244,15 +2300,15 @@ class CollectionReturnNavigationTest {
                 tap(imeAction(R.string.settings_search_menu_title))
                 searchWithRealKey(token)
                 tap(imeAction(R.string.futox_sticker_panel_done))
-                val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                val card = imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
                 assertImeActionTarget(card)
                 assertTrue(card.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
                     it.label?.toString() == context.getString(R.string.futox_sticker_panel_preview) })
                 withTouchExploration {
-                    val current = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    val current = imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
                     assertAccessibilityFocus(current) { label(it).contains(token + "a") }
                 }
-                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
+                tap(imeResult { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
                 imeNode { it.isHeading && label(it).contains(token + "a") }
                 tap(imeAction(R.string.futox_sticker_panel_back))
                 imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }

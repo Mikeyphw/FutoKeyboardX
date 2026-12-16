@@ -88,6 +88,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -161,7 +163,7 @@ private class StickerSearchState {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarget?, parentOpen: AtomicBoolean, searchState: StickerSearchState) {
     val context = manager.getContext()
@@ -189,6 +191,10 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
         searchConnection?.let { manager.unsetInputConnection(it) }
         searchConnection = null
         searchReleasing = false
+        // A finished private editor must not strand its results in the docked viewport.
+        if (sessionAuthorized() && (target == null || manager.isStickerTargetCurrent(target))) {
+            manager.forceActionWindowAboveKeyboard(false)
+        }
     }
     fun searchActive() = editingSearch || searchReleasing
     val restoration = remember { CollectionRestoration() }
@@ -359,7 +365,9 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         CollectionTextButton(onClick = { if (authorized() && !busy) revision++ }, enabled = !busy) { Text(stringResource(R.string.futox_panel_retry)) }
                     } else CircularProgressIndicator(Modifier.size(20.dp))
                 }
-            } else LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f),
+            } else LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f).semantics {
+                    testTag = "FutoxImeResults"; testTagsAsResourceId = true
+                },
                 contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
                 verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
                 item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {

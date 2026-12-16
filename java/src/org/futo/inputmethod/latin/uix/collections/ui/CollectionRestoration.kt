@@ -45,7 +45,7 @@ internal fun restoreCollectionRecord(state: CollectionRestoration, ids: List<Str
         withFrameNanos { }
         if (state.pending !== request || !canRestore()) { state.consume(request); return@LaunchedEffect }
         // A zero-sized viewport or detached lazy child cannot leave a ticket armed indefinitely.
-        withTimeoutOrNull(1500L) {
+        withTimeoutOrNull(5000L) {
             if (!isVisible(request.recordId, index)) scroll(index)
             if (state.pending !== request || !canRestore()) return@withTimeoutOrNull
             // A scroll request is not evidence that the correct lazy child has been laid out.
@@ -74,7 +74,7 @@ internal fun Modifier.collectionRecordFocus(state: CollectionRestoration, ready:
     LaunchedEffect(request) {
         if (request == null) return@LaunchedEffect
         // Give a just-dismissed dialog time to hand the window back. Never force accessibility focus.
-        withTimeoutOrNull(1200L) {
+        withTimeoutOrNull(3500L) {
             while (state.pending === request && canRestore()) {
                 withFrameNanos { }
                 if (state.pending !== request || !canRestore()) break

@@ -83,6 +83,8 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -1311,10 +1313,20 @@ class UixManager(private val latinIME: LatinIME) {
     var prevSize: IntSize = IntSize.Zero
     @Composable
     private fun ProvidersAndWrapper(content: @Composable () -> Unit) {
+        // Compose's ambient configuration normally comes from the attached View.
+        // A subtype-driven locale change can occur without a framework config event.
+        val frameworkConfiguration = LocalConfiguration.current
+        val locale = uiLocale.value
+        val uiConfiguration = remember(frameworkConfiguration, locale) {
+            Configuration(frameworkConfiguration).apply { if (locale != null) setLocale(locale) }
+        }
+        val resources = remember(uiConfiguration) { latinIME.createConfigurationContext(uiConfiguration).resources }
         UixThemeWrapper(latinIME.colorScheme) {
             DataStoreCacheProvider {
                 CompositionLocalProvider(
                     LocalManager provides keyboardManagerForAction,
+                    LocalConfiguration provides uiConfiguration,
+                    LocalResources provides resources,
                     LocalThemeProvider provides latinIME.getDrawableProvider(),
                     LocalLayoutDirection provides LayoutDirection.Ltr,
                     LocalFoldingState provides foldingOptions.value
@@ -1744,6 +1756,7 @@ class UixManager(private val latinIME: LatinIME) {
         }
     }
 
+    private val uiLocale = mutableStateOf<Locale?>(null)
     private var prevLocale: Locale? = null
     fun updateLocale(locale: Locale): Configuration? {
         var result: Configuration? = null
@@ -1755,6 +1768,7 @@ class UixManager(private val latinIME: LatinIME) {
                 result = config
                 updateConfiguration(config, displayMetrics)
             }
+            uiLocale.value = locale
             setContent()
         }
 
