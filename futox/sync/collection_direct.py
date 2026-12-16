@@ -55,8 +55,10 @@ def pair(evidence):
     return result
 
 
-def parse(raw):
+def parse(raw, expected=EXPECTED):
     """Verify actual AndroidJUnitRunner status bundles, in execution order."""
+    expected = set(expected)
+    require(expected and expected <= EXPECTED, 'Invalid expected roster')
     started, passed, fields = [], [], {}
     active = None
     terminal = False
@@ -72,9 +74,9 @@ def parse(raw):
             require(m and not terminal and not final, "Invalid status code")
             code = int(m[1])
             name = fields.get("test")
-            require(code in (0, 1) and fields.get("class") == CLASS and name in EXPECTED,
+            require(code in (0, 1) and fields.get("class") == CLASS and name in expected,
                     "Failed, skipped or unexpected test")
-            require(fields.get("numtests") == str(len(EXPECTED)), "Wrong reported test count")
+            require(fields.get("numtests") == str(len(expected)), "Wrong reported test count")
             current = fields.get("current")
             if code == 1:
                 require(active is None and name not in started and current == str(len(started) + 1),
@@ -100,9 +102,9 @@ def parse(raw):
             summaries.append(line.strip())
         elif line.startswith("INSTRUMENTATION_"):
             raise ValueError("Unexpected instrumentation protocol marker")
-    require(not fields and active is None and set(started) == set(passed) == EXPECTED and
-            len(started) == len(passed) == len(EXPECTED) and started == passed and
-            final == ["INSTRUMENTATION_CODE: -1"] and summaries == [f"OK ({len(EXPECTED)} tests)"],
+    require(not fields and active is None and set(started) == set(passed) == expected and
+            len(started) == len(passed) == len(expected) and started == passed and
+            final == ["INSTRUMENTATION_CODE: -1"] and summaries == [f"OK ({len(expected)} {'test' if len(expected) == 1 else 'tests'})"],
             "Incomplete or inconsistent exact test roster")
     return passed
 
@@ -173,12 +175,14 @@ def replay_snapshot(directory, phase, expected):
     return result
 
 
-def instrumentation_args():
-    return ("shell", "am", "instrument", "-w", "-r", "-e", "class", CLASS,
+def instrumentation_args(name=None):
+    require(name is None or name in EXPECTED, "Unknown scenario")
+    selector = CLASS if name is None else CLASS + "#" + name
+    return ("shell", "am", "instrument", "-w", "-r", "-e", "class", selector,
             "-e", "futoxHostedEmulator", "true", RUNNER)
 
 
-def run(evidence, attempt, *, command=adb):
+def prepare_execution(evidence, attempt, *, command=adb):
     binding = identity(attempt)
     verify_admission(evidence / f"attempt-{attempt}" / "admission", attempt)
     expected = pair(evidence)
@@ -203,6 +207,11 @@ def run(evidence, attempt, *, command=adb):
             "Unexpected instrumentation target or runner")
     before = snapshot(command, directory, "before", expected)
     require(pair(evidence) == expected, "Host APK bytes changed before execution")
+    return binding, expected, directory, fingerprint, before
+
+
+def run(evidence, attempt, *, command=adb):
+    binding, expected, directory, fingerprint, before = prepare_execution(evidence, attempt, command=command)
     args = instrumentation_args()
     try:
         result = command(*args, timeout=TIMEOUT)

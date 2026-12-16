@@ -170,7 +170,7 @@ case "${1:-}" in
         done
         printf '%s\n' "$attempt" >"$evidence/test-started.txt"
         printf '%s\n' EXECUTION_STARTED >"$evidence/state.txt"
-        python3 -B futox/sync/collection_direct.py run "$evidence" "$attempt" 2>&1 | tee "$evidence/direct.log"
+        python3 -B futox/sync/collection_isolated.py run "$evidence" "$attempt" 2>&1 | tee "$evidence/direct.log"
         verify_pair >"$evidence/apk-pair-after.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         printf '%s\n' EXECUTED >"$evidence/state.txt"
@@ -186,7 +186,7 @@ case "${1:-}" in
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         verify_pair >"$evidence/apk-pair-verified.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-verified.txt"
-        python3 -B futox/sync/collection_direct.py verify "$evidence" "$attempt" | tee "$evidence/roster.txt"
+        python3 -B futox/sync/collection_isolated.py verify "$evidence" "$attempt" | tee "$evidence/roster.txt"
         [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
         python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
         cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"

@@ -282,7 +282,7 @@ jobs:
     needs: [prepare, build]
     if: needs.prepare.outputs.changed == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    timeout-minutes: 180
     env:
       EXPECTED_SHA: ${{ needs.prepare.outputs.candidate }}
     steps:
@@ -315,7 +315,7 @@ jobs:
         run: bash futox/sync/collection-instrumentation.sh prepare
       - name: Require KVM, SDK image and sufficient AVD storage
         run: bash futox/sync/collection-instrumentation.sh preflight
-      - name: Execute all collection scenarios on a fresh API 35 emulator
+      - name: Execute isolated collection scenarios on a fresh API 35 emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
           api-level: 35
@@ -367,7 +367,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
           script: bash futox/sync/collection-instrumentation.sh run 2
-      - name: Independently verify direct instrumentation protocol, installed APKs and source inputs
+      - name: Independently verify isolated scenarios, reset evidence, APKs and source inputs
         run: bash futox/sync/collection-instrumentation.sh verify
       - name: Retain collection instrumentation reports
         if: ${{ !cancelled() }}
