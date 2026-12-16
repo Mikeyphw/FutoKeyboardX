@@ -157,6 +157,34 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('candidate.applicationPackage != context.packageName', card)
         self.assertIn('candidate.isClickable && !candidate.visibleBounds.isEmpty', card)
 
+    def test_hosted_foreground_preparation_preserves_lock_scenarios(self):
+        script = (ROOT / 'futox/sync/collection-instrumentation.sh').read_text()
+        run = script.split('\n    run)', 1)[1].split('\n    verify)', 1)[0]
+        for token in ('getprop ro.kernel.qemu', 'getprop ro.product.cpu.abi', 'shell id -u',
+                      'svc power stayon true', 'screen_off_timeout 1800000',
+                      'settings get global stay_on_while_plugged_in', 'KEYCODE_WAKEUP',
+                      'wm dismiss-keyguard', 'cmd statusbar collapse',
+                      'futoxHostedEmulator=true', 'capture_foreground before'):
+            self.assertIn(token, run)
+        self.assertLess(run.index('getprop ro.kernel.qemu'), run.index('svc power stayon true'))
+        self.assertLess(run.index('capture_foreground before'), run.index(':connectedUnstableDebugAndroidTest'))
+        self.assertNotIn('locksettings', run)
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        setup = test.split('@Before fun prepareInteractiveTest()', 1)[1].split('@After fun restoreInteractiveTest()', 1)[0]
+        for token in ('if (hostedEmulator)', 'getprop ro.kernel.qemu', 'id -u', 'device.wakeUp()',
+                      'check(foregroundReady())', 'FLAG_RETRIEVE_INTERACTIVE_WINDOWS'):
+            self.assertIn(token, setup)
+        self.assertLess(setup.index('getprop ro.kernel.qemu'), setup.index('device.wakeUp()'))
+        ready = test.split('private fun foregroundReady()', 1)[1].split('@Before', 1)[0]
+        for token in ('power.isInteractive', '!keyguard.isKeyguardLocked', '!keyguard.isDeviceLocked',
+                      'LocalCollections.unlocked(context)'):
+            self.assertIn(token, ready)
+        self.assertIn('device.sleep()', test)
+        self.assertIn('originalAutomationFlags = null', test)
+        summary = test.split('private fun windowSummary()', 1)[1].split('private fun node(', 1)[0]
+        for token in ('interactive=', 'keyguardLocked=', 'deviceLocked=', 'activeRootIsTarget=', 'automationFlags='):
+            self.assertIn(token, summary)
+
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
         for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:

@@ -1,6 +1,9 @@
 package org.futo.inputmethod.latin.uix.collections
 
 import android.content.Intent
+import android.app.KeyguardManager
+import android.os.PowerManager
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.view.KeyEvent
 import android.provider.Settings
 import android.graphics.Rect
@@ -50,6 +53,8 @@ import java.io.File
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Test
+import org.junit.Before
+import org.junit.After
 import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
 import java.security.SecureRandom
@@ -67,12 +72,67 @@ class CollectionReturnNavigationTest {
     private fun privateActivityIntent(activity: Class<out android.app.Activity>) =
         org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity.preparePrivateLaunch(Intent(context, activity))
 
+    private var originalAutomationFlags: Int? = null
+    private val hostedEmulator get() =
+        InstrumentationRegistry.getArguments().getString("futoxHostedEmulator") == "true"
+
+    private fun foregroundReady(): Boolean {
+        val power = requireNotNull(context.getSystemService(PowerManager::class.java))
+        val keyguard = requireNotNull(context.getSystemService(KeyguardManager::class.java))
+        return power.isInteractive && !keyguard.isKeyguardLocked && !keyguard.isDeviceLocked &&
+            LocalCollections.unlocked(context)
+    }
+
+    @Before fun prepareInteractiveTest() {
+        // Only the explicitly selected disposable hosted emulator may be woken or
+        // have system UI dismissed. Never unlock a physical user's device.
+        if (hostedEmulator) {
+            check(device.executeShellCommand("getprop ro.kernel.qemu").trim() == "1")
+            check(device.executeShellCommand("id -u").trim() == "2000")
+            device.wakeUp()
+            device.executeShellCommand("wm dismiss-keyguard")
+            device.executeShellCommand("cmd statusbar collapse")
+        }
+        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        while (!foregroundReady() && android.os.SystemClock.uptimeMillis() < deadline) {
+            android.os.SystemClock.sleep(100)
+        }
+        check(foregroundReady()) { "Test device is not interactive and unlocked; " + windowSummary() }
+        // Enable multi-window observation consistently, before any ActivityScenario
+        // launch, including tests using UiDevice rather than windowNode.
+        val automation = instrumentation.uiAutomation
+        val info = requireNotNull(automation.serviceInfo)
+        originalAutomationFlags = info.flags
+        info.flags = info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
+        automation.serviceInfo = info
+        check((automation.serviceInfo.flags and AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS) != 0)
+    }
+
+    @After fun restoreInteractiveTest() {
+        originalAutomationFlags?.let { flags ->
+            val automation = instrumentation.uiAutomation
+            val info = requireNotNull(automation.serviceInfo)
+            info.flags = flags
+            automation.serviceInfo = info
+        }
+        originalAutomationFlags = null
+    }
+
     // Report structural state only: never dump editor text, collection labels or screenshots.
     private fun windowSummary(): String = runCatching {
-        instrumentation.uiAutomation.windows.joinToString(",") { window ->
-            val nodes = window.root?.let { tree(it).toList() }.orEmpty()
+        val automation = instrumentation.uiAutomation
+        val power = requireNotNull(context.getSystemService(PowerManager::class.java))
+        val keyguard = requireNotNull(context.getSystemService(KeyguardManager::class.java))
+        val activeRootIsTarget = automation.rootInActiveWindow?.packageName?.toString() == context.packageName
+        val state = "interactive=${power.isInteractive}/keyguardLocked=${keyguard.isKeyguardLocked}" +
+            "/deviceLocked=${keyguard.isDeviceLocked}/activeRootIsTarget=$activeRootIsTarget" +
+            "/automationFlags=${automation.serviceInfo.flags}"
+        state + ";" + automation.windows.joinToString(",") { window ->
+            val root = window.root
+            val nodes = root?.let { tree(it).toList() }.orEmpty()
             val own = nodes.filter { it.packageName?.toString() == context.packageName }
             "type=${window.type}/active=${window.isActive}/focused=${window.isFocused}" +
+                "/rootIsTarget=${root?.packageName?.toString() == context.packageName}" +
                 "/targetNodes=${own.size}/visible=${own.count { it.isVisibleToUser }}" +
                 "/editable=${own.count { it.isEditable }}/clickable=${own.count { it.isClickable }}"
         }

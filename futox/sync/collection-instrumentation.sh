@@ -90,18 +90,39 @@ case "${1:-}" in
         [[ "$("$adb" devices | awk 'NR>1 && NF {print $1, $2}')" == 'emulator-5554 device' ]]
         [[ "$(timeout 15 "$adb" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
         [[ "$(timeout 15 "$adb" shell getprop ro.build.version.sdk | tr -d '\r')" == 35 ]]
+        [[ "$(timeout 15 "$adb" shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]]
+        [[ "$(timeout 15 "$adb" shell getprop ro.product.cpu.abi | tr -d '\r')" == x86_64 ]]
+        [[ "$(timeout 15 "$adb" shell id -u | tr -d '\r')" == 2000 ]]
         timeout 15 "$adb" shell pm path android >"$evidence/package-manager.txt"
         grep -q '^package:' "$evidence/package-manager.txt"
         timeout 15 "$adb" shell getprop ro.build.fingerprint >"$evidence/device.txt"
-        trap 'timeout 30 "$adb" logcat -d -t 3000 >"$evidence/logcat.txt" 2>&1 || true' EXIT
+        capture_foreground() {
+            local phase="$1"
+            # Collect only device/power state and window identities on this synthetic runner.
+            {
+                timeout 15 "$adb" shell dumpsys power | grep -E 'mWakefulness=|mStayOn=|mIsPowered=' || true
+                timeout 15 "$adb" shell dumpsys window | grep -E 'mCurrentFocus=|mFocusedApp=|mShowingLockscreen=|mKeyguardShowing=' || true
+            } >"$evidence/foreground-$phase.txt" 2>&1
+        }
+        trap 'capture_foreground after; timeout 30 "$adb" logcat -d -t 3000 >"$evidence/logcat.txt" 2>&1 || true' EXIT
         [[ ! -e build/outputs/androidTest-results/connected ]]
         verify_pair >"$evidence/apk-pair-before.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-before.txt"
-        "$adb" shell input keyevent 82
+        # Keep only this fresh hosted emulator awake. Never remove credentials or
+        # disable keyguard; the scenarios deliberately exercise real screen-off.
+        timeout 15 "$adb" shell svc power stayon true
+        timeout 15 "$adb" shell settings put system screen_off_timeout 1800000
+        [[ "$(timeout 15 "$adb" shell settings get system screen_off_timeout | tr -d '\r')" == 1800000 ]]
+        stay_on=$(timeout 15 "$adb" shell settings get global stay_on_while_plugged_in | tr -d '\r')
+        [[ "$stay_on" =~ ^[1-9][0-9]*$ ]]
+        timeout 15 "$adb" shell input keyevent KEYCODE_WAKEUP
+        timeout 15 "$adb" shell wm dismiss-keyguard
+        timeout 15 "$adb" shell cmd statusbar collapse
+        capture_foreground before
         for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
             "$adb" shell settings put global "$setting" 0
         done
-        ./gradlew "${args[@]}" :connectedUnstableDebugAndroidTest 2>&1 | tee "$evidence/connected.log"
+        ./gradlew "${args[@]}" -Pandroid.testInstrumentationRunnerArguments.futoxHostedEmulator=true :connectedUnstableDebugAndroidTest 2>&1 | tee "$evidence/connected.log"
         verify_pair >"$evidence/apk-pair-after.txt"
         cmp "$evidence/apk-pair.txt" "$evidence/apk-pair-after.txt"
         printf '%s\n' EXECUTED >"$evidence/state.txt"
