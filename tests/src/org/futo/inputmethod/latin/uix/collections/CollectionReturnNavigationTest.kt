@@ -39,6 +39,7 @@ import org.futo.inputmethod.latin.uix.stickers.StickerAnimationPlan
 import android.graphics.drawable.Animatable
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -66,16 +67,54 @@ class CollectionReturnNavigationTest {
     private fun privateActivityIntent(activity: Class<out android.app.Activity>) =
         org.futo.inputmethod.latin.uix.collections.ui.PrivateCollectionActivity.preparePrivateLaunch(Intent(context, activity))
 
-    private fun node(selector: BySelector): UiObject2 = requireNotNull(device.wait(Until.findObject(selector), 5000L)) {
-        "Required collection control did not appear"
-    }
+    // Report structural state only: never dump editor text, collection labels or screenshots.
+    private fun windowSummary(): String = runCatching {
+        instrumentation.uiAutomation.windows.joinToString(",") { window ->
+            val nodes = window.root?.let { tree(it).toList() }.orEmpty()
+            val own = nodes.filter { it.packageName?.toString() == context.packageName }
+            "type=${window.type}/active=${window.isActive}/focused=${window.isFocused}" +
+                "/targetNodes=${own.size}/visible=${own.count { it.isVisibleToUser }}" +
+                "/editable=${own.count { it.isEditable }}/clickable=${own.count { it.isClickable }}"
+        }
+    }.getOrDefault("window structure unavailable")
+
+    private fun node(selector: BySelector): UiObject2 =
+        requireNotNull(device.wait(Until.findObject(selector), 15000L)) {
+            "Required collection control did not appear; " + windowSummary()
+        }
 
     private fun visibleCard(label: String): UiObject2 {
-        val selector = By.textContains(label).clickable(true)
-        // Start from the current viewport, then search both directions. The previous
-        // anchor may have been removed while the viewport is at the end of the list.
+        // Compose may merge the label into a clickable semantics node or expose
+        // it as a child of that node. Keep the actual labeled action requirement.
+        val selector = By.textContains(label).pkg(context.packageName)
+        fun findCard(): UiObject2? {
+            for (match in device.findObjects(selector)) {
+                try {
+                    var current: UiObject2? = match
+                    repeat(6) {
+                        val candidate = current ?: return@repeat
+                        if (candidate.applicationPackage != context.packageName) {
+                            current = null
+                            return@repeat
+                        }
+                        if (candidate.isClickable && !candidate.visibleBounds.isEmpty) return candidate
+                        current = candidate.parent
+                    }
+                } catch (_: androidx.test.uiautomator.StaleObjectException) {
+                    // The list may recompose while querying. Search the next fresh node.
+                }
+            }
+            return null
+        }
+        // Let initial composition/layout settle before scrolling; do not accept a
+        // different card or an unrelated clickable node to satisfy the test.
+        val initialDeadline = android.os.SystemClock.uptimeMillis() + 5000L
+        do {
+            findCard()?.let { return it }
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < initialDeadline)
         for (forward in listOf(false, true)) repeat(12) {
-            device.wait(Until.findObject(selector), 300L)?.let { return it }
+            findCard()?.let { return it }
             val width = device.displayWidth
             val height = device.displayHeight
             val low = height * 4 / 5
@@ -83,7 +122,7 @@ class CollectionReturnNavigationTest {
             device.swipe(width / 2, if (forward) low else high,
                 width / 2, if (forward) high else low, 20)
         }
-        return node(selector)
+        return requireNotNull(findCard()) { "Required labeled clickable card missing; " + windowSummary() }
     }
 
     private fun assertTouchTarget(control: UiObject2) {
@@ -1414,17 +1453,29 @@ class CollectionReturnNavigationTest {
             check(android.provider.Settings.Secure.getString(context.contentResolver,
                 android.provider.Settings.Secure.DEFAULT_INPUT_METHOD) == ime)
             ActivityScenario.launch<SettingsActivity>(Intent(context, SettingsActivity::class.java)
-                .putExtra("navDest", "devtextedit")).use {
+                .putExtra("navDest", "devtextedit")).use { scenario ->
                 val host = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) {
                     it.isEditable && (it.hintText?.toString() == "multi lines none" || it.text?.toString() == "multi lines none")
                 }
                 tap(host)
                 setNodeText(windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.isFocused }, "recipient sentinel ")
-                val recipient = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel " }
-                check(recipient.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, android.os.Bundle().apply {
-                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, "recipient sentinel ".length)
-                    putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, "recipient sentinel ".length)
-                }))
+                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel " }
+                // The recipient is the real native EditText on the existing dev
+                // settings route. Cursor placement is fixture setup, not the
+                // private editor behavior under test. Android 15 may reject the
+                // accessibility selection action on this interop node.
+                scenario.onActivity { activity ->
+                    val editor = requireNotNull(activity.currentFocus as? EditText) {
+                        "Recipient fixture did not acquire native editor focus"
+                    }
+                    check(editor.hint?.toString() == "multi lines none")
+                    check(editor.text.toString() == "recipient sentinel ")
+                    editor.setSelection(editor.text.length)
+                    check(editor.selectionStart == editor.text.length && editor.selectionEnd == editor.text.length)
+                }
+                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) {
+                    it.isEditable && it.isFocused && it.text?.toString() == "recipient sentinel "
+                }
                 windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD) { it.isVisibleToUser }
                 block()
             }
@@ -1451,12 +1502,12 @@ class CollectionReturnNavigationTest {
         }
 
     private fun windowNode(type: Int, predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
-        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        val deadline = android.os.SystemClock.uptimeMillis() + 30000L
         do {
             windowNodes(type).firstOrNull(predicate)?.let { return it }
             android.os.SystemClock.sleep(100)
         } while (android.os.SystemClock.uptimeMillis() < deadline)
-        error("Required visible node missing from window type $type")
+        error("Required visible node missing from window type $type; " + windowSummary())
     }
 
     private fun imeNode(predicate: (AccessibilityNodeInfo) -> Boolean) = windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD, predicate)

@@ -121,6 +121,42 @@ class CollectionInstrumentationTests(unittest.TestCase):
         source = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/ActionTextEdit.kt').read_text()
         self.assertIn('@DebugOnly\n    internal fun debugPrivateFieldColors()', source)
 
+    def test_fixture_provider_independent_process_uses_platform_apis(self):
+        directory = ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections'
+        self.assertFalse((directory / 'LifecycleDocumentFixtureProvider.kt').exists())
+        provider = (directory / 'LifecycleDocumentFixtureProvider.java').read_text()
+        self.assertNotIn('import kotlin.', provider)
+        self.assertIn('extends ContentProvider', provider)
+        self.assertIn('StandardCharsets.UTF_8', provider)
+        self.assertIn('getCallingPackage()', provider)
+        for token in ('"open-block"', '"read-block"', '"write-block"', '"readback"',
+                      'signal.throwIfCanceled()', 'state.release.countDown()', 'state.closePeer()'):
+            self.assertIn(token, provider)
+        manifest = (ROOT / 'tests/AndroidManifest.xml').read_text()
+        self.assertIn('org.futo.inputmethod.latin.uix.collections.LifecycleDocumentFixtureProvider', manifest)
+        self.assertIn('org.futo.inputmethod.latin.tests.lifecycle-documents', manifest)
+
+    def test_native_recipient_fixture_and_structural_diagnostics(self):
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        body = test.split('private fun withImeEditor(', 1)[1].split('private fun tree(', 1)[0]
+        for token in ('tap(host)', 'setNodeText(', 'activity.currentFocus as? EditText',
+                      'editor.hint?.toString() == "multi lines none"',
+                      'editor.text.toString() == "recipient sentinel "',
+                      'editor.setSelection(editor.text.length)',
+                      'editor.selectionStart == editor.text.length && editor.selectionEnd == editor.text.length',
+                      'windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD)', 'block()'):
+            self.assertIn(token, body)
+        self.assertLess(body.index('editor.setSelection('), body.index('block()'))
+        summary = test.split('private fun windowSummary()', 1)[1].split('private fun node(', 1)[0]
+        for token in ('targetNodes=', 'visible=', 'editable=', 'clickable='):
+            self.assertIn(token, summary)
+        for token in ('.text', 'contentDescription', 'dumpWindowHierarchy', 'takeScreenshot'):
+            self.assertNotIn(token, summary)
+        card = test.split('private fun visibleCard(', 1)[1].split('private fun assertTouchTarget(', 1)[0]
+        self.assertIn('By.textContains(label).pkg(context.packageName)', card)
+        self.assertIn('candidate.applicationPackage != context.packageName', card)
+        self.assertIn('candidate.isClickable && !candidate.visibleBounds.isEmpty', card)
+
     def test_hardware_routing_and_automatic_focus_observation(self):
         ime = (ROOT / 'java/src/org/futo/inputmethod/latin/LatinIME.kt').read_text()
         for event, down in [('onKeyDown', 'true'), ('onKeyUp', 'false')]:
