@@ -92,12 +92,14 @@ internal class StickerAnimationView(context: Context) : AppCompatImageView(conte
     override fun onWindowVisibilityChanged(visibility: Int) {
         super.onWindowVisibilityChanged(visibility)
         if (!isAttachedToWindow) return
-        if (visibility != View.VISIBLE) finish() else startIfVisible()
+        // AndroidView can report its initial hidden layout before update binds
+        // a playback ticket. Only loss of visibility of a bound request revokes it.
+        if (visibility != View.VISIBLE) { if (completion != null) finish() } else startIfVisible()
     }
     override fun onVisibilityAggregated(isVisible: Boolean) {
         super.onVisibilityAggregated(isVisible)
         if (!isAttachedToWindow) return
-        if (!isVisible) finish() else startIfVisible()
+        if (!isVisible) { if (completion != null) finish() } else startIfVisible()
     }
     override fun onDetachedFromWindow() {
         finish()

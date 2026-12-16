@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -180,14 +182,14 @@ private fun PrivateSequenceSearch(query: String, enabled: Boolean, onQuery: (Str
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun SequenceManagerCard(record: SequenceRecord, enabled: Boolean, restoration: CollectionRestoration, ready: RecordRestorationRequest?, authorized: () -> Boolean, onEdit: () -> Unit, onFavorite: () -> Unit, onMenu: () -> Unit) {
     val focus = Modifier.collectionRecordFocus(restoration, ready, record.id, enabled, authorized)
     CollectionOutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f; testTag = "FutoxRecordPrimary"; testTagsAsResourceId = true }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(R.string.user_dict_settings_context_menu_edit_title),
                 onLongClickLabel = stringResource(R.string.futox_seq_manage), onClick = onEdit, onLongClick = onMenu), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                 if (record.label.isNotEmpty()) Text(record.label, style = MaterialTheme.typography.titleSmall,

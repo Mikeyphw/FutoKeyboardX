@@ -277,6 +277,36 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertLess(returned.index('choose()'), returned.index('debugPendingDocumentCode() == null'))
         self.assertIn('records.map { it.id } == before', returned)
 
+    def test_hf22_recipient_identity_and_exact_control_owners(self):
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        host = test.split('private fun hostText()', 1)[1].split('private fun label(', 1)[0]
+        self.assertIn('scenario.onActivity', host)
+        self.assertIn('filterIsInstance<EditText>()', host)
+        self.assertIn('withNativeRecipient("multi lines none")', host)
+        self.assertIn('it.hint?.toString() == hint', host)
+        self.assertIn('withNativeRecipient("multi lines send") { other -> other.requestFocus() }', test)
+        self.assertIn('awaitRecipientText("recipient sentinel fixture insertion")', test)
+        self.assertIn('editor.text.toString()', host)
+        self.assertNotIn('startsWith(', host)
+        self.assertNotIn('isVisibleToUser', host)
+        search = test.split('private fun searchWithRealKey(', 1)[1].split('private fun assertImeActionTarget(', 1)[0]
+        self.assertLess(search.index('val before = hostText()'), search.index('setNodeText('))
+        self.assertEqual(search.count('hostText() == before'), 2)
+        opening = test.split('private fun openAction(', 1)[1].split('private fun searchField(', 1)[0]
+        self.assertIn('"FutoxAction_$resource"', opening)
+        self.assertIn('owners.size == 1', opening)
+        self.assertIn('FLAG_REQUEST_TOUCH_EXPLORATION_MODE', test)
+        self.assertIn('manager.isTouchExplorationEnabled', test)
+        self.assertIn('info.flags = flags', test)
+        for path in ('collections/ui/SequenceManagerScreen.kt', 'stickers/StickerManagerScreen.kt'):
+            screen = (ROOT / 'java/src/org/futo/inputmethod/latin/uix' / path).read_text()
+            self.assertIn('testTag = "FutoxRecordPrimary"; testTagsAsResourceId = true', screen)
+        actionbar = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/ActionBar.kt').read_text()
+        self.assertEqual(actionbar.count('testTag = "FutoxAction_${action.name}"'), 2)
+        view = (ROOT / 'java/src/org/futo/inputmethod/latin/uix/stickers/StickerAnimationView.kt').read_text()
+        self.assertEqual(view.count('if (completion != null) finish()'), 2)
+        self.assertIn('override fun onDetachedFromWindow() {\n        finish()', view)
+
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         owner = test.split('private fun labeledOwners(', 1)[1].split('private fun exactLabel(', 1)[0]

@@ -11,6 +11,8 @@ import org.futo.inputmethod.latin.HideKeyboardWhenHardKeyboardConnected
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import org.futo.inputmethod.latin.uix.ActionBarExpanded
+import org.futo.inputmethod.latin.uix.ActionBarScrollIndexSetting
+import org.futo.inputmethod.latin.uix.ActionBarScrollOffsetSetting
 import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionContrast
 import org.futo.inputmethod.latin.uix.DebugOnly
@@ -18,6 +20,7 @@ import org.futo.inputmethod.latin.uix.UixManagerInstanceForDebug
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.EditorInfo
 import org.futo.inputmethod.latin.uix.actions.FavoriteActions
+import org.futo.inputmethod.latin.uix.actions.PinnedActions
 import org.futo.inputmethod.latin.uix.getSettingBlocking
 import org.futo.inputmethod.latin.uix.setSettingBlocking
 import org.futo.inputmethod.latin.uix.settings.SettingsActivity
@@ -240,11 +243,25 @@ class CollectionReturnNavigationTest {
             "Required collection control did not appear; " + windowSummary()
         }
 
-    private fun visibleCard(label: String): UiObject2 {
+    private fun visibleCard(label: String, recordPrimary: Boolean = false): UiObject2 {
         // Compose may merge the label into a clickable semantics node or expose
         // it as a child of that node. Keep the actual labeled action requirement.
         val selector = By.textContains(label).pkg(context.packageName)
         fun findCard(): UiObject2? {
+            if (recordPrimary) {
+                // A stable, non-record-specific identity distinguishes the primary
+                // action from favorite, selection, and overflow actions.
+                val owners = device.findObjects(By.res("FutoxRecordPrimary").pkg(context.packageName))
+                    .filter { candidate ->
+                        try {
+                            candidate.isEnabled && candidate.isClickable && !candidate.visibleBounds.isEmpty &&
+                                (candidate.text?.contains(label) == true ||
+                                    candidate.contentDescription?.contains(label) == true ||
+                                    candidate.findObject(selector) != null)
+                        } catch (_: androidx.test.uiautomator.StaleObjectException) { false }
+                    }
+                return owners.singleOrNull()
+            }
             for (match in device.findObjects(selector)) {
                 try {
                     var current: UiObject2? = match
@@ -395,7 +412,7 @@ class CollectionReturnNavigationTest {
             fun entry() = LocalStickers.previewCacheEntry(imported.record, StickerLimits.THUMBNAIL_EDGE)
             ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java)
                 .putExtra("sticker_group", group)).use {
-                visibleCard(token + "a")
+                visibleCard(token + "a", recordPrimary = true)
                 val deadline = android.os.SystemClock.uptimeMillis() + 10_000L
                 while (entry() == null && android.os.SystemClock.uptimeMillis() < deadline) android.os.SystemClock.sleep(50)
                 val managerEntry = requireNotNull(entry())
@@ -1359,7 +1376,7 @@ class CollectionReturnNavigationTest {
             val intent = privateActivityIntent(SequenceManagerActivity::class.java)
                 .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)
             ActivityScenario.launch<SequenceManagerActivity>(intent).use {
-                val action = visibleCard(first.label)
+                val action = visibleCard(first.label, recordPrimary = true)
                 assertTouchTarget(action)
                 assertTouchTarget(describedOwner("${context.getString(R.string.futox_seq_manage)}: ${first.label}"))
                 composeNode(hasText(first.label) and hasClickAction()).assertIsDisplayed()
@@ -1369,12 +1386,12 @@ class CollectionReturnNavigationTest {
                 check(store.library().query(SequenceFilter.COLLECTION, group).last().id == first.id)
                 device.pressBack()
                 recordOwner(first.label) { it.isFocused }
-                visibleCard(first.label)
+                visibleCard(first.label, recordPrimary = true)
                 composeNode(hasText(first.label) and hasClickAction()).assertIsDisplayed().performClick()
                 composeNode(hasText(context.getString(R.string.user_dict_settings_context_menu_edit_title))).assertIsDisplayed()
                 store.deleteSequence(first)
                 device.pressBack()
-                visibleCard(second.label)
+                visibleCard(second.label, recordPrimary = true)
                 assertFalse(device.hasObject(By.textContains(first.label)))
                 assertFalse(store.library().query(SequenceFilter.COLLECTION, group).any { it.id == first.id })
             }
@@ -1398,19 +1415,48 @@ class CollectionReturnNavigationTest {
         }
     }
 
+    private fun withTouchExploration(block: () -> Unit) {
+        val automation = instrumentation.uiAutomation
+        val info = requireNotNull(automation.serviceInfo)
+        val flags = info.flags
+        val manager = requireNotNull(context.getSystemService(android.view.accessibility.AccessibilityManager::class.java))
+        val previous = manager.isTouchExplorationEnabled
+        fun awaitMode(enabled: Boolean) {
+            val deadline = android.os.SystemClock.uptimeMillis() + 5000L
+            do {
+                if (manager.isTouchExplorationEnabled == enabled) return
+                android.os.SystemClock.sleep(50)
+            } while (android.os.SystemClock.uptimeMillis() < deadline)
+            error("Accessibility touch-exploration mode did not settle")
+        }
+        try {
+            info.flags = flags or AccessibilityServiceInfo.FLAG_REQUEST_TOUCH_EXPLORATION_MODE
+            automation.serviceInfo = info
+            // Compose's accessibility-focus action requires a real touch-exploration
+            // client. Window retrieval alone is not a screen-reader configuration.
+            awaitMode(true)
+            block()
+        } finally {
+            info.flags = flags
+            automation.serviceInfo = info
+            awaitMode(previous)
+        }
+    }
+
     private fun assertManagerAutomaticReturn(recordLabel: String, detailTitle: Int, duringDetails: () -> Unit = {}) {
-        val app = AccessibilityWindowInfo.TYPE_APPLICATION
-        visibleCard(recordLabel)
-        val card = recordOwner(recordLabel)
-        if (!card.isAccessibilityFocused) check(card.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
-        val focused = recordOwner(recordLabel) { it.isAccessibilityFocused }
-        check(focused.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-        node(By.text(context.getString(detailTitle)))
-        duringDetails()
-        device.pressBack()
-        // Never force screen-reader focus after navigation. Both observations must succeed.
-        recordOwner(recordLabel) { it.isFocused }
-        recordOwner(recordLabel) { it.isAccessibilityFocused }
+        visibleCard(recordLabel, recordPrimary = true)
+        withTouchExploration {
+            val card = recordOwner(recordLabel)
+            if (!card.isAccessibilityFocused) check(card.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS))
+            val focused = recordOwner(recordLabel) { it.isAccessibilityFocused }
+            check(focused.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            node(By.text(context.getString(detailTitle)))
+            duringDetails()
+            device.pressBack()
+            // Never force screen-reader focus after navigation. Both observations must succeed.
+            recordOwner(recordLabel) { it.isFocused }
+            recordOwner(recordLabel) { it.isAccessibilityFocused }
+        }
     }
 
     @Test fun sequenceManagerAutomaticAccessibilityFocusReturn() {
@@ -1471,7 +1517,7 @@ class CollectionReturnNavigationTest {
         try {
             ActivityScenario.launch<SequenceManagerActivity>(privateActivityIntent(SequenceManagerActivity::class.java)
                 .putExtra(SequenceManagerActivity.EXTRA_COLLECTION, group)).use {
-                visibleCard(record.label).click()
+                visibleCard(record.label, recordPrimary = true).click()
                 node(By.text(context.getString(R.string.user_dict_settings_context_menu_edit_title)))
                 device.pressBack()
                 recordOwner(record.label) { it.isFocused }
@@ -1521,7 +1567,7 @@ class CollectionReturnNavigationTest {
             }
             ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java)
                 .putExtra("sticker_group", group)).use {
-                val primary = visibleCard(label)
+                val primary = visibleCard(label, recordPrimary = true)
                 assertTouchTarget(primary)
                 val select = describedOwner("${context.getString(R.string.futox_sticker_select)}: $label")
                 assertTouchTarget(select)
@@ -1543,7 +1589,7 @@ class CollectionReturnNavigationTest {
                 composeNode(selectMatcher).assertIsDisplayed().performClick()
                 describedOwner("${context.getString(R.string.futox_sticker_select)}: $label") { it.isCheckable && it.isChecked }
                 composeNode(selectMatcher).assertIsDisplayed().performClick()
-                visibleCard(label)
+                visibleCard(label, recordPrimary = true)
                 composeNode(hasText(label) and hasClickAction()).assertIsDisplayed().performClick()
                 composeNode(hasText(context.getString(R.string.futox_sticker_details))).assertIsDisplayed()
                 device.pressBack()
@@ -1556,6 +1602,8 @@ class CollectionReturnNavigationTest {
     }
     /** Exercise the real installed IME against a production settings text editor. The
      * disposable emulator gate selects this IME; restore settings even on assertion failure. */
+    private var recipientScenario: ActivityScenario<SettingsActivity>? = null
+
     private fun withImeEditor(block: () -> Unit) {
         val imm = requireNotNull(context.getSystemService(android.view.inputmethod.InputMethodManager::class.java))
         val ime = imm.inputMethodList.single { it.packageName == context.packageName }.id
@@ -1564,6 +1612,9 @@ class CollectionReturnNavigationTest {
         require(!previous.isNullOrBlank()) { "No previous IME to restore" }
         val wasEnabled = imm.enabledInputMethodList.any { it.id == ime }
         val favorites = context.getSettingBlocking(FavoriteActions)
+        val pinned = context.getSettingBlocking(PinnedActions)
+        val scrollIndex = context.getSettingBlocking(ActionBarScrollIndexSetting)
+        val scrollOffset = context.getSettingBlocking(ActionBarScrollOffsetSetting)
         val expanded = context.getSettingBlocking(ActionBarExpanded)
         val displayed = context.getSettingBlocking(ActionBarDisplayedSetting)
         val hideWithHardware = context.getSettingBlocking(HideKeyboardWhenHardKeyboardConnected)
@@ -1574,6 +1625,10 @@ class CollectionReturnNavigationTest {
             info.flags = previousFlags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             automation.serviceInfo = info
             context.setSettingBlocking(FavoriteActions.key, "stickers,emoji")
+            // Avoid duplicate action bar owners and a persisted offscreen LazyRow.
+            context.setSettingBlocking(PinnedActions.key, "")
+            context.setSettingBlocking(ActionBarScrollIndexSetting.key, 0)
+            context.setSettingBlocking(ActionBarScrollOffsetSetting.key, 0)
             context.setSettingBlocking(ActionBarExpanded.key, true)
             context.setSettingBlocking(ActionBarDisplayedSetting.key, true)
             context.setSettingBlocking(HideKeyboardWhenHardKeyboardConnected.key, false)
@@ -1605,12 +1660,17 @@ class CollectionReturnNavigationTest {
                     it.isEditable && it.isFocused && it.text?.toString() == "recipient sentinel "
                 }
                 windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD) { it.isVisibleToUser }
-                block()
+                check(recipientScenario == null)
+                recipientScenario = scenario
+                try { block() } finally { recipientScenario = null }
             }
         } finally {
             device.executeShellCommand("ime set $previous")
             if (!wasEnabled) device.executeShellCommand("ime disable $ime")
             context.setSettingBlocking(FavoriteActions.key, favorites)
+            context.setSettingBlocking(PinnedActions.key, pinned)
+            context.setSettingBlocking(ActionBarScrollIndexSetting.key, scrollIndex)
+            context.setSettingBlocking(ActionBarScrollOffsetSetting.key, scrollOffset)
             context.setSettingBlocking(ActionBarExpanded.key, expanded)
             context.setSettingBlocking(ActionBarDisplayedSetting.key, displayed)
             context.setSettingBlocking(HideKeyboardWhenHardKeyboardConnected.key, hideWithHardware)
@@ -1639,7 +1699,37 @@ class CollectionReturnNavigationTest {
     }
 
     private fun imeNode(predicate: (AccessibilityNodeInfo) -> Boolean) = windowNode(AccessibilityWindowInfo.TYPE_INPUT_METHOD, predicate)
-    private fun hostText() = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.startsWith("recipient sentinel ") == true }.text.toString()
+    // The installed IME can cover every accessibility-visible host node. Read
+    // the actual, current native recipient by fixture identity, not by its
+    // expected contents or visibility, including after activity recreation.
+    private fun hostText(): String = withNativeRecipient("multi lines none") { editor -> editor.text.toString() }
+
+    private fun <T : Any> withNativeRecipient(hint: String, action: (EditText) -> T): T {
+        val scenario = requireNotNull(recipientScenario) { "No admitted recipient activity" }
+        var result: T? = null
+        scenario.onActivity { activity ->
+            fun descendants(view: View): Sequence<View> = sequence {
+                yield(view)
+                if (view is ViewGroup) for (index in 0 until view.childCount) {
+                    yieldAll(descendants(view.getChildAt(index)))
+                }
+            }
+            val editor = descendants(activity.window.decorView).filterIsInstance<EditText>()
+                .filter { it.hint?.toString() == hint }.single()
+            check(editor.isAttachedToWindow)
+            result = action(editor)
+        }
+        return requireNotNull(result)
+    }
+
+    private fun awaitRecipientText(expected: String) {
+        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        do {
+            if (hostText() == expected) return
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        error("Native recipient did not receive the expected insertion")
+    }
     private fun label(node: AccessibilityNodeInfo) = listOfNotNull(node.text, node.contentDescription).joinToString(" ")
     // Compose may expose the icon/text as a separate virtual child. Resolve only
     // the nearest enabled clickable owner in the same target package/window;
@@ -1666,12 +1756,16 @@ class CollectionReturnNavigationTest {
                              matches: (AccessibilityNodeInfo) -> Boolean,
                              state: (AccessibilityNodeInfo) -> Boolean = { true }): AccessibilityNodeInfo {
         val deadline = android.os.SystemClock.uptimeMillis() + 15000L
+        var last = "no samples"
         do {
             val owners = labeledOwners(type, matches)
             if (owners.size == 1 && state(owners.single())) return owners.single()
+            // Structural diagnostics only: never emit a private record label or payload.
+            last = "owners=${owners.size}/inputFocused=${owners.count { it.isFocused }}" +
+                "/accessibilityFocused=${owners.count { it.isAccessibilityFocused }}"
             android.os.SystemClock.sleep(100)
         } while (android.os.SystemClock.uptimeMillis() < deadline)
-        error("Required unique enabled action missing ($description); " + windowSummary())
+        error("Required unique enabled action or state missing ($description); $last; " + windowSummary())
     }
 
     private fun exactLabel(node: AccessibilityNodeInfo, expected: String) =
@@ -1687,7 +1781,13 @@ class CollectionReturnNavigationTest {
 
     private fun recordOwner(recordLabel: String, state: (AccessibilityNodeInfo) -> Boolean = { true }) =
         labeledOwner(AccessibilityWindowInfo.TYPE_APPLICATION, "record primary action",
-            { it.text?.contains(recordLabel) == true }, state)
+            { owner ->
+                owner.viewIdResourceName?.substringAfterLast('/') == "FutoxRecordPrimary" &&
+                    tree(owner).any { child ->
+                        child.packageName?.toString() == context.packageName && child.windowId == owner.windowId &&
+                            (child.text?.contains(recordLabel) == true || child.contentDescription?.contains(recordLabel) == true)
+                    }
+            }, state)
 
     private fun describedOwner(description: String, state: (AccessibilityNodeInfo) -> Boolean = { true }) =
         labeledOwner(AccessibilityWindowInfo.TYPE_APPLICATION, "described action",
@@ -1717,7 +1817,13 @@ class CollectionReturnNavigationTest {
         val deadline = android.os.SystemClock.uptimeMillis() + 15000L
         var expanded = false
         do {
-            val owners = labeledOwners(type) { exactLabel(it, expected) }
+            val owners = labeledOwners(type) { owner ->
+                owner.viewIdResourceName?.substringAfterLast('/') == "FutoxAction_$resource" &&
+                    tree(owner).any { child ->
+                        child.packageName?.toString() == context.packageName && child.windowId == owner.windowId &&
+                            exactLabel(child, expected)
+                    }
+            }
             if (owners.size == 1) {
                 tap(owners.single())
                 return
@@ -1734,8 +1840,10 @@ class CollectionReturnNavigationTest {
     private fun searchField() = imeNode { it.isEditable && it.isFocused &&
         it.hintText?.toString() == context.getString(R.string.settings_search_menu_title) }
     private fun searchWithRealKey(prefix: String) {
-        setNodeText(searchField(), prefix)
         val before = hostText()
+        assertTrue("Recipient fixture must be unchanged before private input", before == "recipient sentinel ")
+        setNodeText(searchField(), prefix)
+        assertTrue("Private text replacement must not reach recipient", hostText() == before)
         // Use the real keyboard key's accessibility bounds, not injected recipient text.
         val key = imeNode { it.className?.toString() == "android.inputmethodservice.Keyboard\$Key" &&
             it.contentDescription?.toString()?.equals("a", ignoreCase = true) == true }
@@ -2057,18 +2165,20 @@ class CollectionReturnNavigationTest {
                 openCollectionSearch(true)
                 searchWithRealKey(token)
                 tap(imeAction(R.string.futox_sticker_panel_done))
-                val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
-                assertAccessibilityFocus(card) { label(it).contains(token + "a") }
-                check(card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                imeNode { it.isHeading && label(it).contains(token + "a") }
-                val back = imeAction(R.string.futox_sticker_panel_back)
-                assertAccessibilityFocus(back) { label(it) == context.getString(R.string.futox_sticker_panel_back) }
-                check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-                // No accessibility-focus request after return. Observe actual platform behavior;
-                // the input-focus assertion alone must NOT satisfy the accessibility requirement.
-                imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }
-                imeNode { it.isEnabled && it.isClickable && it.isAccessibilityFocused && label(it).contains(token + "a") }
-                assertTrue(hostText() == "recipient sentinel ")
+                withTouchExploration {
+                    val card = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    assertAccessibilityFocus(card) { label(it).contains(token + "a") }
+                    check(card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                    imeNode { it.isHeading && label(it).contains(token + "a") }
+                    val back = imeAction(R.string.futox_sticker_panel_back)
+                    assertAccessibilityFocus(back) { label(it) == context.getString(R.string.futox_sticker_panel_back) }
+                    check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                    // No accessibility-focus request after return. Observe actual platform behavior;
+                    // the input-focus assertion alone must NOT satisfy the accessibility requirement.
+                    imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }
+                    imeNode { it.isEnabled && it.isClickable && it.isAccessibilityFocused && label(it).contains(token + "a") }
+                    assertTrue(hostText() == "recipient sentinel ")
+                }
             }
         } finally { StickerLibrary.delete(context, imported.record, { true }) }
     }
@@ -2094,12 +2204,17 @@ class CollectionReturnNavigationTest {
                 assertTraversalPair(recordNode, manage)
                 assertTrue(recordNode.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
                     it.label?.toString() == context.getString(R.string.futox_panel_insert) })
-                assertAccessibilityFocus(recordNode) { label(it).contains(record.label) && label(it).contains("fixture insertion") }
-                assertAccessibilityFocus(manage) { it.contentDescription?.toString() == manage.contentDescription?.toString() }
-                assertTrue("Traversal targets must be distinct", recordNode != manage)
-                assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any {
-                    it.isAccessibilityFocused && label(it).contains(record.label) && label(it).contains("fixture insertion")
-                })
+                withTouchExploration {
+                    val currentRecord = imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                    val currentManage = imeNode { it.isEnabled && it.isClickable && it.contentDescription?.toString() ==
+                        "${context.getString(R.string.futox_seq_manage)}: ${record.label}" }
+                    assertAccessibilityFocus(currentRecord) { label(it).contains(record.label) && label(it).contains("fixture insertion") }
+                    assertAccessibilityFocus(currentManage) { it.contentDescription?.toString() == currentManage.contentDescription?.toString() }
+                    assertTrue("Traversal targets must be distinct", currentRecord != currentManage)
+                    assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any {
+                        it.isAccessibilityFocused && label(it).contains(record.label) && label(it).contains("fixture insertion")
+                    })
+                }
                 imeNode { it.isHeading && it.liveRegion == android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE &&
                     label(it).contains(context.getString(R.string.futox_panel_results, 1)) }
                 // Reopen search: the existing private query is retained, never copied to the host.
@@ -2107,7 +2222,7 @@ class CollectionReturnNavigationTest {
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
                 tap(imeAction(R.string.label_done_key))
                 tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(record.label) && label(it).contains("fixture insertion") })
-                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.text?.toString() == "recipient sentinel fixture insertion" }
+                awaitRecipientText("recipient sentinel fixture insertion")
             }
         } finally { store.library().sequences.firstOrNull { it.id == record.id }?.let(store::deleteSequence) }
     }
@@ -2133,8 +2248,11 @@ class CollectionReturnNavigationTest {
                 assertImeActionTarget(card)
                 assertTrue(card.actionList.any { it.id == AccessibilityNodeInfo.ACTION_CLICK &&
                     it.label?.toString() == context.getString(R.string.futox_sticker_panel_preview) })
-                assertAccessibilityFocus(card) { label(it).contains(token + "a") }
-                tap(card)
+                withTouchExploration {
+                    val current = imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") }
+                    assertAccessibilityFocus(current) { label(it).contains(token + "a") }
+                }
+                tap(imeNode { it.isEnabled && it.isClickable && label(it).contains(token + "a") })
                 imeNode { it.isHeading && label(it).contains(token + "a") }
                 tap(imeAction(R.string.futox_sticker_panel_back))
                 imeNode { it.isEnabled && it.isClickable && it.isFocused && label(it).contains(token + "a") }
@@ -2145,11 +2263,11 @@ class CollectionReturnNavigationTest {
                 // A different host editor invalidates the captured recipient even while search owns input.
                 tap(imeAction(R.string.settings_search_menu_title))
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
-                val other = windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable &&
-                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
-                tap(other)
-                windowNode(AccessibilityWindowInfo.TYPE_APPLICATION) { it.isEditable && it.isFocused &&
-                    (it.hintText?.toString() == "multi lines send" || it.text?.toString() == "multi lines send") }
+                // A full-height private IME can obscure the entire recipient.
+                // Request focus through the real host View API, not an IME hook or
+                // a synthetic replacement connection. Android must route the change.
+                check(withNativeRecipient("multi lines send") { other -> other.requestFocus() })
+                check(withNativeRecipient("multi lines send") { other -> other.isFocused })
                 imeNode { it.isClickable && it.contentDescription?.toString() == context.getString(R.string.futox_sticker_title) }
                 assertFalse(windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).any { it.isEditable || label(it).contains(token + "a") })
                 openAction(R.string.futox_sticker_title)

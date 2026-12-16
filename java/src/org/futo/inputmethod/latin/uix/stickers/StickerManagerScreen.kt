@@ -15,6 +15,8 @@ import org.futo.inputmethod.latin.uix.collections.ui.CollectionOutlinedCard
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import org.futo.inputmethod.latin.uix.collections.ui.CollectionRestoration
 import org.futo.inputmethod.latin.uix.collections.ui.RecordRestorationRequest
@@ -218,7 +220,7 @@ internal fun StickerManagerScreen(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enabled: Boolean, selecting: Boolean, selected: Boolean, previewLimit: Dp, restoration: CollectionRestoration, ready: RecordRestorationRequest?, authorized: () -> Boolean, onOpen: () -> Unit, onSelect: () -> Unit, onMenu: () -> Unit, onFavorite: () -> Unit) {
     val focus = Modifier.collectionRecordFocus(restoration, ready, record.id, enabled, authorized)
@@ -227,7 +229,7 @@ private fun StickerManagerCard(record: StickerRecord, info: StickerDetails, enab
     val selectionLabel = "${stringResource(R.string.futox_sticker_select)}: ${collectionDisplayFragment(name)}"
     CollectionOutlinedCard(Modifier.fillMaxWidth(), selected = selected) {
         Column(Modifier.padding(CollectionSpacing.medium).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
-            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).then(focus).semantics { traversalIndex = 0f; testTag = "FutoxRecordPrimary"; testTagsAsResourceId = true }.collectionControlState(enabled).combinedClickable(enabled = enabled, role = Role.Button,
                 onClickLabel = stringResource(if (selecting) R.string.futox_sticker_select else R.string.futox_sticker_details),
                 onClick = onOpen, onLongClickLabel = selectionLabel, onLongClick = onSelect)) {
                 BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
