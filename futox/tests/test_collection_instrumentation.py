@@ -265,6 +265,18 @@ class CollectionInstrumentationTests(unittest.TestCase):
                      'sequenceManagerAutomaticAccessibilityFocusReturn', 'stickerManagerAutomaticAccessibilityFocusReturn'):
             self.assertNotIn(name, names)
 
+    def test_sticker_picker_action_owner_after_cancellation(self):
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        body = test.split('@Test fun stickerDocumentPickerRejectsObsoleteResult()', 1)[1].split('\n    }', 1)[0]
+        self.assertIn('fun choose() = appAction(R.string.futox_import_choose)', body)
+        self.assertEqual(body.count('tap(choose())'), 2)
+        self.assertNotIn('node(choose)', body)
+        returned = body.rsplit('device.pressBack()', 1)[1]
+        self.assertIn('choose()', returned)
+        self.assertNotIn('tap(choose())', returned)
+        self.assertLess(returned.index('choose()'), returned.index('debugPendingDocumentCode() == null'))
+        self.assertIn('records.map { it.id } == before', returned)
+
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
         owner = test.split('private fun labeledOwners(', 1)[1].split('private fun exactLabel(', 1)[0]

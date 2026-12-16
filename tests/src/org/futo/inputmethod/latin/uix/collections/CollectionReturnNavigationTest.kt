@@ -587,7 +587,7 @@ class CollectionReturnNavigationTest {
                 check(activity.debugPendingDocumentCode() == second)
             }
             device.pressBack()
-            node(choose)
+            choose() // Observe the enabled action owner after framework cancellation.
             scenario.onActivity { check(it.debugPendingDocumentCode() == null) }
             assertTrue(StickerLibrary.catalog(context).records.map { it.id } == before)
         }
