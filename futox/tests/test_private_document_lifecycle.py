@@ -49,7 +49,10 @@ class PrivateDocumentLifecycleTests(unittest.TestCase):
             self.assertIn(token, holder)
         self.assertIn('selected?.takeIf { data?.records?.contains(it) == true }', sticker)
         self.assertIn('if (data == null)', sticker)
-        self.assertIn('} else LazyVerticalGrid', sticker)
+        self.assertIn('val gridState = if (record == null) browseGridState else detailGridState', sticker)
+        self.assertIn('} else key(record?.id) { LazyVerticalGrid', sticker)
+        grid = sticker.split('} else key(record?.id) { LazyVerticalGrid', 1)[1].split('contentPadding =', 1)[0]
+        self.assertIn('state = gridState', grid)
         self.assertIn('searchState.mounts.isCurrent(mount)', sticker)
         self.assertEqual(sticker.count('searchState.mounts.beginOperation(mount)'), 2)
         self.assertEqual(sticker.count('searchState.mounts.finishOperation(mount)'), 2)
