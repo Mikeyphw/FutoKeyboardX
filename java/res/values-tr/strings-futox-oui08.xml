@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Bu giriş alanında diziler kullanılamıyor.</string>
+    <string name="futox_panel_retry">Yeniden dene</string>
+    <string name="futox_panel_results">Diziler: %1$d</string>
+    <string name="futox_panel_finish_search">Dizileri eklemek veya yönetmek için aramayı bitirin.</string>
+    <string name="futox_panel_no_history">Bu giriş alanında yeni dizi kullanımı kaydedilmez.</string>
+    <string name="futox_panel_history_failed">Eklendi ancak yakın geçmiş güncellenemedi.</string>
+    <string name="futox_panel_empty">Kayıtlı dizi yok. Başlamak için bir dizi oluşturun.</string>
+    <string name="futox_panel_insert">Dizi ekle</string>
+    <string name="futox_panel_clear_confirm">Yakın dizi geçmişi temizlensin mi? Kayıtlı diziler ve favoriler korunur.</string>
+    <string name="futox_panel_clear_search">Dizi aramasını temizle</string>
+</resources>

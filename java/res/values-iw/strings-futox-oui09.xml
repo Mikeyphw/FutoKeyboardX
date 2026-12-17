@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">ניקוי חיפוש</string>
+    <string name="futox_sticker_panel_done">סיום</string>
+    <string name="futox_sticker_panel_back">חזרה למדבקות</string>
+    <string name="futox_sticker_panel_finish_search">יש לסיים את החיפוש כדי לצפות במדבקות, לשלוח אותן או לנהל אותן.</string>
+    <string name="futox_sticker_panel_no_editor">אפשר לעיין במדבקות. אין עורך מתאים לשליחה.</string>
+    <string name="futox_sticker_panel_count">מדבקות: %1$d</string>
+    <string name="futox_sticker_panel_empty">אין עדיין מדבקות. אפשר לייבא תמונה כדי להתחיל.</string>
+    <string name="futox_sticker_panel_preview">תצוגה מקדימה של מדבקה</string>
+    <string name="futox_sticker_panel_animated">מונפש</string>
+    <string name="futox_sticker_panel_standard_ready">הוספת תמונה רגילה זמינה</string>
+    <string name="futox_sticker_panel_standard_unavailable">הוספת תמונה רגילה אינה זמינה</string>
+    <string name="futox_sticker_panel_native_ready">המסלול המקורי של Instagram זמין</string>
+    <string name="futox_sticker_panel_native_unavailable">המסלול המקורי של Instagram אינו זמין</string>
+    <string name="futox_sticker_panel_native_note">אישור מצד העורך מעיד על עיבוד בלבד ואינו מאשר מסירה לנמען.</string>
+    <string name="futox_sticker_panel_native_send">שליחה דרך המסלול המקורי של Instagram</string>
+    <string name="futox_sticker_panel_stop">עצירת הנפשה</string>
+    <string name="futox_sticker_panel_play">הפעלת הנפשה</string>
+</resources>

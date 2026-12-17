@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Интеграция с Instagram</string>
+    <string name="futox_ig_status_hide">Скриване на подробностите за интеграцията</string>
+    <string name="futox_ig_status_details">Подробности за интеграцията</string>
+    <string name="futox_ig_status_reviewed_version">Прегледана версия на Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Нативната доставка изисква Android 13 или по-нова версия, проверената версия на приложението и подходящ редактор за директни съобщения с активирана интеграция HookLab. След промени отворете отново панела със стикери в този чат.</string>
+    <string name="futox_ig_status_no_fallback">Стандартната и нативната доставка са независими. Няма автоматичен повторен опит или преминаване към друг метод.</string>
+    <string name="futox_ig_status_not_instagram">Активният редактор не е Instagram.</string>
+    <string name="futox_ig_status_api">Нативното изпращане изисква Android 13 или по-нова версия.</string>
+    <string name="futox_ig_status_not_advertised">Този редактор не е заявил поддръжка на нативни стикери. Проверете интеграцията с придружаващото приложение и отворете панела отново в подходящ личен разговор.</string>
+    <string name="futox_ig_status_invalid_session">Нативната сесия на редактора липсва или е невалидна. Отворете панела отново в текущото лично съобщение.</string>
+    <string name="futox_ig_status_build">Инсталираната версия не можа да бъде проверена спрямо прегледаната версия на Instagram. Нативното изпращане остава изключено.</string>
+    <string name="futox_ig_status_stale">Сесията на редактора е променена или изтекла. Отворете панела със стикери отново в текущия разговор.</string>
+    <string name="futox_ig_status_ready">Нативната възможност на редактора е проверена. Изберете подходящ оригинал за преглед на изпращането.</string>
+    <string name="futox_ig_status_media_animated">Нативното изпращане не поддържа анимирани оригинали. Изберете статично PNG или WebP изображение.</string>
+    <string name="futox_ig_status_media_format">Нативното изпращане изисква оригинално статично PNG или WebP изображение.</string>
+    <string name="futox_ig_status_media_size">Този оригинал надвишава ограничението за нативно изпращане от 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Този оригинал надвишава ограничението за нативно изпращане от 2048 пиксела на страна.</string>
+    <string name="futox_ig_status_media_ready">Форматът, размерите и големината на оригинала отговарят на ограниченията за нативно изпращане.</string>
+    <string name="futox_ig_status_standard_editor">Няма подходящ редактор. Приключете търсенето или отворете панела отново в текстово поле.</string>
+    <string name="futox_ig_status_standard_api">Стандартното вмъкване на изображения изисква Android 7.1 или по-нова версия.</string>
+    <string name="futox_ig_status_standard_format">Този оригинален формат не се поддържа при стандартно вмъкване на изображения.</string>
+    <string name="futox_ig_status_standard_profile">Този профил на редактора не поддържа вмъкване на анимации или GIF изображения.</string>
+    <string name="futox_ig_status_standard_exact">Този редактор трябва изрично да заяви поддръжка на типа MIME на оригиналното анимирано изображение.</string>
+    <string name="futox_ig_status_standard_mime">Този редактор не е заявил поддръжка на типа MIME на оригиналното изображение.</string>
+    <string name="futox_ig_status_result_native_accepted">Редакторът прие нативната заявка за обработка. Проверете обратната информация от придружаващото приложение; доставката до получателя не е потвърдена.</string>
+    <string name="futox_ig_status_result_rejected">Редакторът отхвърли заявката. Не е направен автоматичен повторен опит или опит по друг път.</string>
+    <string name="futox_ig_status_result_unsupported">Избраният начин на изпращане вече не се поддържа. Отворете панела отново и проверете съвместимостта.</string>
+    <string name="futox_ig_status_result_invalid">Оригиналът или разрешението му за доставка не можа да бъде проверено. Прегледайте стикера преди нов изричен опит.</string>
+    <string name="futox_ig_status_result_error">Резултатът от доставката не можа да бъде потвърден. Проверете чата, преди да обмислите нов изричен опит.</string>
+    <string name="futox_ig_status_prepare_failed">Оригиналът не можа да бъде подготвен за доставка. Не е изпратена заявка до редактора. Прегледайте стикера и при необходимост изрично започнете нов опит.</string>
+</resources>

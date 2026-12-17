@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Không thể dùng chuỗi trong ô nhập này.</string>
+    <string name="futox_panel_retry">Thử lại</string>
+    <string name="futox_panel_results">Chuỗi: %1$d</string>
+    <string name="futox_panel_finish_search">Kết thúc tìm kiếm để chèn hoặc quản lý chuỗi.</string>
+    <string name="futox_panel_no_history">Lần sử dụng chuỗi mới không được ghi lại trong ô nhập này.</string>
+    <string name="futox_panel_history_failed">Đã chèn nhưng không thể cập nhật lịch sử gần đây.</string>
+    <string name="futox_panel_empty">Chưa có chuỗi đã lưu. Hãy tạo một chuỗi để bắt đầu.</string>
+    <string name="futox_panel_insert">Chèn chuỗi</string>
+    <string name="futox_panel_clear_confirm">Xóa lịch sử chuỗi gần đây? Chuỗi đã lưu và mục yêu thích vẫn được giữ lại.</string>
+    <string name="futox_panel_clear_search">Xóa tìm kiếm chuỗi</string>
+</resources>

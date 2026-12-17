@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Ukulandelana</string>
+    <string name="futox_seq_collections">Amaqoqo</string>
+    <string name="futox_seq_favorites">Izintandokazi</string>
+    <string name="futox_seq_all">Konke</string>
+    <string name="futox_seq_new">Okusha</string>
+    <string name="futox_seq_duplicate">Phinda wenze ikhophi</string>
+    <string name="futox_seq_move">Hambisa</string>
+    <string name="futox_seq_label">Ilebula</string>
+    <string name="futox_seq_text">Umbhalo</string>
+    <string name="futox_seq_share">Yabelana</string>
+    <string name="futox_seq_export">Khipha</string>
+    <string name="futox_seq_manage">Phatha</string>
+</resources>

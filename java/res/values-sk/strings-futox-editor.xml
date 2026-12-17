@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">Uložiť</string>
+    <string name="futox_editor_preview">Náhľad</string>
+    <string name="futox_editor_invalid">Neplatný vstup</string>
+</resources>

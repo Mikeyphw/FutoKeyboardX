@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">স্টিকারের বিবরণ</string>
+    <string name="futox_sticker_selected">নির্বাচিত: %1$d</string>
+    <string name="futox_sticker_select">স্টিকার নির্বাচন করুন</string>
+    <string name="futox_sticker_select_all">দৃশ্যমান স্টিকার নির্বাচন করুন</string>
+    <string name="futox_sticker_batch_actions">নির্বাচনের কাজ</string>
+    <string name="futox_sticker_batch_favorite">পছন্দের তালিকায় যোগ করুন</string>
+    <string name="futox_sticker_batch_unfavorite">পছন্দের তালিকা থেকে সরান</string>
+    <string name="futox_sticker_batch_add">সংগ্রহে যোগ করুন</string>
+    <string name="futox_sticker_batch_remove">এই সংগ্রহ থেকে সরান</string>
+    <string name="futox_sticker_batch_remove_confirm">নির্বাচিত আইটেমগুলি এই সংগ্রহ থেকে সরাবেন? মূল ছবিগুলি থাকবে। নির্বাচিত: %1$d।</string>
+    <string name="futox_sticker_batch_delete_confirm">নির্বাচিত মূল ছবি ও সেগুলির মেটাডেটা স্থায়ীভাবে মুছবেন? স্টিকারগুলি একে একে মোছা হয় এবং তা পূর্বাবস্থায় ফেরানো যায় না। নির্বাচিত: %1$d।</string>
+    <string name="futox_sticker_batch_partial">মুছে ফেলার অগ্রগতি: %1$d / %2$d। অবশিষ্ট স্টিকার যাচাই করতে লাইব্রেরি আবার খুলুন।</string>
+    <string name="futox_sticker_play">অ্যানিমেশন চালান</string>
+    <string name="futox_sticker_stop">পূর্বরূপ থামান</string>
+    <string name="futox_sticker_animation_unavailable">এই ডিভাইসে অ্যানিমেটেড পূর্বরূপ উপলব্ধ নয়।</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · বাইট: %4$d · ফ্রেম: %5$d</string>
+    <string name="futox_sticker_pack_count">স্টিকার: %1$d</string>
+</resources>

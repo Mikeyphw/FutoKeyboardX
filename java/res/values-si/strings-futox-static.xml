@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ටැග් (කොමා මගින් වෙන් කළ)</string>
+    <string name="futox_sticker_sort">පිළිවෙළට සකසන්න</string>
+    <string name="futox_sticker_order_default">මුල් අනුපිළිවෙළ</string>
+    <string name="futox_sticker_order_size">ගොනු ප්‍රමාණය</string>
+    <string name="futox_sticker_order_format">ආකෘතිය</string>
+    <string name="futox_sticker_send">රූපය යවන්න</string>
+    <string name="futox_sticker_editor_accepted">සංස්කාරකය රූපය පිළිගත්තේය; බෙදාහැරීම තහවුරු වී නැත.</string>
+    <string name="futox_sticker_editor_unconfirmed">සංස්කාරකය බෙදාහැරීම තහවුරු කළේ නැත.</string>
+    <string name="futox_sticker_unsupported">මෙම සංස්කාරකය හෝ ආකෘතිය නිශ්චල රූප සඳහා සහාය නොදක්වයි.</string>
+    <string name="futox_sticker_pack_delete">එකතුව ඉවත් කරන්නද? මුල් ස්ටිකර් සහ අනුක්‍රම පවතිනු ඇත.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">تفاصيل الملصق</string>
+    <string name="futox_sticker_selected">عدد المحدد: %1$d</string>
+    <string name="futox_sticker_select">تحديد الملصق</string>
+    <string name="futox_sticker_select_all">تحديد العناصر الظاهرة</string>
+    <string name="futox_sticker_batch_actions">إجراءات التحديد</string>
+    <string name="futox_sticker_batch_favorite">إضافة إلى المفضلة</string>
+    <string name="futox_sticker_batch_unfavorite">إزالة من المفضلة</string>
+    <string name="futox_sticker_batch_add">إضافة إلى مجموعة</string>
+    <string name="futox_sticker_batch_remove">إزالة من هذه المجموعة</string>
+    <string name="futox_sticker_batch_remove_confirm">هل تريد إزالة العناصر المحددة من هذه المجموعة؟ ستبقى الملفات الأصلية. عدد المحدد: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">هل تريد حذف الملفات الأصلية المحددة وبياناتها الوصفية نهائيًا؟ يُحذف كل ملصق على حدة ولا يمكن التراجع عن الحذف. عدد المحدد: %1$d.</string>
+    <string name="futox_sticker_batch_partial">تقدم الحذف: %1$d / %2$d. أعد فتح المكتبة للتحقق من الملصقات المتبقية.</string>
+    <string name="futox_sticker_play">تشغيل الحركة</string>
+    <string name="futox_sticker_stop">إيقاف المعاينة</string>
+    <string name="futox_sticker_animation_unavailable">المعاينة المتحركة غير متاحة على هذا الجهاز.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · البايتات: %4$d · الإطارات: %5$d</string>
+    <string name="futox_sticker_pack_count">الملصقات: %1$d</string>
+</resources>

@@ -1,0 +1,376 @@
+name: FutoKeyboardX development CI
+on:
+  pull_request:
+    branches: [custom]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'fast / recovery (full uses futox-qualification.yml)'
+        type: choice
+        options: [fast, recovery]
+        default: fast
+      recovery_run:
+        description: 'Prior failed run ID (optional; automatically select latest if no scenarios supplied)'
+        type: string
+        required: false
+      scenarios:
+        description: 'Additional or explicit recovery scenario method names, comma separated'
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  GIT_TERMINAL_PROMPT: "0"
+defaults:
+  run:
+    shell: bash {0}
+concurrency:
+  group: futox-development-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  source:
+    name: FutoKeyboardX development source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s futox/tests -v
+
+  collection-build:
+    name: FutoKeyboardX development collection build
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      manifest_sha256: ${{ steps.seal_build.outputs.manifest_sha256 }}
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Compute wrapper cache key
+        id: wrapper_key
+        run: python3 -B futox/sync/collection_cache.py wrapper-key
+      - name: Restore checksum-pinned Gradle distribution
+        id: wrapper_cache
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: ${{ runner.temp }}/futox-wrapper-zip
+          key: ${{ steps.wrapper_key.outputs.key }}
+      - name: Verify wrapper ZIP and seed Gradle
+        run: python3 -B futox/sync/collection_cache.py wrapper-restore
+      - name: Save verified wrapper ZIP
+        if: steps.wrapper_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: ${{ runner.temp }}/futox-wrapper-zip
+          key: ${{ steps.wrapper_key.outputs.key }}
+      - name: Compute instrumentation dependency cache key
+        id: collection_cache
+        run: python3 -B futox/sync/collection_cache.py deps-key
+      - name: Restore verified instrumentation downloads
+        id: collection_cache_restore
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-deps.json
+          key: ${{ steps.collection_cache.outputs.key }}
+          restore-keys: ${{ steps.collection_cache.outputs.prefix }}
+      - name: Verify restored dependency bytes
+        env:
+          CACHE_MATCH: ${{ steps.collection_cache_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py deps-verify
+      - name: Compute exact-source Gradle task cache key
+        id: task_cache
+        run: python3 -B futox/sync/collection_cache.py tasks-key
+      - name: Restore exact-source Gradle task cache
+        id: task_cache_restore
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-tasks.json
+          key: ${{ steps.task_cache.outputs.key }}
+      - name: Verify restored task cache
+        env:
+          CACHE_MATCH: ${{ steps.task_cache_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py tasks-verify
+      - name: Compile and verify exact application and instrumentation APKs
+        run: bash futox/sync/collection-instrumentation.sh prepare
+      - name: Snapshot exact-source task cache
+        id: task_cache_save
+        if: steps.task_cache_restore.outputs.cache-hit != 'true'
+        run: python3 -B futox/sync/collection_cache.py tasks-snapshot
+      - name: Save verified exact-source Gradle task cache
+        if: steps.task_cache_save.outputs.save == 'true' && steps.task_cache_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/build-cache-1/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-tasks.json
+          key: ${{ steps.task_cache.outputs.key }}
+      - name: Snapshot successful instrumentation dependency resolution
+        id: collection_cache_save
+        run: python3 -B futox/sync/collection_cache.py deps-snapshot
+      - name: Save verified instrumentation downloads
+        if: steps.collection_cache_save.outputs.save == 'true' && steps.collection_cache_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/files-2.1
+            ${{ runner.temp }}/futox-collection-gradle/caches/modules-2/metadata-2.*
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/*.lock
+            !${{ runner.temp }}/futox-collection-gradle/caches/modules-2/**/gc.properties
+            ${{ runner.temp }}/futox-collection-gradle/futox-collection-deps.json
+          key: ${{ steps.collection_cache.outputs.key }}
+      - name: Seal the single shared APK build
+        id: seal_build
+        run: |
+          set -euo pipefail
+          python3 -B futox/sync/build_inputs.py --output "$RUNNER_TEMP/collection-post-inputs.json"
+          cmp "$RUNNER_TEMP/collection-inputs.json" "$RUNNER_TEMP/collection-post-inputs.json"
+          python3 -B futox/sync/collection_build.py seal "$RUNNER_TEMP" "$RUNNER_TEMP/collection-shared-build"
+          digest=$(sha256sum "$RUNNER_TEMP/collection-shared-build/manifest.json" | cut -d' ' -f1)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Upload exact shared build for all profiles
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build/
+          if-no-files-found: error
+          compression-level: 0
+      - name: Retain collection build diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-build-diagnostics-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/collection-evidence/
+            ${{ runner.temp }}/collection-inputs.json
+          if-no-files-found: warn
+
+  collection-instrumentation:
+    name: FutoKeyboardX recovery instrumentation
+    needs: collection-build
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      SHARED_BUILD_SHA: ${{ needs.collection-build.outputs.manifest_sha256 }}
+      FUTOX_CI_MODE: recovery
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Download exact same-attempt shared APK build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build
+      - name: Restore and verify shared APK pair without compiling
+        run: |
+          set -euo pipefail
+          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
+          python3 -B futox/sync/collection_build.py restore "$RUNNER_TEMP" "$RUNNER_TEMP/collection-shared-build" "$SHARED_BUILD_SHA"
+      - name: Resolve recovery scenarios from previous failed evidence
+        if: env.FUTOX_CI_MODE == 'recovery'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_RUN: ${{ inputs.recovery_run }}
+          EXTRA_SCENARIOS: ${{ inputs.scenarios }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/recovery-plan.json"
+          args=()
+          if [[ -n "$PRIOR_RUN" || -z "$EXTRA_SCENARIOS" ]]; then
+            if [[ -z "$PRIOR_RUN" ]]; then
+              # Choose the most recent failed run with a baseline diagnostic artifact.
+              while read -r candidate; do
+                [[ "$candidate" =~ ^[1-9][0-9]*$ ]] || continue
+                if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts" --jq '.artifacts[] | select(.name=="collection-instrumentation-diagnostics" and .expired==false) | .id' | grep -q .; then
+                  folder="$RUNNER_TEMP/recovery-prior-$candidate"
+                  if gh run download "$candidate" --repo "$GITHUB_REPOSITORY" --name collection-instrumentation-diagnostics --dir "$folder"; then
+                    receipt="$folder/collection-evidence/direct-execution/receipt.json"
+                    if [[ -s "$receipt" ]] && jq -e '.status == "FAIL" and (.records | length > 0)' "$receipt" >/dev/null; then
+                      PRIOR_RUN="$candidate"
+                      previous="$receipt"
+                      break
+                    fi
+                  fi
+                fi
+              done < <(gh run list --repo "$GITHUB_REPOSITORY" --workflow futox-ci.yml --branch "$GITHUB_REF_NAME" --status failure --limit 30 --json databaseId --jq '.[].databaseId')
+            fi
+            [[ "$PRIOR_RUN" =~ ^[1-9][0-9]*$ ]]
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN" --jq '.head_branch')" == "$GITHUB_REF_NAME" ]]
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN" --jq '.conclusion')" == failure ]]
+            if [[ -z "${previous:-}" ]]; then
+              gh run download "$PRIOR_RUN" --repo "$GITHUB_REPOSITORY" --name collection-instrumentation-diagnostics --dir "$RUNNER_TEMP/recovery-prior"
+              previous="$RUNNER_TEMP/recovery-prior/collection-evidence/direct-execution/receipt.json"
+            fi
+            test -s "$previous"
+            [[ "$(jq -r '.run' "$previous")" == "$PRIOR_RUN" ]]
+            args+=(--previous "$previous")
+          fi
+          python3 -B futox/sync/collection_recovery.py "$plan" "${args[@]}" --scenarios "$EXTRA_SCENARIOS"
+          cp "$plan" "$RUNNER_TEMP/collection-evidence/recovery-plan.json"
+          printf 'FUTOX_RECOVERY_PLAN=%s\n' "$plan" >> "$GITHUB_ENV"
+      - name: Discover SDK system-image revision
+        id: sdk_image
+        run: python3 -B futox/sync/collection_cache.py image-key
+      - name: Restore immutable SDK image only
+        id: sdk_image_restore
+        if: steps.sdk_image.outputs.key != ''
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
+      - name: Verify cached system-image bytes
+        if: steps.sdk_image.outputs.key != ''
+        env:
+          CACHE_MATCH: ${{ steps.sdk_image_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py image-verify
+      - name: Require KVM, SDK image and sufficient AVD storage
+        run: bash futox/sync/collection-instrumentation.sh preflight
+      - name: Snapshot SDK image before emulator startup
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        run: python3 -B futox/sync/collection_cache.py image-snapshot
+      - name: Save verified SDK image, never AVD state
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
+      - name: Execute isolated collection scenarios on a fresh API 35 emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 3072M
+          force-avd-creation: true
+          avd-name: futox-collection-hf16-1
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run
+      - name: Decide fresh emulator recovery
+        id: admission_recovery
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/collection-evidence"
+          case "$(cat "$evidence/state.txt")" in
+            EXECUTED)
+              printf 'retry=false\n' >> "$GITHUB_OUTPUT"
+              ;;
+            INFRASTRUCTURE_BLOCKED)
+              test ! -e "$evidence/test-started.txt"
+              test ! -e "$evidence/direct-execution"
+              test ! -e build/outputs/androidTest-results/connected
+              printf 'retry=true\n' >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo "Unexpected instrumentation state" >&2; exit 1 ;;
+          esac
+      - name: Recover one fresh AOSP emulator after blocked admission
+        if: steps.admission_recovery.outputs.retry == 'true'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 3072M
+          force-avd-creation: true
+          avd-name: futox-collection-hf16-2
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run 2
+      - name: Independently verify isolated scenarios, reset evidence, APKs and source inputs
+        run: bash futox/sync/collection-instrumentation.sh verify
+      - name: Retain collection instrumentation reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-instrumentation-diagnostics
+          path: |
+            ${{ runner.temp }}/collection-evidence/
+            ${{ runner.temp }}/collection-inputs.json
+            ${{ runner.temp }}/collection-post-inputs.json
+          if-no-files-found: warn
+
+  development:
+    name: FutoKeyboardX development CI
+    if: always()
+    needs: [source, collection-build, collection-instrumentation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      MODE: ${{ github.event_name == 'pull_request' && 'fast' || inputs.mode }}
+      SOURCE_RESULT: ${{ needs.source.result }}
+      BUILD_RESULT: ${{ needs.collection-build.result }}
+      COLLECTION_RESULT: ${{ needs.collection-instrumentation.result }}
+    steps:
+      - name: Evaluate only the requested development gates
+        run: |
+          test "$SOURCE_RESULT" = success && test "$BUILD_RESULT" = success || exit 1
+          case "$MODE:$COLLECTION_RESULT" in
+            fast:skipped|recovery:success) exit 0 ;;
+            *) echo "Development gates failed or mode unsupported" >&2; exit 1 ;;
+          esac

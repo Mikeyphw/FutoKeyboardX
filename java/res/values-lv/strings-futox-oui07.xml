@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Privātās bibliotēkas krātuve</string>
+    <string name="futox_backup_overview_loading">Bibliotēkas krātuves lasīšana…</string>
+    <string name="futox_backup_overview_unavailable">Krātuves pārskats nav pieejams. Atsvaidziniet, lai mēģinātu vēlreiz.</string>
+    <string name="futox_backup_refresh">Atsvaidzināt krātuves pārskatu</string>
+    <string name="futox_backup_transfer_title">Dublēšana un atjaunošana</string>
+    <string name="futox_backup_maintenance_title">Krātuves uzturēšana</string>
+    <string name="futox_backup_summary_counts">Kolekcijas: %1$d · Secības: %2$d · Uzlīmes: %3$d</string>
+    <string name="futox_backup_summary_bytes">Sākotnējā multivide: %1$s</string>
+    <string name="futox_backup_byte_limit">Multivides ietilpība: %1$s no %2$s</string>
+    <string name="futox_backup_item_limit">Uzlīmju ietilpība: %1$d no %2$d</string>
+    <string name="futox_backup_storage_scope">Tikai oriģinālie uzlīmju multivides faili. Tā nav lietotnes kopējā krātuve vai ierīces brīvā vieta.</string>
+    <string name="futox_backup_missing_counts">Trūkstošās atsauces: %1$d · Piesaisti zaudējušie metadati: %2$d · Trūkstošie nesenie ieraksti: %3$d</string>
+    <string name="futox_backup_restore_action">Atjaunot dublējumu</string>
+    <string name="futox_backup_review_title">Pārskatīt pārbaudīto dublējumu</string>
+    <string name="futox_backup_archive_contents">Arhīva saturs</string>
+    <string name="futox_backup_review_new">Jaunas kolekcijas: %1$d · Jaunas secības: %2$d · Jaunas uzlīmes: %3$d</string>
+    <string name="futox_backup_review_existing">Jau saglabātās uzlīmes: %1$d</string>
+    <string name="futox_backup_review_bytes">Papildu sākotnējā multivide: %1$s</string>
+    <string name="futox_backup_review_notice">Atjaunojot pārbaudītais arhīvs tiek apvienots, nepārrakstot esošos ierakstus. Ja vietējā bibliotēka mainās, vēlreiz atlasiet un pārskatiet dublējumu.</string>
+    <string name="futox_backup_preparing">Privātā arhīva sagatavošana un pārbaude…</string>
+    <string name="futox_backup_writing">Dublējuma ierakstīšana atlasītajā dokumentā…</string>
+    <string name="futox_backup_verifying">Atlasītā arhīva lasīšana un pārbaude…</string>
+    <string name="futox_backup_restoring">Pārbaudīto kolekciju atjaunošana…</string>
+    <string name="futox_backup_cleaning">Trūkstošo atsauču un pamesto pagaidu failu tīrīšana…</string>
+    <string name="futox_backup_discarding">Privātā pagaidu arhīva atmešana…</string>
+    <string name="futox_backup_busy_notice">Pirms aizverat šo ekrānu, pagaidiet, līdz darbība ir pabeigta. Ierīces bloķēšana atsauc piekļuvi.</string>
+    <string name="futox_backup_transfer">Ierakstīts %1$s no %2$s</string>
+    <string name="futox_backup_export_done">Dublējums ierakstīts atlasītajā dokumentā.</string>
+    <string name="futox_backup_export_uncertain">Dublējums nav apstiprināts. Atlasītais dokuments var būt nepilnīgs. Pārbaudiet vai noņemiet to, izmantojot dokumentu nodrošinātāju.</string>
+    <string name="futox_backup_restore_uncertain">Atjaunošana nav apstiprināta. Esošie dati netiek pārrakstīti, tomēr var palikt jaunas negrupētas uzlīmes. Pirms atkārtota mēģinājuma vēlreiz pārskatiet arhīvu.</string>
+</resources>

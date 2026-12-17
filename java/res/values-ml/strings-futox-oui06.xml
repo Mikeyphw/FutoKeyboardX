@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">സ്റ്റിക്കറുകൾ ഇറക്കുമതി ചെയ്യുക</string>
+    <string name="futox_import_share_title">പങ്കിട്ട ചിത്രങ്ങൾ ഇറക്കുമതി ചെയ്യുക</string>
+    <string name="futox_import_choose">ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="futox_import_choose_notice">16 വരെ PNG, WebP, JPEG അല്ലെങ്കിൽ GIF ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക. ഇറക്കുമതിക്ക് മുമ്പ് ലക്ഷ്യസ്ഥാനം അവലോകനം ചെയ്യാം.</string>
+    <string name="futox_import_review">അവലോകനം ചെയ്യുക (എണ്ണം: %1$d)</string>
+    <string name="futox_import_share_notice">മറ്റൊരു ആപ്പ് ഈ ചിത്രങ്ങൾ പങ്കിട്ടു. താഴെ സ്ഥിരീകരിക്കുന്നതുവരെ ഒരു ചിത്രവും തുറക്കുകയോ ഇറക്കുമതി ചെയ്യുകയോ ചെയ്യില്ല.</string>
+    <string name="futox_import_review_notice">യഥാർഥ ചിത്രത്തിന്റെ ബൈറ്റുകൾ സംരക്ഷിക്കും. ശേഖരം തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ശേഖരത്തിൽ ചേർക്കാതെ ഇറക്കുമതി ചെയ്യുക.</string>
+    <string name="futox_import_missing_pack">ആവശ്യപ്പെട്ട ശേഖരം ലഭ്യമല്ല. ലക്ഷ്യസ്ഥാനം വ്യക്തമായി തിരഞ്ഞെടുക്കുക.</string>
+    <string name="futox_import_no_pack">ശേഖരമില്ല</string>
+    <string name="futox_import_destination">ലക്ഷ്യസ്ഥാനം: %1$s</string>
+    <string name="futox_import_confirm">ഇറക്കുമതി ചെയ്യുക (എണ്ണം: %1$d)</string>
+    <string name="futox_import_running">ചിത്രങ്ങൾ ഇറക്കുമതി ചെയ്യുന്നു…</string>
+    <string name="futox_import_stopping">നിലവിലെ ചിത്രത്തിനു ശേഷം നിർത്തുന്നു…</string>
+    <string name="futox_import_stop">നിലവിലെ ചിത്രത്തിനു ശേഷം നിർത്തുക</string>
+    <string name="futox_import_progress">പ്രോസസ്സ് ചെയ്തത്: %1$d / %2$d</string>
+    <string name="futox_import_result">ഇറക്കുമതി ഫലങ്ങൾ</string>
+    <string name="futox_import_existing">ലൈബ്രറിയിൽ ഇതിനകം ഉണ്ട്</string>
+    <string name="futox_import_unconfirmed">സ്ഥിരീകരിച്ചിട്ടില്ല</string>
+    <string name="futox_import_remaining">ബാക്കിയുള്ളവ</string>
+    <string name="futox_import_not_attempted">ശ്രമിച്ചിട്ടില്ല</string>
+    <string name="futox_import_uncertain_notice">ചില ഇറക്കുമതികൾ സ്ഥിരീകരിക്കാനായില്ല. യഥാർഥ ഫയലോ ശേഖരത്തിലെ മാറ്റമോ ഇതിനകം ഉണ്ടായിരിക്കാം. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് സ്റ്റിക്കർ ലൈബ്രറി പരിശോധിക്കുക.</string>
+</resources>

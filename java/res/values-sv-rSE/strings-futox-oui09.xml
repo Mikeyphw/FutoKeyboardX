@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Rensa sökning</string>
+    <string name="futox_sticker_panel_done">Klar</string>
+    <string name="futox_sticker_panel_back">Tillbaka till klistermärken</string>
+    <string name="futox_sticker_panel_finish_search">Avsluta sökningen för att förhandsvisa, skicka eller hantera klistermärken.</string>
+    <string name="futox_sticker_panel_no_editor">Bläddra bland klistermärken. Inget lämpligt inmatningsfält är tillgängligt för sändning.</string>
+    <string name="futox_sticker_panel_count">Klistermärken: %1$d</string>
+    <string name="futox_sticker_panel_empty">Inga klistermärken ännu. Importera en bild för att komma igång.</string>
+    <string name="futox_sticker_panel_preview">Förhandsvisa klistermärke</string>
+    <string name="futox_sticker_panel_animated">Animerat</string>
+    <string name="futox_sticker_panel_standard_ready">Standardinfogning av bilder tillgänglig</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standardinfogning av bilder inte tillgänglig</string>
+    <string name="futox_sticker_panel_native_ready">Instagrams inbyggda sändningsväg tillgänglig</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagrams inbyggda sändningsväg inte tillgänglig</string>
+    <string name="futox_sticker_panel_native_note">Att inmatningsfältet godtar begäran betyder bara bearbetning, inte bekräftad leverans till mottagaren.</string>
+    <string name="futox_sticker_panel_native_send">Skicka via Instagrams inbyggda sändningsväg</string>
+    <string name="futox_sticker_panel_stop">Stoppa animation</string>
+    <string name="futox_sticker_panel_play">Spela upp animation</string>
+</resources>

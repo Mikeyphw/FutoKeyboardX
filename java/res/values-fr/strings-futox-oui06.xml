@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importer des autocollants</string>
+    <string name="futox_import_share_title">Importer les images partagées</string>
+    <string name="futox_import_choose">Choisir des images</string>
+    <string name="futox_import_choose_notice">Choisissez jusqu’à 16 images PNG, WebP, JPEG ou GIF. Vous pouvez vérifier la destination avant l’importation.</string>
+    <string name="futox_import_review">Vérifier (nombre : %1$d)</string>
+    <string name="futox_import_share_notice">Une autre application a partagé ces images. Aucune image ne sera ouverte ni importée avant votre confirmation ci-dessous.</string>
+    <string name="futox_import_review_notice">Les octets des images originales sont conservés. Choisissez une collection ou importez sans ajouter à une collection.</string>
+    <string name="futox_import_missing_pack">La collection demandée est indisponible. Choisissez explicitement une destination.</string>
+    <string name="futox_import_no_pack">Sans collection</string>
+    <string name="futox_import_destination">Destination : %1$s</string>
+    <string name="futox_import_confirm">Importer (nombre : %1$d)</string>
+    <string name="futox_import_running">Importation des images…</string>
+    <string name="futox_import_stopping">Arrêt après l’image en cours…</string>
+    <string name="futox_import_stop">Arrêter après l’image en cours</string>
+    <string name="futox_import_progress">Traitement : %1$d / %2$d</string>
+    <string name="futox_import_result">Résultats de l’importation</string>
+    <string name="futox_import_existing">Déjà dans la bibliothèque</string>
+    <string name="futox_import_unconfirmed">Non confirmé</string>
+    <string name="futox_import_remaining">Restant</string>
+    <string name="futox_import_not_attempted">Non tenté</string>
+    <string name="futox_import_uncertain_notice">Certaines importations n’ont pas pu être confirmées. Un original ou une modification de collection peut déjà exister. Vérifiez la bibliothèque d’autocollants avant de réessayer.</string>
+</resources>

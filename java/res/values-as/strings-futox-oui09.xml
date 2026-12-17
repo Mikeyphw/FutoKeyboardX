@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">সন্ধান মচক</string>
+    <string name="futox_sticker_panel_done">সম্পূৰ্ণ</string>
+    <string name="futox_sticker_panel_back">ষ্টিকাৰলৈ ঘূৰি যাওক</string>
+    <string name="futox_sticker_panel_finish_search">ষ্টিকাৰ পূৰ্বদৰ্শন, প্ৰেৰণ বা পৰিচালনা কৰিবলৈ সন্ধান শেষ কৰক।</string>
+    <string name="futox_sticker_panel_no_editor">ষ্টিকাৰ চাওক। প্ৰেৰণৰ বাবে যোগ্য সম্পাদক উপলব্ধ নহয়।</string>
+    <string name="futox_sticker_panel_count">ষ্টিকাৰ: %1$d</string>
+    <string name="futox_sticker_panel_empty">এতিয়াও ষ্টিকাৰ নাই। আৰম্ভ কৰিবলৈ এখন ছবি আমদানি কৰক।</string>
+    <string name="futox_sticker_panel_preview">ষ্টিকাৰৰ পূৰ্বদৰ্শন</string>
+    <string name="futox_sticker_panel_animated">এনিমেটেড</string>
+    <string name="futox_sticker_panel_standard_ready">মানক ছবি সন্নিৱেশ উপলব্ধ</string>
+    <string name="futox_sticker_panel_standard_unavailable">মানক ছবি সন্নিৱেশ উপলব্ধ নহয়</string>
+    <string name="futox_sticker_panel_native_ready">Instagram নেটিভ পথ উপলব্ধ</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram নেটিভ পথ উপলব্ধ নহয়</string>
+    <string name="futox_sticker_panel_native_note">সম্পাদকৰ গ্ৰহণে কেৱল প্ৰক্ৰিয়াকৰণ বুজায়, প্ৰাপকৰ ওচৰলৈ যোৱাৰ নিশ্চিতি নহয়।</string>
+    <string name="futox_sticker_panel_native_send">Instagram নেটিভ পথেৰে পঠাওক</string>
+    <string name="futox_sticker_panel_stop">এনিমেচন ৰখাওক</string>
+    <string name="futox_sticker_panel_play">এনিমেচন চলাওক</string>
+</resources>

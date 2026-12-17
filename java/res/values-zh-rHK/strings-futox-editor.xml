@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">儲存</string>
+    <string name="futox_editor_preview">預覽</string>
+    <string name="futox_editor_invalid">輸入無效</string>
+</resources>

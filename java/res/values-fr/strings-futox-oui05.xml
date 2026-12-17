@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Détails de l’autocollant</string>
+    <string name="futox_sticker_selected">Sélection : %1$d</string>
+    <string name="futox_sticker_select">Sélectionner l’autocollant</string>
+    <string name="futox_sticker_select_all">Sélectionner les éléments visibles</string>
+    <string name="futox_sticker_batch_actions">Actions sur la sélection</string>
+    <string name="futox_sticker_batch_favorite">Ajouter aux favoris</string>
+    <string name="futox_sticker_batch_unfavorite">Retirer des favoris</string>
+    <string name="futox_sticker_batch_add">Ajouter à une collection</string>
+    <string name="futox_sticker_batch_remove">Retirer de cette collection</string>
+    <string name="futox_sticker_batch_remove_confirm">Retirer la sélection de cette collection ? Les originaux sont conservés. Sélection : %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Supprimer définitivement les originaux sélectionnés et leurs métadonnées ? La suppression s’effectue autocollant par autocollant et ne peut pas être annulée. Sélection : %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progression de la suppression : %1$d / %2$d. Rouvrez la bibliothèque pour vérifier les autocollants restants.</string>
+    <string name="futox_sticker_play">Lire l’animation</string>
+    <string name="futox_sticker_stop">Arrêter l’aperçu</string>
+    <string name="futox_sticker_animation_unavailable">L’aperçu animé n’est pas disponible sur cet appareil.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Octets : %4$d · Images d’animation : %5$d</string>
+    <string name="futox_sticker_pack_count">Autocollants : %1$d</string>
+</resources>

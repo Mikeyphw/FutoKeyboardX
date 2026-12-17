@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">แท็ก (คั่นด้วยจุลภาค)</string>
+    <string name="futox_sticker_sort">จัดเรียง</string>
+    <string name="futox_sticker_order_default">ลำดับเดิม</string>
+    <string name="futox_sticker_order_size">ขนาดไฟล์</string>
+    <string name="futox_sticker_order_format">รูปแบบ</string>
+    <string name="futox_sticker_send">ส่งรูปภาพ</string>
+    <string name="futox_sticker_editor_accepted">ตัวแก้ไขยอมรับรูปภาพแล้ว แต่ยังไม่ยืนยันการส่งถึง</string>
+    <string name="futox_sticker_editor_unconfirmed">ตัวแก้ไขไม่ได้ยืนยันการส่งถึง</string>
+    <string name="futox_sticker_unsupported">ตัวแก้ไขหรือรูปแบบนี้ไม่รองรับภาพนิ่ง</string>
+    <string name="futox_sticker_pack_delete">ลบคอลเลกชันหรือไม่ สติกเกอร์และลำดับเดิมจะยังอยู่</string>
+</resources>

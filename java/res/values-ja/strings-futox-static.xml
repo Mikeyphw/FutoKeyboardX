@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">タグ（カンマ区切り）</string>
+    <string name="futox_sticker_sort">並べ替え</string>
+    <string name="futox_sticker_order_default">元の順序</string>
+    <string name="futox_sticker_order_size">ファイルサイズ</string>
+    <string name="futox_sticker_order_format">形式</string>
+    <string name="futox_sticker_send">画像を送信</string>
+    <string name="futox_sticker_editor_accepted">入力欄で受理されました。受信者への配信は確認されていません。</string>
+    <string name="futox_sticker_editor_unconfirmed">入力欄で画像の送信結果を確認できませんでした。</string>
+    <string name="futox_sticker_unsupported">この入力欄または画像形式は静止画像の挿入に対応していません。</string>
+    <string name="futox_sticker_pack_delete">このコレクションを削除しますか？元のステッカーと絵文字シーケンスは保持されます。</string>
+</resources>

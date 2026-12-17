@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Reekse is onbeskikbaar vir hierdie redigeerder.</string>
+    <string name="futox_panel_retry">Probeer weer</string>
+    <string name="futox_panel_results">Reekse: %1$d</string>
+    <string name="futox_panel_finish_search">Voltooi die soektog om reekse in te voeg of te bestuur.</string>
+    <string name="futox_panel_no_history">Nuwe gebruik van reekse word nie in hierdie redigeerder aangeteken nie.</string>
+    <string name="futox_panel_history_failed">Ingevoeg, maar onlangse geskiedenis kon nie bygewerk word nie.</string>
+    <string name="futox_panel_empty">Geen gestoorde reekse nie. Skep een om te begin.</string>
+    <string name="futox_panel_insert">Voeg reeks in</string>
+    <string name="futox_panel_clear_confirm">Vee onlangse reeksgeskiedenis uit? Gestoorde reekse en gunstelinge word behou.</string>
+    <string name="futox_panel_clear_search">Vee reekssoektog uit</string>
+</resources>

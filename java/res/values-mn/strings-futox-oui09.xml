@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Хайлтыг арилгах</string>
+    <string name="futox_sticker_panel_done">Дууссан</string>
+    <string name="futox_sticker_panel_back">Наалт руу буцах</string>
+    <string name="futox_sticker_panel_finish_search">Наалтыг харах, илгээх эсвэл удирдахын тулд хайлтаа дуусгана уу.</string>
+    <string name="futox_sticker_panel_no_editor">Наалтыг үзэх. Хүргэлтэд тохирох засварлагч байхгүй.</string>
+    <string name="futox_sticker_panel_count">Наалт: %1$d</string>
+    <string name="futox_sticker_panel_empty">Одоогоор наалт байхгүй. Эхлэхийн тулд зураг импортлоно уу.</string>
+    <string name="futox_sticker_panel_preview">Наалтыг урьдчилан харах</string>
+    <string name="futox_sticker_panel_animated">Хөдөлгөөнт</string>
+    <string name="futox_sticker_panel_standard_ready">Стандарт зураг оруулах боломжтой</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандарт зураг оруулах боломжгүй</string>
+    <string name="futox_sticker_panel_native_ready">Instagram натив зам боломжтой</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram натив зам боломжгүй</string>
+    <string name="futox_sticker_panel_native_note">Засварлагч хүлээн авсан нь зөвхөн боловсруулалтыг илтгэнэ, хүлээн авагчид хүргэсэн баталгаа биш.</string>
+    <string name="futox_sticker_panel_native_send">Instagram натив замаар илгээх</string>
+    <string name="futox_sticker_panel_stop">Хөдөлгөөнт дүрсийг зогсоох</string>
+    <string name="futox_sticker_panel_play">Хөдөлгөөнт дүрс тоглуулах</string>
+</resources>

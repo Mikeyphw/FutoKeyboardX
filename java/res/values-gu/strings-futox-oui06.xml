@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">સ્ટિકરો આયાત કરો</string>
+    <string name="futox_import_share_title">શેર કરેલી છબીઓ આયાત કરો</string>
+    <string name="futox_import_choose">છબીઓ પસંદ કરો</string>
+    <string name="futox_import_choose_notice">વધુમાં વધુ 16 PNG, WebP, JPEG અથવા GIF છબીઓ પસંદ કરો. આયાત પહેલાં ગંતવ્યની સમીક્ષા કરી શકો છો.</string>
+    <string name="futox_import_review">સમીક્ષા કરો (સંખ્યા: %1$d)</string>
+    <string name="futox_import_share_notice">બીજી એપ્લિકેશને આ છબીઓ શેર કરી છે. નીચે પુષ્ટિ ન કરો ત્યાં સુધી કોઈ છબી ખોલવામાં કે આયાત કરવામાં આવશે નહીં.</string>
+    <string name="futox_import_review_notice">મૂળ છબીના બાઇટ્સ જાળવવામાં આવે છે. સંગ્રહ પસંદ કરો અથવા સંગ્રહમાં ઉમેર્યા વિના આયાત કરો.</string>
+    <string name="futox_import_missing_pack">વિનંતી કરેલો સંગ્રહ ઉપલબ્ધ નથી. ગંતવ્ય સ્પષ્ટ રીતે પસંદ કરો.</string>
+    <string name="futox_import_no_pack">કોઈ સંગ્રહ નથી</string>
+    <string name="futox_import_destination">ગંતવ્ય: %1$s</string>
+    <string name="futox_import_confirm">આયાત કરો (સંખ્યા: %1$d)</string>
+    <string name="futox_import_running">છબીઓ આયાત થઈ રહી છે…</string>
+    <string name="futox_import_stopping">વર્તમાન છબી પછી રોકી રહ્યા છીએ…</string>
+    <string name="futox_import_stop">વર્તમાન છબી પછી રોકો</string>
+    <string name="futox_import_progress">પ્રક્રિયા કરેલ: %1$d / %2$d</string>
+    <string name="futox_import_result">આયાતના પરિણામો</string>
+    <string name="futox_import_existing">લાઇબ્રેરીમાં પહેલેથી છે</string>
+    <string name="futox_import_unconfirmed">અપુષ્ટ</string>
+    <string name="futox_import_remaining">બાકી</string>
+    <string name="futox_import_not_attempted">પ્રયાસ કર્યો નથી</string>
+    <string name="futox_import_uncertain_notice">કેટલીક આયાતની પુષ્ટિ થઈ શકી નહીં. મૂળ ફાઇલ અથવા સંગ્રહમાં ફેરફાર પહેલેથી હોઈ શકે છે. ફરી પ્રયાસ પહેલાં સ્ટિકર લાઇબ્રેરી તપાસો.</string>
+</resources>

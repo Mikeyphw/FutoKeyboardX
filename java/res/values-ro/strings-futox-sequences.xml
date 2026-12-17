@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Secvențe</string>
+    <string name="futox_seq_collections">Colecții</string>
+    <string name="futox_seq_favorites">Favorite</string>
+    <string name="futox_seq_all">Toate</string>
+    <string name="futox_seq_new">Nouă</string>
+    <string name="futox_seq_duplicate">Duplică</string>
+    <string name="futox_seq_move">Mută</string>
+    <string name="futox_seq_label">Etichetă</string>
+    <string name="futox_seq_text">Text</string>
+    <string name="futox_seq_share">Distribuie</string>
+    <string name="futox_seq_export">Exportă</string>
+    <string name="futox_seq_manage">Gestionează</string>
+</resources>

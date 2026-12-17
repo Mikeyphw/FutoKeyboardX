@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Очистити пошук</string>
+    <string name="futox_sticker_panel_done">Готово</string>
+    <string name="futox_sticker_panel_back">Назад до наліпок</string>
+    <string name="futox_sticker_panel_finish_search">Завершіть пошук, щоб переглядати, надсилати наліпки або керувати ними.</string>
+    <string name="futox_sticker_panel_no_editor">Переглядайте наліпки. Немає придатного поля введення для надсилання.</string>
+    <string name="futox_sticker_panel_count">Наліпки: %1$d</string>
+    <string name="futox_sticker_panel_empty">Наліпок поки немає. Імпортуйте зображення, щоб почати.</string>
+    <string name="futox_sticker_panel_preview">Переглянути наліпку</string>
+    <string name="futox_sticker_panel_animated">Анімована</string>
+    <string name="futox_sticker_panel_standard_ready">Стандартне вставлення зображення доступне</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандартне вставлення зображення недоступне</string>
+    <string name="futox_sticker_panel_native_ready">Нативний спосіб надсилання Instagram доступний</string>
+    <string name="futox_sticker_panel_native_unavailable">Нативний спосіб надсилання Instagram недоступний</string>
+    <string name="futox_sticker_panel_native_note">Прийняття запиту полем введення означає лише обробку, а не підтверджене доставлення одержувачу.</string>
+    <string name="futox_sticker_panel_native_send">Надіслати нативним способом Instagram</string>
+    <string name="futox_sticker_panel_stop">Зупинити анімацію</string>
+    <string name="futox_sticker_panel_play">Відтворити анімацію</string>
+</resources>

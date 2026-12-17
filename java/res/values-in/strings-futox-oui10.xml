@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Integrasi Instagram</string>
+    <string name="futox_ig_status_hide">Sembunyikan detail integrasi</string>
+    <string name="futox_ig_status_details">Detail integrasi</string>
+    <string name="futox_ig_status_reviewed_version">Versi Instagram yang ditinjau: %1$s</string>
+    <string name="futox_ig_status_requirements">Pengiriman native memerlukan Android 13 atau lebih baru, versi yang telah ditinjau, dan kolom DM yang memenuhi syarat dengan integrasi HookLab diaktifkan. Buka kembali panel stiker di percakapan tersebut setelah perubahan apa pun.</string>
+    <string name="futox_ig_status_no_fallback">Pengiriman standar dan native bersifat independen. Tidak ada percobaan ulang atau pengalihan jalur otomatis.</string>
+    <string name="futox_ig_status_not_instagram">Kolom masukan aktif bukan milik Instagram.</string>
+    <string name="futox_ig_status_api">Pengiriman native memerlukan Android 13 atau lebih baru.</string>
+    <string name="futox_ig_status_not_advertised">Kolom masukan ini belum menyatakan dukungan stiker native. Periksa integrasi pendamping dan buka kembali panel di DM yang memenuhi syarat.</string>
+    <string name="futox_ig_status_invalid_session">Sesi masukan native tidak ada atau tidak valid. Buka kembali panel di DM saat ini.</string>
+    <string name="futox_ig_status_build">Versi terpasang tidak dapat diverifikasi terhadap versi Instagram yang ditinjau. Pengiriman native tetap dinonaktifkan.</string>
+    <string name="futox_ig_status_stale">Sesi masukan telah berubah atau kedaluwarsa. Buka kembali panel stiker di percakapan saat ini.</string>
+    <string name="futox_ig_status_ready">Kemampuan masukan native terverifikasi. Pilih berkas asli yang memenuhi syarat untuk meninjau pengiriman.</string>
+    <string name="futox_ig_status_media_animated">Pengiriman native tidak mendukung berkas asli beranimasi. Pilih PNG atau WebP statis.</string>
+    <string name="futox_ig_status_media_format">Pengiriman native memerlukan berkas asli PNG atau WebP statis.</string>
+    <string name="futox_ig_status_media_size">Berkas asli ini melebihi batas jalur native sebesar 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Berkas asli ini melebihi batas jalur native sebesar 2048 piksel per sisi.</string>
+    <string name="futox_ig_status_media_ready">Format, dimensi, dan ukuran berkas asli memenuhi batas jalur native.</string>
+    <string name="futox_ig_status_standard_editor">Tidak ada kolom masukan yang memenuhi syarat. Selesaikan pencarian atau buka kembali panel di kolom teks.</string>
+    <string name="futox_ig_status_standard_api">Penyisipan gambar standar memerlukan Android 7.1 atau lebih baru.</string>
+    <string name="futox_ig_status_standard_format">Format asli ini tidak didukung untuk penyisipan gambar standar.</string>
+    <string name="futox_ig_status_standard_profile">Profil masukan ini tidak mendukung penyisipan animasi atau GIF.</string>
+    <string name="futox_ig_status_standard_exact">Kolom masukan ini harus secara eksplisit menyatakan tipe MIME gambar animasi asli.</string>
+    <string name="futox_ig_status_standard_mime">Kolom masukan ini belum menyatakan dukungan untuk tipe MIME gambar asli.</string>
+    <string name="futox_ig_status_result_native_accepted">Kolom masukan menerima permintaan native untuk diproses. Periksa umpan balik integrasi pendamping; pengiriman ke penerima belum dikonfirmasi.</string>
+    <string name="futox_ig_status_result_rejected">Kolom masukan menolak permintaan. Tidak ada percobaan ulang otomatis atau percobaan melalui jalur alternatif.</string>
+    <string name="futox_ig_status_result_unsupported">Jalur yang dipilih tidak lagi didukung. Buka kembali panel dan tinjau kompatibilitas.</string>
+    <string name="futox_ig_status_result_invalid">Berkas asli atau izin pengirimannya tidak dapat divalidasi. Tinjau stiker sebelum mencoba lagi secara eksplisit.</string>
+    <string name="futox_ig_status_result_error">Hasil pengiriman tidak dapat dikonfirmasi. Periksa percakapan sebelum mempertimbangkan percobaan ulang secara eksplisit.</string>
+    <string name="futox_ig_status_prepare_failed">Berkas asli tidak dapat disiapkan untuk pengiriman. Tidak ada permintaan ke kolom masukan. Tinjau stiker dan coba lagi secara eksplisit jika sesuai.</string>
+</resources>

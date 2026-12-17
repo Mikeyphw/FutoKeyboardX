@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Секвенците не се достапни за овој уредувач.</string>
+    <string name="futox_panel_retry">Обиди се повторно</string>
+    <string name="futox_panel_results">Секвенци: %1$d</string>
+    <string name="futox_panel_finish_search">Завршете го пребарувањето за вметнување или управување со секвенци.</string>
+    <string name="futox_panel_no_history">Новата употреба на секвенци не се евидентира во овој уредувач.</string>
+    <string name="futox_panel_history_failed">Вметнато, но неодамнешната историја не можеше да се ажурира.</string>
+    <string name="futox_panel_empty">Нема зачувани секвенци. Создајте една за почеток.</string>
+    <string name="futox_panel_insert">Вметни секвенца</string>
+    <string name="futox_panel_clear_confirm">Да се исчисти неодамнешната историја на секвенци? Зачуваните секвенци и омилените остануваат.</string>
+    <string name="futox_panel_clear_search">Исчисти пребарување секвенци</string>
+</resources>

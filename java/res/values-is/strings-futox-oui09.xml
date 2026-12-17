@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Hreinsa leit</string>
+    <string name="futox_sticker_panel_done">Lokið</string>
+    <string name="futox_sticker_panel_back">Aftur í límmiða</string>
+    <string name="futox_sticker_panel_finish_search">Ljúktu leit til að forskoða, senda eða stjórna límmiðum.</string>
+    <string name="futox_sticker_panel_no_editor">Skoðaðu límmiða. Enginn viðeigandi ritill er tiltækur til sendingar.</string>
+    <string name="futox_sticker_panel_count">Límmiðar: %1$d</string>
+    <string name="futox_sticker_panel_empty">Engir límmiðar enn. Flyttu inn mynd til að byrja.</string>
+    <string name="futox_sticker_panel_preview">Forskoða límmiða</string>
+    <string name="futox_sticker_panel_animated">Hreyfimynd</string>
+    <string name="futox_sticker_panel_standard_ready">Hefðbundin myndainnsetning tiltæk</string>
+    <string name="futox_sticker_panel_standard_unavailable">Hefðbundin myndainnsetning ekki tiltæk</string>
+    <string name="futox_sticker_panel_native_ready">Innbyggð Instagram-sending tiltæk</string>
+    <string name="futox_sticker_panel_native_unavailable">Innbyggð Instagram-sending ekki tiltæk</string>
+    <string name="futox_sticker_panel_native_note">Samþykki ritilsins merkir aðeins vinnslu, ekki staðfesta afhendingu til viðtakanda.</string>
+    <string name="futox_sticker_panel_native_send">Senda með innbyggðri Instagram-leið</string>
+    <string name="futox_sticker_panel_stop">Stöðva hreyfimynd</string>
+    <string name="futox_sticker_panel_play">Spila hreyfimynd</string>
+</resources>

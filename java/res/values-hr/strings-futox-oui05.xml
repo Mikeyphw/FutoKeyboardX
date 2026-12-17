@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Pojedinosti naljepnice</string>
+    <string name="futox_sticker_selected">Odabrano: %1$d</string>
+    <string name="futox_sticker_select">Odaberi naljepnicu</string>
+    <string name="futox_sticker_select_all">Odaberi vidljive</string>
+    <string name="futox_sticker_batch_actions">Radnje odabira</string>
+    <string name="futox_sticker_batch_favorite">Dodaj u omiljeno</string>
+    <string name="futox_sticker_batch_unfavorite">Ukloni iz omiljenog</string>
+    <string name="futox_sticker_batch_add">Dodaj u zbirku</string>
+    <string name="futox_sticker_batch_remove">Ukloni iz ove zbirke</string>
+    <string name="futox_sticker_batch_remove_confirm">Ukloniti odabrane stavke iz ove zbirke? Izvornici ostaju. Odabrano: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Trajno izbrisati odabrane izvornike i njihove metapodatke? Naljepnice se brišu jedna po jedna, a brisanje se ne može poništiti. Odabrano: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Napredak brisanja: %1$d / %2$d. Ponovno otvorite biblioteku da provjerite preostale naljepnice.</string>
+    <string name="futox_sticker_play">Reproduciraj animaciju</string>
+    <string name="futox_sticker_stop">Zaustavi pretpregled</string>
+    <string name="futox_sticker_animation_unavailable">Animirani pretpregled nije dostupan na ovom uređaju.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajtovi: %4$d · Kadrovi: %5$d</string>
+    <string name="futox_sticker_pack_count">Naljepnice: %1$d</string>
+</resources>

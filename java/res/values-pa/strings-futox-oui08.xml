@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">ਇਸ ਸੰਪਾਦਕ ਲਈ ਕ੍ਰਮ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।</string>
+    <string name="futox_panel_retry">ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="futox_panel_results">ਕ੍ਰਮ: %1$d</string>
+    <string name="futox_panel_finish_search">ਕ੍ਰਮ ਦਾਖ਼ਲ ਕਰਨ ਜਾਂ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਖੋਜ ਪੂਰੀ ਕਰੋ।</string>
+    <string name="futox_panel_no_history">ਇਸ ਸੰਪਾਦਕ ਵਿੱਚ ਕ੍ਰਮਾਂ ਦੀ ਨਵੀਂ ਵਰਤੋਂ ਦਰਜ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ।</string>
+    <string name="futox_panel_history_failed">ਦਾਖ਼ਲ ਹੋ ਗਿਆ, ਪਰ ਹਾਲੀਆ ਇਤਿਹਾਸ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="futox_panel_empty">ਕੋਈ ਸੰਭਾਲੇ ਕ੍ਰਮ ਨਹੀਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਇੱਕ ਬਣਾਓ।</string>
+    <string name="futox_panel_insert">ਕ੍ਰਮ ਦਾਖ਼ਲ ਕਰੋ</string>
+    <string name="futox_panel_clear_confirm">ਹਾਲੀਆ ਕ੍ਰਮਾਂ ਦਾ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰਨਾ ਹੈ? ਸਾਂਭੇ ਹੋਏ ਕ੍ਰਮ ਅਤੇ ਮਨਪਸੰਦ ਰੱਖੇ ਜਾਣਗੇ।</string>
+    <string name="futox_panel_clear_search">ਕ੍ਰਮ ਖੋਜ ਸਾਫ਼ ਕਰੋ</string>
+</resources>

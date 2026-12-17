@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">پشتیبان‌گیری از مجموعه‌ها</string>
+    <string name="futox_backup_warning">نسخه‌های پشتیبان شامل استیکرهای خصوصی و دنباله‌های ذخیره‌شده در فایلی بدون رمزگذاری هستند. سابقه استفاده، مجوزهای گیرندگان و اطلاعات ورود در آن‌ها گنجانده نمی‌شوند. مقصدی مورد اعتماد انتخاب کنید.</string>
+    <string name="futox_backup_cleanup">پاک‌سازی ارجاع‌های گمشده</string>
+    <string name="futox_backup_cleanup_confirm">ارجاع‌ها به موارد گمشده و فایل‌های موقت پشتیبان‌گیری رهاشده حذف شوند؟ رسانه‌ها و دنباله‌های موجود حذف نخواهند شد.</string>
+    <string name="futox_backup_done">عملیات تکمیل شد</string>
+    <string name="futox_backup_working">در حال بررسی یا انتقال مجموعه‌ها…</string>
+    <string name="futox_backup_failed">عملیات تکمیل نشد. داده‌های موجود حفظ می‌شوند؛ بازیابی ناموفق ممکن است استیکرهایی را بدون مجموعه باقی بگذارد. فایل را بررسی کنید و به‌طور صریح دوباره تلاش کنید.</string>
+    <string name="futox_backup_counts">مجموعه‌ها: %1$d · دنباله‌ها: %2$d · استیکرها: %3$d · بایت رسانه اصلی: %4$d</string>
+    <string name="futox_backup_restore_confirm">این مجموعه‌های تأییدشده با کتابخانه ادغام شوند؟ رکوردهای موجود هرگز بازنویسی نمی‌شوند؛ موارد متعارض رد می‌شوند.</string>
+</resources>

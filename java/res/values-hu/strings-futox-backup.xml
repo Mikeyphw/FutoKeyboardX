@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Gyűjtemények biztonsági mentése</string>
+    <string name="futox_backup_warning">A biztonsági mentések titkosítatlan fájlban tartalmazzák a privát matricákat és mentett sorozatokat. A használati előzmények, a címzettek engedélyei és a hitelesítési adatok nem kerülnek bele. Válasszon megbízható célhelyet.</string>
+    <string name="futox_backup_cleanup">Hiányzó hivatkozások törlése</string>
+    <string name="futox_backup_cleanup_confirm">Eltávolítja a hiányzó elemekre mutató hivatkozásokat és a hátramaradt ideiglenes biztonságimásolat-fájlokat? A meglévő médiafájlok és sorozatok nem törlődnek.</string>
+    <string name="futox_backup_done">Művelet befejezve</string>
+    <string name="futox_backup_working">Gyűjtemények ellenőrzése vagy átvitele…</string>
+    <string name="futox_backup_failed">A művelet nem fejeződött be. A meglévő adatok megmaradnak; sikertelen visszaállítás után gyűjteményen kívüli matricák maradhatnak. Ellenőrizze a fájlt, és szükség esetén saját kezűleg indítson új próbálkozást.</string>
+    <string name="futox_backup_counts">Gyűjtemények: %1$d · Sorozatok: %2$d · Matricák: %3$d · Eredeti média bájtokban: %4$d</string>
+    <string name="futox_backup_restore_confirm">Egyesíti ezeket az ellenőrzött gyűjteményeket a könyvtárral? A meglévő rekordok soha nem íródnak felül; az ütközések elutasításra kerülnek.</string>
+</resources>

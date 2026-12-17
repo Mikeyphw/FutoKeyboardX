@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Diziler</string>
+    <string name="futox_seq_collections">Koleksiyonlar</string>
+    <string name="futox_seq_favorites">Favoriler</string>
+    <string name="futox_seq_all">Tümü</string>
+    <string name="futox_seq_new">Yeni</string>
+    <string name="futox_seq_duplicate">Çoğalt</string>
+    <string name="futox_seq_move">Taşı</string>
+    <string name="futox_seq_label">Etiket</string>
+    <string name="futox_seq_text">Metin</string>
+    <string name="futox_seq_share">Paylaş</string>
+    <string name="futox_seq_export">Dışa aktar</string>
+    <string name="futox_seq_manage">Yönet</string>
+</resources>

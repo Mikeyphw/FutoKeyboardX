@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ক্ৰমসমূহ</string>
+    <string name="futox_seq_collections">সংগ্ৰহসমূহ</string>
+    <string name="futox_seq_favorites">প্ৰিয়সমূহ</string>
+    <string name="futox_seq_all">সকলো</string>
+    <string name="futox_seq_new">নতুন</string>
+    <string name="futox_seq_duplicate">প্ৰতিলিপি</string>
+    <string name="futox_seq_move">স্থানান্তৰ</string>
+    <string name="futox_seq_label">লেবেল</string>
+    <string name="futox_seq_text">পাঠ</string>
+    <string name="futox_seq_share">ভাগ বতৰা</string>
+    <string name="futox_seq_export">ৰপ্তানি</string>
+    <string name="futox_seq_manage">পৰিচালনা</string>
+</resources>

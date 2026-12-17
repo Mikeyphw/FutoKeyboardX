@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Očisti pretragu</string>
+    <string name="futox_sticker_panel_done">Gotovo</string>
+    <string name="futox_sticker_panel_back">Nazad na nalepnice</string>
+    <string name="futox_sticker_panel_finish_search">Završite pretragu za pregled, slanje ili upravljanje nalepnicama.</string>
+    <string name="futox_sticker_panel_no_editor">Pregledajte nalepnice. Nema odgovarajućeg uređivača za slanje.</string>
+    <string name="futox_sticker_panel_count">Nalepnice: %1$d</string>
+    <string name="futox_sticker_panel_empty">Još nema nalepnica. Uvezite sliku za početak.</string>
+    <string name="futox_sticker_panel_preview">Pregled nalepnice</string>
+    <string name="futox_sticker_panel_animated">Animirano</string>
+    <string name="futox_sticker_panel_standard_ready">Standardno umetanje slika dostupno</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standardno umetanje slika nije dostupno</string>
+    <string name="futox_sticker_panel_native_ready">Izvorno slanje putem Instagrama dostupno</string>
+    <string name="futox_sticker_panel_native_unavailable">Izvorno slanje putem Instagrama nije dostupno</string>
+    <string name="futox_sticker_panel_native_note">Prihvatanje od strane uređivača označava samo obradu, a ne potvrđenu isporuku primaocu.</string>
+    <string name="futox_sticker_panel_native_send">Pošalji putem izvornog slanja Instagrama</string>
+    <string name="futox_sticker_panel_stop">Zaustavi animaciju</string>
+    <string name="futox_sticker_panel_play">Pokreni animaciju</string>
+</resources>

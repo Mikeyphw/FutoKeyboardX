@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Ακολουθίες</string>
+    <string name="futox_seq_collections">Συλλογές</string>
+    <string name="futox_seq_favorites">Αγαπημένα</string>
+    <string name="futox_seq_all">Όλα</string>
+    <string name="futox_seq_new">Νέα</string>
+    <string name="futox_seq_duplicate">Διπλότυπο</string>
+    <string name="futox_seq_move">Μετακίνηση</string>
+    <string name="futox_seq_label">Ετικέτα</string>
+    <string name="futox_seq_text">Κείμενο</string>
+    <string name="futox_seq_share">Κοινοποίηση</string>
+    <string name="futox_seq_export">Εξαγωγή</string>
+    <string name="futox_seq_manage">Διαχείριση</string>
+</resources>

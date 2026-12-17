@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Sekvence nisu dostupne za ovaj uređivač.</string>
+    <string name="futox_panel_retry">Pokušaj ponovno</string>
+    <string name="futox_panel_results">Sekvence: %1$d</string>
+    <string name="futox_panel_finish_search">Završite pretraživanje za umetanje ili upravljanje sekvencama.</string>
+    <string name="futox_panel_no_history">Novo korištenje nizova ne bilježi se u ovom uređivaču.</string>
+    <string name="futox_panel_history_failed">Umetnuto, ali nije bilo moguće ažurirati povijest nedavne uporabe.</string>
+    <string name="futox_panel_empty">Nema spremljenih sekvenci. Stvorite jednu za početak.</string>
+    <string name="futox_panel_insert">Umetni sekvencu</string>
+    <string name="futox_panel_clear_confirm">Izbrisati povijest nedavno korištenih nizova? Spremljeni nizovi i omiljene stavke ostaju.</string>
+    <string name="futox_panel_clear_search">Očisti pretraživanje sekvenci</string>
+</resources>

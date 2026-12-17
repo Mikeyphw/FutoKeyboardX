@@ -30,6 +30,10 @@ import org.futo.inputmethod.latin.uix.settings.ScreenTitle
 import org.futo.inputmethod.latin.uix.settings.SettingToggleDataStore
 import org.futo.inputmethod.latin.uix.settings.SettingToggleSharedPrefs
 import org.futo.inputmethod.latin.uix.settings.UserSettingsMenu
+import org.futo.inputmethod.latin.uix.collections.SequenceTarget
+import org.futo.inputmethod.latin.uix.collections.SequenceInsertResult
+import org.futo.inputmethod.latin.uix.stickers.StickerTarget
+import org.futo.inputmethod.latin.uix.stickers.StickerDeliveryResult
 import org.futo.inputmethod.latin.uix.theme.ThemeOption
 import org.futo.inputmethod.latin.uix.utils.TextContext
 import org.futo.inputmethod.v2keyboard.KeyboardSizingCalculator
@@ -58,9 +62,18 @@ interface KeyboardManagerForAction {
 
     fun createInputTransaction(): ActionInputTransaction
 
+    fun captureSequenceTarget(): SequenceTarget?
+    fun isSequenceTargetCurrent(target: SequenceTarget): Boolean
+    fun insertSequence(target: SequenceTarget, text: String): SequenceInsertResult
+
     fun typeText(v: String)
     fun typeTextSurroundedByWhitespace(v: String)
     fun typeUri(uri: Uri, mimeTypes: List<String>, ignoreConnectionOverride: Boolean = false): Boolean
+    fun captureStickerTarget(): StickerTarget?
+    fun isStickerSearchTargetCurrent(target: StickerTarget): Boolean
+    fun isStickerTargetCurrent(target: StickerTarget): Boolean
+    fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult
+    fun deliverNativeSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult
     fun appSupportsImageInsertion(schema: String, ignoreConnectionOverride: Boolean): Boolean
     fun backspace(amount: Int)
 
@@ -85,6 +98,8 @@ interface KeyboardManagerForAction {
 
     fun overrideInputConnection(inputConnection: InputConnection, editorInfo: EditorInfo)
     fun unsetInputConnection(): Boolean
+    fun ownsInputConnection(expected: InputConnection): Boolean
+    fun unsetInputConnection(expected: InputConnection): Boolean
 
     fun requestDialog(text: String, options: List<DialogRequestItem>, onCancel: () -> Unit)
     fun openInputMethodPicker()
@@ -120,6 +135,10 @@ enum class CloseResult {
 }
 
 abstract class ActionWindow {
+    // Collection actions contain private in-memory state and cannot survive an editor epoch change.
+    open val hasPrivateCollectionSession: Boolean get() = false
+    open fun isPrivateCollectionTargetCurrent(): Boolean = true
+
     open val onlyShowAboveKeyboard: Boolean
         get() = false
 

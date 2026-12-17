@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Secības</string>
+    <string name="futox_seq_collections">Kolekcijas</string>
+    <string name="futox_seq_favorites">Izlase</string>
+    <string name="futox_seq_all">Visi</string>
+    <string name="futox_seq_new">Jauna</string>
+    <string name="futox_seq_duplicate">Dublēt</string>
+    <string name="futox_seq_move">Pārvietot</string>
+    <string name="futox_seq_label">Etiķete</string>
+    <string name="futox_seq_text">Teksts</string>
+    <string name="futox_seq_share">Kopīgot</string>
+    <string name="futox_seq_export">Eksportēt</string>
+    <string name="futox_seq_manage">Pārvaldīt</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Жинақтың сақтық көшірмесі</string>
+    <string name="futox_backup_warning">Сақтық көшірмелерде жеке стикерлер мен сақталған реттіліктер шифрланбаған файлда болады. Пайдалану тарихы, алушылардың рұқсаттары және кіру деректері қамтылмайды. Сенімді сақтау орнын таңдаңыз.</string>
+    <string name="futox_backup_cleanup">Жоғалған сілтемелерді тазарту</string>
+    <string name="futox_backup_cleanup_confirm">Жетіспейтін элементтерге сілтемелер мен аяқталмай қалған сақтық көшірменің уақытша файлдары жойылсын ба? Бар медиа мен реттіліктер жойылмайды.</string>
+    <string name="futox_backup_done">Әрекет аяқталды</string>
+    <string name="futox_backup_working">Жинақтар тексерілуде немесе тасымалдануда…</string>
+    <string name="futox_backup_failed">Операция аяқталмады. Бар деректер сақталады; сәтсіз қалпына келтіруден кейін топталмаған стикерлер қалуы мүмкін. Файлды тексеріп, қайта әрекетті өзіңіз бастаңыз.</string>
+    <string name="futox_backup_counts">Жинақтар: %1$d · Реттіліктер: %2$d · Стикерлер: %3$d · Түпнұсқа медиа байттары: %4$d</string>
+    <string name="futox_backup_restore_confirm">Осы тексерілген жинақтарды кітапханамен біріктіру керек пе? Бар жазбалар ешқашан қайта жазылмайды; қайшылықтар қабылданбайды.</string>
+</resources>

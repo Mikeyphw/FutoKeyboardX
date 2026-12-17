@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="futox_sticker_panel_done">ಮುಗಿಯಿತು</string>
+    <string name="futox_sticker_panel_back">ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಗೆ ಹಿಂದಿರುಗಿ</string>
+    <string name="futox_sticker_panel_finish_search">ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಲು, ಕಳುಹಿಸಲು ಅಥವಾ ನಿರ್ವಹಿಸಲು ಹುಡುಕಾಟ ಮುಗಿಸಿ.</string>
+    <string name="futox_sticker_panel_no_editor">ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ವೀಕ್ಷಿಸಿ. ವಿತರಣೆಗೆ ಸೂಕ್ತ ಸಂಪಾದಕ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="futox_sticker_panel_count">ಸ್ಟಿಕ್ಕರ್‌ಗಳು: %1$d</string>
+    <string name="futox_sticker_panel_empty">ಇನ್ನೂ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಲ್ಲ. ಪ್ರಾರಂಭಿಸಲು ಒಂದು ಚಿತ್ರವನ್ನು ಆಮದು ಮಾಡಿ.</string>
+    <string name="futox_sticker_panel_preview">ಸ್ಟಿಕ್ಕರ್ ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="futox_sticker_panel_animated">ಅನಿಮೇಟೆಡ್</string>
+    <string name="futox_sticker_panel_standard_ready">ಪ್ರಮಾಣಿತ ಚಿತ್ರ ಸೇರಿಸುವಿಕೆ ಲಭ್ಯವಿದೆ</string>
+    <string name="futox_sticker_panel_standard_unavailable">ಪ್ರಮಾಣಿತ ಚಿತ್ರ ಸೇರಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="futox_sticker_panel_native_ready">Instagram ನೇಟಿವ್ ಮಾರ್ಗ ಲಭ್ಯವಿದೆ</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram ನೇಟಿವ್ ಮಾರ್ಗ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="futox_sticker_panel_native_note">ಸಂಪಾದಕದ ಸ್ವೀಕಾರವು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವಿಕೆಯನ್ನು ಮಾತ್ರ ಸೂಚಿಸುತ್ತದೆ, ಸ್ವೀಕರಿಸುವವರಿಗೆ ತಲುಪಿರುವುದನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.</string>
+    <string name="futox_sticker_panel_native_send">Instagram ನೇಟಿವ್ ಮಾರ್ಗದ ಮೂಲಕ ಕಳುಹಿಸಿ</string>
+    <string name="futox_sticker_panel_stop">ಅನಿಮೇಶನ್ ನಿಲ್ಲಿಸಿ</string>
+    <string name="futox_sticker_panel_play">ಅನಿಮೇಶನ್ ಪ್ಲೇ ಮಾಡಿ</string>
+</resources>

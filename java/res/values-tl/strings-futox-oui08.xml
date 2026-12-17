@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Hindi available ang mga sequence para sa editor na ito.</string>
+    <string name="futox_panel_retry">Subukang muli</string>
+    <string name="futox_panel_results">Mga sequence: %1$d</string>
+    <string name="futox_panel_finish_search">Tapusin ang paghahanap para magpasok o mamahala ng mga sequence.</string>
+    <string name="futox_panel_no_history">Hindi itinatala sa editor na ito ang bagong paggamit ng sequence.</string>
+    <string name="futox_panel_history_failed">Naipasok, ngunit hindi na-update ang kamakailang kasaysayan.</string>
+    <string name="futox_panel_empty">Walang naka-save na sequence. Gumawa ng isa para magsimula.</string>
+    <string name="futox_panel_insert">Magpasok ng sequence</string>
+    <string name="futox_panel_clear_confirm">Burahin ang kamakailang kasaysayan ng mga sequence? Pananatilihin ang mga naka-save na sequence at paborito.</string>
+    <string name="futox_panel_clear_search">I-clear ang paghahanap ng sequence</string>
+</resources>

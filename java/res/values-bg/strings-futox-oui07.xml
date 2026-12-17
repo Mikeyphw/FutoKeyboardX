@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Частно хранилище на библиотеката</string>
+    <string name="futox_backup_overview_loading">Четене на хранилището на библиотеката…</string>
+    <string name="futox_backup_overview_unavailable">Обобщението на хранилището не е достъпно. Обновете, за да опитате отново.</string>
+    <string name="futox_backup_refresh">Обновяване на обобщението на хранилището</string>
+    <string name="futox_backup_transfer_title">Архивиране и възстановяване</string>
+    <string name="futox_backup_maintenance_title">Поддръжка на хранилището</string>
+    <string name="futox_backup_summary_counts">Колекции: %1$d · Последователности: %2$d · Стикери: %3$d</string>
+    <string name="futox_backup_summary_bytes">Оригинална медия: %1$s</string>
+    <string name="futox_backup_byte_limit">Капацитет за медия: %1$s от %2$s</string>
+    <string name="futox_backup_item_limit">Капацитет за стикери: %1$d от %2$d</string>
+    <string name="futox_backup_storage_scope">Само оригиналните медийни файлове на стикерите. Това не е общият размер на приложението или свободното място на устройството.</string>
+    <string name="futox_backup_missing_counts">Липсващи препратки: %1$d · Осиротели метаданни: %2$d · Липсващи скорошни елементи: %3$d</string>
+    <string name="futox_backup_restore_action">Възстановяване на резервно копие</string>
+    <string name="futox_backup_review_title">Преглед на провереното резервно копие</string>
+    <string name="futox_backup_archive_contents">Съдържание на архива</string>
+    <string name="futox_backup_review_new">Нови колекции: %1$d · Нови последователности: %2$d · Нови стикери: %3$d</string>
+    <string name="futox_backup_review_existing">Вече съхранени стикери: %1$d</string>
+    <string name="futox_backup_review_bytes">Допълнителна оригинална медия: %1$s</string>
+    <string name="futox_backup_review_notice">Възстановяването слива проверения архив, без да презаписва съществуващите записи. Ако локалната библиотека се промени, изберете и прегледайте резервното копие отново.</string>
+    <string name="futox_backup_preparing">Подготовка и проверка на частния архив…</string>
+    <string name="futox_backup_writing">Записване на резервно копие в избрания документ…</string>
+    <string name="futox_backup_verifying">Четене и проверка на избрания архив…</string>
+    <string name="futox_backup_restoring">Възстановяване на проверените колекции…</string>
+    <string name="futox_backup_cleaning">Почистване на липсващи препратки и изоставени временни файлове…</string>
+    <string name="futox_backup_discarding">Изхвърляне на временно подготвения частен архив…</string>
+    <string name="futox_backup_busy_notice">Изчакайте операцията да приключи, преди да напуснете този екран. Заключването на устройството отнема достъпа.</string>
+    <string name="futox_backup_transfer">Записани %1$s от %2$s</string>
+    <string name="futox_backup_export_done">Резервното копие е записано в избрания документ.</string>
+    <string name="futox_backup_export_uncertain">Създаването на резервно копие не е потвърдено. Избраният документ може да е непълен. Проверете го или го премахнете чрез доставчика на документи.</string>
+    <string name="futox_backup_restore_uncertain">Възстановяването не е потвърдено. Съществуващите данни не се презаписват, но може да останат нови стикери извън колекциите. Прегледайте архива отново преди нов опит.</string>
+</resources>

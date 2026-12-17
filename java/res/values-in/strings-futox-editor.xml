@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Simpan</string>
+    <string name="futox_editor_preview">Pratinjau</string>
+    <string name="futox_editor_invalid">Masukan tidak valid</string>
+</resources>

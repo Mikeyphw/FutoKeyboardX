@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Mga tag (pinaghihiwalay ng kuwit)</string>
+    <string name="futox_sticker_sort">Ayusin</string>
+    <string name="futox_sticker_order_default">Orihinal na pagkakasunod</string>
+    <string name="futox_sticker_order_size">Laki ng file</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Ipadala ang larawan</string>
+    <string name="futox_sticker_editor_accepted">Tinanggap ng editor ang larawan; hindi kumpirmado ang paghahatid.</string>
+    <string name="futox_sticker_editor_unconfirmed">Hindi kinumpirma ng editor ang paghahatid.</string>
+    <string name="futox_sticker_unsupported">Hindi sinusuportahan ng editor o format na ito ang mga static na larawan.</string>
+    <string name="futox_sticker_pack_delete">Alisin ang koleksiyon? Mananatili ang orihinal na mga sticker at sequence.</string>
+</resources>

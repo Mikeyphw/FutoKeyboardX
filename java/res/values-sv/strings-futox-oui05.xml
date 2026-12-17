@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Klistermärkesdetaljer</string>
+    <string name="futox_sticker_selected">Valda: %1$d</string>
+    <string name="futox_sticker_select">Välj klistermärke</string>
+    <string name="futox_sticker_select_all">Välj synliga objekt</string>
+    <string name="futox_sticker_batch_actions">Åtgärder för markering</string>
+    <string name="futox_sticker_batch_favorite">Lägg till i favoriter</string>
+    <string name="futox_sticker_batch_unfavorite">Ta bort från favoriter</string>
+    <string name="futox_sticker_batch_add">Lägg till i samling</string>
+    <string name="futox_sticker_batch_remove">Ta bort från denna samling</string>
+    <string name="futox_sticker_batch_remove_confirm">Ta bort de valda objekten från denna samling? Originalen bevaras. Valda: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Radera valda original och deras metadata permanent? Klistermärken raderas ett i taget och åtgärden kan inte ångras. Valda: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Raderingsförlopp: %1$d / %2$d. Öppna biblioteket igen för att kontrollera återstående klistermärken.</string>
+    <string name="futox_sticker_play">Spela upp animation</string>
+    <string name="futox_sticker_stop">Stoppa förhandsvisning</string>
+    <string name="futox_sticker_animation_unavailable">Animerad förhandsvisning är inte tillgänglig på den här enheten.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Bildrutor: %5$d</string>
+    <string name="futox_sticker_pack_count">Klistermärken: %1$d</string>
+</resources>

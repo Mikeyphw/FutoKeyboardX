@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">この入力欄ではシーケンスを利用できません。</string>
+    <string name="futox_panel_retry">再試行</string>
+    <string name="futox_panel_results">シーケンス：%1$d</string>
+    <string name="futox_panel_finish_search">シーケンスを挿入または管理するには検索を終了してください。</string>
+    <string name="futox_panel_no_history">この入力欄では新しいシーケンスの使用履歴は記録されません。</string>
+    <string name="futox_panel_history_failed">挿入しましたが、最近の履歴を更新できませんでした。</string>
+    <string name="futox_panel_empty">保存済みのシーケンスがありません。まず作成してください。</string>
+    <string name="futox_panel_insert">シーケンスを挿入</string>
+    <string name="futox_panel_clear_confirm">最近のシーケンス履歴を消去しますか？保存済みシーケンスとお気に入りは保持されます。</string>
+    <string name="futox_panel_clear_search">シーケンス検索をクリア</string>
+</resources>

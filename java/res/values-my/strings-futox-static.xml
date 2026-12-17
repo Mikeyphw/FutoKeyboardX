@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">တဂ်များ (ကော်မာဖြင့် ခွဲထားပါ)</string>
+    <string name="futox_sticker_sort">စီရန်</string>
+    <string name="futox_sticker_order_default">မူလအစီအစဉ်</string>
+    <string name="futox_sticker_order_size">ဖိုင်အရွယ်အစား</string>
+    <string name="futox_sticker_order_format">ဖော်မတ်</string>
+    <string name="futox_sticker_send">ပုံပို့ရန်</string>
+    <string name="futox_sticker_editor_accepted">တည်းဖြတ်ကိရိယာက ပုံကို လက်ခံပြီးဖြစ်သည်၊ ပို့ဆောင်မှု အတည်မပြုရသေးပါ။</string>
+    <string name="futox_sticker_editor_unconfirmed">တည်းဖြတ်ကိရိယာက ပို့ဆောင်မှုကို အတည်မပြုပါ။</string>
+    <string name="futox_sticker_unsupported">ဤတည်းဖြတ်ကိရိယာ သို့မဟုတ် ဖော်မတ်သည် ရုပ်ငြိမ်ပုံများကို မပံ့ပိုးပါ။</string>
+    <string name="futox_sticker_pack_delete">စုစည်းမှုကို ဖယ်ရှားမလား။ မူလစတစ်ကာများနှင့် အစဉ်များ ကျန်ရှိမည်။</string>
+</resources>

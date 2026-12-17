@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sekuenca</string>
+    <string name="futox_seq_collections">Koleksione</string>
+    <string name="futox_seq_favorites">Të preferuarat</string>
+    <string name="futox_seq_all">Të gjitha</string>
+    <string name="futox_seq_new">E re</string>
+    <string name="futox_seq_duplicate">Dubliko</string>
+    <string name="futox_seq_move">Zhvendos</string>
+    <string name="futox_seq_label">Etiketë</string>
+    <string name="futox_seq_text">Tekst</string>
+    <string name="futox_seq_share">Ndaj</string>
+    <string name="futox_seq_export">Eksporto</string>
+    <string name="futox_seq_manage">Menaxho</string>
+</resources>

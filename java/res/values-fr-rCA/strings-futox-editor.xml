@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Enregistrer</string>
+    <string name="futox_editor_preview">Aperçu</string>
+    <string name="futox_editor_invalid">Saisie non valide</string>
+</resources>

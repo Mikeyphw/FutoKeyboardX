@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Copia de seguranza das coleccións</string>
+    <string name="futox_backup_warning">As copias de seguridade conteñen adhesivos privados e secuencias gardadas nun ficheiro sen cifrar. O historial de uso, os permisos das persoas destinatarias e as credenciais quedan excluídos. Escolle un destino de confianza.</string>
+    <string name="futox_backup_cleanup">Limpar referencias ausentes</string>
+    <string name="futox_backup_cleanup_confirm">Retirar as referencias a elementos ausentes e os ficheiros temporais de copias de seguranza abandonados? Non se eliminarán os ficheiros multimedia nin as secuencias existentes.</string>
+    <string name="futox_backup_done">Operación completada</string>
+    <string name="futox_backup_working">Comprobando ou transferindo coleccións…</string>
+    <string name="futox_backup_failed">Operación non completada. Consérvanse os datos existentes; unha restauración errada pode deixar adhesivos sen agrupar. Comprobe o ficheiro e ténteo de novo explicitamente.</string>
+    <string name="futox_backup_counts">Coleccións: %1$d · Secuencias: %2$d · Adhesivos: %3$d · Bytes multimedia orixinais: %4$d</string>
+    <string name="futox_backup_restore_confirm">Combinar estas coleccións verificadas coa biblioteca? Nunca se sobrescriben os rexistros existentes; os conflitos rexéitanse.</string>
+</resources>

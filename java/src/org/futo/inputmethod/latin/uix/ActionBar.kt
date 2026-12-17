@@ -51,6 +51,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableFloatState
@@ -87,6 +89,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.AnnotatedString
@@ -539,9 +542,10 @@ fun RowScope.SuggestionItems(words: SuggestedWords, onClick: (i: Int) -> Unit, o
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LazyItemScope.ActionItem(idx: Int, action: Action, onSelect: (Action) -> Unit, onLongSelect: (Action) -> Unit) {
+    val actionLabel = stringResource(action.name)
     val width = 56.dp
 
     val modifier = Modifier
@@ -552,21 +556,23 @@ fun LazyItemScope.ActionItem(idx: Int, action: Action, onSelect: (Action) -> Uni
 
     Box(modifier = modifier
         .clip(CircleShape)
+        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true; contentDescription = actionLabel }
         .combinedClickable(
             onLongClick = action.altPressImpl?.let { { onLongSelect(action) } },
             onClick = { onSelect(action) }), contentAlignment = Center) {
         Icon(
             painter = painterResource(id = action.icon),
-            contentDescription = stringResource(action.name),
+            contentDescription = null,
             tint = contentCol,
             modifier = Modifier.size(20.dp),
         )
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (Action) -> Unit) {
+    val actionLabel = stringResource(action.name)
     val bgCol = LocalKeyboardScheme.current.keyboardContainer
     val fgCol = LocalKeyboardScheme.current.onKeyboardContainer
 
@@ -585,6 +591,7 @@ fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (A
             )
         }
         .clip(CircleShape)
+        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true; contentDescription = actionLabel }
         .combinedClickable(onLongClick = action.altPressImpl?.let { { onLongSelect(action) } }) {
             onSelect(
                 action
@@ -594,7 +601,7 @@ fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (A
     ) {
         Icon(
             painter = painterResource(id = action.icon),
-            contentDescription = stringResource(action.name),
+            contentDescription = null,
             tint = fgCol,
             modifier = Modifier.size(16.dp)
         )
@@ -939,7 +946,8 @@ fun ActionWindowBar(
     windowTitleBar: @Composable RowScope.() -> Unit,
     canExpand: Boolean,
     onBack: () -> Unit,
-    onExpand: () -> Unit
+    onExpand: () -> Unit,
+    collectionDirection: Boolean = false
 ) {
     Column(Modifier.height(ActionBarHeight)) {
         ActionSep()
@@ -953,6 +961,8 @@ fun ActionWindowBar(
                 IconButton(onClick = onBack) {
                     Icon(
                         painter = painterResource(id = R.drawable.arrow_left_26),
+                        modifier = if (collectionDirection && LocalLayoutDirection.current == LayoutDirection.Rtl)
+                            Modifier.graphicsLayer { scaleX = -1f } else Modifier,
                         contentDescription = stringResource(R.string.keyboard_actionbar_return_from_action_window_talkback)
                     )
                 }

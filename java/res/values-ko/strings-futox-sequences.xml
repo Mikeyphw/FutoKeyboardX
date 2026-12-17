@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">시퀀스</string>
+    <string name="futox_seq_collections">컬렉션</string>
+    <string name="futox_seq_favorites">즐겨찾기</string>
+    <string name="futox_seq_all">전체</string>
+    <string name="futox_seq_new">새로 만들기</string>
+    <string name="futox_seq_duplicate">복제</string>
+    <string name="futox_seq_move">이동</string>
+    <string name="futox_seq_label">라벨</string>
+    <string name="futox_seq_text">텍스트</string>
+    <string name="futox_seq_share">공유</string>
+    <string name="futox_seq_export">내보내기</string>
+    <string name="futox_seq_manage">관리</string>
+</resources>

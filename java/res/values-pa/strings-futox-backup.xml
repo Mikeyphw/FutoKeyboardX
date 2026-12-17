@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">ਸੰਗ੍ਰਹਿ ਦਾ ਬੈਕਅੱਪ</string>
+    <string name="futox_backup_warning">ਬੈਕਅੱਪ ਵਿੱਚ ਨਿੱਜੀ ਸਟਿੱਕਰ ਅਤੇ ਸੰਭਾਲੇ ਕ੍ਰਮ ਇੱਕ ਅਣ-ਇਨਕ੍ਰਿਪਟ ਕੀਤੀ ਫਾਈਲ ਵਿੱਚ ਹੁੰਦੇ ਹਨ। ਵਰਤੋਂ ਦਾ ਇਤਿਹਾਸ, ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਅਤੇ ਲਾਗਇਨ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਨਹੀਂ ਹੁੰਦੀ। ਭਰੋਸੇਯੋਗ ਟਿਕਾਣਾ ਚੁਣੋ।</string>
+    <string name="futox_backup_cleanup">ਗੁੰਮ ਹਵਾਲੇ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="futox_backup_cleanup_confirm">ਗੁੰਮ ਆਈਟਮਾਂ ਦੇ ਹਵਾਲੇ ਅਤੇ ਅਧੂਰੇ ਛੱਡੇ ਬੈਕਅੱਪ ਦੀਆਂ ਆਰਜ਼ੀ ਫ਼ਾਈਲਾਂ ਹਟਾਉਣੀਆਂ ਹਨ? ਮੌਜੂਦਾ ਮੀਡੀਆ ਅਤੇ ਕ੍ਰਮ ਨਹੀਂ ਮਿਟਾਏ ਜਾਣਗੇ।</string>
+    <string name="futox_backup_done">ਕਾਰਵਾਈ ਪੂਰੀ ਹੋਈ</string>
+    <string name="futox_backup_working">ਸੰਗ੍ਰਹਿ ਜਾਂਚੇ ਜਾਂ ਤਬਦੀਲ ਕੀਤੇ ਜਾ ਰਹੇ ਹਨ…</string>
+    <string name="futox_backup_failed">ਕਾਰਵਾਈ ਪੂਰੀ ਨਹੀਂ ਹੋਈ। ਮੌਜੂਦਾ ਡਾਟਾ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ; ਅਸਫਲ ਮੁੜ-ਬਹਾਲੀ ਨਾਲ ਬਿਨਾਂ ਸਮੂਹ ਵਾਲੇ ਸਟਿੱਕਰ ਰਹਿ ਸਕਦੇ ਹਨ। ਫ਼ਾਈਲ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਖ਼ੁਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="futox_backup_counts">ਸੰਗ੍ਰਹਿ: %1$d · ਕ੍ਰਮ: %2$d · ਸਟਿੱਕਰ: %3$d · ਮੂਲ ਮੀਡੀਆ ਦੇ ਬਾਈਟ: %4$d</string>
+    <string name="futox_backup_restore_confirm">ਇਨ੍ਹਾਂ ਤਸਦੀਕ ਕੀਤੇ ਸੰਗ੍ਰਹਿਆਂ ਨੂੰ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਮਿਲਾਉਣਾ ਹੈ? ਮੌਜੂਦਾ ਰਿਕਾਰਡਾਂ ਉੱਤੇ ਕਦੇ ਮੁੜ ਨਹੀਂ ਲਿਖਿਆ ਜਾਂਦਾ; ਟਕਰਾਅ ਰੱਦ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।</string>
+</resources>

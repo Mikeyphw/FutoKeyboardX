@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Szczegóły naklejki</string>
+    <string name="futox_sticker_selected">Wybrano: %1$d</string>
+    <string name="futox_sticker_select">Wybierz naklejkę</string>
+    <string name="futox_sticker_select_all">Wybierz widoczne elementy</string>
+    <string name="futox_sticker_batch_actions">Działania na zaznaczeniu</string>
+    <string name="futox_sticker_batch_favorite">Dodaj do ulubionych</string>
+    <string name="futox_sticker_batch_unfavorite">Usuń z ulubionych</string>
+    <string name="futox_sticker_batch_add">Dodaj do kolekcji</string>
+    <string name="futox_sticker_batch_remove">Usuń z tej kolekcji</string>
+    <string name="futox_sticker_batch_remove_confirm">Usunąć zaznaczone elementy z tej kolekcji? Oryginały pozostaną. Wybrano: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Trwale usunąć wybrane oryginały i ich metadane? Naklejki są usuwane pojedynczo i tej operacji nie można cofnąć. Wybrano: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Postęp usuwania: %1$d / %2$d. Otwórz ponownie bibliotekę, aby sprawdzić pozostałe naklejki.</string>
+    <string name="futox_sticker_play">Odtwórz animację</string>
+    <string name="futox_sticker_stop">Zatrzymaj podgląd</string>
+    <string name="futox_sticker_animation_unavailable">Animowany podgląd jest niedostępny na tym urządzeniu.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bajty: %4$d · Klatki: %5$d</string>
+    <string name="futox_sticker_pack_count">Naklejki: %1$d</string>
+</resources>

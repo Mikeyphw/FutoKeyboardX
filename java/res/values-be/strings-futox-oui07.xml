@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Прыватнае сховішча бібліятэкі</string>
+    <string name="futox_backup_overview_loading">Чытанне сховішча бібліятэкі…</string>
+    <string name="futox_backup_overview_unavailable">Агляд сховішча недаступны. Абнавіце для паўторнай спробы.</string>
+    <string name="futox_backup_refresh">Абнавіць агляд сховішча</string>
+    <string name="futox_backup_transfer_title">Рэзервовае капіяванне і аднаўленне</string>
+    <string name="futox_backup_maintenance_title">Абслугоўванне сховішча</string>
+    <string name="futox_backup_summary_counts">Калекцыі: %1$d · Паслядоўнасці: %2$d · Стыкеры: %3$d</string>
+    <string name="futox_backup_summary_bytes">Арыгінальныя медыя: %1$s</string>
+    <string name="futox_backup_byte_limit">Ёмістасць для медыя: %1$s з %2$s</string>
+    <string name="futox_backup_item_limit">Ёмістасць для стыкераў: %1$d з %2$d</string>
+    <string name="futox_backup_storage_scope">Толькі арыгінальныя медыяфайлы стыкераў. Гэта не агульны аб’ём сховішча праграмы і не вольнае месца на прыладзе.</string>
+    <string name="futox_backup_missing_counts">Адсутныя спасылкі: %1$d · Асірацелыя метаданыя: %2$d · Адсутныя нядаўнія элементы: %3$d</string>
+    <string name="futox_backup_restore_action">Аднавіць рэзервовую копію</string>
+    <string name="futox_backup_review_title">Праглядзець правераную рэзервовую копію</string>
+    <string name="futox_backup_archive_contents">Змесціва архіва</string>
+    <string name="futox_backup_review_new">Новыя калекцыі: %1$d · Новыя паслядоўнасці: %2$d · Новыя стыкеры: %3$d</string>
+    <string name="futox_backup_review_existing">Ужо захаваныя стыкеры: %1$d</string>
+    <string name="futox_backup_review_bytes">Дадатковыя арыгінальныя медыя: %1$s</string>
+    <string name="futox_backup_review_notice">Аднаўленне аб’ядноўвае правераны архіў без перазапісу існых запісаў. Калі лакальная бібліятэка змянілася, зноў выберыце і праглядзіце рэзервовую копію.</string>
+    <string name="futox_backup_preparing">Падрыхтоўка і праверка прыватнага архіва…</string>
+    <string name="futox_backup_writing">Запіс рэзервовай копіі ў выбраны дакумент…</string>
+    <string name="futox_backup_verifying">Чытанне і праверка выбранага архіва…</string>
+    <string name="futox_backup_restoring">Аднаўленне правераных калекцый…</string>
+    <string name="futox_backup_cleaning">Ачыстка адсутных спасылак і пакінутых часовых файлаў…</string>
+    <string name="futox_backup_discarding">Выдаленне часова падрыхтаванага прыватнага архіва…</string>
+    <string name="futox_backup_busy_notice">Дачакайцеся завяршэння аперацыі, перш чым пакінуць гэты экран. Блакіраванне прылады адклікае доступ.</string>
+    <string name="futox_backup_transfer">Запісана %1$s з %2$s</string>
+    <string name="futox_backup_export_done">Рэзервовая копія запісаная ў выбраны дакумент.</string>
+    <string name="futox_backup_export_uncertain">Рэзервовая копія не пацверджаная. Выбраны дакумент можа быць няпоўным. Праверце або выдаліце яго праз пастаўшчыка дакументаў.</string>
+    <string name="futox_backup_restore_uncertain">Аднаўленне не пацверджанае. Існыя даныя не перазапісваюцца, але могуць застацца новыя незгрупаваныя стыкеры. Перад паўторнай спробай яшчэ раз праглядзіце архіў.</string>
+</resources>

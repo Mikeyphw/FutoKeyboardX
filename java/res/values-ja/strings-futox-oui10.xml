@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram 連携</string>
+    <string name="futox_ig_status_hide">連携の詳細を非表示</string>
+    <string name="futox_ig_status_details">連携の詳細</string>
+    <string name="futox_ig_status_reviewed_version">確認済み Instagram バージョン：%1$s</string>
+    <string name="futox_ig_status_requirements">ネイティブ送信には Android 13 以降、確認済みビルド、HookLab 連携が有効な対応 DM 入力欄が必要です。変更後はそのチャットでステッカーパネルを開き直してください。</string>
+    <string name="futox_ig_status_no_fallback">標準送信とネイティブ送信は独立しています。自動再試行や代替経路への自動切り替えは行われません。</string>
+    <string name="futox_ig_status_not_instagram">現在の入力欄は Instagram のものではありません。</string>
+    <string name="futox_ig_status_api">ネイティブ送信には Android 13 以降が必要です。</string>
+    <string name="futox_ig_status_not_advertised">この入力欄はネイティブステッカーへの対応を通知していません。連携側を確認し、対応 DM でパネルを開き直してください。</string>
+    <string name="futox_ig_status_invalid_session">ネイティブ入力セッションが存在しないか無効です。現在の DM でパネルを開き直してください。</string>
+    <string name="futox_ig_status_build">インストール済みビルドが確認済み Instagram ビルドと一致することを検証できませんでした。ネイティブ送信は無効のままです。</string>
+    <string name="futox_ig_status_stale">入力セッションが変更されたか期限切れです。現在のチャットでステッカーパネルを開き直してください。</string>
+    <string name="futox_ig_status_ready">ネイティブ入力機能を検証しました。対応する元ファイルを選択して送信条件を確認してください。</string>
+    <string name="futox_ig_status_media_animated">ネイティブ送信ではアニメーション付き元ファイルはサポートされません。静止 PNG または WebP を選択してください。</string>
+    <string name="futox_ig_status_media_format">ネイティブ送信には静止 PNG または WebP の元ファイルが必要です。</string>
+    <string name="futox_ig_status_media_size">この元ファイルはネイティブ経路の上限 8 MiB を超えています。</string>
+    <string name="futox_ig_status_media_dimensions">この元ファイルはネイティブ経路の各辺2048ピクセルという上限を超えています。</string>
+    <string name="futox_ig_status_media_ready">元ファイルの形式、寸法、サイズはネイティブ経路の制限を満たしています。</string>
+    <string name="futox_ig_status_standard_editor">対応する入力欄がありません。検索を終了するかテキスト入力欄でパネルを開き直してください。</string>
+    <string name="futox_ig_status_standard_api">標準の画像挿入には Android 7.1 以降が必要です。</string>
+    <string name="futox_ig_status_standard_format">この元ファイルの形式は標準の画像挿入に対応していません。</string>
+    <string name="futox_ig_status_standard_profile">この入力プロファイルはアニメーションや GIF の挿入に対応していません。</string>
+    <string name="futox_ig_status_standard_exact">入力欄は元のアニメーション画像の MIME タイプへの対応を明示的に通知する必要があります。</string>
+    <string name="futox_ig_status_standard_mime">入力欄は元画像の MIME タイプへの対応を通知していません。</string>
+    <string name="futox_ig_status_result_native_accepted">入力欄がネイティブリクエストを処理用に受理しました。連携側の結果を確認してください。受信者への配信は確認されていません。</string>
+    <string name="futox_ig_status_result_rejected">入力欄がリクエストを拒否しました。自動再試行や代替経路は試行されていません。</string>
+    <string name="futox_ig_status_result_unsupported">選択した経路はサポートされなくなりました。パネルを開き直して互換性を確認してください。</string>
+    <string name="futox_ig_status_result_invalid">元ファイルまたは送信権限を検証できませんでした。明示的に再試行する前にステッカーを確認してください。</string>
+    <string name="futox_ig_status_result_error">送信結果を確認できませんでした。明示的な再試行を検討する前にチャットを確認してください。</string>
+    <string name="futox_ig_status_prepare_failed">元ファイルを送信用に準備できませんでした。入力欄へのリクエストは行われていません。ステッカーを確認し、必要に応じて明示的に再試行してください。</string>
+</resources>

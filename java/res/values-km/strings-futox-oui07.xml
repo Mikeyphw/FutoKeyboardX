@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">ទំហំផ្ទុកបណ្ណាល័យឯកជន</string>
+    <string name="futox_backup_overview_loading">កំពុងអានទំហំផ្ទុកបណ្ណាល័យ…</string>
+    <string name="futox_backup_overview_unavailable">មិនអាចមើលទិដ្ឋភាពទូទៅនៃទំហំផ្ទុកបាន។ ធ្វើឱ្យស្រស់ដើម្បីព្យាយាមម្តងទៀត។</string>
+    <string name="futox_backup_refresh">ធ្វើឱ្យទិដ្ឋភាពទូទៅនៃទំហំផ្ទុកស្រស់</string>
+    <string name="futox_backup_transfer_title">បម្រុងទុក និងស្ដារ</string>
+    <string name="futox_backup_maintenance_title">ថែទាំទំហំផ្ទុក</string>
+    <string name="futox_backup_summary_counts">បណ្ដុំ៖ %1$d · លំដាប់៖ %2$d · ស្ទីគ័រ៖ %3$d</string>
+    <string name="futox_backup_summary_bytes">មេឌៀដើម៖ %1$s</string>
+    <string name="futox_backup_byte_limit">សមត្ថភាពផ្ទុកមេឌៀ៖ %1$s ក្នុងចំណោម %2$s</string>
+    <string name="futox_backup_item_limit">សមត្ថភាពផ្ទុកស្ទីគ័រ៖ %1$d ក្នុងចំណោម %2$d</string>
+    <string name="futox_backup_storage_scope">តែមេឌៀស្ទីគ័រដើមប៉ុណ្ណោះ។ នេះមិនមែនជាទំហំផ្ទុកសរុបរបស់កម្មវិធី ឬទំហំទំនេររបស់ឧបករណ៍ទេ។</string>
+    <string name="futox_backup_missing_counts">ឯកសារយោងដែលបាត់៖ %1$d · ទិន្នន័យមេតាដែលគ្មានតំណភ្ជាប់៖ %2$d · កំណត់ត្រាថ្មីៗដែលបាត់៖ %3$d</string>
+    <string name="futox_backup_restore_action">ស្ដារទិន្នន័យបម្រុងទុក</string>
+    <string name="futox_backup_review_title">ពិនិត្យទិន្នន័យបម្រុងទុកដែលបានផ្ទៀងផ្ទាត់</string>
+    <string name="futox_backup_archive_contents">មាតិកាឯកសារបណ្ណសារ</string>
+    <string name="futox_backup_review_new">បណ្ដុំថ្មី៖ %1$d · លំដាប់ថ្មី៖ %2$d · ស្ទីគ័រថ្មី៖ %3$d</string>
+    <string name="futox_backup_review_existing">ស្ទីគ័រដែលបានរក្សាទុករួច៖ %1$d</string>
+    <string name="futox_backup_review_bytes">មេឌៀដើមបន្ថែម៖ %1$s</string>
+    <string name="futox_backup_review_notice">ការស្ដារបញ្ចូលបណ្ណសារដែលបានផ្ទៀងផ្ទាត់ដោយមិនសរសេរជាន់លើកំណត់ត្រាដែលមានស្រាប់។ ប្រសិនបើបណ្ណាល័យក្នុងឧបករណ៍ផ្លាស់ប្ដូរ សូមជ្រើស និងពិនិត្យឯកសារបម្រុងទុកឡើងវិញ។</string>
+    <string name="futox_backup_preparing">កំពុងរៀបចំ និងផ្ទៀងផ្ទាត់ឯកសារបណ្ណសារឯកជន…</string>
+    <string name="futox_backup_writing">កំពុងសរសេរទិន្នន័យបម្រុងទុកទៅឯកសារដែលបានជ្រើស…</string>
+    <string name="futox_backup_verifying">កំពុងអាន និងផ្ទៀងផ្ទាត់ឯកសារបណ្ណសារដែលបានជ្រើស…</string>
+    <string name="futox_backup_restoring">កំពុងស្ដារបណ្ដុំដែលបានផ្ទៀងផ្ទាត់…</string>
+    <string name="futox_backup_cleaning">កំពុងសម្អាតឯកសារយោងដែលបាត់ និងឯកសារបណ្តោះអាសន្នដែលទុកចោល…</string>
+    <string name="futox_backup_discarding">កំពុងលុបឯកសារបណ្ណសារឯកជនបណ្តោះអាសន្ន…</string>
+    <string name="futox_backup_busy_notice">រង់ចាំឱ្យប្រតិបត្តិការបញ្ចប់ មុននឹងចាកចេញពីអេក្រង់នេះ។ ការចាក់សោឧបករណ៍នឹងដកសិទ្ធិចូលប្រើ។</string>
+    <string name="futox_backup_transfer">បានសរសេរ %1$s ក្នុងចំណោម %2$s</string>
+    <string name="futox_backup_export_done">បានសរសេរទិន្នន័យបម្រុងទុកទៅឯកសារដែលបានជ្រើស។</string>
+    <string name="futox_backup_export_uncertain">ការបម្រុងទុកមិនត្រូវបានបញ្ជាក់ទេ។ ឯកសារដែលបានជ្រើសអាចមិនពេញលេញ។ សូមពិនិត្យ ឬលុបវាតាមរយៈអ្នកផ្ដល់ឯកសាររបស់អ្នក។</string>
+    <string name="futox_backup_restore_uncertain">ការស្ដារមិនត្រូវបានបញ្ជាក់ទេ។ ទិន្នន័យដែលមានស្រាប់មិនត្រូវបានសរសេរជាន់ទេ ប៉ុន្តែអាចនៅសល់ស្ទីគ័រថ្មីដែលមិនមានក្រុម។ សូមពិនិត្យបណ្ណសារឡើងវិញមុននឹងសាកម្ដងទៀត។</string>
+</resources>

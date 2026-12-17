@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Mifuatano haipatikani kwa kihariri hiki.</string>
+    <string name="futox_panel_retry">Jaribu tena</string>
+    <string name="futox_panel_results">Mifuatano: %1$d</string>
+    <string name="futox_panel_finish_search">Maliza utafutaji ili kuingiza au kudhibiti mifuatano.</string>
+    <string name="futox_panel_no_history">Matumizi mapya ya mifuatano hayarekodiwi katika kihariri hiki.</string>
+    <string name="futox_panel_history_failed">Imeingizwa, lakini historia ya karibuni haikuweza kusasishwa.</string>
+    <string name="futox_panel_empty">Hakuna mifuatano iliyohifadhiwa. Unda mmoja ili kuanza.</string>
+    <string name="futox_panel_insert">Ingiza mfuatano</string>
+    <string name="futox_panel_clear_confirm">Ufute historia ya hivi karibuni ya mifuatano? Mifuatano iliyohifadhiwa na vipendwa vitabaki.</string>
+    <string name="futox_panel_clear_search">Futa utafutaji wa mifuatano</string>
+</resources>

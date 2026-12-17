@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">ተለጣፊዎችን አስመጣ</string>
+    <string name="futox_import_share_title">የተጋሩ ምስሎችን አስመጣ</string>
+    <string name="futox_import_choose">ምስሎችን ምረጥ</string>
+    <string name="futox_import_choose_notice">እስከ 16 PNG፣ WebP፣ JPEG ወይም GIF ምስሎችን ይምረጡ። ከማስመጣትዎ በፊት መድረሻውን መገምገም ይችላሉ።</string>
+    <string name="futox_import_review">ገምግም (ብዛት፦ %1$d)</string>
+    <string name="futox_import_share_notice">ሌላ መተግበሪያ እነዚህን ምስሎች አጋርቷል። ከታች እስኪያረጋግጡ ድረስ ምንም ምስል አይከፈትም ወይም አይገባም።</string>
+    <string name="futox_import_review_notice">የመጀመሪያው ምስል ባይቶች ይጠበቃሉ። ስብስብ ይምረጡ ወይም ወደ ስብስብ ሳይጨምሩ ያስገቡ።</string>
+    <string name="futox_import_missing_pack">የተጠየቀው ስብስብ አይገኝም። መድረሻውን በግልጽ ይምረጡ።</string>
+    <string name="futox_import_no_pack">ስብስብ የለም</string>
+    <string name="futox_import_destination">መድረሻ፦ %1$s</string>
+    <string name="futox_import_confirm">አስመጣ (ብዛት፦ %1$d)</string>
+    <string name="futox_import_running">ምስሎች እየገቡ ነው…</string>
+    <string name="futox_import_stopping">ከአሁኑ ምስል በኋላ እየቆመ ነው…</string>
+    <string name="futox_import_stop">ከአሁኑ ምስል በኋላ አቁም</string>
+    <string name="futox_import_progress">የተከናወኑ፦ %1$d / %2$d</string>
+    <string name="futox_import_result">የማስመጣት ውጤቶች</string>
+    <string name="futox_import_existing">አስቀድሞ በቤተ መዘክር ውስጥ አለ</string>
+    <string name="futox_import_unconfirmed">ያልተረጋገጠ</string>
+    <string name="futox_import_remaining">የቀሩ</string>
+    <string name="futox_import_not_attempted">አልተሞከረም</string>
+    <string name="futox_import_uncertain_notice">አንዳንድ የማስገባት ክዋኔዎች አልተረጋገጡም። ዋናው ፋይል ወይም የስብስብ ለውጥ ቀድሞ ሊኖር ይችላል። ዳግም ከመሞከርዎ በፊት የተለጣፊዎችን ቤተ መጽሐፍት ያረጋግጡ።</string>
+</resources>

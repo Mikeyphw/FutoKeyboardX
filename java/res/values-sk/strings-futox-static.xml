@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Značky (oddelené čiarkami)</string>
+    <string name="futox_sticker_sort">Zoradiť</string>
+    <string name="futox_sticker_order_default">Pôvodné poradie</string>
+    <string name="futox_sticker_order_size">Veľkosť súboru</string>
+    <string name="futox_sticker_order_format">Formát</string>
+    <string name="futox_sticker_send">Odoslať obrázok</string>
+    <string name="futox_sticker_editor_accepted">Editor prijal obrázok; doručenie nie je potvrdené.</string>
+    <string name="futox_sticker_editor_unconfirmed">Editor nepotvrdil doručenie.</string>
+    <string name="futox_sticker_unsupported">Tento editor alebo formát nepodporuje statické obrázky.</string>
+    <string name="futox_sticker_pack_delete">Odstrániť kolekciu? Pôvodné nálepky a sekvencie zostanú.</string>
+</resources>

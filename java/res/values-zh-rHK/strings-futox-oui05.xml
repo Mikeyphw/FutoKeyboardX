@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">貼圖詳情</string>
+    <string name="futox_sticker_selected">已選擇：%1$d</string>
+    <string name="futox_sticker_select">選擇貼圖</string>
+    <string name="futox_sticker_select_all">選擇可見項目</string>
+    <string name="futox_sticker_batch_actions">選中項操作</string>
+    <string name="futox_sticker_batch_favorite">添加到最愛</string>
+    <string name="futox_sticker_batch_unfavorite">從最愛移除</string>
+    <string name="futox_sticker_batch_add">添加到收藏集</string>
+    <string name="futox_sticker_batch_remove">從此收藏集移除</string>
+    <string name="futox_sticker_batch_remove_confirm">將選中項從此收藏集移除？保留原始檔案。已選擇：%1$d。</string>
+    <string name="futox_sticker_batch_delete_confirm">永久刪除選中的原始檔案及其元資料？貼圖將逐個刪除，且無法撤銷。已選擇：%1$d。</string>
+    <string name="futox_sticker_batch_partial">刪除進度：%1$d / %2$d。請重新打開貼圖庫以檢查剩餘貼圖。</string>
+    <string name="futox_sticker_play">播放動畫</string>
+    <string name="futox_sticker_stop">停止預覽</string>
+    <string name="futox_sticker_animation_unavailable">此裝置不支援動畫預覽。</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · 位元組數：%4$d · 幀數：%5$d</string>
+    <string name="futox_sticker_pack_count">貼圖：%1$d</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">I-save</string>
+    <string name="futox_editor_preview">Paunang tingin</string>
+    <string name="futox_editor_invalid">Hindi wastong input</string>
+</resources>

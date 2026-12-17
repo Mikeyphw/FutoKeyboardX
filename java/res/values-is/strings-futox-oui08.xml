@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Runur eru ekki tiltækar fyrir þennan ritil.</string>
+    <string name="futox_panel_retry">Reyna aftur</string>
+    <string name="futox_panel_results">Runur: %1$d</string>
+    <string name="futox_panel_finish_search">Ljúktu leit til að setja inn eða stjórna runum.</string>
+    <string name="futox_panel_no_history">Ný notkun runa er ekki skráð í þessum ritli.</string>
+    <string name="futox_panel_history_failed">Sett inn en ekki tókst að uppfæra nýlega notkunarsögu.</string>
+    <string name="futox_panel_empty">Engar vistaðar runur. Búðu til eina til að byrja.</string>
+    <string name="futox_panel_insert">Setja inn runu</string>
+    <string name="futox_panel_clear_confirm">Hreinsa nýlega sögu runa? Vistaðar runur og eftirlæti eru varðveitt.</string>
+    <string name="futox_panel_clear_search">Hreinsa runuleit</string>
+</resources>

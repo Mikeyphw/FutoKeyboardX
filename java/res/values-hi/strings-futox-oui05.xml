@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">स्टिकर का विवरण</string>
+    <string name="futox_sticker_selected">चुने गए: %1$d</string>
+    <string name="futox_sticker_select">स्टिकर चुनें</string>
+    <string name="futox_sticker_select_all">दिख रहे स्टिकर चुनें</string>
+    <string name="futox_sticker_batch_actions">चयन की कार्रवाइयाँ</string>
+    <string name="futox_sticker_batch_favorite">पसंदीदा में जोड़ें</string>
+    <string name="futox_sticker_batch_unfavorite">पसंदीदा से हटाएँ</string>
+    <string name="futox_sticker_batch_add">संग्रह में जोड़ें</string>
+    <string name="futox_sticker_batch_remove">इस संग्रह से हटाएँ</string>
+    <string name="futox_sticker_batch_remove_confirm">चुने हुए आइटम इस संग्रह से हटाएँ? मूल चित्र सुरक्षित रहेंगे। चुने गए: %1$d।</string>
+    <string name="futox_sticker_batch_delete_confirm">चुने हुए मूल चित्र और उनका मेटाडेटा स्थायी रूप से मिटाएँ? स्टिकर एक-एक करके मिटाए जाते हैं और यह कार्रवाई वापस नहीं ली जा सकती। चुने गए: %1$d।</string>
+    <string name="futox_sticker_batch_partial">मिटाने की प्रगति: %1$d / %2$d। बचे हुए स्टिकर सत्यापित करने के लिए लाइब्रेरी फिर खोलें।</string>
+    <string name="futox_sticker_play">एनिमेशन चलाएँ</string>
+    <string name="futox_sticker_stop">पूर्वावलोकन रोकें</string>
+    <string name="futox_sticker_animation_unavailable">इस डिवाइस पर एनिमेटेड पूर्वावलोकन उपलब्ध नहीं है।</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · बाइट: %4$d · फ़्रेम: %5$d</string>
+    <string name="futox_sticker_pack_count">स्टिकर: %1$d</string>
+</resources>

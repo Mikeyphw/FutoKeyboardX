@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">การผสานการทำงานกับ Instagram</string>
+    <string name="futox_ig_status_hide">ซ่อนรายละเอียดการผสานการทำงาน</string>
+    <string name="futox_ig_status_details">รายละเอียดการผสานการทำงาน</string>
+    <string name="futox_ig_status_reviewed_version">เวอร์ชัน Instagram ที่ผ่านการตรวจทาน: %1$s</string>
+    <string name="futox_ig_status_requirements">การส่งแบบเนทีฟต้องใช้ Android 13 ขึ้นไป บิลด์ที่ผ่านการตรวจสอบ และตัวแก้ไขข้อความโดยตรงที่เข้าเงื่อนไขและเปิดใช้งานการผสาน HookLab หลังมีการเปลี่ยนแปลง ให้เปิดแผงสติกเกอร์ในแชทนั้นอีกครั้ง</string>
+    <string name="futox_ig_status_no_fallback">การส่งแบบมาตรฐานและแบบเนทีฟเป็นอิสระจากกัน ไม่มีการลองใหม่อัตโนมัติหรือเปลี่ยนไปใช้วิธีอื่น</string>
+    <string name="futox_ig_status_not_instagram">ตัวแก้ไขที่ใช้งานอยู่ไม่ใช่ Instagram</string>
+    <string name="futox_ig_status_api">การส่งแบบเนทีฟต้องใช้ Android 13 ขึ้นไป</string>
+    <string name="futox_ig_status_not_advertised">ตัวแก้ไขนี้ไม่ได้ประกาศว่ารองรับสติกเกอร์แบบเนทีฟ ตรวจสอบการผสานกับแอปคู่หูและเปิดแผงอีกครั้งใน DM ที่รองรับ</string>
+    <string name="futox_ig_status_invalid_session">ไม่พบเซสชันตัวแก้ไขแบบเนทีฟหรือเซสชันไม่ถูกต้อง เปิดแผงอีกครั้งใน DM ปัจจุบัน</string>
+    <string name="futox_ig_status_build">ไม่สามารถตรวจสอบบิลด์ที่ติดตั้งเทียบกับบิลด์ Instagram ที่ผ่านการตรวจทานได้ การส่งแบบเนทีฟจะยังคงปิดใช้งาน</string>
+    <string name="futox_ig_status_stale">เซสชันตัวแก้ไขเปลี่ยนไปหรือหมดอายุแล้ว เปิดแผงสติกเกอร์อีกครั้งในการสนทนาปัจจุบัน</string>
+    <string name="futox_ig_status_ready">ตรวจสอบความสามารถของตัวแก้ไขแบบเนทีฟแล้ว เลือกต้นฉบับที่รองรับเพื่อตรวจทานการส่ง</string>
+    <string name="futox_ig_status_media_animated">การส่งแบบเนทีฟไม่รองรับต้นฉบับที่เคลื่อนไหว เลือก PNG หรือ WebP แบบนิ่ง</string>
+    <string name="futox_ig_status_media_format">การส่งแบบเนทีฟต้องใช้ต้นฉบับ PNG หรือ WebP แบบนิ่ง</string>
+    <string name="futox_ig_status_media_size">ต้นฉบับนี้เกินขีดจำกัด 8 MiB ของเส้นทางเนทีฟ</string>
+    <string name="futox_ig_status_media_dimensions">ต้นฉบับนี้เกินขีดจำกัดของเส้นทางเนทีฟที่ 2048 พิกเซลต่อด้าน</string>
+    <string name="futox_ig_status_media_ready">รูปแบบ มิติ และขนาดของต้นฉบับเป็นไปตามขีดจำกัดของเส้นทางเนทีฟ</string>
+    <string name="futox_ig_status_standard_editor">ไม่มีตัวแก้ไขที่รองรับ สิ้นสุดการค้นหาหรือเปิดแผงอีกครั้งในช่องข้อความ</string>
+    <string name="futox_ig_status_standard_api">การแทรกรูปภาพแบบมาตรฐานต้องใช้ Android 7.1 ขึ้นไป</string>
+    <string name="futox_ig_status_standard_format">รูปแบบต้นฉบับนี้ไม่รองรับการแทรกรูปภาพแบบมาตรฐาน</string>
+    <string name="futox_ig_status_standard_profile">โปรไฟล์ตัวแก้ไขนี้ไม่รองรับการแทรกภาพเคลื่อนไหวหรือ GIF</string>
+    <string name="futox_ig_status_standard_exact">ตัวแก้ไขนี้ต้องประกาศชนิด MIME ของภาพเคลื่อนไหวต้นฉบับอย่างชัดเจน</string>
+    <string name="futox_ig_status_standard_mime">ตัวแก้ไขนี้ไม่ได้ประกาศว่ารองรับชนิด MIME ของรูปภาพต้นฉบับ</string>
+    <string name="futox_ig_status_result_native_accepted">ตัวแก้ไขยอมรับคำขอแบบเนทีฟเพื่อประมวลผลแล้ว ตรวจสอบผลตอบกลับจากแอปคู่หู ยังไม่ยืนยันว่าข้อมูลส่งถึงผู้รับ</string>
+    <string name="futox_ig_status_result_rejected">ตัวแก้ไขปฏิเสธคำขอ ไม่มีการลองใหม่อัตโนมัติหรือใช้เส้นทางอื่น</string>
+    <string name="futox_ig_status_result_unsupported">เส้นทางที่เลือกไม่รองรับอีกต่อไป เปิดแผงอีกครั้งและตรวจทานความเข้ากันได้</string>
+    <string name="futox_ig_status_result_invalid">ไม่สามารถตรวจสอบไฟล์ต้นฉบับหรือสิทธิ์ในการส่งได้ โปรดตรวจสอบสติกเกอร์ก่อนเริ่มลองใหม่ด้วยตนเอง</string>
+    <string name="futox_ig_status_result_error">ไม่สามารถยืนยันผลการส่งได้ โปรดตรวจสอบแชทก่อนพิจารณาลองส่งใหม่ด้วยตนเอง</string>
+    <string name="futox_ig_status_prepare_failed">ไม่สามารถเตรียมไฟล์ต้นฉบับเพื่อส่งได้ ไม่มีการส่งคำขอไปยังตัวแก้ไข โปรดตรวจสอบสติกเกอร์และเริ่มลองใหม่ด้วยตนเองหากเหมาะสม</string>
+</resources>

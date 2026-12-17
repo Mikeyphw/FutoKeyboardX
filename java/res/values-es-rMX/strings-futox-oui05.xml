@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Detalles del sticker</string>
+    <string name="futox_sticker_selected">Seleccionados: %1$d</string>
+    <string name="futox_sticker_select">Seleccionar sticker</string>
+    <string name="futox_sticker_select_all">Seleccionar visibles</string>
+    <string name="futox_sticker_batch_actions">Acciones de selección</string>
+    <string name="futox_sticker_batch_favorite">Agregar a favoritos</string>
+    <string name="futox_sticker_batch_unfavorite">Quitar de favoritos</string>
+    <string name="futox_sticker_batch_add">Agregar a la colección</string>
+    <string name="futox_sticker_batch_remove">Quitar de esta colección</string>
+    <string name="futox_sticker_batch_remove_confirm">¿Quitar la selección de esta colección? Se conservan los originales. Seleccionados: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">¿Eliminar permanentemente los originales seleccionados y sus metadatos? La eliminación se realiza sticker por sticker y no se puede deshacer. Seleccionados: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progreso de eliminación: %1$d / %2$d. Vuelve a abrir la biblioteca para verificar los stickers restantes.</string>
+    <string name="futox_sticker_play">Reproducir animación</string>
+    <string name="futox_sticker_stop">Detener vista previa</string>
+    <string name="futox_sticker_animation_unavailable">La vista previa animada no está disponible en este dispositivo.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Fotogramas: %5$d</string>
+    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+</resources>

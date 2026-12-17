@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Секвенце нису доступне за овај уређивач.</string>
+    <string name="futox_panel_retry">Покушај поново</string>
+    <string name="futox_panel_results">Секвенце: %1$d</string>
+    <string name="futox_panel_finish_search">Завршите претрагу за уметање или управљање секвенцама.</string>
+    <string name="futox_panel_no_history">Ново коришћење низова се не бележи у овом уређивачу.</string>
+    <string name="futox_panel_history_failed">Уметнуто, али историја недавне употребе није могла да се ажурира.</string>
+    <string name="futox_panel_empty">Нема сачуваних секвенци. Направите једну за почетак.</string>
+    <string name="futox_panel_insert">Уметни секвенцу</string>
+    <string name="futox_panel_clear_confirm">Обрисати историју недавно коришћених низова? Сачувани низови и омиљене ставке остају.</string>
+    <string name="futox_panel_clear_search">Очисти претрагу секвенци</string>
+</resources>

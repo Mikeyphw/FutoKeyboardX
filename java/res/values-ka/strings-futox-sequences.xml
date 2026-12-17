@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">მიმდევრობები</string>
+    <string name="futox_seq_collections">კოლექციები</string>
+    <string name="futox_seq_favorites">რჩეულები</string>
+    <string name="futox_seq_all">ყველა</string>
+    <string name="futox_seq_new">ახალი</string>
+    <string name="futox_seq_duplicate">დუბლირება</string>
+    <string name="futox_seq_move">გადატანა</string>
+    <string name="futox_seq_label">ჭდე</string>
+    <string name="futox_seq_text">ტექსტი</string>
+    <string name="futox_seq_share">გაზიარება</string>
+    <string name="futox_seq_export">ექსპორტი</string>
+    <string name="futox_seq_manage">მართვა</string>
+</resources>

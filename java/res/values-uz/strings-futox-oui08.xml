@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Bu muharrir uchun ketma-ketliklar mavjud emas.</string>
+    <string name="futox_panel_retry">Qayta urinish</string>
+    <string name="futox_panel_results">Ketma-ketliklar: %1$d</string>
+    <string name="futox_panel_finish_search">Ketma-ketliklarni kiritish yoki boshqarish uchun qidiruvni tugating.</string>
+    <string name="futox_panel_no_history">Ushbu muharrirda ketma-ketliklardan yangi foydalanish qayd etilmaydi.</string>
+    <string name="futox_panel_history_failed">Kiritildi, lekin so‘nggi foydalanish tarixini yangilab bo‘lmadi.</string>
+    <string name="futox_panel_empty">Saqlangan ketma-ketlik yo‘q. Boshlash uchun bittasini yarating.</string>
+    <string name="futox_panel_insert">Ketma-ketlik kiritish</string>
+    <string name="futox_panel_clear_confirm">Soʻnggi ketma-ketliklar tarixi tozalansinmi? Saqlangan ketma-ketliklar va sevimlilar saqlanadi.</string>
+    <string name="futox_panel_clear_search">Ketma-ketlik qidiruvini tozalash</string>
+</resources>

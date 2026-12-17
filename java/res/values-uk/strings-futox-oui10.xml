@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Інтеграція з Instagram</string>
+    <string name="futox_ig_status_hide">Приховати відомості про інтеграцію</string>
+    <string name="futox_ig_status_details">Відомості про інтеграцію</string>
+    <string name="futox_ig_status_reviewed_version">Перевірена версія Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Для нативного надсилання потрібні Android 13 або новіша версія, перевірена збірка та придатне поле особистих повідомлень з увімкненою інтеграцією HookLab. Після змін знову відкрийте панель наліпок у цьому чаті.</string>
+    <string name="futox_ig_status_no_fallback">Стандартне й нативне надсилання незалежні. Автоматичних повторних спроб або переходу на інший спосіб немає.</string>
+    <string name="futox_ig_status_not_instagram">Активне поле введення не належить Instagram.</string>
+    <string name="futox_ig_status_api">Для нативного надсилання потрібен Android 13 або новіша версія.</string>
+    <string name="futox_ig_status_not_advertised">Це поле введення не повідомило про підтримку нативних наліпок. Перевірте супровідну інтеграцію та знову відкрийте панель у придатному особистому чаті.</string>
+    <string name="futox_ig_status_invalid_session">Сеанс нативного введення відсутній або недійсний. Знову відкрийте панель у поточному особистому чаті.</string>
+    <string name="futox_ig_status_build">Не вдалося підтвердити відповідність установленої збірки перевіреній збірці Instagram. Нативне надсилання залишається вимкненим.</string>
+    <string name="futox_ig_status_stale">Сеанс введення змінився або закінчився. Знову відкрийте панель наліпок у поточному чаті.</string>
+    <string name="futox_ig_status_ready">Можливість нативного введення перевірено. Виберіть придатний оригінал, щоб перевірити надсилання.</string>
+    <string name="futox_ig_status_media_animated">Нативне надсилання не підтримує анімовані оригінали. Виберіть статичне PNG або WebP.</string>
+    <string name="futox_ig_status_media_format">Для нативного надсилання потрібен статичний оригінал PNG або WebP.</string>
+    <string name="futox_ig_status_media_size">Цей оригінал перевищує ліміт нативного способу в 8 МіБ.</string>
+    <string name="futox_ig_status_media_dimensions">Цей оригінал перевищує ліміт нативного способу в 2048 пікселів на кожний бік.</string>
+    <string name="futox_ig_status_media_ready">Формат, розміри й обсяг оригіналу відповідають обмеженням нативного способу.</string>
+    <string name="futox_ig_status_standard_editor">Немає придатного поля введення. Завершіть пошук або знову відкрийте панель у текстовому полі.</string>
+    <string name="futox_ig_status_standard_api">Для стандартного вставлення зображення потрібен Android 7.1 або новіша версія.</string>
+    <string name="futox_ig_status_standard_format">Цей формат оригіналу не підтримується для стандартного вставлення зображень.</string>
+    <string name="futox_ig_status_standard_profile">Цей профіль введення не підтримує вставлення анімації або GIF.</string>
+    <string name="futox_ig_status_standard_exact">Поле введення має явно повідомляти MIME-тип оригінального анімованого зображення.</string>
+    <string name="futox_ig_status_standard_mime">Поле введення не повідомило про підтримку MIME-типу оригінального зображення.</string>
+    <string name="futox_ig_status_result_native_accepted">Поле введення прийняло нативний запит для обробки. Перевірте відгук супровідної інтеграції; доставлення одержувачу не підтверджено.</string>
+    <string name="futox_ig_status_result_rejected">Поле введення відхилило запит. Автоматичних повторних спроб чи альтернативних способів не застосовувалося.</string>
+    <string name="futox_ig_status_result_unsupported">Вибраний спосіб більше не підтримується. Знову відкрийте панель і перевірте сумісність.</string>
+    <string name="futox_ig_status_result_invalid">Не вдалося перевірити оригінал або дозвіл на його надсилання. Перевірте наліпку перед новою явною спробою.</string>
+    <string name="futox_ig_status_result_error">Результат надсилання не вдалося підтвердити. Перевірте чат, перш ніж явно повторювати спробу.</string>
+    <string name="futox_ig_status_prepare_failed">Не вдалося підготувати оригінал для надсилання. Запит до поля введення не надсилався. Перевірте наліпку й за потреби явно повторіть спробу.</string>
+</resources>

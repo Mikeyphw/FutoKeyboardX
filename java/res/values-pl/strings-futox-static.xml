@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tagi (oddzielone przecinkami)</string>
+    <string name="futox_sticker_sort">Sortuj</string>
+    <string name="futox_sticker_order_default">Pierwotna kolejność</string>
+    <string name="futox_sticker_order_size">Rozmiar pliku</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Wyślij obraz</string>
+    <string name="futox_sticker_editor_accepted">Zaakceptowano przez pole wprowadzania. Dostarczenie do odbiorcy nie jest potwierdzone.</string>
+    <string name="futox_sticker_editor_unconfirmed">Pole wprowadzania nie potwierdziło wysłania obrazu.</string>
+    <string name="futox_sticker_unsupported">To pole wprowadzania lub format obrazu nie obsługuje wstawiania obrazów statycznych.</string>
+    <string name="futox_sticker_pack_delete">Usunąć tę kolekcję? Oryginalne naklejki i sekwencje emoji pozostaną.</string>
+</resources>

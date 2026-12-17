@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">సేకరణ బ్యాకప్</string>
+    <string name="futox_backup_warning">బ్యాకప్‌లలో వ్యక్తిగత స్టిక్కర్లు, సేవ్ చేసిన క్రమాలు ఎన్‌క్రిప్ట్ చేయని ఫైల్‌లో ఉంటాయి. వినియోగ చరిత్ర, గ్రహీత అనుమతులు, లాగిన్ ఆధారాలు చేర్చబడవు. విశ్వసనీయ గమ్యస్థానాన్ని ఎంచుకోండి.</string>
+    <string name="futox_backup_cleanup">కనిపించని సూచనలను శుభ్రం చేయి</string>
+    <string name="futox_backup_cleanup_confirm">లేని అంశాలకు సూచనలు, మధ్యలో వదిలిన బ్యాకప్ తాత్కాలిక ఫైళ్లు తీసివేయాలా? ఉన్న మీడియా, క్రమాలు తొలగించబడవు.</string>
+    <string name="futox_backup_done">చర్య పూర్తయింది</string>
+    <string name="futox_backup_working">సేకరణలను తనిఖీ చేస్తున్నాము లేదా బదిలీ చేస్తున్నాము…</string>
+    <string name="futox_backup_failed">చర్య పూర్తికాలేదు. ఉన్న డేటా నిల్వ ఉంటుంది; విఫలమైన పునరుద్ధరణ వల్ల సమూహంలో లేని స్టిక్కర్లు మిగలవచ్చు. ఫైలును తనిఖీ చేసి మీరే మళ్లీ ప్రయత్నించండి.</string>
+    <string name="futox_backup_counts">సేకరణలు: %1$d · క్రమాలు: %2$d · స్టిక్కర్లు: %3$d · అసలు మీడియా బైట్‌లు: %4$d</string>
+    <string name="futox_backup_restore_confirm">ధృవీకరించిన ఈ సేకరణలను లైబ్రరీలో విలీనం చేయాలా? ఉన్న రికార్డులపై ఎప్పుడూ తిరిగి రాయరు; వైరుధ్యాలు తిరస్కరించబడతాయి.</string>
+</resources>

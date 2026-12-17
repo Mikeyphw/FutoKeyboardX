@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Ετικέτες (χωρισμένες με κόμμα)</string>
+    <string name="futox_sticker_sort">Ταξινόμηση</string>
+    <string name="futox_sticker_order_default">Αρχική σειρά</string>
+    <string name="futox_sticker_order_size">Μέγεθος αρχείου</string>
+    <string name="futox_sticker_order_format">Μορφή</string>
+    <string name="futox_sticker_send">Αποστολή εικόνας</string>
+    <string name="futox_sticker_editor_accepted">Ο επεξεργαστής δέχτηκε την εικόνα· η παράδοση δεν επιβεβαιώθηκε.</string>
+    <string name="futox_sticker_editor_unconfirmed">Ο επεξεργαστής δεν επιβεβαίωσε την παράδοση.</string>
+    <string name="futox_sticker_unsupported">Ο επεξεργαστής ή η μορφή δεν υποστηρίζει στατικές εικόνες.</string>
+    <string name="futox_sticker_pack_delete">Κατάργηση συλλογής; Τα αρχικά αυτοκόλλητα και οι ακολουθίες θα παραμείνουν.</string>
+</resources>

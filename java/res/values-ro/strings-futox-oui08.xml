@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Secvențele nu sunt disponibile pentru acest editor.</string>
+    <string name="futox_panel_retry">Încearcă din nou</string>
+    <string name="futox_panel_results">Secvențe: %1$d</string>
+    <string name="futox_panel_finish_search">Finalizați căutarea pentru a insera sau gestiona secvențele.</string>
+    <string name="futox_panel_no_history">Utilizările noi ale secvențelor nu sunt înregistrate în acest editor.</string>
+    <string name="futox_panel_history_failed">Inserată, dar istoricul recent nu a putut fi actualizat.</string>
+    <string name="futox_panel_empty">Nu există secvențe salvate. Creați una pentru a începe.</string>
+    <string name="futox_panel_insert">Inserează secvența</string>
+    <string name="futox_panel_clear_confirm">Ștergeți istoricul secvențelor recente? Secvențele salvate și favoritele sunt păstrate.</string>
+    <string name="futox_panel_clear_search">Șterge căutarea secvențelor</string>
+</resources>

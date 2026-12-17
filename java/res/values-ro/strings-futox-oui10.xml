@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integrare Instagram</string>
+    <string name="futox_ig_status_hide">Ascunde detaliile integrării</string>
+    <string name="futox_ig_status_details">Detalii despre integrare</string>
+    <string name="futox_ig_status_reviewed_version">Versiune Instagram examinată: %1$s</string>
+    <string name="futox_ig_status_requirements">Livrarea nativă necesită Android 13 sau o versiune ulterioară, versiunea compilată verificată și un editor eligibil de mesaje directe cu integrarea HookLab activată. Redeschideți panoul de stickere în conversația respectivă după modificări.</string>
+    <string name="futox_ig_status_no_fallback">Livrarea standard și cea nativă sunt independente. Nu are loc nicio reîncercare automată sau trecere la altă metodă.</string>
+    <string name="futox_ig_status_not_instagram">Editorul activ nu este Instagram.</string>
+    <string name="futox_ig_status_api">Trimiterea nativă necesită Android 13 sau o versiune ulterioară.</string>
+    <string name="futox_ig_status_not_advertised">Acest editor nu a declarat suport pentru autocolante native. Verificați integrarea cu aplicația asociată și redeschideți panoul într-o conversație privată compatibilă.</string>
+    <string name="futox_ig_status_invalid_session">Sesiunea editorului nativ lipsește sau este nevalidă. Redeschideți panoul în conversația privată curentă.</string>
+    <string name="futox_ig_status_build">Versiunea instalată nu a putut fi verificată față de versiunea Instagram examinată. Trimiterea nativă rămâne dezactivată.</string>
+    <string name="futox_ig_status_stale">Sesiunea editorului s-a schimbat sau a expirat. Redeschideți panoul de autocolante în conversația curentă.</string>
+    <string name="futox_ig_status_ready">Capacitatea nativă a editorului a fost verificată. Selectați un original compatibil pentru a examina trimiterea.</string>
+    <string name="futox_ig_status_media_animated">Trimiterea nativă nu acceptă originale animate. Alegeți o imagine statică PNG sau WebP.</string>
+    <string name="futox_ig_status_media_format">Trimiterea nativă necesită o imagine originală statică PNG sau WebP.</string>
+    <string name="futox_ig_status_media_size">Acest original depășește limita de 8 MiB a trimiterii native.</string>
+    <string name="futox_ig_status_media_dimensions">Acest original depășește limita de 2048 pixeli pe latură a trimiterii native.</string>
+    <string name="futox_ig_status_media_ready">Formatul, dimensiunile și mărimea originalului respectă limitele trimiterii native.</string>
+    <string name="futox_ig_status_standard_editor">Nu este disponibil niciun editor compatibil. Finalizați căutarea sau redeschideți panoul într-un câmp de text.</string>
+    <string name="futox_ig_status_standard_api">Inserarea standard a imaginilor necesită Android 7.1 sau o versiune ulterioară.</string>
+    <string name="futox_ig_status_standard_format">Formatul originalului nu este acceptat pentru inserarea standard a imaginilor.</string>
+    <string name="futox_ig_status_standard_profile">Acest profil de editor nu acceptă inserarea animațiilor sau a imaginilor GIF.</string>
+    <string name="futox_ig_status_standard_exact">Acest editor trebuie să declare explicit suportul pentru tipul MIME al imaginii animate originale.</string>
+    <string name="futox_ig_status_standard_mime">Acest editor nu a declarat suport pentru tipul MIME al imaginii originale.</string>
+    <string name="futox_ig_status_result_native_accepted">Editorul a acceptat solicitarea nativă pentru procesare. Verificați răspunsul aplicației însoțitoare; livrarea către destinatar nu este confirmată.</string>
+    <string name="futox_ig_status_result_rejected">Editorul a respins solicitarea. Nu s-a efectuat nicio reîncercare automată și nu s-a încercat o rută alternativă.</string>
+    <string name="futox_ig_status_result_unsupported">Metoda de trimitere selectată nu mai este acceptată. Redeschideți panoul și verificați compatibilitatea.</string>
+    <string name="futox_ig_status_result_invalid">Originalul sau autorizația sa de livrare nu a putut fi validată. Revizuiți stickerul înainte de o nouă încercare explicită.</string>
+    <string name="futox_ig_status_result_error">Rezultatul livrării nu a putut fi confirmat. Verificați conversația înainte de a lua în considerare o nouă încercare explicită.</string>
+    <string name="futox_ig_status_prepare_failed">Originalul nu a putut fi pregătit pentru livrare. Nu a fost trimisă nicio solicitare editorului. Revizuiți stickerul și inițiați explicit o nouă încercare, dacă este cazul.</string>
+</resources>

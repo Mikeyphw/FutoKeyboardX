@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Stiker təfərrüatları</string>
+    <string name="futox_sticker_selected">Seçilənlər: %1$d</string>
+    <string name="futox_sticker_select">Stiker seç</string>
+    <string name="futox_sticker_select_all">Görünənləri seç</string>
+    <string name="futox_sticker_batch_actions">Seçim əməliyyatları</string>
+    <string name="futox_sticker_batch_favorite">Sevimlilərə əlavə et</string>
+    <string name="futox_sticker_batch_unfavorite">Sevimlilərdən çıxar</string>
+    <string name="futox_sticker_batch_add">Kolleksiyaya əlavə et</string>
+    <string name="futox_sticker_batch_remove">Bu kolleksiyadan çıxar</string>
+    <string name="futox_sticker_batch_remove_confirm">Seçilmiş elementlər bu kolleksiyadan çıxarılsın? Orijinallar qalacaq. Seçilib: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Seçilmiş orijinallar və onların metaməlumatları həmişəlik silinsin? Stikerlər bir-bir silinir və silinməni geri qaytarmaq olmaz. Seçilib: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Silmə gedişi: %1$d / %2$d. Qalan stikerləri yoxlamaq üçün kitabxananı yenidən açın.</string>
+    <string name="futox_sticker_play">Animasiyanı oynat</string>
+    <string name="futox_sticker_stop">Önizləməni dayandır</string>
+    <string name="futox_sticker_animation_unavailable">Bu cihazda animasiyalı önizləmə əlçatan deyil.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baytlar: %4$d · Kadrlar: %5$d</string>
+    <string name="futox_sticker_pack_count">Stikerlər: %1$d</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">私人库存储空间</string>
+    <string name="futox_backup_overview_loading">正在读取库的存储信息…</string>
+    <string name="futox_backup_overview_unavailable">存储概览不可用。请刷新后重试。</string>
+    <string name="futox_backup_refresh">刷新存储概览</string>
+    <string name="futox_backup_transfer_title">备份与恢复</string>
+    <string name="futox_backup_maintenance_title">存储维护</string>
+    <string name="futox_backup_summary_counts">收藏集：%1$d · 序列：%2$d · 贴纸：%3$d</string>
+    <string name="futox_backup_summary_bytes">原始媒体：%1$s</string>
+    <string name="futox_backup_byte_limit">媒体容量：%1$s / %2$s</string>
+    <string name="futox_backup_item_limit">贴纸容量：%1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">仅统计原始贴纸媒体，不代表应用总存储占用或设备剩余空间。</string>
+    <string name="futox_backup_missing_counts">缺失引用：%1$d · 孤立元数据：%2$d · 缺失的最近使用记录：%3$d</string>
+    <string name="futox_backup_restore_action">恢复备份</string>
+    <string name="futox_backup_review_title">检查已验证的备份</string>
+    <string name="futox_backup_archive_contents">归档内容</string>
+    <string name="futox_backup_review_new">新收藏集：%1$d · 新序列：%2$d · 新贴纸：%3$d</string>
+    <string name="futox_backup_review_existing">已保存的贴纸：%1$d</string>
+    <string name="futox_backup_review_bytes">新增原始媒体：%1$s</string>
+    <string name="futox_backup_review_notice">恢复时合并已验证的归档，不覆盖现有记录。如果本地库发生变化，请重新选择并检查备份。</string>
+    <string name="futox_backup_preparing">正在准备并验证私人归档…</string>
+    <string name="futox_backup_writing">正在将备份写入选中的文档…</string>
+    <string name="futox_backup_verifying">正在读取并验证选中的归档…</string>
+    <string name="futox_backup_restoring">正在恢复已验证的收藏集…</string>
+    <string name="futox_backup_cleaning">正在清理缺失引用和遗留暂存文件…</string>
+    <string name="futox_backup_discarding">正在丢弃私人暂存归档…</string>
+    <string name="futox_backup_busy_notice">请等待操作完成后再离开此页面。锁定设备将撤销访问权限。</string>
+    <string name="futox_backup_transfer">已写入：%1$s / %2$s</string>
+    <string name="futox_backup_export_done">备份已写入选中的文档。</string>
+    <string name="futox_backup_export_uncertain">备份未确认。选中的文档可能不完整。请通过文档提供程序检查或移除该文档。</string>
+    <string name="futox_backup_restore_uncertain">恢复未确认。不会覆盖现有数据，但可能留下新的未分组贴纸。重试前请再次检查归档。</string>
+</resources>

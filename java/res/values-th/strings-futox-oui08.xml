@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">ตัวแก้ไขนี้ไม่สามารถใช้ลำดับได้</string>
+    <string name="futox_panel_retry">ลองอีกครั้ง</string>
+    <string name="futox_panel_results">ลำดับ: %1$d</string>
+    <string name="futox_panel_finish_search">สิ้นสุดการค้นหาเพื่อแทรกหรือจัดการลำดับ</string>
+    <string name="futox_panel_no_history">การใช้งานลำดับครั้งใหม่จะไม่ถูกบันทึกในตัวแก้ไขนี้</string>
+    <string name="futox_panel_history_failed">แทรกแล้ว แต่ไม่สามารถอัปเดตประวัติล่าสุดได้</string>
+    <string name="futox_panel_empty">ไม่มีลำดับที่บันทึกไว้ สร้างลำดับเพื่อเริ่มต้น</string>
+    <string name="futox_panel_insert">แทรกลำดับ</string>
+    <string name="futox_panel_clear_confirm">ล้างประวัติลำดับที่ใช้ล่าสุดหรือไม่ ลำดับที่บันทึกไว้และรายการโปรดจะยังคงอยู่</string>
+    <string name="futox_panel_clear_search">ล้างการค้นหาลำดับ</string>
+</resources>

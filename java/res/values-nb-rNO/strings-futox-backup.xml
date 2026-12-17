@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Sikkerhetskopi av samlinger</string>
+    <string name="futox_backup_warning">Sikkerhetskopier inneholder private klistremerker og lagrede sekvenser i en ukryptert fil. Brukshistorikk, mottakertillatelser og påloggingsopplysninger er ikke inkludert. Velg et pålitelig lagringssted.</string>
+    <string name="futox_backup_cleanup">Fjern referanser til manglende elementer</string>
+    <string name="futox_backup_cleanup_confirm">Vil du fjerne referanser til manglende elementer og etterlatte midlertidige sikkerhetskopifiler? Eksisterende mediefiler og sekvenser blir ikke slettet.</string>
+    <string name="futox_backup_done">Operasjonen er fullført</string>
+    <string name="futox_backup_working">Kontrollerer eller overfører samlinger…</string>
+    <string name="futox_backup_failed">Operasjonen ble ikke fullført. Eksisterende data beholdes. En mislykket gjenoppretting kan etterlate klistremerker uten gruppe. Kontroller filen og prøv på nytt.</string>
+    <string name="futox_backup_counts">Samlinger: %1$d · Sekvenser: %2$d · Klistremerker: %3$d · Originalfiler: %4$d byte</string>
+    <string name="futox_backup_restore_confirm">Vil du slå sammen disse kontrollerte samlingene med biblioteket? Eksisterende oppføringer overskrives aldri. Ved konflikter avvises gjenopprettingen.</string>
+</resources>

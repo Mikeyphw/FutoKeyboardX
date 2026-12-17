@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ਖੋਜ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="futox_sticker_panel_done">ਹੋ ਗਿਆ</string>
+    <string name="futox_sticker_panel_back">ਸਟਿੱਕਰਾਂ ਤੇ ਵਾਪਸ ਜਾਓ</string>
+    <string name="futox_sticker_panel_finish_search">ਸਟਿੱਕਰਾਂ ਦਾ ਪੂਰਵਦਰਸ਼ਨ, ਭੇਜਣ ਜਾਂ ਪ੍ਰਬੰਧਨ ਲਈ ਖੋਜ ਪੂਰੀ ਕਰੋ।</string>
+    <string name="futox_sticker_panel_no_editor">ਸਟਿੱਕਰ ਵੇਖੋ। ਡਿਲੀਵਰੀ ਲਈ ਕੋਈ ਯੋਗ ਸੰਪਾਦਕ ਉਪਲਬਧ ਨਹੀਂ।</string>
+    <string name="futox_sticker_panel_count">ਸਟਿੱਕਰ: %1$d</string>
+    <string name="futox_sticker_panel_empty">ਅਜੇ ਕੋਈ ਸਟਿੱਕਰ ਨਹੀਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਤਸਵੀਰ ਆਯਾਤ ਕਰੋ।</string>
+    <string name="futox_sticker_panel_preview">ਸਟਿੱਕਰ ਦਾ ਪੂਰਵਦਰਸ਼ਨ</string>
+    <string name="futox_sticker_panel_animated">ਐਨੀਮੇਟਿਡ</string>
+    <string name="futox_sticker_panel_standard_ready">ਮਿਆਰੀ ਤਸਵੀਰ ਦਾਖ਼ਲਾ ਉਪਲਬਧ ਹੈ</string>
+    <string name="futox_sticker_panel_standard_unavailable">ਮਿਆਰੀ ਤਸਵੀਰ ਦਾਖ਼ਲਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="futox_sticker_panel_native_ready">Instagram ਨੇਟਿਵ ਰੂਟ ਉਪਲਬਧ ਹੈ</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram ਨੇਟਿਵ ਰੂਟ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="futox_sticker_panel_native_note">ਸੰਪਾਦਕ ਦੀ ਸਵੀਕ੍ਰਿਤੀ ਸਿਰਫ਼ ਪ੍ਰਕਿਰਿਆ ਦਾ ਸੰਕੇਤ ਹੈ, ਪ੍ਰਾਪਤਕਰਤਾ ਤੱਕ ਪਹੁੰਚ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ।</string>
+    <string name="futox_sticker_panel_native_send">Instagram ਨੇਟਿਵ ਰੂਟ ਰਾਹੀਂ ਭੇਜੋ</string>
+    <string name="futox_sticker_panel_stop">ਐਨੀਮੇਸ਼ਨ ਰੋਕੋ</string>
+    <string name="futox_sticker_panel_play">ਐਨੀਮੇਸ਼ਨ ਚਲਾਓ</string>
+</resources>

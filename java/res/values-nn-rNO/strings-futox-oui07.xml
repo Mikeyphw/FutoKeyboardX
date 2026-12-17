@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Privat biblioteklagring</string>
+    <string name="futox_backup_overview_loading">Les lagringsbruken til biblioteket…</string>
+    <string name="futox_backup_overview_unavailable">Lagringsoversikta er utilgjengeleg. Oppdater for å prøve igjen.</string>
+    <string name="futox_backup_refresh">Oppdater lagringsoversikta</string>
+    <string name="futox_backup_transfer_title">Tryggingskopiering og gjenoppretting</string>
+    <string name="futox_backup_maintenance_title">Vedlikehald av lagring</string>
+    <string name="futox_backup_summary_counts">Samlingar: %1$d · Sekvensar: %2$d · Klistremerke: %3$d</string>
+    <string name="futox_backup_summary_bytes">Originale mediefiler: %1$s</string>
+    <string name="futox_backup_byte_limit">Mediekapasitet: %1$s av %2$s</string>
+    <string name="futox_backup_item_limit">Klistremerkekapasitet: %1$d av %2$d</string>
+    <string name="futox_backup_storage_scope">Berre originale klistremerkefiler. Dette er ikkje den samla lagringsbruken til appen eller ledig plass på eininga.</string>
+    <string name="futox_backup_missing_counts">Manglande referansar: %1$d · Foreldrelause metadata: %2$d · Manglande nyleg brukte element: %3$d</string>
+    <string name="futox_backup_restore_action">Gjenopprett tryggingskopi</string>
+    <string name="futox_backup_review_title">Gå gjennom kontrollert tryggingskopi</string>
+    <string name="futox_backup_archive_contents">Arkivinnhald</string>
+    <string name="futox_backup_review_new">Nye samlingar: %1$d · Nye sekvensar: %2$d · Nye klistremerke: %3$d</string>
+    <string name="futox_backup_review_existing">Allereie lagra klistremerke: %1$d</string>
+    <string name="futox_backup_review_bytes">Ekstra originale mediefiler: %1$s</string>
+    <string name="futox_backup_review_notice">Gjenoppretting slår saman det verifiserte arkivet utan å overskrive eksisterande oppføringar. Dersom det lokale biblioteket endrar seg, må du velje og gå gjennom tryggingskopien på nytt.</string>
+    <string name="futox_backup_preparing">Førebur og kontrollerer privatarkivet…</string>
+    <string name="futox_backup_writing">Skriv tryggingskopi til valt dokument…</string>
+    <string name="futox_backup_verifying">Les og kontrollerer det valde arkivet…</string>
+    <string name="futox_backup_restoring">Gjenopprettar kontrollerte samlingar…</string>
+    <string name="futox_backup_cleaning">Fjernar manglande referansar og forlatne mellombelse filer…</string>
+    <string name="futox_backup_discarding">Forkastar mellombels lagra privatarkiv…</string>
+    <string name="futox_backup_busy_notice">Vent til operasjonen er ferdig før du forlèt denne skjermen. Låsing av eininga trekkjer tilbake tilgangen.</string>
+    <string name="futox_backup_transfer">Skrive %1$s av %2$s</string>
+    <string name="futox_backup_export_done">Tryggingskopien er skriven til det valde dokumentet.</string>
+    <string name="futox_backup_export_uncertain">Tryggingskopieringa er ikkje stadfesta. Det valde dokumentet kan vere ufullstendig. Kontroller eller fjern det via dokumentleverandøren.</string>
+    <string name="futox_backup_restore_uncertain">Gjenopprettinga er ikkje stadfesta. Eksisterande data blir ikkje overskrivne, men nye klistremerke utan samling kan bli liggjande att. Sjå gjennom arkivet på nytt før eit nytt forsøk.</string>
+</resources>

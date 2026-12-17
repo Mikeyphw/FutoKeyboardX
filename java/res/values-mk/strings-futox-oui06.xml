@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Увези налепници</string>
+    <string name="futox_import_share_title">Увези споделени слики</string>
+    <string name="futox_import_choose">Избери слики</string>
+    <string name="futox_import_choose_notice">Изберете до 16 PNG, WebP, JPEG или GIF слики. Можете да ја прегледате дестинацијата пред увозот.</string>
+    <string name="futox_import_review">Прегледај (број: %1$d)</string>
+    <string name="futox_import_share_notice">Друга апликација ги сподели овие слики. Ниту една слика нема да се отвори или увезе додека не потврдите подолу.</string>
+    <string name="futox_import_review_notice">Бајтите на оригиналната слика се зачувуваат. Изберете колекција или увезете без додавање во колекција.</string>
+    <string name="futox_import_missing_pack">Побараната колекција не е достапна. Изречно изберете дестинација.</string>
+    <string name="futox_import_no_pack">Без колекција</string>
+    <string name="futox_import_destination">Дестинација: %1$s</string>
+    <string name="futox_import_confirm">Увези (број: %1$d)</string>
+    <string name="futox_import_running">Увоз на слики…</string>
+    <string name="futox_import_stopping">Запирање по тековната слика…</string>
+    <string name="futox_import_stop">Запри по тековната слика</string>
+    <string name="futox_import_progress">Обработено: %1$d / %2$d</string>
+    <string name="futox_import_result">Резултати од увозот</string>
+    <string name="futox_import_existing">Веќе во библиотеката</string>
+    <string name="futox_import_unconfirmed">Непотврдено</string>
+    <string name="futox_import_remaining">Преостанати</string>
+    <string name="futox_import_not_attempted">Нема обид</string>
+    <string name="futox_import_uncertain_notice">Некои увози не можеа да се потврдат. Оригиналот или промена на колекцијата можеби веќе постојат. Проверете ја библиотеката со налепници пред повторен обид.</string>
+</resources>

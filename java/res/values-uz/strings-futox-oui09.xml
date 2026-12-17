@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Qidiruvni tozalash</string>
+    <string name="futox_sticker_panel_done">Tayyor</string>
+    <string name="futox_sticker_panel_back">Stikerlarga qaytish</string>
+    <string name="futox_sticker_panel_finish_search">Stikerlarni ko‘rish, yuborish yoki boshqarish uchun qidiruvni tugating.</string>
+    <string name="futox_sticker_panel_no_editor">Stikerlarni ko‘ring. Yuborish uchun mos muharrir mavjud emas.</string>
+    <string name="futox_sticker_panel_count">Stikerlar: %1$d</string>
+    <string name="futox_sticker_panel_empty">Hali stikerlar yo‘q. Boshlash uchun rasm import qiling.</string>
+    <string name="futox_sticker_panel_preview">Stikerni oldindan ko‘rish</string>
+    <string name="futox_sticker_panel_animated">Animatsiyali</string>
+    <string name="futox_sticker_panel_standard_ready">Standart rasm kiritish mavjud</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standart rasm kiritish mavjud emas</string>
+    <string name="futox_sticker_panel_native_ready">Instagram nativ yo‘li mavjud</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram nativ yo‘li mavjud emas</string>
+    <string name="futox_sticker_panel_native_note">Muharrirning qabul qilishi faqat qayta ishlashni bildiradi, oluvchiga yetkazilganini tasdiqlamaydi.</string>
+    <string name="futox_sticker_panel_native_send">Instagram nativ yo‘li orqali yuborish</string>
+    <string name="futox_sticker_panel_stop">Animatsiyani to‘xtatish</string>
+    <string name="futox_sticker_panel_play">Animatsiyani ijro etish</string>
+</resources>

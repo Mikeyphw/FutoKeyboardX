@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Sekuentziak ez daude erabilgarri editore honetan.</string>
+    <string name="futox_panel_retry">Saiatu berriro</string>
+    <string name="futox_panel_results">Sekuentziak: %1$d</string>
+    <string name="futox_panel_finish_search">Amaitu bilaketa sekuentziak txertatzeko edo kudeatzeko.</string>
+    <string name="futox_panel_no_history">Editore honetan ez da sekuentzien erabilera berria erregistratzen.</string>
+    <string name="futox_panel_history_failed">Txertatu da, baina ezin izan da azken erabileraren historia eguneratu.</string>
+    <string name="futox_panel_empty">Ez dago gordetako sekuentziarik. Sortu bat hasteko.</string>
+    <string name="futox_panel_insert">Txertatu sekuentzia</string>
+    <string name="futox_panel_clear_confirm">Garbitu azken sekuentzien historia? Gordetako sekuentziak eta gogokoak mantentzen dira.</string>
+    <string name="futox_panel_clear_search">Garbitu sekuentzien bilaketa</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">גיבוי אוספים</string>
+    <string name="futox_backup_warning">הגיבויים מכילים מדבקות פרטיות ורצפים שמורים בקובץ לא מוצפן. היסטוריית שימוש, הרשאות נמענים ופרטי גישה אינם נכללים. יש לבחור יעד מהימן.</string>
+    <string name="futox_backup_cleanup">ניקוי הפניות חסרות</string>
+    <string name="futox_backup_cleanup_confirm">להסיר הפניות לפריטים חסרים וקבצים זמניים של גיבויים שננטשו? קובצי המדיה והרצפים הקיימים לא יימחקו.</string>
+    <string name="futox_backup_done">הפעולה הושלמה</string>
+    <string name="futox_backup_working">בדיקה או העברה של אוספים…</string>
+    <string name="futox_backup_failed">הפעולה לא הושלמה. הנתונים הקיימים נשמרים; שחזור שנכשל עשוי להשאיר מדבקות ללא אוסף. יש לבדוק את הקובץ ולנסות שוב במפורש.</string>
+    <string name="futox_backup_counts">אוספים: %1$d · רצפים: %2$d · מדבקות: %3$d · בתים של מדיה מקורית: %4$d</string>
+    <string name="futox_backup_restore_confirm">למזג את האוספים המאומתים האלה עם הספרייה? רשומות קיימות אינן מוחלפות לעולם; התנגשויות נדחות.</string>
+</resources>

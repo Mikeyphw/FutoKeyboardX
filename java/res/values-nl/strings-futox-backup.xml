@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Back-up van verzamelingen</string>
+    <string name="futox_backup_warning">Back-ups bevatten privéstickers en opgeslagen reeksen in een onversleuteld bestand. Gebruiksgeschiedenis, machtigingen van ontvangers en inloggegevens zijn uitgesloten. Kies een vertrouwde bestemming.</string>
+    <string name="futox_backup_cleanup">Ontbrekende verwijzingen opruimen</string>
+    <string name="futox_backup_cleanup_confirm">Verwijzingen naar ontbrekende items en achtergebleven tijdelijke back-upbestanden verwijderen? Bestaande media en reeksen worden niet verwijderd.</string>
+    <string name="futox_backup_done">Bewerking voltooid</string>
+    <string name="futox_backup_working">Verzamelingen controleren of overdragen…</string>
+    <string name="futox_backup_failed">Bewerking niet voltooid. Bestaande gegevens blijven behouden; bij een mislukte terugzetbewerking kunnen stickers zonder verzameling achterblijven. Controleer het bestand en probeer het uitdrukkelijk opnieuw.</string>
+    <string name="futox_backup_counts">Verzamelingen: %1$d · Reeksen: %2$d · Stickers: %3$d · Bytes aan originele media: %4$d</string>
+    <string name="futox_backup_restore_confirm">Deze gecontroleerde verzamelingen samenvoegen met de bibliotheek? Bestaande items worden nooit overschreven; conflicten worden geweigerd.</string>
+</resources>

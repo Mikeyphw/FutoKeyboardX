@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Flytja inn límmiða</string>
+    <string name="futox_import_share_title">Flytja inn deildar myndir</string>
+    <string name="futox_import_choose">Velja myndir</string>
+    <string name="futox_import_choose_notice">Veldu allt að 16 PNG-, WebP-, JPEG- eða GIF-myndir. Þú getur farið yfir áfangastaðinn fyrir innflutning.</string>
+    <string name="futox_import_review">Fara yfir (fjöldi: %1$d)</string>
+    <string name="futox_import_share_notice">Annað forrit deildi þessum myndum. Engin mynd verður opnuð eða flutt inn fyrr en þú staðfestir hér fyrir neðan.</string>
+    <string name="futox_import_review_notice">Bæti upprunalegu myndarinnar eru varðveitt. Veldu safn eða flyttu inn án þess að bæta í safn.</string>
+    <string name="futox_import_missing_pack">Umbeðið safn er ekki tiltækt. Veldu áfangastað sérstaklega.</string>
+    <string name="futox_import_no_pack">Ekkert safn</string>
+    <string name="futox_import_destination">Áfangastaður: %1$s</string>
+    <string name="futox_import_confirm">Flytja inn (fjöldi: %1$d)</string>
+    <string name="futox_import_running">Flyt inn myndir…</string>
+    <string name="futox_import_stopping">Innflutningur stöðvast að lokinni vinnslu núverandi myndar…</string>
+    <string name="futox_import_stop">Stöðva eftir núverandi mynd</string>
+    <string name="futox_import_progress">Unnið: %1$d / %2$d</string>
+    <string name="futox_import_result">Niðurstöður innflutnings</string>
+    <string name="futox_import_existing">Þegar í safninu</string>
+    <string name="futox_import_unconfirmed">Óstaðfest</string>
+    <string name="futox_import_remaining">Eftir</string>
+    <string name="futox_import_not_attempted">Ekki reynt</string>
+    <string name="futox_import_uncertain_notice">Ekki tókst að staðfesta suman innflutning. Frumrit eða breyting á safni gæti þegar verið til. Athugaðu límmiðasafnið áður en þú reynir aftur.</string>
+</resources>

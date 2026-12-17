@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Lipduko informacija</string>
+    <string name="futox_sticker_selected">Pasirinkta: %1$d</string>
+    <string name="futox_sticker_select">Pasirinkti lipduką</string>
+    <string name="futox_sticker_select_all">Pasirinkti matomus</string>
+    <string name="futox_sticker_batch_actions">Pasirinkimo veiksmai</string>
+    <string name="futox_sticker_batch_favorite">Pridėti prie mėgstamiausių</string>
+    <string name="futox_sticker_batch_unfavorite">Pašalinti iš mėgstamiausių</string>
+    <string name="futox_sticker_batch_add">Pridėti prie kolekcijos</string>
+    <string name="futox_sticker_batch_remove">Pašalinti iš šios kolekcijos</string>
+    <string name="futox_sticker_batch_remove_confirm">Pašalinti pasirinktus elementus iš šio rinkinio? Originalai išliks. Pasirinkta: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Visam laikui ištrinti pasirinktus originalus ir jų metaduomenis? Lipdukai trinami po vieną, o ištrynimo atšaukti negalima. Pasirinkta: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Trynimo eiga: %1$d / %2$d. Iš naujo atverkite biblioteką, kad patikrintumėte likusius lipdukus.</string>
+    <string name="futox_sticker_play">Leisti animaciją</string>
+    <string name="futox_sticker_stop">Sustabdyti peržiūrą</string>
+    <string name="futox_sticker_animation_unavailable">Animuota peržiūra šiame įrenginyje nepasiekiama.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baitai: %4$d · Kadrai: %5$d</string>
+    <string name="futox_sticker_pack_count">Lipdukai: %1$d</string>
+</resources>

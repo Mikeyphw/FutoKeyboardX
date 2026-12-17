@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Импортиране на стикери</string>
+    <string name="futox_import_share_title">Импортиране на споделени изображения</string>
+    <string name="futox_import_choose">Избор на изображения</string>
+    <string name="futox_import_choose_notice">Изберете до 16 изображения във формат PNG, WebP, JPEG или GIF. Можете да прегледате местоназначението преди импортиране.</string>
+    <string name="futox_import_review">Преглед (брой: %1$d)</string>
+    <string name="futox_import_share_notice">Друго приложение сподели тези изображения. Нито едно изображение няма да бъде отворено или импортирано, докато не потвърдите по-долу.</string>
+    <string name="futox_import_review_notice">Оригиналните байтове на изображението се запазват. Изберете колекция или импортирайте, без да добавяте в колекция.</string>
+    <string name="futox_import_missing_pack">Поисканата колекция не е достъпна. Изрично изберете местоназначение.</string>
+    <string name="futox_import_no_pack">Без колекция</string>
+    <string name="futox_import_destination">Местоназначение: %1$s</string>
+    <string name="futox_import_confirm">Импортиране (брой: %1$d)</string>
+    <string name="futox_import_running">Импортиране на изображения…</string>
+    <string name="futox_import_stopping">Ще спре след обработката на текущото изображение…</string>
+    <string name="futox_import_stop">Спиране след текущото изображение</string>
+    <string name="futox_import_progress">Обработени: %1$d / %2$d</string>
+    <string name="futox_import_result">Резултати от импортирането</string>
+    <string name="futox_import_existing">Вече в библиотеката</string>
+    <string name="futox_import_unconfirmed">Непотвърдено</string>
+    <string name="futox_import_remaining">Оставащи</string>
+    <string name="futox_import_not_attempted">Без опит</string>
+    <string name="futox_import_uncertain_notice">Някои импортирания не можаха да бъдат потвърдени. Оригинал или промяна в колекцията може вече да съществува. Проверете библиотеката със стикери преди нов опит.</string>
+</resources>

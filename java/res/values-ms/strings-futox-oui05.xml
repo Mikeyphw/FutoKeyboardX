@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Butiran pelekat</string>
+    <string name="futox_sticker_selected">Dipilih: %1$d</string>
+    <string name="futox_sticker_select">Pilih pelekat</string>
+    <string name="futox_sticker_select_all">Pilih item yang kelihatan</string>
+    <string name="futox_sticker_batch_actions">Tindakan pilihan</string>
+    <string name="futox_sticker_batch_favorite">Tambahkan kepada kegemaran</string>
+    <string name="futox_sticker_batch_unfavorite">Alih keluar daripada kegemaran</string>
+    <string name="futox_sticker_batch_add">Tambahkan kepada koleksi</string>
+    <string name="futox_sticker_batch_remove">Alih keluar daripada koleksi ini</string>
+    <string name="futox_sticker_batch_remove_confirm">Alih keluar pilihan daripada koleksi ini? Fail asal dikekalkan. Dipilih: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Padam secara kekal fail asal yang dipilih dan metadatanya? Pelekat dipadam satu demi satu dan tindakan ini tidak boleh dibuat asal. Dipilih: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Kemajuan pemadaman: %1$d / %2$d. Buka semula pustaka untuk menyemak pelekat yang tinggal.</string>
+    <string name="futox_sticker_play">Mainkan animasi</string>
+    <string name="futox_sticker_stop">Hentikan pratonton</string>
+    <string name="futox_sticker_animation_unavailable">Pratonton animasi tidak tersedia pada peranti ini.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bait: %4$d · Bingkai: %5$d</string>
+    <string name="futox_sticker_pack_count">Pelekat: %1$d</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">ข้อมูลสำรองคอลเล็กชัน</string>
+    <string name="futox_backup_warning">ข้อมูลสำรองมีสติกเกอร์ส่วนตัวและลำดับที่บันทึกไว้ในไฟล์ที่ไม่ได้เข้ารหัส ไม่รวมประวัติการใช้งาน สิทธิ์ของผู้รับ และข้อมูลรับรองการเข้าสู่ระบบ เลือกปลายทางที่เชื่อถือได้</string>
+    <string name="futox_backup_cleanup">ล้างการอ้างอิงที่หายไป</string>
+    <string name="futox_backup_cleanup_confirm">ลบการอ้างอิงถึงรายการที่หายไปและไฟล์ชั่วคราวของการสำรองข้อมูลที่ถูกละทิ้งหรือไม่ สื่อและลำดับที่มีอยู่จะไม่ถูกลบ</string>
+    <string name="futox_backup_done">ดำเนินการเสร็จแล้ว</string>
+    <string name="futox_backup_working">กำลังตรวจสอบหรือถ่ายโอนคอลเล็กชัน…</string>
+    <string name="futox_backup_failed">ดำเนินการไม่เสร็จสิ้น ข้อมูลที่มีอยู่จะยังคงอยู่ การกู้คืนที่ไม่สำเร็จอาจทำให้มีสติกเกอร์ที่ไม่ได้จัดกลุ่ม โปรดตรวจสอบไฟล์และเริ่มลองใหม่ด้วยตนเอง</string>
+    <string name="futox_backup_counts">คอลเล็กชัน: %1$d · ลำดับ: %2$d · สติกเกอร์: %3$d · ไบต์ของสื่อต้นฉบับ: %4$d</string>
+    <string name="futox_backup_restore_confirm">รวมคอลเลกชันที่ตรวจสอบแล้วเหล่านี้เข้ากับไลบรารีหรือไม่ ระเบียนที่มีอยู่จะไม่ถูกเขียนทับ และรายการที่ขัดแย้งจะถูกปฏิเสธ</string>
+</resources>

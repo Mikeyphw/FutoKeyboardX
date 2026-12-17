@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Ryd søgning</string>
+    <string name="futox_sticker_panel_done">Færdig</string>
+    <string name="futox_sticker_panel_back">Tilbage til klistermærker</string>
+    <string name="futox_sticker_panel_finish_search">Afslut søgningen for at forhåndsvise, sende eller administrere klistermærker.</string>
+    <string name="futox_sticker_panel_no_editor">Gennemse klistermærker. Ingen egnet editor er tilgængelig til afsendelse.</string>
+    <string name="futox_sticker_panel_count">Klistermærker: %1$d</string>
+    <string name="futox_sticker_panel_empty">Ingen klistermærker endnu. Importér et billede for at komme i gang.</string>
+    <string name="futox_sticker_panel_preview">Forhåndsvis klistermærke</string>
+    <string name="futox_sticker_panel_animated">Animeret</string>
+    <string name="futox_sticker_panel_standard_ready">Standardindsættelse af billeder tilgængelig</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standardindsættelse af billeder ikke tilgængelig</string>
+    <string name="futox_sticker_panel_native_ready">Indbygget Instagram-afsendelse tilgængelig</string>
+    <string name="futox_sticker_panel_native_unavailable">Indbygget Instagram-afsendelse ikke tilgængelig</string>
+    <string name="futox_sticker_panel_native_note">Editorens accept betyder kun behandling, ikke bekræftet levering til en modtager.</string>
+    <string name="futox_sticker_panel_native_send">Send via indbygget Instagram-afsendelse</string>
+    <string name="futox_sticker_panel_stop">Stop animationen</string>
+    <string name="futox_sticker_panel_play">Afspil animation</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Suche löschen</string>
+    <string name="futox_sticker_panel_done">Fertig</string>
+    <string name="futox_sticker_panel_back">Zurück zu Stickern</string>
+    <string name="futox_sticker_panel_finish_search">Beenden Sie die Suche, um Sticker anzusehen, zu senden oder zu verwalten.</string>
+    <string name="futox_sticker_panel_no_editor">Sticker durchsuchen. Kein geeignetes Eingabefeld für die Übermittlung verfügbar.</string>
+    <string name="futox_sticker_panel_count">Sticker: %1$d</string>
+    <string name="futox_sticker_panel_empty">Noch keine Sticker vorhanden. Importieren Sie zunächst ein Bild.</string>
+    <string name="futox_sticker_panel_preview">Sticker ansehen</string>
+    <string name="futox_sticker_panel_animated">Animiert</string>
+    <string name="futox_sticker_panel_standard_ready">Standard-Bildeinfügung verfügbar</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standard-Bildeinfügung nicht verfügbar</string>
+    <string name="futox_sticker_panel_native_ready">Nativer Instagram-Übermittlungsweg verfügbar</string>
+    <string name="futox_sticker_panel_native_unavailable">Nativer Instagram-Übermittlungsweg nicht verfügbar</string>
+    <string name="futox_sticker_panel_native_note">Die Annahme durch das Eingabefeld bedeutet nur Verarbeitung, nicht die bestätigte Zustellung an einen Empfänger.</string>
+    <string name="futox_sticker_panel_native_send">Über nativen Instagram-Weg senden</string>
+    <string name="futox_sticker_panel_stop">Animation stoppen</string>
+    <string name="futox_sticker_panel_play">Animation abspielen</string>
+</resources>

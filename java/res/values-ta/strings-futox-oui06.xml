@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">ஸ்டிக்கர்களை இறக்குமதி செய்</string>
+    <string name="futox_import_share_title">பகிரப்பட்ட படங்களை இறக்குமதி செய்</string>
+    <string name="futox_import_choose">படங்களைத் தேர்ந்தெடு</string>
+    <string name="futox_import_choose_notice">16 வரை PNG, WebP, JPEG அல்லது GIF படங்களைத் தேர்ந்தெடுக்கவும். இறக்குமதிக்கு முன் இலக்கை மதிப்பாய்வு செய்யலாம்.</string>
+    <string name="futox_import_review">மதிப்பாய்வு செய் (எண்ணிக்கை: %1$d)</string>
+    <string name="futox_import_share_notice">மற்றொரு செயலி இந்தப் படங்களைப் பகிர்ந்துள்ளது. கீழே உறுதிப்படுத்தும் வரை எந்தப் படமும் திறக்கப்படவோ இறக்குமதி செய்யப்படவோ மாட்டாது.</string>
+    <string name="futox_import_review_notice">அசல் படத்தின் பைட்டுகள் பாதுகாக்கப்படுகின்றன. தொகுப்பைத் தேர்ந்தெடுக்கவும் அல்லது தொகுப்பில் சேர்க்காமல் இறக்குமதி செய்யவும்.</string>
+    <string name="futox_import_missing_pack">கோரிய தொகுப்பு கிடைக்கவில்லை. இலக்கை வெளிப்படையாகத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="futox_import_no_pack">தொகுப்பு இல்லை</string>
+    <string name="futox_import_destination">இலக்கு: %1$s</string>
+    <string name="futox_import_confirm">இறக்குமதி செய் (எண்ணிக்கை: %1$d)</string>
+    <string name="futox_import_running">படங்கள் இறக்குமதி செய்யப்படுகின்றன…</string>
+    <string name="futox_import_stopping">தற்போதைய படத்திற்குப் பின் நிறுத்தப்படுகிறது…</string>
+    <string name="futox_import_stop">தற்போதைய படத்திற்குப் பின் நிறுத்து</string>
+    <string name="futox_import_progress">செயலாக்கப்பட்டவை: %1$d / %2$d</string>
+    <string name="futox_import_result">இறக்குமதி முடிவுகள்</string>
+    <string name="futox_import_existing">ஏற்கெனவே நூலகத்தில் உள்ளது</string>
+    <string name="futox_import_unconfirmed">உறுதிப்படுத்தப்படவில்லை</string>
+    <string name="futox_import_remaining">மீதமுள்ளவை</string>
+    <string name="futox_import_not_attempted">முயற்சிக்கப்படவில்லை</string>
+    <string name="futox_import_uncertain_notice">சில இறக்குமதிகளை உறுதிப்படுத்த முடியவில்லை. அசல் அல்லது தொகுப்பு மாற்றம் ஏற்கெனவே இருக்கலாம். மீண்டும் முயல்வதற்கு முன் ஸ்டிக்கர் நூலகத்தைச் சரிபார்க்கவும்.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Xóa tìm kiếm</string>
+    <string name="futox_sticker_panel_done">Xong</string>
+    <string name="futox_sticker_panel_back">Quay lại nhãn dán</string>
+    <string name="futox_sticker_panel_finish_search">Kết thúc tìm kiếm để xem trước, gửi hoặc quản lý nhãn dán.</string>
+    <string name="futox_sticker_panel_no_editor">Duyệt nhãn dán. Không có ô nhập phù hợp để gửi.</string>
+    <string name="futox_sticker_panel_count">Nhãn dán: %1$d</string>
+    <string name="futox_sticker_panel_empty">Chưa có nhãn dán. Hãy nhập ảnh để bắt đầu.</string>
+    <string name="futox_sticker_panel_preview">Xem trước nhãn dán</string>
+    <string name="futox_sticker_panel_animated">Ảnh động</string>
+    <string name="futox_sticker_panel_standard_ready">Có thể chèn ảnh theo cách chuẩn</string>
+    <string name="futox_sticker_panel_standard_unavailable">Không thể chèn ảnh theo cách chuẩn</string>
+    <string name="futox_sticker_panel_native_ready">Có thể gửi qua cơ chế gốc của Instagram</string>
+    <string name="futox_sticker_panel_native_unavailable">Không thể gửi qua cơ chế gốc của Instagram</string>
+    <string name="futox_sticker_panel_native_note">Ô nhập chấp nhận yêu cầu chỉ có nghĩa là yêu cầu được xử lý, không xác nhận đã chuyển đến người nhận.</string>
+    <string name="futox_sticker_panel_native_send">Gửi qua cơ chế gốc của Instagram</string>
+    <string name="futox_sticker_panel_stop">Dừng ảnh động</string>
+    <string name="futox_sticker_panel_play">Phát ảnh động</string>
+</resources>

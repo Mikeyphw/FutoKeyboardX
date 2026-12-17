@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integrasyon ng Instagram</string>
+    <string name="futox_ig_status_hide">Itago ang mga detalye ng integrasyon</string>
+    <string name="futox_ig_status_details">Mga detalye ng integrasyon</string>
+    <string name="futox_ig_status_reviewed_version">Nasuring bersyon ng Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Kailangan sa native na pagpapadala ang Android 13 o mas bago, ang nasuring build at ang angkop na editor ng direktang mensahe na naka-enable ang integrasyon ng HookLab. Buksan muli ang panel ng sticker sa chat na iyon pagkatapos ng anumang pagbabago.</string>
+    <string name="futox_ig_status_no_fallback">Magkahiwalay ang standard at native na paghahatid. Walang awtomatikong muling pagsubok o paglipat sa ibang paraan.</string>
+    <string name="futox_ig_status_not_instagram">Hindi Instagram ang aktibong editor.</string>
+    <string name="futox_ig_status_api">Kailangan ng Android 13 o mas bago para sa native na paghahatid.</string>
+    <string name="futox_ig_status_not_advertised">Hindi ipinahayag ng editor na ito ang suporta para sa mga native na sticker. Suriin ang integrasyon ng kasamang app at buksan muli ang panel sa angkop na DM.</string>
+    <string name="futox_ig_status_invalid_session">Nawawala o hindi wasto ang session ng native editor. Buksan muli ang panel sa kasalukuyang DM.</string>
+    <string name="futox_ig_status_build">Hindi nabeberipika ang naka-install na build laban sa nasuring Instagram build. Mananatiling naka-disable ang native na paghahatid.</string>
+    <string name="futox_ig_status_stale">Nagbago o nag-expire ang session ng editor. Buksan muli ang panel ng sticker sa kasalukuyang chat.</string>
+    <string name="futox_ig_status_ready">Naberipika ang kakayahan ng native editor. Pumili ng angkop na orihinal upang suriin ang paghahatid.</string>
+    <string name="futox_ig_status_media_animated">Hindi sinusuportahan ng native na paghahatid ang mga animated na orihinal. Pumili ng static na PNG o WebP.</string>
+    <string name="futox_ig_status_media_format">Kailangan ng orihinal na static na PNG o WebP para sa native na paghahatid.</string>
+    <string name="futox_ig_status_media_size">Lumampas ang orihinal na ito sa limitasyong 8 MiB ng native na ruta.</string>
+    <string name="futox_ig_status_media_dimensions">Lumampas ang orihinal na ito sa limitasyong 2048 pixel bawat gilid ng native na ruta.</string>
+    <string name="futox_ig_status_media_ready">Pasok sa mga limitasyon ng native na ruta ang orihinal na format, dimensyon at laki.</string>
+    <string name="futox_ig_status_standard_editor">Walang angkop na editor. Tapusin ang paghahanap o buksan muli ang panel sa text field.</string>
+    <string name="futox_ig_status_standard_api">Kailangan ng Android 7.1 o mas bago para sa karaniwang pagpasok ng larawan.</string>
+    <string name="futox_ig_status_standard_format">Hindi sinusuportahan ang orihinal na format na ito para sa karaniwang pagpasok ng larawan.</string>
+    <string name="futox_ig_status_standard_profile">Hindi sinusuportahan ng profile ng editor na ito ang animation o pagpasok ng GIF.</string>
+    <string name="futox_ig_status_standard_exact">Dapat tahasang ipahayag ng editor na ito ang MIME type ng orihinal na animated na larawan.</string>
+    <string name="futox_ig_status_standard_mime">Hindi ipinahayag ng editor na ito ang suporta para sa MIME type ng orihinal na larawan.</string>
+    <string name="futox_ig_status_result_native_accepted">Tinanggap ng editor ang native na kahilingan para iproseso. Tingnan ang tugon ng kasamang app; hindi kumpirmado ang paghahatid sa tatanggap.</string>
+    <string name="futox_ig_status_result_rejected">Tinanggihan ng editor ang kahilingan. Walang awtomatikong muling pagsubok o alternatibong paraan na sinubukan.</string>
+    <string name="futox_ig_status_result_unsupported">Hindi na sinusuportahan ang napiling ruta. Buksan muli ang panel at suriin ang pagiging compatible.</string>
+    <string name="futox_ig_status_result_invalid">Hindi napatunayan ang orihinal o ang pahintulot sa pagpapadala nito. Suriin ang sticker bago ikaw mismo ang sumubok muli.</string>
+    <string name="futox_ig_status_result_error">Hindi nakumpirma ang resulta ng pagpapadala. Suriin ang chat bago pag-isipang ikaw mismo ang sumubok muli.</string>
+    <string name="futox_ig_status_prepare_failed">Hindi naihanda ang orihinal para sa pagpapadala. Walang kahilingang ginawa sa editor. Suriin ang sticker at ikaw mismo ang sumubok muli kung naaangkop.</string>
+</resources>

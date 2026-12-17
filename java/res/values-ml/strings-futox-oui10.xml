@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram സംയോജനം</string>
+    <string name="futox_ig_status_hide">സംയോജന വിശദാംശങ്ങൾ മറയ്ക്കുക</string>
+    <string name="futox_ig_status_details">സംയോജന വിശദാംശങ്ങൾ</string>
+    <string name="futox_ig_status_reviewed_version">അവലോകനം ചെയ്ത Instagram പതിപ്പ്: %1$s</string>
+    <string name="futox_ig_status_requirements">നേറ്റീവ് അയയ്ക്കലിന് Android 13 അല്ലെങ്കിൽ അതിനു ശേഷമുള്ള പതിപ്പ്, അവലോകനം ചെയ്ത ബിൽഡ്, HookLab സംയോജനം പ്രവർത്തനക്ഷമമാക്കിയ യോഗ്യമായ നേരിട്ടുള്ള സന്ദേശ എഡിറ്റർ എന്നിവ ആവശ്യമാണ്. മാറ്റങ്ങൾക്കുശേഷം ആ ചാറ്റിൽ സ്റ്റിക്കർ പാനൽ വീണ്ടും തുറക്കുക.</string>
+    <string name="futox_ig_status_no_fallback">സ്റ്റാൻഡേർഡ് ഡെലിവറിയും നേറ്റീവ് ഡെലിവറിയും സ്വതന്ത്രമാണ്. സ്വയമേവ വീണ്ടും ശ്രമിക്കുകയോ മറ്റൊരു രീതിയിലേക്ക് മാറുകയോ ചെയ്യുന്നില്ല.</string>
+    <string name="futox_ig_status_not_instagram">സജീവ എഡിറ്റർ Instagram അല്ല.</string>
+    <string name="futox_ig_status_api">നേറ്റീവ് ഡെലിവറിക്ക് Android 13 അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ് ആവശ്യമാണ്.</string>
+    <string name="futox_ig_status_not_advertised">ഈ എഡിറ്റർ നേറ്റീവ് സ്റ്റിക്കർ പിന്തുണ പ്രഖ്യാപിച്ചിട്ടില്ല. സഹായി സംയോജനം പരിശോധിച്ച് യോഗ്യമായ DM ൽ പാനൽ വീണ്ടും തുറക്കുക.</string>
+    <string name="futox_ig_status_invalid_session">നേറ്റീവ് എഡിറ്റർ സെഷൻ ഇല്ല അല്ലെങ്കിൽ അസാധുവാണ്. നിലവിലെ DM ൽ പാനൽ വീണ്ടും തുറക്കുക.</string>
+    <string name="futox_ig_status_build">ഇൻസ്റ്റാൾ ചെയ്ത ബിൽഡ് അവലോകനം ചെയ്ത Instagram ബിൽഡുമായി ഒത്തുനോക്കി സ്ഥിരീകരിക്കാനായില്ല. നേറ്റീവ് ഡെലിവറി പ്രവർത്തനരഹിതമായി തുടരും.</string>
+    <string name="futox_ig_status_stale">എഡിറ്റർ സെഷൻ മാറിയിരിക്കുന്നു അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. നിലവിലെ ചാറ്റിൽ സ്റ്റിക്കർ പാനൽ വീണ്ടും തുറക്കുക.</string>
+    <string name="futox_ig_status_ready">നേറ്റീവ് എഡിറ്ററിന്റെ ശേഷി പരിശോധിച്ചു. ഡെലിവറി അവലോകനം ചെയ്യാൻ യോഗ്യമായ യഥാർഥ ഫയൽ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="futox_ig_status_media_animated">നേറ്റീവ് ഡെലിവറി ആനിമേഷനുള്ള യഥാർഥ ഫയലുകളെ പിന്തുണയ്ക്കില്ല. നിശ്ചല PNG അല്ലെങ്കിൽ WebP തിരഞ്ഞെടുക്കുക.</string>
+    <string name="futox_ig_status_media_format">നേറ്റീവ് ഡെലിവറിക്ക് യഥാർഥ നിശ്ചല PNG അല്ലെങ്കിൽ WebP ആവശ്യമാണ്.</string>
+    <string name="futox_ig_status_media_size">ഈ യഥാർഥ ഫയൽ നേറ്റീവ് മാർഗത്തിന്റെ 8 MiB പരിധി കവിയുന്നു.</string>
+    <string name="futox_ig_status_media_dimensions">ഈ യഥാർഥ ഫയൽ നേറ്റീവ് മാർഗത്തിന്റെ ഓരോ വശത്തിനുമുള്ള 2048 പിക്സൽ പരിധി കവിയുന്നു.</string>
+    <string name="futox_ig_status_media_ready">യഥാർഥ ഫോർമാറ്റും അളവുകളും വലുപ്പവും നേറ്റീവ് മാർഗത്തിന്റെ പരിധികൾ പാലിക്കുന്നു.</string>
+    <string name="futox_ig_status_standard_editor">യോഗ്യമായ എഡിറ്റർ ലഭ്യമല്ല. തിരയൽ പൂർത്തിയാക്കുക അല്ലെങ്കിൽ ടെക്സ്റ്റ് ഫീൽഡിൽ പാനൽ വീണ്ടും തുറക്കുക.</string>
+    <string name="futox_ig_status_standard_api">സ്റ്റാൻഡേർഡ് ചിത്രം ചേർക്കുന്നതിന് Android 7.1 അല്ലെങ്കിൽ അതിനുശേഷമുള്ള പതിപ്പ് ആവശ്യമാണ്.</string>
+    <string name="futox_ig_status_standard_format">സ്റ്റാൻഡേർഡ് ചിത്രം ചേർക്കുന്നതിന് ഈ യഥാർഥ ഫോർമാറ്റ് പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="futox_ig_status_standard_profile">ഈ എഡിറ്റർ പ്രൊഫൈൽ ആനിമേഷനോ GIF ചേർക്കലോ പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="futox_ig_status_standard_exact">ഈ എഡിറ്റർ യഥാർഥ ആനിമേറ്റഡ് ചിത്രത്തിന്റെ MIME തരം വ്യക്തമായി പ്രഖ്യാപിക്കണം.</string>
+    <string name="futox_ig_status_standard_mime">ഈ എഡിറ്റർ യഥാർഥ ചിത്രത്തിന്റെ MIME തരത്തിന് പിന്തുണ പ്രഖ്യാപിച്ചിട്ടില്ല.</string>
+    <string name="futox_ig_status_result_native_accepted">എഡിറ്റർ നേറ്റീവ് അഭ്യർത്ഥന പ്രോസസ്സ് ചെയ്യാൻ സ്വീകരിച്ചു. സഹായി ആപ്പിന്റെ പ്രതികരണം പരിശോധിക്കുക; സ്വീകർത്താവിന് ലഭിച്ചതായി സ്ഥിരീകരിച്ചിട്ടില്ല.</string>
+    <string name="futox_ig_status_result_rejected">എഡിറ്റർ അഭ്യർത്ഥന നിരസിച്ചു. സ്വയമേവ വീണ്ടും ശ്രമിക്കുകയോ മറ്റൊരു വഴി പരീക്ഷിക്കുകയോ ചെയ്തില്ല.</string>
+    <string name="futox_ig_status_result_unsupported">തിരഞ്ഞെടുത്ത മാർഗം ഇനി പിന്തുണയ്ക്കുന്നില്ല. പാനൽ വീണ്ടും തുറന്ന് അനുയോജ്യത പരിശോധിക്കുക.</string>
+    <string name="futox_ig_status_result_invalid">യഥാർഥ ഫയലോ അത് അയയ്ക്കാനുള്ള അനുമതിയോ പരിശോധിച്ചുറപ്പിക്കാനായില്ല. സ്വയം അടുത്ത ശ്രമം നടത്തുന്നതിനു മുമ്പ് സ്റ്റിക്കർ പരിശോധിക്കുക.</string>
+    <string name="futox_ig_status_result_error">അയയ്ക്കലിന്റെ ഫലം സ്ഥിരീകരിക്കാനായില്ല. സ്വയം വീണ്ടും ശ്രമിക്കുന്നതിനു മുമ്പ് ചാറ്റ് പരിശോധിക്കുക.</string>
+    <string name="futox_ig_status_prepare_failed">യഥാർഥ ഫയൽ അയയ്ക്കാൻ തയ്യാറാക്കാനായില്ല. എഡിറ്ററിന് ഒരു അഭ്യർത്ഥനയും നൽകിയിട്ടില്ല. സ്റ്റിക്കർ പരിശോധിച്ച് ഉചിതമെങ്കിൽ സ്വയം വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

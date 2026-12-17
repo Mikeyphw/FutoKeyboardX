@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Сохранить</string>
+    <string name="futox_editor_preview">Предпросмотр</string>
+    <string name="futox_editor_invalid">Недопустимый ввод</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Rezervna kopija kolekcija</string>
+    <string name="futox_backup_warning">Rezervne kopije sadrže privatne nalepnice i sačuvane nizove u nešifrovanoj datoteci. Istorija korišćenja, dozvole primalaca i podaci za prijavu nisu uključeni. Izaberite pouzdano odredište.</string>
+    <string name="futox_backup_cleanup">Očisti nedostajuće reference</string>
+    <string name="futox_backup_cleanup_confirm">Ukloniti reference na nedostajuće stavke i napuštene privremene datoteke rezervnih kopija? Postojeći mediji i nizovi neće biti izbrisani.</string>
+    <string name="futox_backup_done">Operacija završena</string>
+    <string name="futox_backup_working">Provera ili prenos kolekcija…</string>
+    <string name="futox_backup_failed">Operacija nije završena. Postojeći podaci se čuvaju; neuspešno vraćanje može ostaviti nalepnice izvan zbirki. Proverite datoteku i sami pokrenite novi pokušaj ako je potrebno.</string>
+    <string name="futox_backup_counts">Kolekcije: %1$d · Sekvence: %2$d · Nalepnice: %3$d · Bajtovi originalnih medija: %4$d</string>
+    <string name="futox_backup_restore_confirm">Spojiti ove proverene zbirke sa bibliotekom? Postojeći zapisi se nikada ne prepisuju; sukobi se odbijaju.</string>
+</resources>

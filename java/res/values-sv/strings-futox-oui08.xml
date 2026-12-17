@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Sekvenser är inte tillgängliga för detta inmatningsfält.</string>
+    <string name="futox_panel_retry">Försök igen</string>
+    <string name="futox_panel_results">Sekvenser: %1$d</string>
+    <string name="futox_panel_finish_search">Avsluta sökningen för att infoga eller hantera sekvenser.</string>
+    <string name="futox_panel_no_history">Ny användning av sekvenser registreras inte i detta inmatningsfält.</string>
+    <string name="futox_panel_history_failed">Infogad, men den senaste historiken kunde inte uppdateras.</string>
+    <string name="futox_panel_empty">Inga sparade sekvenser. Skapa en för att komma igång.</string>
+    <string name="futox_panel_insert">Infoga sekvens</string>
+    <string name="futox_panel_clear_confirm">Rensa senaste sekvenshistoriken? Sparade sekvenser och favoriter bevaras.</string>
+    <string name="futox_panel_clear_search">Rensa sekvenssökning</string>
+</resources>

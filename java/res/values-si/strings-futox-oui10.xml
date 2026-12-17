@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram ඒකාබද්ධ කිරීම</string>
+    <string name="futox_ig_status_hide">ඒකාබද්ධ කිරීමේ විස්තර සඟවන්න</string>
+    <string name="futox_ig_status_details">ඒකාබද්ධ කිරීමේ විස්තර</string>
+    <string name="futox_ig_status_reviewed_version">සමාලෝචිත Instagram අනුවාදය: %1$s</string>
+    <string name="futox_ig_status_requirements">ස්වදේශීය යැවීමට Android 13 හෝ ඊට පසු අනුවාදයක්, සමාලෝචිත ගොඩනැගීම සහ HookLab ඒකාබද්ධ කිරීම සක්‍රීය සුදුසු සෘජු පණිවිඩ සංස්කාරකයක් අවශ්‍ය වේ. ඕනෑම වෙනසකට පසු එම කතාබහෙහි ස්ටිකර් පැනලය යළි විවෘත කරන්න.</string>
+    <string name="futox_ig_status_no_fallback">සම්මත සහ නේටිව් බෙදාහැරීම් එකිනෙකින් ස්වාධීන වේ. ස්වයංක්‍රීයව නැවත උත්සාහ කිරීමක් හෝ වෙනත් ක්‍රමයකට මාරු වීමක් සිදු නොවේ.</string>
+    <string name="futox_ig_status_not_instagram">සක්‍රිය සංස්කාරකය Instagram නොවේ.</string>
+    <string name="futox_ig_status_api">නේටිව් බෙදාහැරීමට Android 13 හෝ ඊට පසු අනුවාදයක් අවශ්‍යයි.</string>
+    <string name="futox_ig_status_not_advertised">මෙම සංස්කාරකය නේටිව් ස්ටිකර් සහාය ප්‍රකාශ කර නැත. සහායක ඒකාබද්ධ කිරීම පරීක්ෂා කර සුදුසු DM තුළ පැනලය නැවත විවෘත කරන්න.</string>
+    <string name="futox_ig_status_invalid_session">නේටිව් සංස්කාරක සැසිය නොමැත හෝ වලංගු නැත. වත්මන් DM තුළ පැනලය නැවත විවෘත කරන්න.</string>
+    <string name="futox_ig_status_build">ස්ථාපිත බිල්ඩ් එක සමාලෝචිත Instagram බිල්ඩ් එක සමඟ තහවුරු කළ නොහැකි විය. නේටිව් බෙදාහැරීම අක්‍රියව පවතී.</string>
+    <string name="futox_ig_status_stale">සංස්කාරක සැසිය වෙනස් වී හෝ කල් ඉකුත් වී ඇත. වත්මන් කතාබහේ ස්ටිකර් පැනලය නැවත විවෘත කරන්න.</string>
+    <string name="futox_ig_status_ready">නේටිව් සංස්කාරක හැකියාව තහවුරු කර ඇත. බෙදාහැරීම සමාලෝචනයට සුදුසු මුල් ගොනුවක් තෝරන්න.</string>
+    <string name="futox_ig_status_media_animated">නේටිව් බෙදාහැරීම සජීවිකරණ මුල් ගොනුවලට සහාය නොදක්වයි. ස්ථිතික PNG හෝ WebP තෝරන්න.</string>
+    <string name="futox_ig_status_media_format">නේටිව් බෙදාහැරීමට මුල් ස්ථිතික PNG හෝ WebP අවශ්‍යයි.</string>
+    <string name="futox_ig_status_media_size">මෙම මුල් ගොනුව නේටිව් මාර්ගයේ 8 MiB සීමාව ඉක්මවයි.</string>
+    <string name="futox_ig_status_media_dimensions">මෙම මුල් ගොනුව නේටිව් මාර්ගයේ එක් එක් දාරයට අදාළ 2048 පික්සල සීමාව ඉක්මවයි.</string>
+    <string name="futox_ig_status_media_ready">මුල් ආකෘතිය, මාන සහ ප්‍රමාණය නේටිව් මාර්ගයේ සීමාවලට ගැළපේ.</string>
+    <string name="futox_ig_status_standard_editor">සුදුසු සංස්කාරකයක් නොමැත. සෙවීම අවසන් කරන්න හෝ පෙළ ක්ෂේත්‍රයක පැනලය නැවත විවෘත කරන්න.</string>
+    <string name="futox_ig_status_standard_api">සම්මත රූප ඇතුළත් කිරීමට Android 7.1 හෝ ඊට පසු අනුවාදයක් අවශ්‍යයි.</string>
+    <string name="futox_ig_status_standard_format">මෙම මුල් ආකෘතියට සම්මත රූප ඇතුළත් කිරීමේ සහාය නැත.</string>
+    <string name="futox_ig_status_standard_profile">මෙම සංස්කාරක පැතිකඩ සජීවිකරණ හෝ GIF ඇතුළත් කිරීමට සහාය නොදක්වයි.</string>
+    <string name="futox_ig_status_standard_exact">මෙම සංස්කාරකය මුල් සජීවිකරණ රූපයේ MIME වර්ගය පැහැදිලිව ප්‍රකාශ කළ යුතුය.</string>
+    <string name="futox_ig_status_standard_mime">මෙම සංස්කාරකය මුල් රූපයේ MIME වර්ගයට සහාය ප්‍රකාශ කර නැත.</string>
+    <string name="futox_ig_status_result_native_accepted">සංස්කාරකය නේටිව් ඉල්ලීම සැකසීම සඳහා පිළිගෙන ඇත. සහායක යෙදුමේ ප්‍රතිචාරය පරීක්ෂා කරන්න; ලබන්නා වෙත ලැබීම තහවුරු වී නැත.</string>
+    <string name="futox_ig_status_result_rejected">සංස්කාරකය ඉල්ලීම ප්‍රතික්ෂේප කළේය. ස්වයංක්‍රීය නැවත උත්සාහයක් හෝ විකල්ප මාර්ගයක් භාවිතා කර නැත.</string>
+    <string name="futox_ig_status_result_unsupported">තෝරාගත් මාර්ගයට තවදුරටත් සහාය නැත. පැනලය නැවත විවෘත කර ගැළපීම සමාලෝචනය කරන්න.</string>
+    <string name="futox_ig_status_result_invalid">මුල් ගොනුව හෝ එය යැවීමට ඇති අවසරය සත්‍යාපනය කළ නොහැකි විය. ඔබම තවත් උත්සාහයක් කිරීමට පෙර ස්ටිකරය සමාලෝචනය කරන්න.</string>
+    <string name="futox_ig_status_result_error">යැවීමේ ප්‍රතිඵලය තහවුරු කළ නොහැකි විය. ඔබම තවත් උත්සාහයක් කිරීමට සලකා බැලීමට පෙර කතාබහ පරීක්ෂා කරන්න.</string>
+    <string name="futox_ig_status_prepare_failed">මුල් ගොනුව යැවීමට සූදානම් කළ නොහැකි විය. සංස්කාරකයට කිසිදු ඉල්ලීමක් කර නැත. ස්ටිකරය සමාලෝචනය කර සුදුසු නම් ඔබම නැවත උත්සාහ කරන්න.</string>
+</resources>

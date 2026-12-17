@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">លំដាប់</string>
+    <string name="futox_seq_collections">បណ្ដុំ</string>
+    <string name="futox_seq_favorites">ចំណូលចិត្ត</string>
+    <string name="futox_seq_all">ទាំងអស់</string>
+    <string name="futox_seq_new">ថ្មី</string>
+    <string name="futox_seq_duplicate">ចម្លង</string>
+    <string name="futox_seq_move">ផ្លាស់ទី</string>
+    <string name="futox_seq_label">ស្លាក</string>
+    <string name="futox_seq_text">អត្ថបទ</string>
+    <string name="futox_seq_share">ចែករំលែក</string>
+    <string name="futox_seq_export">នាំចេញ</string>
+    <string name="futox_seq_manage">គ្រប់គ្រង</string>
+</resources>

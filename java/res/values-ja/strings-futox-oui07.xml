@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">非公開ライブラリのストレージ</string>
+    <string name="futox_backup_overview_loading">ライブラリのストレージ情報を読み込んでいます…</string>
+    <string name="futox_backup_overview_unavailable">ストレージ概要を取得できません。更新して再試行してください。</string>
+    <string name="futox_backup_refresh">ストレージ概要を更新</string>
+    <string name="futox_backup_transfer_title">バックアップと復元</string>
+    <string name="futox_backup_maintenance_title">ストレージの管理</string>
+    <string name="futox_backup_summary_counts">コレクション：%1$d · シーケンス：%2$d · ステッカー：%3$d</string>
+    <string name="futox_backup_summary_bytes">元メディア：%1$s</string>
+    <string name="futox_backup_byte_limit">メディア容量：%1$s / %2$s</string>
+    <string name="futox_backup_item_limit">ステッカー容量：%1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">元のステッカーメディアのみが対象です。アプリ全体の使用容量や端末の空き容量ではありません。</string>
+    <string name="futox_backup_missing_counts">参照切れ：%1$d · 孤立したメタデータ：%2$d · 欠落した履歴項目：%3$d</string>
+    <string name="futox_backup_restore_action">バックアップを復元</string>
+    <string name="futox_backup_review_title">検証済みバックアップを確認</string>
+    <string name="futox_backup_archive_contents">アーカイブの内容</string>
+    <string name="futox_backup_review_new">新規コレクション：%1$d · 新規シーケンス：%2$d · 新規ステッカー：%3$d</string>
+    <string name="futox_backup_review_existing">保存済みステッカー：%1$d</string>
+    <string name="futox_backup_review_bytes">追加される元メディア：%1$s</string>
+    <string name="futox_backup_review_notice">復元では既存のレコードを上書きせずに検証済みアーカイブを統合します。ローカルライブラリが変更された場合は、バックアップを選択して再確認してください。</string>
+    <string name="futox_backup_preparing">非公開アーカイブを準備し検証しています…</string>
+    <string name="futox_backup_writing">選択した文書にバックアップを書き込んでいます…</string>
+    <string name="futox_backup_verifying">選択したアーカイブを読み込み検証しています…</string>
+    <string name="futox_backup_restoring">検証済みコレクションを復元しています…</string>
+    <string name="futox_backup_cleaning">参照切れと残された一時ファイルを整理しています…</string>
+    <string name="futox_backup_discarding">非公開の一時アーカイブを破棄しています…</string>
+    <string name="futox_backup_busy_notice">操作が完了するまでこの画面を閉じないでください。端末をロックするとアクセス権が取り消されます。</string>
+    <string name="futox_backup_transfer">書き込み済み：%1$s / %2$s</string>
+    <string name="futox_backup_export_done">選択した文書にバックアップが書き込まれました。</string>
+    <string name="futox_backup_export_uncertain">バックアップを確認できませんでした。選択した文書は不完全な場合があります。ドキュメントプロバイダで確認または削除してください。</string>
+    <string name="futox_backup_restore_uncertain">復元を確認できませんでした。既存データは上書きされませんが、新しい未分類のステッカーが残る場合があります。再試行前にアーカイブを再確認してください。</string>
+</resources>

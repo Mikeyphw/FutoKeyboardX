@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Privatna pohrana biblioteke</string>
+    <string name="futox_backup_overview_loading">Čitanje pohrane biblioteke…</string>
+    <string name="futox_backup_overview_unavailable">Pregled pohrane nije dostupan. Osvježite ga za ponovni pokušaj.</string>
+    <string name="futox_backup_refresh">Osvježi pregled pohrane</string>
+    <string name="futox_backup_transfer_title">Sigurnosno kopiranje i vraćanje</string>
+    <string name="futox_backup_maintenance_title">Održavanje pohrane</string>
+    <string name="futox_backup_summary_counts">Kolekcije: %1$d · Sekvence: %2$d · Naljepnice: %3$d</string>
+    <string name="futox_backup_summary_bytes">Izvorni mediji: %1$s</string>
+    <string name="futox_backup_byte_limit">Kapacitet medija: %1$s od %2$s</string>
+    <string name="futox_backup_item_limit">Kapacitet naljepnica: %1$d od %2$d</string>
+    <string name="futox_backup_storage_scope">Samo izvorne medijske datoteke naljepnica. To nije ukupna pohrana aplikacije ni slobodan prostor na uređaju.</string>
+    <string name="futox_backup_missing_counts">Nedostajuće reference: %1$d · Napušteni metapodaci: %2$d · Nedostajuće nedavne stavke: %3$d</string>
+    <string name="futox_backup_restore_action">Vrati sigurnosnu kopiju</string>
+    <string name="futox_backup_review_title">Pregledaj provjerenu sigurnosnu kopiju</string>
+    <string name="futox_backup_archive_contents">Sadržaj arhive</string>
+    <string name="futox_backup_review_new">Nove kolekcije: %1$d · Nove sekvence: %2$d · Nove naljepnice: %3$d</string>
+    <string name="futox_backup_review_existing">Već pohranjene naljepnice: %1$d</string>
+    <string name="futox_backup_review_bytes">Dodatni izvorni mediji: %1$s</string>
+    <string name="futox_backup_review_notice">Vraćanje spaja provjerenu arhivu bez prepisivanja postojećih zapisa. Ako se lokalna biblioteka promijeni, ponovo odaberite i pregledajte rezervnu kopiju.</string>
+    <string name="futox_backup_preparing">Priprema i provjera privatne arhive…</string>
+    <string name="futox_backup_writing">Zapisivanje sigurnosne kopije u odabrani dokument…</string>
+    <string name="futox_backup_verifying">Čitanje i provjera odabrane arhive…</string>
+    <string name="futox_backup_restoring">Vraćanje provjerenih kolekcija…</string>
+    <string name="futox_backup_cleaning">Čišćenje nedostajućih referenci i napuštenih privremenih datoteka…</string>
+    <string name="futox_backup_discarding">Odbacivanje privatne privremene arhive…</string>
+    <string name="futox_backup_busy_notice">Sačekajte da se postupak završi prije nego što napustite ovaj ekran. Zaključavanje uređaja opoziva pristup.</string>
+    <string name="futox_backup_transfer">Zapisano %1$s od %2$s</string>
+    <string name="futox_backup_export_done">Sigurnosna kopija zapisana je u odabrani dokument.</string>
+    <string name="futox_backup_export_uncertain">Izrada rezervne kopije nije potvrđena. Odabrani dokument možda nije potpun. Provjerite ga ili uklonite preko pružaoca usluge za dokumente.</string>
+    <string name="futox_backup_restore_uncertain">Vraćanje nije potvrđeno. Postojeći podaci se ne prepisuju, ali mogu ostati nove naljepnice izvan zbirki. Ponovo pregledajte arhivu prije novog pokušaja.</string>
+</resources>

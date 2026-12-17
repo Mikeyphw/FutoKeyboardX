@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integracija Instagrama</string>
+    <string name="futox_ig_status_hide">Skrij podrobnosti integracije</string>
+    <string name="futox_ig_status_details">Podrobnosti integracije</string>
+    <string name="futox_ig_status_reviewed_version">Pregledana različica Instagrama: %1$s</string>
+    <string name="futox_ig_status_requirements">Izvorno pošiljanje zahteva Android 13 ali novejši, pregledano gradnjo in ustrezen urejevalnik neposrednih sporočil z omogočeno integracijo HookLab. Po vsaki spremembi v tem klepetu znova odprite ploščo z nalepkami.</string>
+    <string name="futox_ig_status_no_fallback">Standardna in izvorna dostava sta neodvisni. Samodejnih ponovnih poskusov ali preklopa na drug način ni.</string>
+    <string name="futox_ig_status_not_instagram">Dejavni urejevalnik ni Instagram.</string>
+    <string name="futox_ig_status_api">Izvorno pošiljanje zahteva Android 13 ali novejši.</string>
+    <string name="futox_ig_status_not_advertised">Ta urejevalnik ni sporočil podpore za izvorne nalepke. Preverite integracijo spremljevalne aplikacije in znova odprite ploščo v ustreznem neposrednem sporočilu.</string>
+    <string name="futox_ig_status_invalid_session">Izvorna seja urejevalnika manjka ali je neveljavna. Znova odprite ploščo v trenutnem neposrednem sporočilu.</string>
+    <string name="futox_ig_status_build">Nameščene gradnje ni bilo mogoče preveriti glede na pregledano gradnjo Instagrama. Izvorno pošiljanje ostaja onemogočeno.</string>
+    <string name="futox_ig_status_stale">Seja urejevalnika se je spremenila ali potekla. Znova odprite ploščo z nalepkami v trenutnem klepetu.</string>
+    <string name="futox_ig_status_ready">Izvorna zmogljivost urejevalnika je preverjena. Izberite ustrezen izvirnik za pregled pošiljanja.</string>
+    <string name="futox_ig_status_media_animated">Izvorno pošiljanje ne podpira animiranih izvirnikov. Izberite statično sliko PNG ali WebP.</string>
+    <string name="futox_ig_status_media_format">Izvorno pošiljanje zahteva izvirno statično sliko PNG ali WebP.</string>
+    <string name="futox_ig_status_media_size">Ta izvirnik presega omejitev izvornega pošiljanja 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Ta izvirnik presega omejitev izvornega pošiljanja 2048 slikovnih pik na stranico.</string>
+    <string name="futox_ig_status_media_ready">Oblika, mere in velikost izvirnika ustrezajo omejitvam izvornega pošiljanja.</string>
+    <string name="futox_ig_status_standard_editor">Ni ustreznega urejevalnika. Končajte iskanje ali znova odprite ploščo v besedilnem polju.</string>
+    <string name="futox_ig_status_standard_api">Standardno vstavljanje slik zahteva Android 7.1 ali novejši.</string>
+    <string name="futox_ig_status_standard_format">Ta oblika izvirnika ni podprta za standardno vstavljanje slik.</string>
+    <string name="futox_ig_status_standard_profile">Ta profil urejevalnika ne podpira vstavljanja animacij ali slik GIF.</string>
+    <string name="futox_ig_status_standard_exact">Ta urejevalnik mora izrecno sporočiti podporo za vrsto MIME izvirne animirane slike.</string>
+    <string name="futox_ig_status_standard_mime">Ta urejevalnik ni sporočil podpore za vrsto MIME izvirne slike.</string>
+    <string name="futox_ig_status_result_native_accepted">Urejevalnik je sprejel izvorno zahtevo v obdelavo. Preverite odziv spremljevalne aplikacije; dostava prejemniku ni potrjena.</string>
+    <string name="futox_ig_status_result_rejected">Urejevalnik je zavrnil zahtevo. Samodejni ponovni poskus ali nadomestna pot nista bila uporabljena.</string>
+    <string name="futox_ig_status_result_unsupported">Izbrani način pošiljanja ni več podprt. Znova odprite ploščo in preverite združljivost.</string>
+    <string name="futox_ig_status_result_invalid">Izvirnika ali dovoljenja za njegovo pošiljanje ni bilo mogoče potrditi. Pred novim izrecnim poskusom preglejte nalepko.</string>
+    <string name="futox_ig_status_result_error">Izida pošiljanja ni bilo mogoče potrditi. Preden razmislite o novem izrecnem poskusu, preverite klepet.</string>
+    <string name="futox_ig_status_prepare_failed">Izvirnika ni bilo mogoče pripraviti za pošiljanje. Urejevalniku ni bila poslana nobena zahteva. Preglejte nalepko in izrecno poskusite znova, če je to primerno.</string>
+</resources>

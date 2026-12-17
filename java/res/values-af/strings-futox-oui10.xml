@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram-integrasie</string>
+    <string name="futox_ig_status_hide">Versteek integrasiebesonderhede</string>
+    <string name="futox_ig_status_details">Integrasiebesonderhede</string>
+    <string name="futox_ig_status_reviewed_version">Beoordeelde Instagram-weergawe: %1$s</string>
+    <string name="futox_ig_status_requirements">Inheemse aflewering vereis Android 13 of later, die beoordeelde weergawe en ’n geskikte DM-redigeerder met HookLab-integrasie geaktiveer. Heropen die plakkerpaneel in daardie gesprek ná enige veranderinge.</string>
+    <string name="futox_ig_status_no_fallback">Standaard- en inheemse aflewering is onafhanklik. Geen outomatiese herpoging of oorskakeling na ’n ander metode vind plaas nie.</string>
+    <string name="futox_ig_status_not_instagram">Die aktiewe redigeerder is nie Instagram nie.</string>
+    <string name="futox_ig_status_api">Inheemse aflewering vereis Android 13 of later.</string>
+    <string name="futox_ig_status_not_advertised">Hierdie redigeerder het nie ondersteuning vir inheemse plakkers aangedui nie. Kontroleer die metgeseltoepassing se integrasie en heropen die paneel in ’n geskikte direkte boodskap.</string>
+    <string name="futox_ig_status_invalid_session">Die inheemse redigeerdersessie ontbreek of is ongeldig. Heropen die paneel in die huidige direkte boodskap.</string>
+    <string name="futox_ig_status_build">Die geïnstalleerde weergawe kon nie teen die beoordeelde Instagram-weergawe geverifieer word nie. Inheemse aflewering bly gedeaktiveer.</string>
+    <string name="futox_ig_status_stale">Die redigeerdersessie het verander of verval. Heropen die plakkerpaneel in die huidige gesprek.</string>
+    <string name="futox_ig_status_ready">Die redigeerder se inheemse vermoë is geverifieer. Kies ’n geskikte oorspronklike om aflewering te hersien.</string>
+    <string name="futox_ig_status_media_animated">Inheemse aflewering ondersteun nie geanimeerde oorspronklikes nie. Kies ’n statiese PNG- of WebP-beeld.</string>
+    <string name="futox_ig_status_media_format">Inheemse aflewering vereis ’n oorspronklike statiese PNG- of WebP-beeld.</string>
+    <string name="futox_ig_status_media_size">Hierdie oorspronklike oorskry die inheemse roete se limiet van 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Hierdie oorspronklike oorskry die inheemse roete se limiet van 2048 pieksels per kant.</string>
+    <string name="futox_ig_status_media_ready">Die oorspronklike se formaat, afmetings en grootte voldoen aan die inheemse roete se limiete.</string>
+    <string name="futox_ig_status_standard_editor">Geen geskikte redigeerder is beskikbaar nie. Voltooi die soektog of heropen die paneel in ’n teksveld.</string>
+    <string name="futox_ig_status_standard_api">Standaardbeeldinvoeging vereis Android 7.1 of later.</string>
+    <string name="futox_ig_status_standard_format">Hierdie oorspronklike formaat word nie vir standaardbeeldinvoeging ondersteun nie.</string>
+    <string name="futox_ig_status_standard_profile">Hierdie redigeerderprofiel ondersteun nie animasie- of GIF-invoeging nie.</string>
+    <string name="futox_ig_status_standard_exact">Hierdie redigeerder moet uitdruklik ondersteuning vir die oorspronklike geanimeerde beeld se MIME-tipe aandui.</string>
+    <string name="futox_ig_status_standard_mime">Hierdie redigeerder het nie ondersteuning vir die oorspronklike beeld se MIME-tipe aangedui nie.</string>
+    <string name="futox_ig_status_result_native_accepted">Die redigeerder het die inheemse versoek vir verwerking aanvaar. Gaan die metgeseltoepassing se terugvoer na; aflewering aan die ontvanger is nie bevestig nie.</string>
+    <string name="futox_ig_status_result_rejected">Die redigeerder het die versoek geweier. Geen outomatiese herpoging of alternatiewe roete is probeer nie.</string>
+    <string name="futox_ig_status_result_unsupported">Die gekose roete word nie meer ondersteun nie. Heropen die paneel en hersien versoenbaarheid.</string>
+    <string name="futox_ig_status_result_invalid">Die oorspronklike of sy afleweringsmagtiging kon nie bekragtig word nie. Hersien die plakker voor nog ’n uitdruklike poging.</string>
+    <string name="futox_ig_status_result_error">Die afleweringsuitkoms kon nie bevestig word nie. Kontroleer die gesprek voordat jy nog ’n uitdruklike poging oorweeg.</string>
+    <string name="futox_ig_status_prepare_failed">Kon nie die oorspronklike vir aflewering voorberei nie. Geen redigeerderversoek is gedoen nie. Hersien die plakker en probeer uitdruklik weer indien gepas.</string>
+</resources>

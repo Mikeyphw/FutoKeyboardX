@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">தேடலை அழி</string>
+    <string name="futox_sticker_panel_done">முடிந்தது</string>
+    <string name="futox_sticker_panel_back">ஸ்டிக்கர்களுக்குத் திரும்பு</string>
+    <string name="futox_sticker_panel_finish_search">ஸ்டிக்கர்களை முன்னோட்டமிட, அனுப்ப அல்லது நிர்வகிக்கத் தேடலை முடிக்கவும்.</string>
+    <string name="futox_sticker_panel_no_editor">ஸ்டிக்கர்களைப் பார்க்கவும். அனுப்பலுக்குத் தகுதியான திருத்தி இல்லை.</string>
+    <string name="futox_sticker_panel_count">ஸ்டிக்கர்கள்: %1$d</string>
+    <string name="futox_sticker_panel_empty">இன்னும் ஸ்டிக்கர்கள் இல்லை. தொடங்க ஒரு படத்தை இறக்குமதி செய்யவும்.</string>
+    <string name="futox_sticker_panel_preview">ஸ்டிக்கரை முன்னோட்டமிடு</string>
+    <string name="futox_sticker_panel_animated">அசைவூட்டப்பட்டது</string>
+    <string name="futox_sticker_panel_standard_ready">வழக்கமான படச் செருகல் கிடைக்கிறது</string>
+    <string name="futox_sticker_panel_standard_unavailable">வழக்கமான படச் செருகல் கிடைக்கவில்லை</string>
+    <string name="futox_sticker_panel_native_ready">Instagram நேட்டிவ் வழி கிடைக்கிறது</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram நேட்டிவ் வழி கிடைக்கவில்லை</string>
+    <string name="futox_sticker_panel_native_note">திருத்தியின் ஏற்பு செயலாக்கத்தை மட்டுமே குறிக்கிறது; பெறுநரிடம் சென்றடைந்தது உறுதிப்படுத்தப்பட்டதாகப் பொருளல்ல.</string>
+    <string name="futox_sticker_panel_native_send">Instagram நேட்டிவ் வழியாக அனுப்பு</string>
+    <string name="futox_sticker_panel_stop">அசைவூட்டத்தை நிறுத்து</string>
+    <string name="futox_sticker_panel_play">அசைவூட்டத்தை இயக்கு</string>
+</resources>

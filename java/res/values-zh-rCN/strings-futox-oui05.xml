@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">贴纸详情</string>
+    <string name="futox_sticker_selected">已选择：%1$d</string>
+    <string name="futox_sticker_select">选择贴纸</string>
+    <string name="futox_sticker_select_all">选择可见项目</string>
+    <string name="futox_sticker_batch_actions">选中项操作</string>
+    <string name="futox_sticker_batch_favorite">添加到收藏夹</string>
+    <string name="futox_sticker_batch_unfavorite">从收藏夹移除</string>
+    <string name="futox_sticker_batch_add">添加到收藏集</string>
+    <string name="futox_sticker_batch_remove">从此收藏集移除</string>
+    <string name="futox_sticker_batch_remove_confirm">将选中项从此收藏集移除？保留原始文件。已选择：%1$d。</string>
+    <string name="futox_sticker_batch_delete_confirm">永久删除选中的原始文件及其元数据？贴纸将逐个删除，且无法撤销。已选择：%1$d。</string>
+    <string name="futox_sticker_batch_partial">删除进度：%1$d / %2$d。请重新打开贴纸库以检查剩余贴纸。</string>
+    <string name="futox_sticker_play">播放动画</string>
+    <string name="futox_sticker_stop">停止预览</string>
+    <string name="futox_sticker_animation_unavailable">此设备不支持动画预览。</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · 字节数：%4$d · 帧数：%5$d</string>
+    <string name="futox_sticker_pack_count">贴纸：%1$d</string>
+</resources>

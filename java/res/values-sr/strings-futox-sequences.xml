@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Секвенце</string>
+    <string name="futox_seq_collections">Колекције</string>
+    <string name="futox_seq_favorites">Омиљено</string>
+    <string name="futox_seq_all">Све</string>
+    <string name="futox_seq_new">Ново</string>
+    <string name="futox_seq_duplicate">Дуплирај</string>
+    <string name="futox_seq_move">Премести</string>
+    <string name="futox_seq_label">Ознака</string>
+    <string name="futox_seq_text">Текст</string>
+    <string name="futox_seq_share">Подели</string>
+    <string name="futox_seq_export">Извези</string>
+    <string name="futox_seq_manage">Управљај</string>
+</resources>

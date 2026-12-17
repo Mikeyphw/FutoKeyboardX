@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Ενσωμάτωση Instagram</string>
+    <string name="futox_ig_status_hide">Απόκρυψη λεπτομερειών ενσωμάτωσης</string>
+    <string name="futox_ig_status_details">Λεπτομέρειες ενσωμάτωσης</string>
+    <string name="futox_ig_status_reviewed_version">Ελεγμένη έκδοση Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Η εγγενής παράδοση απαιτεί Android 13 ή νεότερο, την ελεγμένη έκδοση της εφαρμογής και κατάλληλο πρόγραμμα επεξεργασίας άμεσων μηνυμάτων με ενεργοποιημένη ενσωμάτωση HookLab. Μετά από αλλαγές, ανοίξτε ξανά τον πίνακα αυτοκόλλητων στη συγκεκριμένη συνομιλία.</string>
+    <string name="futox_ig_status_no_fallback">Η τυπική και η εγγενής παράδοση είναι ανεξάρτητες. Δεν γίνεται αυτόματη επανάληψη ή μετάβαση σε άλλη μέθοδο.</string>
+    <string name="futox_ig_status_not_instagram">Ο ενεργός επεξεργαστής δεν είναι το Instagram.</string>
+    <string name="futox_ig_status_api">Η εγγενής αποστολή απαιτεί Android 13 ή νεότερη έκδοση.</string>
+    <string name="futox_ig_status_not_advertised">Αυτός ο επεξεργαστής δεν έχει δηλώσει υποστήριξη εγγενών αυτοκόλλητων. Ελέγξτε την ενσωμάτωση της συνοδευτικής εφαρμογής και ανοίξτε ξανά τον πίνακα σε κατάλληλο άμεσο μήνυμα.</string>
+    <string name="futox_ig_status_invalid_session">Η εγγενής συνεδρία επεξεργαστή λείπει ή δεν είναι έγκυρη. Ανοίξτε ξανά τον πίνακα στο τρέχον άμεσο μήνυμα.</string>
+    <string name="futox_ig_status_build">Η εγκατεστημένη έκδοση δεν μπόρεσε να επαληθευτεί έναντι της ελεγμένης έκδοσης Instagram. Η εγγενής αποστολή παραμένει απενεργοποιημένη.</string>
+    <string name="futox_ig_status_stale">Η συνεδρία επεξεργαστή άλλαξε ή έληξε. Ανοίξτε ξανά τον πίνακα αυτοκόλλητων στην τρέχουσα συνομιλία.</string>
+    <string name="futox_ig_status_ready">Η εγγενής δυνατότητα του επεξεργαστή επαληθεύτηκε. Επιλέξτε κατάλληλο πρωτότυπο για έλεγχο της αποστολής.</string>
+    <string name="futox_ig_status_media_animated">Η εγγενής αποστολή δεν υποστηρίζει κινούμενα πρωτότυπα. Επιλέξτε στατική εικόνα PNG ή WebP.</string>
+    <string name="futox_ig_status_media_format">Η εγγενής αποστολή απαιτεί πρωτότυπη στατική εικόνα PNG ή WebP.</string>
+    <string name="futox_ig_status_media_size">Αυτό το πρωτότυπο υπερβαίνει το όριο εγγενούς αποστολής των 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Αυτό το πρωτότυπο υπερβαίνει το όριο εγγενούς αποστολής των 2048 pixel ανά πλευρά.</string>
+    <string name="futox_ig_status_media_ready">Η μορφή, οι διαστάσεις και το μέγεθος του πρωτοτύπου πληρούν τα όρια εγγενούς αποστολής.</string>
+    <string name="futox_ig_status_standard_editor">Δεν είναι διαθέσιμος κατάλληλος επεξεργαστής. Ολοκληρώστε την αναζήτηση ή ανοίξτε ξανά τον πίνακα σε πεδίο κειμένου.</string>
+    <string name="futox_ig_status_standard_api">Η τυπική εισαγωγή εικόνας απαιτεί Android 7.1 ή νεότερη έκδοση.</string>
+    <string name="futox_ig_status_standard_format">Αυτή η αρχική μορφή δεν υποστηρίζεται για τυπική εισαγωγή εικόνας.</string>
+    <string name="futox_ig_status_standard_profile">Αυτό το προφίλ επεξεργαστή δεν υποστηρίζει εισαγωγή κινούμενων εικόνων ή GIF.</string>
+    <string name="futox_ig_status_standard_exact">Ο επεξεργαστής πρέπει να δηλώνει ρητά υποστήριξη του τύπου MIME της αρχικής κινούμενης εικόνας.</string>
+    <string name="futox_ig_status_standard_mime">Ο επεξεργαστής δεν έχει δηλώσει υποστήριξη του τύπου MIME της αρχικής εικόνας.</string>
+    <string name="futox_ig_status_result_native_accepted">Το πρόγραμμα επεξεργασίας δέχτηκε το εγγενές αίτημα για επεξεργασία. Ελέγξτε τα σχόλια της συνοδευτικής εφαρμογής· η παράδοση στον παραλήπτη δεν έχει επιβεβαιωθεί.</string>
+    <string name="futox_ig_status_result_rejected">Το πρόγραμμα επεξεργασίας απέρριψε το αίτημα. Δεν έγινε αυτόματη επανάληψη ούτε προσπάθεια μέσω εναλλακτικής διαδρομής.</string>
+    <string name="futox_ig_status_result_unsupported">Η επιλεγμένη διαδρομή αποστολής δεν υποστηρίζεται πλέον. Ανοίξτε ξανά τον πίνακα και ελέγξτε τη συμβατότητα.</string>
+    <string name="futox_ig_status_result_invalid">Δεν ήταν δυνατή η επικύρωση του πρωτοτύπου ή της άδειας παράδοσής του. Ελέγξτε το αυτοκόλλητο πριν από νέα ρητή προσπάθεια.</string>
+    <string name="futox_ig_status_result_error">Δεν ήταν δυνατή η επιβεβαίωση του αποτελέσματος παράδοσης. Ελέγξτε τη συνομιλία πριν εξετάσετε νέα ρητή προσπάθεια.</string>
+    <string name="futox_ig_status_prepare_failed">Δεν ήταν δυνατή η προετοιμασία του πρωτοτύπου για παράδοση. Δεν υποβλήθηκε αίτημα στο πρόγραμμα επεξεργασίας. Ελέγξτε το αυτοκόλλητο και ξεκινήστε ρητά νέα προσπάθεια, εάν ενδείκνυται.</string>
+</resources>

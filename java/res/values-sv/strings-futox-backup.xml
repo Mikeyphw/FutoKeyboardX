@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Säkerhetskopia av samlingar</string>
+    <string name="futox_backup_warning">Säkerhetskopior innehåller privata klistermärken och sparade sekvenser i en okrypterad fil. Användningshistorik, mottagarbehörigheter och inloggningsuppgifter ingår inte. Välj en betrodd destination.</string>
+    <string name="futox_backup_cleanup">Rensa saknade referenser</string>
+    <string name="futox_backup_cleanup_confirm">Ta bort referenser till saknade objekt och övergivna tillfälliga säkerhetskopieringsfiler? Befintliga medier och sekvenser raderas inte.</string>
+    <string name="futox_backup_done">Åtgärden slutförd</string>
+    <string name="futox_backup_working">Kontrollerar eller överför samlingar…</string>
+    <string name="futox_backup_failed">Åtgärden slutfördes inte. Befintliga data bevaras; en misslyckad återställning kan lämna klistermärken utan samling. Kontrollera filen och försök igen uttryckligen.</string>
+    <string name="futox_backup_counts">Samlingar: %1$d · Sekvenser: %2$d · Klistermärken: %3$d · Originalmedier i byte: %4$d</string>
+    <string name="futox_backup_restore_confirm">Slå samman dessa verifierade samlingar med biblioteket? Befintliga poster skrivs aldrig över; konflikter avvisas.</string>
+</resources>

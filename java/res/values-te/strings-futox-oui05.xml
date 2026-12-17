@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">స్టిక్కర్ వివరాలు</string>
+    <string name="futox_sticker_selected">ఎంచుకున్నవి: %1$d</string>
+    <string name="futox_sticker_select">స్టిక్కర్‌ను ఎంచుకో</string>
+    <string name="futox_sticker_select_all">కనిపించే వాటిని ఎంచుకో</string>
+    <string name="futox_sticker_batch_actions">ఎంపిక చర్యలు</string>
+    <string name="futox_sticker_batch_favorite">ఇష్టమైన వాటికి జోడించు</string>
+    <string name="futox_sticker_batch_unfavorite">ఇష్టమైన వాటి నుండి తీసివేయి</string>
+    <string name="futox_sticker_batch_add">సేకరణకు జోడించు</string>
+    <string name="futox_sticker_batch_remove">ఈ సేకరణ నుండి తీసివేయి</string>
+    <string name="futox_sticker_batch_remove_confirm">ఎంచుకున్న అంశాలను ఈ సేకరణ నుంచి తీసివేయాలా? అసలు చిత్రాలు ఉంటాయి. ఎంచుకున్నవి: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">ఎంచుకున్న అసలు చిత్రాలు, వాటి మెటాడేటాను శాశ్వతంగా తొలగించాలా? స్టిక్కర్లు ఒక్కొక్కటిగా తొలగించబడతాయి; ఈ తొలగింపును రద్దు చేయలేరు. ఎంచుకున్నవి: %1$d.</string>
+    <string name="futox_sticker_batch_partial">తొలగింపు పురోగతి: %1$d / %2$d. మిగిలిన స్టిక్కర్లను తనిఖీ చేయడానికి లైబ్రరీని మళ్లీ తెరవండి.</string>
+    <string name="futox_sticker_play">యానిమేషన్ ప్లే చేయి</string>
+    <string name="futox_sticker_stop">ప్రివ్యూ ఆపు</string>
+    <string name="futox_sticker_animation_unavailable">ఈ పరికరంలో యానిమేటెడ్ ప్రివ్యూ అందుబాటులో లేదు.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · బైట్‌లు: %4$d · ఫ్రేమ్‌లు: %5$d</string>
+    <string name="futox_sticker_pack_count">స్టిక్కర్లు: %1$d</string>
+</resources>

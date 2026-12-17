@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Sula ukusesha</string>
+    <string name="futox_sticker_panel_done">Kuqediwe</string>
+    <string name="futox_sticker_panel_back">Buyela ezitikheni</string>
+    <string name="futox_sticker_panel_finish_search">Qeda ukusesha ukuze ubuke kuqala, uthumele noma uphathe izitikha.</string>
+    <string name="futox_sticker_panel_no_editor">Phequlula izitikha. Akekho umhleli ofanele ukulethwa.</string>
+    <string name="futox_sticker_panel_count">Izitikha: %1$d</string>
+    <string name="futox_sticker_panel_empty">Azikho izitikha okwamanje. Ngenisa isithombe ukuze uqale.</string>
+    <string name="futox_sticker_panel_preview">Buka isitikha kuqala</string>
+    <string name="futox_sticker_panel_animated">Okunyakazayo</string>
+    <string name="futox_sticker_panel_standard_ready">Ukufakwa kwesithombe okujwayelekile kuyatholakala</string>
+    <string name="futox_sticker_panel_standard_unavailable">Ukufakwa kwesithombe okujwayelekile akutholakali</string>
+    <string name="futox_sticker_panel_native_ready">Indlela ye-native ye-Instagram iyatholakala</string>
+    <string name="futox_sticker_panel_native_unavailable">Indlela ye-native ye-Instagram ayitholakali</string>
+    <string name="futox_sticker_panel_native_note">Ukwamukelwa umhleli kusho ukucutshungulwa kuphela, hhayi ukuqinisekiswa kokuthi kufikile kumamukeli.</string>
+    <string name="futox_sticker_panel_native_send">Thumela ngendlela ye-native ye-Instagram</string>
+    <string name="futox_sticker_panel_stop">Misa ukunyakaza</string>
+    <string name="futox_sticker_panel_play">Dlala ukunyakaza</string>
+</resources>

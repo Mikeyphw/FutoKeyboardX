@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Ujumuishaji wa Instagram</string>
+    <string name="futox_ig_status_hide">Ficha maelezo ya ujumuishaji</string>
+    <string name="futox_ig_status_details">Maelezo ya ujumuishaji</string>
+    <string name="futox_ig_status_reviewed_version">Toleo la Instagram lililokaguliwa: %1$s</string>
+    <string name="futox_ig_status_requirements">Utumaji wa asili unahitaji Android 13 au toleo jipya zaidi, toleo la programu lililokaguliwa na kihariri kinachostahili cha ujumbe wa moja kwa moja kilichowezeshwa muunganisho wa HookLab. Fungua tena paneli ya vibandiko katika gumzo hilo baada ya mabadiliko yoyote.</string>
+    <string name="futox_ig_status_no_fallback">Uwasilishaji wa kawaida na wa asili ni huru kila mmoja. Hakuna kujaribu tena kiotomatiki wala kubadili kwenda njia nyingine.</string>
+    <string name="futox_ig_status_not_instagram">Kihariri kinachotumika si Instagram.</string>
+    <string name="futox_ig_status_api">Uwasilishaji wa asili unahitaji Android 13 au toleo jipya zaidi.</string>
+    <string name="futox_ig_status_not_advertised">Kihariri hiki hakijatangaza kuwa kinatumia vibandiko vya asili. Kagua ujumuishaji shirikishi na ufungue tena paneli katika DM inayofaa.</string>
+    <string name="futox_ig_status_invalid_session">Kipindi cha kihariri cha asili hakipo au ni batili. Fungua tena paneli katika DM ya sasa.</string>
+    <string name="futox_ig_status_build">Toleo lililosakinishwa halikuweza kuthibitishwa dhidi ya toleo la Instagram lililokaguliwa. Uwasilishaji wa asili utaendelea kuzimwa.</string>
+    <string name="futox_ig_status_stale">Kipindi cha kihariri kimebadilika au kimeisha. Fungua tena paneli ya vibandiko katika gumzo la sasa.</string>
+    <string name="futox_ig_status_ready">Uwezo wa kihariri cha asili umethibitishwa. Chagua faili asili inayofaa ili kukagua uwasilishaji.</string>
+    <string name="futox_ig_status_media_animated">Uwasilishaji wa asili hautumii faili asili zenye uhuishaji. Chagua PNG au WebP tuli.</string>
+    <string name="futox_ig_status_media_format">Uwasilishaji wa asili unahitaji PNG au WebP tuli ya asili.</string>
+    <string name="futox_ig_status_media_size">Faili hii asili inazidi kikomo cha 8 MiB cha njia ya asili.</string>
+    <string name="futox_ig_status_media_dimensions">Faili hii asili inazidi kikomo cha pikseli 2048 kwa kila ukingo cha njia ya asili.</string>
+    <string name="futox_ig_status_media_ready">Umbizo, vipimo na ukubwa wa faili asili vinatimiza mipaka ya njia ya asili.</string>
+    <string name="futox_ig_status_standard_editor">Hakuna kihariri kinachofaa. Maliza utafutaji au fungua tena paneli katika sehemu ya maandishi.</string>
+    <string name="futox_ig_status_standard_api">Uingizaji wa kawaida wa picha unahitaji Android 7.1 au toleo jipya zaidi.</string>
+    <string name="futox_ig_status_standard_format">Umbizo hili asili halitumiki kwa uingizaji wa kawaida wa picha.</string>
+    <string name="futox_ig_status_standard_profile">Wasifu huu wa kihariri hautumii uhuishaji au uingizaji wa GIF.</string>
+    <string name="futox_ig_status_standard_exact">Kihariri hiki lazima kitangaze wazi aina ya MIME ya picha asili yenye uhuishaji.</string>
+    <string name="futox_ig_status_standard_mime">Kihariri hiki hakijatangaza kuwa kinatumia aina ya MIME ya picha asili.</string>
+    <string name="futox_ig_status_result_native_accepted">Kihariri kimekubali ombi la asili ili lichakatwe. Angalia maoni kutoka kwenye programu shirikishi; uwasilishaji kwa mpokeaji haujathibitishwa.</string>
+    <string name="futox_ig_status_result_rejected">Kihariri kilikataa ombi. Hakukuwa na jaribio la kiotomatiki la kurudia wala njia mbadala iliyojaribiwa.</string>
+    <string name="futox_ig_status_result_unsupported">Njia iliyochaguliwa haitumiki tena. Fungua tena paneli na ukague uoanifu.</string>
+    <string name="futox_ig_status_result_invalid">Faili asili au ruhusa ya kuituma haikuweza kuthibitishwa. Kagua kibandiko kabla ya kujaribu tena wewe mwenyewe.</string>
+    <string name="futox_ig_status_result_error">Matokeo ya kutuma hayakuweza kuthibitishwa. Kagua gumzo kabla ya kufikiria kujaribu tena wewe mwenyewe.</string>
+    <string name="futox_ig_status_prepare_failed">Haikuwezekana kuandaa faili asili kwa ajili ya kutuma. Hakuna ombi lililotumwa kwa kihariri. Kagua kibandiko na ujaribu tena wewe mwenyewe inapofaa.</string>
+</resources>

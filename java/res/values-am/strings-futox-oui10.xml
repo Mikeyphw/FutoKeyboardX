@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">የInstagram ውህደት</string>
+    <string name="futox_ig_status_hide">የውህደት ዝርዝሮችን ደብቅ</string>
+    <string name="futox_ig_status_details">የውህደት ዝርዝሮች</string>
+    <string name="futox_ig_status_reviewed_version">የተገመገመው የInstagram ስሪት፦ %1$s</string>
+    <string name="futox_ig_status_requirements">ቤተኛ መላክ Android 13 ወይም ከዚያ በላይ፣ የተገመገመ ግንባታ እና የHookLab ውህደት የነቃበት ተስማሚ የቀጥታ መልዕክት አርታዒ ይፈልጋል። ከለውጥ በኋላ በዚያ ውይይት የተለጣፊዎችን ፓነል እንደገና ይክፈቱ።</string>
+    <string name="futox_ig_status_no_fallback">መደበኛውና ኔቲቭ የማድረስ ዘዴዎች ከእርስ በርሳቸው ነጻ ናቸው። በራስ-ሰር ዳግም መሞከርም ሆነ ወደ ሌላ ዘዴ መቀየር አይከሰትም።</string>
+    <string name="futox_ig_status_not_instagram">ንቁ አርታዒው Instagram አይደለም።</string>
+    <string name="futox_ig_status_api">የኔቲቭ መላኪያ Android 13 ወይም ከዚያ የበለጠ አዲስ ስሪት ይፈልጋል።</string>
+    <string name="futox_ig_status_not_advertised">ይህ አርታዒ የኔቲቭ ተለጣፊ ድጋፍን አላሳወቀም። የአጋዥ መተግበሪያውን ውህደት ይፈትሹ እና በተስማሚ DM ውስጥ ፓነሉን እንደገና ይክፈቱ።</string>
+    <string name="futox_ig_status_invalid_session">የኔቲቭ አርታዒ ክፍለ ጊዜ የለም ወይም ልክ አይደለም። በአሁኑ DM ውስጥ ፓነሉን እንደገና ይክፈቱ።</string>
+    <string name="futox_ig_status_build">የተጫነውን ቢልድ ከተገመገመው የInstagram ቢልድ ጋር ማረጋገጥ አልተቻለም። የኔቲቭ መላኪያ ተሰናክሎ ይቆያል።</string>
+    <string name="futox_ig_status_stale">የአርታዒው ክፍለ ጊዜ ተቀይሯል ወይም ጊዜው አልፏል። በአሁኑ ውይይት ውስጥ የተለጣፊዎችን ፓነል እንደገና ይክፈቱ።</string>
+    <string name="futox_ig_status_ready">የኔቲቭ አርታዒው ችሎታ ተረጋግጧል። መላኪያውን ለመገምገም ተስማሚ ዋና ፋይል ይምረጡ።</string>
+    <string name="futox_ig_status_media_animated">የኔቲቭ መላኪያ ተንቀሳቃሽ ዋና ፋይሎችን አይደግፍም። የማይንቀሳቀስ PNG ወይም WebP ይምረጡ።</string>
+    <string name="futox_ig_status_media_format">የኔቲቭ መላኪያ የማይንቀሳቀስ ዋና PNG ወይም WebP ይፈልጋል።</string>
+    <string name="futox_ig_status_media_size">ይህ ዋና ፋይል የኔቲቭ መንገድን የ8 MiB ገደብ ያልፋል።</string>
+    <string name="futox_ig_status_media_dimensions">ይህ ዋና ፋይል የኔቲቭ መንገድን በእያንዳንዱ ጠርዝ የ2048 ፒክስል ገደብ ያልፋል።</string>
+    <string name="futox_ig_status_media_ready">የዋናው ፋይል ቅርጸት፣ ልኬቶችና መጠን የኔቲቭ መንገድን ገደቦች ያሟላሉ።</string>
+    <string name="futox_ig_status_standard_editor">ተስማሚ አርታዒ የለም። ፍለጋውን ያጠናቅቁ ወይም በጽሑፍ መስክ ፓነሉን እንደገና ይክፈቱ።</string>
+    <string name="futox_ig_status_standard_api">መደበኛ ምስል ማስገባት Android 7.1 ወይም ከዚያ የበለጠ አዲስ ስሪት ይፈልጋል።</string>
+    <string name="futox_ig_status_standard_format">ይህ ዋና ቅርጸት ለመደበኛ ምስል ማስገባት አይደገፍም።</string>
+    <string name="futox_ig_status_standard_profile">ይህ የአርታዒ መገለጫ ተንቀሳቃሽ ምስል ወይም GIF ማስገባትን አይደግፍም።</string>
+    <string name="futox_ig_status_standard_exact">ይህ አርታዒ የዋናውን ተንቀሳቃሽ ምስል MIME ዓይነት በግልጽ ማሳወቅ አለበት።</string>
+    <string name="futox_ig_status_standard_mime">ይህ አርታዒ የዋናውን ምስል MIME ዓይነት ድጋፍ አላሳወቀም።</string>
+    <string name="futox_ig_status_result_native_accepted">አርታዒው የኔቲቭ ጥያቄውን ለማስኬድ ተቀብሏል። የአጋዥ መተግበሪያውን ምላሽ ይመልከቱ፤ ለተቀባዩ መድረሱ አልተረጋገጠም።</string>
+    <string name="futox_ig_status_result_rejected">አርታዒው ጥያቄውን ውድቅ አድርጓል። ራስ-ሰር ዳግም ሙከራ ወይም አማራጭ መንገድ አልተሞከረም።</string>
+    <string name="futox_ig_status_result_unsupported">የተመረጠው መንገድ ከእንግዲህ አይደገፍም። ፓነሉን እንደገና ይክፈቱና ተኳኋኝነትን ይገምግሙ።</string>
+    <string name="futox_ig_status_result_invalid">ዋናውን ፋይል ወይም ለመላክ የተሰጠውን ፈቃድ ማረጋገጥ አልተቻለም። ራስዎ ዳግም ከመሞከርዎ በፊት ተለጣፊውን ይገምግሙ።</string>
+    <string name="futox_ig_status_result_error">የመላኩን ውጤት ማረጋገጥ አልተቻለም። ራስዎ ሌላ ሙከራ ለማድረግ ከማሰብዎ በፊት ውይይቱን ያረጋግጡ።</string>
+    <string name="futox_ig_status_prepare_failed">ዋናውን ፋይል ለመላክ ማዘጋጀት አልተቻለም። ለአርታዒው ምንም ጥያቄ አልቀረበም። ተለጣፊውን ይገምግሙ እና አግባብ ከሆነ ራስዎ ዳግም ይሞክሩ።</string>
+</resources>

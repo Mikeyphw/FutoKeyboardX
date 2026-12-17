@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Zaporedja za ta urejevalnik niso na voljo.</string>
+    <string name="futox_panel_retry">Poskusi znova</string>
+    <string name="futox_panel_results">Zaporedja: %1$d</string>
+    <string name="futox_panel_finish_search">Končajte iskanje za vstavljanje ali upravljanje zaporedij.</string>
+    <string name="futox_panel_no_history">Nova uporaba zaporedij se v tem urejevalniku ne beleži.</string>
+    <string name="futox_panel_history_failed">Vstavljeno, vendar nedavne zgodovine ni bilo mogoče posodobiti.</string>
+    <string name="futox_panel_empty">Ni shranjenih zaporedij. Za začetek ustvarite eno.</string>
+    <string name="futox_panel_insert">Vstavi zaporedje</string>
+    <string name="futox_panel_clear_confirm">Počistiti zgodovino nedavnih zaporedij? Shranjena zaporedja in priljubljeni elementi se ohranijo.</string>
+    <string name="futox_panel_clear_search">Počisti iskanje zaporedij</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">එකතු උපස්ථය</string>
+    <string name="futox_backup_warning">උපස්ථවල පුද්ගලික ස්ටිකර් සහ සුරැකි අනුක්‍රම සංකේතනය නොකළ ගොනුවක අඩංගු වේ. භාවිත ඉතිහාසය, ලබන්නන්ගේ අවසර සහ පිවිසුම් තොරතුරු ඇතුළත් නොවේ. විශ්වාසදායක ගමනාන්තයක් තෝරන්න.</string>
+    <string name="futox_backup_cleanup">අතුරුදන් යොමු පිරිසිදු කරන්න</string>
+    <string name="futox_backup_cleanup_confirm">නොමැති අයිතම සඳහා යොමු සහ අත්හැර දැමූ උපස්ථ තාවකාලික ගොනු ඉවත් කරන්නද? පවතින මාධ්‍ය සහ අනුක්‍රම මකා නොදමනු ඇත.</string>
+    <string name="futox_backup_done">මෙහෙයුම අවසන්</string>
+    <string name="futox_backup_working">එකතු පරීක්ෂා කරමින් හෝ මාරු කරමින්…</string>
+    <string name="futox_backup_failed">මෙහෙයුම සම්පූර්ණ නොවීය. පවතින දත්ත රඳවා ගනී; අසාර්ථක ප්‍රතිසාධනයක් නිසා කාණ්ඩගත නොකළ ස්ටිකර් ඉතිරි විය හැක. ගොනුව පරීක්ෂා කර ඔබම නැවත උත්සාහ කරන්න.</string>
+    <string name="futox_backup_counts">එකතු: %1$d · අනුක්‍රම: %2$d · ස්ටිකර්: %3$d · මුල් මාධ්‍ය බයිට්: %4$d</string>
+    <string name="futox_backup_restore_confirm">සත්‍යාපිත මෙම එකතු පුස්තකාලය සමඟ ඒකාබද්ධ කරන්නද? පවතින වාර්තා කිසිවිටෙක උඩින් ලියනු නොලැබේ; ගැටුම් ප්‍රතික්ෂේප කරයි.</string>
+</resources>

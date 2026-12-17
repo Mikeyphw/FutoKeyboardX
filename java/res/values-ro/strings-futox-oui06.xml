@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importă autocolante</string>
+    <string name="futox_import_share_title">Importă imagini distribuite</string>
+    <string name="futox_import_choose">Alege imagini</string>
+    <string name="futox_import_choose_notice">Alegeți până la 16 imagini PNG, WebP, JPEG sau GIF. Puteți verifica destinația înainte de import.</string>
+    <string name="futox_import_review">Examinează (număr: %1$d)</string>
+    <string name="futox_import_share_notice">O altă aplicație a partajat aceste imagini. Nicio imagine nu este deschisă sau importată înainte de confirmarea de mai jos.</string>
+    <string name="futox_import_review_notice">Octeții originali ai imaginii sunt păstrați. Alegeți o colecție sau importați fără adăugarea într-o colecție.</string>
+    <string name="futox_import_missing_pack">Colecția solicitată nu este disponibilă. Alegeți explicit o destinație.</string>
+    <string name="futox_import_no_pack">Fără colecție</string>
+    <string name="futox_import_destination">Destinație: %1$s</string>
+    <string name="futox_import_confirm">Importă (număr: %1$d)</string>
+    <string name="futox_import_running">Se importă imagini…</string>
+    <string name="futox_import_stopping">Se oprește după imaginea curentă…</string>
+    <string name="futox_import_stop">Oprește după imaginea curentă</string>
+    <string name="futox_import_progress">Procesate: %1$d / %2$d</string>
+    <string name="futox_import_result">Rezultatele importului</string>
+    <string name="futox_import_existing">Deja în bibliotecă</string>
+    <string name="futox_import_unconfirmed">Neconfirmat</string>
+    <string name="futox_import_remaining">Rămase</string>
+    <string name="futox_import_not_attempted">Neîncercat</string>
+    <string name="futox_import_uncertain_notice">Unele importuri nu au putut fi confirmate. Este posibil ca un original sau o modificare a colecției să existe deja. Verificați biblioteca de stickere înainte de a reîncerca.</string>
+</resources>

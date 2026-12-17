@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Ketma-ketliklar</string>
+    <string name="futox_seq_collections">To‘plamlar</string>
+    <string name="futox_seq_favorites">Sevimlilar</string>
+    <string name="futox_seq_all">Hammasi</string>
+    <string name="futox_seq_new">Yangi</string>
+    <string name="futox_seq_duplicate">Nusxalash</string>
+    <string name="futox_seq_move">Ko‘chirish</string>
+    <string name="futox_seq_label">Yorliq</string>
+    <string name="futox_seq_text">Matn</string>
+    <string name="futox_seq_share">Ulashish</string>
+    <string name="futox_seq_export">Eksport qilish</string>
+    <string name="futox_seq_manage">Boshqarish</string>
+</resources>

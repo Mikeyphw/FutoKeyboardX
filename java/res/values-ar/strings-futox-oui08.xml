@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">التسلسلات غير متاحة في هذا المحرر.</string>
+    <string name="futox_panel_retry">إعادة المحاولة</string>
+    <string name="futox_panel_results">التسلسلات: %1$d</string>
+    <string name="futox_panel_finish_search">أنه البحث لإدراج التسلسلات أو إدارتها.</string>
+    <string name="futox_panel_no_history">لا يُسجل استخدام التسلسلات الجديد في هذا المحرر.</string>
+    <string name="futox_panel_history_failed">تم الإدراج، لكن تعذر تحديث سجل العناصر الحديثة.</string>
+    <string name="futox_panel_empty">لا توجد تسلسلات محفوظة. أنشئ تسلسلًا للبدء.</string>
+    <string name="futox_panel_insert">إدراج التسلسل</string>
+    <string name="futox_panel_clear_confirm">هل تريد مسح سجل التسلسلات الحديثة؟ ستبقى التسلسلات المحفوظة والمفضلة.</string>
+    <string name="futox_panel_clear_search">مسح بحث التسلسلات</string>
+</resources>

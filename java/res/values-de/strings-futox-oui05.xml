@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Stickerdetails</string>
+    <string name="futox_sticker_selected">Ausgewählt: %1$d</string>
+    <string name="futox_sticker_select">Sticker auswählen</string>
+    <string name="futox_sticker_select_all">Sichtbare auswählen</string>
+    <string name="futox_sticker_batch_actions">Auswahlaktionen</string>
+    <string name="futox_sticker_batch_favorite">Zu Favoriten hinzufügen</string>
+    <string name="futox_sticker_batch_unfavorite">Aus Favoriten entfernen</string>
+    <string name="futox_sticker_batch_add">Zur Sammlung hinzufügen</string>
+    <string name="futox_sticker_batch_remove">Aus dieser Sammlung entfernen</string>
+    <string name="futox_sticker_batch_remove_confirm">Auswahl aus dieser Sammlung entfernen? Originale bleiben erhalten. Ausgewählt: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Ausgewählte Originale und ihre Metadaten endgültig löschen? Sticker werden einzeln gelöscht; dies kann nicht rückgängig gemacht werden. Ausgewählt: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Löschfortschritt: %1$d / %2$d. Öffnen Sie die Bibliothek erneut, um die verbleibenden Sticker zu prüfen.</string>
+    <string name="futox_sticker_play">Animation abspielen</string>
+    <string name="futox_sticker_stop">Vorschau beenden</string>
+    <string name="futox_sticker_animation_unavailable">Die animierte Vorschau ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Byte: %4$d · Einzelbilder: %5$d</string>
+    <string name="futox_sticker_pack_count">Sticker: %1$d</string>
+</resources>

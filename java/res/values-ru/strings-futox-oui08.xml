@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Последовательности недоступны в этом поле ввода.</string>
+    <string name="futox_panel_retry">Повторить</string>
+    <string name="futox_panel_results">Последовательности: %1$d</string>
+    <string name="futox_panel_finish_search">Завершите поиск, чтобы вставлять последовательности или управлять ими.</string>
+    <string name="futox_panel_no_history">Новое использование последовательностей в этом поле ввода не записывается.</string>
+    <string name="futox_panel_history_failed">Вставлено, но обновить историю недавних действий не удалось.</string>
+    <string name="futox_panel_empty">Нет сохранённых последовательностей. Для начала создайте одну.</string>
+    <string name="futox_panel_insert">Вставить последовательность</string>
+    <string name="futox_panel_clear_confirm">Очистить недавнюю историю последовательностей? Сохранённые последовательности и избранное останутся.</string>
+    <string name="futox_panel_clear_search">Очистить поиск последовательностей</string>
+</resources>

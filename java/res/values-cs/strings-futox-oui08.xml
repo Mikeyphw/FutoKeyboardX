@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Sekvence nejsou pro tento editor dostupné.</string>
+    <string name="futox_panel_retry">Zkusit znovu</string>
+    <string name="futox_panel_results">Sekvence: %1$d</string>
+    <string name="futox_panel_finish_search">Dokončete hledání, abyste mohli vkládat nebo spravovat sekvence.</string>
+    <string name="futox_panel_no_history">Nové použití sekvencí se v tomto editoru nezaznamenává.</string>
+    <string name="futox_panel_history_failed">Vloženo, ale historii nedávného použití se nepodařilo aktualizovat.</string>
+    <string name="futox_panel_empty">Žádné uložené sekvence. Začněte vytvořením sekvence.</string>
+    <string name="futox_panel_insert">Vložit sekvenci</string>
+    <string name="futox_panel_clear_confirm">Vymazat historii nedávných sekvencí? Uložené sekvence a oblíbené položky zůstanou zachovány.</string>
+    <string name="futox_panel_clear_search">Vymazat hledání sekvencí</string>
+</resources>

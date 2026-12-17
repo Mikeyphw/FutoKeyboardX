@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etiketa (të ndara me presje)</string>
+    <string name="futox_sticker_sort">Rendit</string>
+    <string name="futox_sticker_order_default">Renditja origjinale</string>
+    <string name="futox_sticker_order_size">Madhësia e skedarit</string>
+    <string name="futox_sticker_order_format">Formati</string>
+    <string name="futox_sticker_send">Dërgo imazhin</string>
+    <string name="futox_sticker_editor_accepted">Redaktuesi pranoi imazhin; dorëzimi nuk është konfirmuar.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redaktuesi nuk konfirmoi dorëzimin.</string>
+    <string name="futox_sticker_unsupported">Ky redaktues ose format nuk mbështet imazhe statike.</string>
+    <string name="futox_sticker_pack_delete">Të hiqet koleksioni? Ngjitëset dhe sekuencat origjinale do të mbeten.</string>
+</resources>

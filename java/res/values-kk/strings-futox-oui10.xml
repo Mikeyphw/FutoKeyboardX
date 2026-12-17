@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram интеграциясы</string>
+    <string name="futox_ig_status_hide">Интеграция мәліметтерін жасыру</string>
+    <string name="futox_ig_status_details">Интеграция мәліметтері</string>
+    <string name="futox_ig_status_reviewed_version">Қаралған Instagram нұсқасы: %1$s</string>
+    <string name="futox_ig_status_requirements">Нативті жіберуге Android 13 немесе одан жаңасы, тексерілген құрастырылым және HookLab интеграциясы қосылған жарамды жеке хабар редакторы қажет. Кез келген өзгерістен кейін сол чатта стикерлер панелін қайта ашыңыз.</string>
+    <string name="futox_ig_status_no_fallback">Стандартты және нативті жеткізу бір-біріне тәуелсіз. Автоматты түрде қайта әрекет жасалмайды және басқа әдіске ауыспайды.</string>
+    <string name="futox_ig_status_not_instagram">Белсенді өңдегіш Instagram емес.</string>
+    <string name="futox_ig_status_api">Нативті жеткізу үшін Android 13 немесе кейінгі нұсқасы қажет.</string>
+    <string name="futox_ig_status_not_advertised">Бұл өңдегіш нативті стикерлерді қолдайтынын мәлімдемеген. Көмекші интеграцияны тексеріп, жарамды DM ішінде панельді қайта ашыңыз.</string>
+    <string name="futox_ig_status_invalid_session">Нативті өңдегіш сеансы жоқ немесе жарамсыз. Ағымдағы DM ішінде панельді қайта ашыңыз.</string>
+    <string name="futox_ig_status_build">Орнатылған жинақтың қаралған Instagram жинағына сәйкестігін тексеру мүмкін болмады. Нативті жеткізу өшірулі қалады.</string>
+    <string name="futox_ig_status_stale">Өңдегіш сеансы өзгерген немесе мерзімі аяқталған. Ағымдағы чатта стикер панелін қайта ашыңыз.</string>
+    <string name="futox_ig_status_ready">Нативті өңдегіштің мүмкіндігі тексерілді. Жеткізуді қарау үшін жарамды түпнұсқаны таңдаңыз.</string>
+    <string name="futox_ig_status_media_animated">Нативті жеткізу анимацияланған түпнұсқаларды қолдамайды. Статикалық PNG немесе WebP таңдаңыз.</string>
+    <string name="futox_ig_status_media_format">Нативті жеткізу үшін түпнұсқа статикалық PNG немесе WebP қажет.</string>
+    <string name="futox_ig_status_media_size">Бұл түпнұсқа нативті жолдың 8 MiB шегінен асады.</string>
+    <string name="futox_ig_status_media_dimensions">Бұл түпнұсқа нативті жолдың әр қырына арналған 2048 пиксель шегінен асады.</string>
+    <string name="futox_ig_status_media_ready">Түпнұсқаның пішімі, өлшемдері және көлемі нативті жол шектеріне сай.</string>
+    <string name="futox_ig_status_standard_editor">Жарамды өңдегіш жоқ. Іздеуді аяқтаңыз немесе мәтін өрісінде панельді қайта ашыңыз.</string>
+    <string name="futox_ig_status_standard_api">Стандартты сурет енгізу үшін Android 7.1 немесе кейінгі нұсқасы қажет.</string>
+    <string name="futox_ig_status_standard_format">Бұл түпнұсқа пішіміне стандартты сурет енгізу қолдау көрсетпейді.</string>
+    <string name="futox_ig_status_standard_profile">Бұл өңдегіш профилі анимация немесе GIF енгізуді қолдамайды.</string>
+    <string name="futox_ig_status_standard_exact">Бұл өңдегіш түпнұсқа анимацияланған суреттің MIME түрін нақты жариялауы керек.</string>
+    <string name="futox_ig_status_standard_mime">Бұл өңдегіш түпнұсқа суреттің MIME түріне қолдау жарияламаған.</string>
+    <string name="futox_ig_status_result_native_accepted">Өңдегіш нативті сұрауды өңдеу үшін қабылдады. Көмекші қолданбаның кері байланысын тексеріңіз; алушыға жеткізілгені расталмады.</string>
+    <string name="futox_ig_status_result_rejected">Редактор сұрауды қабылдамады. Автоматты қайта әрекет те, балама жол да қолданылмады.</string>
+    <string name="futox_ig_status_result_unsupported">Таңдалған жолға енді қолдау көрсетілмейді. Панельді қайта ашып, үйлесімділікті тексеріңіз.</string>
+    <string name="futox_ig_status_result_invalid">Түпнұсқаны немесе оны жіберу рұқсатын тексеру мүмкін болмады. Жаңа әрекетті өзіңіз бастамас бұрын стикерді қарап шығыңыз.</string>
+    <string name="futox_ig_status_result_error">Жіберу нәтижесін растау мүмкін болмады. Жаңа әрекет туралы шешім қабылдамас бұрын чатты тексеріңіз.</string>
+    <string name="futox_ig_status_prepare_failed">Түпнұсқаны жіберуге дайындау мүмкін болмады. Редакторға ешқандай сұрау жіберілген жоқ. Стикерді қарап шығып, орынды болса, қайта әрекетті өзіңіз бастаңыз.</string>
+</resources>

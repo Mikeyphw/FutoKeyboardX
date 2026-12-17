@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sekvence</string>
+    <string name="futox_seq_collections">Kolekce</string>
+    <string name="futox_seq_favorites">Oblíbené</string>
+    <string name="futox_seq_all">Vše</string>
+    <string name="futox_seq_new">Nová</string>
+    <string name="futox_seq_duplicate">Duplikovat</string>
+    <string name="futox_seq_move">Přesunout</string>
+    <string name="futox_seq_label">Štítek</string>
+    <string name="futox_seq_text">Text</string>
+    <string name="futox_seq_share">Sdílet</string>
+    <string name="futox_seq_export">Exportovat</string>
+    <string name="futox_seq_manage">Spravovat</string>
+</resources>

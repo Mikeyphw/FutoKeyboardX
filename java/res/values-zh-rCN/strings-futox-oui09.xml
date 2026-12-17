@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">清除搜索</string>
+    <string name="futox_sticker_panel_done">完成</string>
+    <string name="futox_sticker_panel_back">返回贴纸</string>
+    <string name="futox_sticker_panel_finish_search">请结束搜索后再预览、发送或管理贴纸。</string>
+    <string name="futox_sticker_panel_no_editor">浏览贴纸。当前没有符合发送条件的编辑器。</string>
+    <string name="futox_sticker_panel_count">贴纸：%1$d</string>
+    <string name="futox_sticker_panel_empty">尚无贴纸。请先导入一张图片。</string>
+    <string name="futox_sticker_panel_preview">预览贴纸</string>
+    <string name="futox_sticker_panel_animated">动态</string>
+    <string name="futox_sticker_panel_standard_ready">可使用标准图片插入</string>
+    <string name="futox_sticker_panel_standard_unavailable">无法使用标准图片插入</string>
+    <string name="futox_sticker_panel_native_ready">可使用 Instagram 原生发送途径</string>
+    <string name="futox_sticker_panel_native_unavailable">无法使用 Instagram 原生发送途径</string>
+    <string name="futox_sticker_panel_native_note">编辑器接受请求仅表示开始处理，并不代表已确认送达接收方。</string>
+    <string name="futox_sticker_panel_native_send">通过 Instagram 原生途径发送</string>
+    <string name="futox_sticker_panel_stop">停止动画</string>
+    <string name="futox_sticker_panel_play">播放动画</string>
+</resources>

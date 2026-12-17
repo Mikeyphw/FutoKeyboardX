@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">ಉಳಿಸಿ</string>
+    <string name="futox_editor_preview">ಪೂರ್ವವೀಕ್ಷಣೆ</string>
+    <string name="futox_editor_invalid">ಅಮಾನ್ಯ ಇನ್‌ಪುಟ್</string>
+</resources>

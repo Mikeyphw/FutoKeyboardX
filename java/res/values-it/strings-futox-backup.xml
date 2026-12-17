@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Backup delle raccolte</string>
+    <string name="futox_backup_warning">I backup contengono sticker privati e sequenze salvate in un file non cifrato. La cronologia di utilizzo, le autorizzazioni dei destinatari e le credenziali sono escluse. Scegli una destinazione attendibile.</string>
+    <string name="futox_backup_cleanup">Rimuovi riferimenti mancanti</string>
+    <string name="futox_backup_cleanup_confirm">Rimuovere i riferimenti agli elementi mancanti e i file temporanei di backup abbandonati? I contenuti multimediali e le sequenze esistenti non saranno eliminati.</string>
+    <string name="futox_backup_done">Operazione completata</string>
+    <string name="futox_backup_working">Verifica o trasferimento delle raccolte in corso…</string>
+    <string name="futox_backup_failed">Operazione non completata. I dati esistenti vengono conservati; un ripristino non riuscito può lasciare sticker senza raccolta. Controlla il file e riprova esplicitamente.</string>
+    <string name="futox_backup_counts">Raccolte: %1$d · Sequenze: %2$d · Sticker: %3$d · Byte dei contenuti originali: %4$d</string>
+    <string name="futox_backup_restore_confirm">Unire queste raccolte verificate alla libreria? I record esistenti non vengono mai sovrascritti; i conflitti sono rifiutati.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importuj naklejki</string>
+    <string name="futox_import_share_title">Importuj udostępnione obrazy</string>
+    <string name="futox_import_choose">Wybierz obrazy</string>
+    <string name="futox_import_choose_notice">Wybierz maksymalnie 16 obrazów PNG, WebP, JPEG lub GIF. Przed importem możesz sprawdzić miejsce docelowe.</string>
+    <string name="futox_import_review">Sprawdź (liczba: %1$d)</string>
+    <string name="futox_import_share_notice">Inna aplikacja udostępniła te obrazy. Żaden obraz nie zostanie otwarty ani zaimportowany bez poniższego potwierdzenia.</string>
+    <string name="futox_import_review_notice">Oryginalne bajty obrazów są zachowywane. Wybierz kolekcję lub importuj bez dodawania do kolekcji.</string>
+    <string name="futox_import_missing_pack">Żądana kolekcja jest niedostępna. Wybierz miejsce docelowe wprost.</string>
+    <string name="futox_import_no_pack">Bez kolekcji</string>
+    <string name="futox_import_destination">Miejsce docelowe: %1$s</string>
+    <string name="futox_import_confirm">Importuj (liczba: %1$d)</string>
+    <string name="futox_import_running">Importowanie obrazów…</string>
+    <string name="futox_import_stopping">Zatrzymywanie po bieżącym obrazie…</string>
+    <string name="futox_import_stop">Zatrzymaj po bieżącym obrazie</string>
+    <string name="futox_import_progress">Przetworzono: %1$d / %2$d</string>
+    <string name="futox_import_result">Wyniki importu</string>
+    <string name="futox_import_existing">Już w bibliotece</string>
+    <string name="futox_import_unconfirmed">Niepotwierdzone</string>
+    <string name="futox_import_remaining">Pozostałe</string>
+    <string name="futox_import_not_attempted">Nie podjęto próby</string>
+    <string name="futox_import_uncertain_notice">Nie udało się potwierdzić części importów. Oryginał lub zmiana kolekcji może już istnieć. Sprawdź bibliotekę naklejek przed ponowną próbą.</string>
+</resources>

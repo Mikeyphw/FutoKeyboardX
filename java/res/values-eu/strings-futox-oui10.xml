@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram integrazioa</string>
+    <string name="futox_ig_status_hide">Ezkutatu integrazioaren xehetasunak</string>
+    <string name="futox_ig_status_details">Integrazioaren xehetasunak</string>
+    <string name="futox_ig_status_reviewed_version">Berrikusitako Instagram bertsioa: %1$s</string>
+    <string name="futox_ig_status_requirements">Jatorrizko bidalketak Android 13 edo berriagoa, berrikusitako konpilazioa eta HookLab integrazioa gaituta duen zuzeneko mezuen editore egokia behar ditu. Edozein aldaketaren ondoren, ireki berriro eranskailuen panela txat horretan.</string>
+    <string name="futox_ig_status_no_fallback">Entrega estandarra eta natiboa independenteak dira. Ez da automatikoki berriro saiatzen, ezta beste metodo batera aldatzen ere.</string>
+    <string name="futox_ig_status_not_instagram">Editore aktiboa ez da Instagram.</string>
+    <string name="futox_ig_status_api">Jatorrizko bidalketak Android 13 edo berriagoa behar du.</string>
+    <string name="futox_ig_status_not_advertised">Editore honek ez du jatorrizko eranskailuen euskarria adierazi. Egiaztatu aplikazio lagungarriaren integrazioa eta ireki berriro panela zuzeneko mezu egoki batean.</string>
+    <string name="futox_ig_status_invalid_session">Jatorrizko editorearen saioa falta da edo baliogabea da. Ireki berriro panela uneko zuzeneko mezuan.</string>
+    <string name="futox_ig_status_build">Ezin izan da instalatutako konpilazioa berrikusitako Instagram konpilazioarekin egiaztatu. Jatorrizko bidalketak desgaituta jarraitzen du.</string>
+    <string name="futox_ig_status_stale">Editorearen saioa aldatu edo iraungi da. Ireki berriro eranskailuen panela uneko txatean.</string>
+    <string name="futox_ig_status_ready">Editorearen jatorrizko gaitasuna egiaztatu da. Aukeratu jatorrizko egoki bat bidalketa berrikusteko.</string>
+    <string name="futox_ig_status_media_animated">Jatorrizko bidalketak ez ditu jatorrizko irudi animatuak onartzen. Aukeratu PNG edo WebP irudi estatiko bat.</string>
+    <string name="futox_ig_status_media_format">Jatorrizko bidalketak jatorrizko PNG edo WebP irudi estatikoa behar du.</string>
+    <string name="futox_ig_status_media_size">Jatorrizko honek jatorrizko bidalketaren 8 MiB-ko muga gainditzen du.</string>
+    <string name="futox_ig_status_media_dimensions">Jatorrizko honek alde bakoitzeko 2048 pixeleko jatorrizko bidalketaren muga gainditzen du.</string>
+    <string name="futox_ig_status_media_ready">Jatorrizkoaren formatuak, neurriek eta tamainak jatorrizko bidalketaren mugak betetzen dituzte.</string>
+    <string name="futox_ig_status_standard_editor">Ez dago editore egokirik erabilgarri. Amaitu bilaketa edo ireki berriro panela testu-eremu batean.</string>
+    <string name="futox_ig_status_standard_api">Irudien txertatze estandarrak Android 7.1 edo berriagoa behar du.</string>
+    <string name="futox_ig_status_standard_format">Jatorrizko formatu hau ez da onartzen irudien txertatze estandarrean.</string>
+    <string name="futox_ig_status_standard_profile">Editore-profil honek ez du animazioen edo GIF irudien txertatzea onartzen.</string>
+    <string name="futox_ig_status_standard_exact">Editore honek berariaz adierazi behar du jatorrizko irudi animatuaren MIME motaren euskarria.</string>
+    <string name="futox_ig_status_standard_mime">Editore honek ez du jatorrizko irudiaren MIME motaren euskarria adierazi.</string>
+    <string name="futox_ig_status_result_native_accepted">Editoreak eskaera natiboa onartu du prozesatzeko. Egiaztatu aplikazio laguntzailearen erantzuna; hartzailearengana iritsi denik ez da baieztatu.</string>
+    <string name="futox_ig_status_result_rejected">Editoreak eskaera baztertu du. Ez da berriro automatikoki saiatu, eta ez da beste biderik probatu.</string>
+    <string name="futox_ig_status_result_unsupported">Hautatutako bidea ez da jada onartzen. Ireki berriro panela eta berrikusi bateragarritasuna.</string>
+    <string name="futox_ig_status_result_invalid">Ezin izan da jatorrizkoa edo hura bidaltzeko baimena baliozkotu. Berrikusi eranskailua beste saiakera berariazko bat egin aurretik.</string>
+    <string name="futox_ig_status_result_error">Ezin izan da bidalketaren emaitza baieztatu. Egiaztatu txata beste saiakera berariazko bat egin aurretik.</string>
+    <string name="futox_ig_status_prepare_failed">Ezin izan da jatorrizkoa bidaltzeko prestatu. Ez zaio eskaerarik egin editoreari. Berrikusi eranskailua eta saiatu berariaz berriro, egokia bada.</string>
+</resources>

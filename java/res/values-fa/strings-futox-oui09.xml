@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">پاک کردن جستجو</string>
+    <string name="futox_sticker_panel_done">انجام شد</string>
+    <string name="futox_sticker_panel_back">بازگشت به استیکرها</string>
+    <string name="futox_sticker_panel_finish_search">برای پیش‌نمایش، ارسال یا مدیریت استیکرها، جستجو را پایان دهید.</string>
+    <string name="futox_sticker_panel_no_editor">استیکرها را مرور کنید. ویرایشگر واجد شرایطی برای ارسال در دسترس نیست.</string>
+    <string name="futox_sticker_panel_count">استیکرها: %1$d</string>
+    <string name="futox_sticker_panel_empty">هنوز استیکری وجود ندارد. برای شروع تصویری وارد کنید.</string>
+    <string name="futox_sticker_panel_preview">پیش‌نمایش استیکر</string>
+    <string name="futox_sticker_panel_animated">متحرک</string>
+    <string name="futox_sticker_panel_standard_ready">درج استاندارد تصویر در دسترس است</string>
+    <string name="futox_sticker_panel_standard_unavailable">درج استاندارد تصویر در دسترس نیست</string>
+    <string name="futox_sticker_panel_native_ready">مسیر بومی اینستاگرام در دسترس است</string>
+    <string name="futox_sticker_panel_native_unavailable">مسیر بومی اینستاگرام در دسترس نیست</string>
+    <string name="futox_sticker_panel_native_note">پذیرش ویرایشگر فقط نشان‌دهنده پردازش است، نه تأیید تحویل به گیرنده.</string>
+    <string name="futox_sticker_panel_native_send">ارسال از مسیر بومی اینستاگرام</string>
+    <string name="futox_sticker_panel_stop">توقف پویانمایی</string>
+    <string name="futox_sticker_panel_play">پخش پویانمایی</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">এই সম্পাদকের জন্য ক্রম উপলব্ধ নয়।</string>
+    <string name="futox_panel_retry">আবার চেষ্টা করুন</string>
+    <string name="futox_panel_results">ক্রম: %1$d</string>
+    <string name="futox_panel_finish_search">ক্রম সন্নিবেশ বা পরিচালনা করতে অনুসন্ধান শেষ করুন।</string>
+    <string name="futox_panel_no_history">এই সম্পাদকে ক্রমের নতুন ব্যবহার রেকর্ড করা হয় না।</string>
+    <string name="futox_panel_history_failed">সন্নিবেশ হয়েছে, কিন্তু সাম্প্রতিক ইতিহাস আপডেট করা যায়নি।</string>
+    <string name="futox_panel_empty">সংরক্ষিত ক্রম নেই। শুরু করতে একটি তৈরি করুন।</string>
+    <string name="futox_panel_insert">ক্রম সন্নিবেশ করুন</string>
+    <string name="futox_panel_clear_confirm">সাম্প্রতিক ক্রমের ইতিহাস মুছবেন? সংরক্ষিত ক্রম ও পছন্দের আইটেম রাখা হবে।</string>
+    <string name="futox_panel_clear_search">ক্রম অনুসন্ধান মুছুন</string>
+</resources>

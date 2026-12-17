@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram-integratie</string>
+    <string name="futox_ig_status_hide">Integratiedetails verbergen</string>
+    <string name="futox_ig_status_details">Integratiedetails</string>
+    <string name="futox_ig_status_reviewed_version">Gecontroleerde Instagram-versie: %1$s</string>
+    <string name="futox_ig_status_requirements">Native verzending vereist Android 13 of nieuwer, de gecontroleerde versie en een geschikt invoerveld voor privéberichten met HookLab-integratie ingeschakeld. Open het stickerpaneel in die chat opnieuw na wijzigingen.</string>
+    <string name="futox_ig_status_no_fallback">Standaardverzending en native verzending staan los van elkaar. Er wordt niet automatisch opnieuw geprobeerd of overgeschakeld op een alternatief.</string>
+    <string name="futox_ig_status_not_instagram">Het actieve invoerveld behoort niet tot Instagram.</string>
+    <string name="futox_ig_status_api">Native verzending vereist Android 13 of nieuwer.</string>
+    <string name="futox_ig_status_not_advertised">Dit invoerveld heeft geen ondersteuning voor native stickers aangegeven. Controleer de bijbehorende integratie en open het paneel opnieuw in een geschikt privébericht.</string>
+    <string name="futox_ig_status_invalid_session">De native invoersessie ontbreekt of is ongeldig. Open het paneel opnieuw in het huidige privébericht.</string>
+    <string name="futox_ig_status_build">De geïnstalleerde versie kon niet worden geverifieerd tegen de gecontroleerde Instagram-versie. Native verzending blijft uitgeschakeld.</string>
+    <string name="futox_ig_status_stale">De invoersessie is gewijzigd of verlopen. Open het stickerpaneel opnieuw in de huidige chat.</string>
+    <string name="futox_ig_status_ready">Native invoermogelijkheid geverifieerd. Selecteer een geschikt origineel om de verzending te controleren.</string>
+    <string name="futox_ig_status_media_animated">Native verzending ondersteunt geen geanimeerde originelen. Kies een statische PNG of WebP.</string>
+    <string name="futox_ig_status_media_format">Native verzending vereist een statisch PNG- of WebP-origineel.</string>
+    <string name="futox_ig_status_media_size">Dit origineel overschrijdt de limiet van 8 MiB voor native verzending.</string>
+    <string name="futox_ig_status_media_dimensions">Dit origineel overschrijdt de limiet van 2048 pixels per zijde voor native verzending.</string>
+    <string name="futox_ig_status_media_ready">Het originele formaat, de afmetingen en de grootte voldoen aan de limieten voor native verzending.</string>
+    <string name="futox_ig_status_standard_editor">Geen geschikt invoerveld beschikbaar. Beëindig het zoeken of open het paneel opnieuw in een tekstveld.</string>
+    <string name="futox_ig_status_standard_api">Standaardinvoeging van afbeeldingen vereist Android 7.1 of nieuwer.</string>
+    <string name="futox_ig_status_standard_format">Dit originele formaat wordt niet ondersteund voor standaardinvoeging van afbeeldingen.</string>
+    <string name="futox_ig_status_standard_profile">Dit invoerprofiel ondersteunt geen invoeging van animaties of GIF’s.</string>
+    <string name="futox_ig_status_standard_exact">Dit invoerveld moet expliciet het MIME-type van de originele geanimeerde afbeelding aangeven.</string>
+    <string name="futox_ig_status_standard_mime">Dit invoerveld heeft geen ondersteuning voor het MIME-type van de originele afbeelding aangegeven.</string>
+    <string name="futox_ig_status_result_native_accepted">Het invoerveld heeft het native verzoek geaccepteerd voor verwerking. Controleer de terugkoppeling van de bijbehorende integratie; bezorging bij de ontvanger is niet bevestigd.</string>
+    <string name="futox_ig_status_result_rejected">Het invoerveld heeft het verzoek geweigerd. Er is niet automatisch opnieuw geprobeerd of een alternatieve methode gebruikt.</string>
+    <string name="futox_ig_status_result_unsupported">De geselecteerde verzendmethode wordt niet meer ondersteund. Open het paneel opnieuw en controleer de compatibiliteit.</string>
+    <string name="futox_ig_status_result_invalid">Het origineel of de verzendmachtiging kon niet worden gevalideerd. Controleer de sticker voordat je uitdrukkelijk een nieuwe poging doet.</string>
+    <string name="futox_ig_status_result_error">Het verzendresultaat kon niet worden bevestigd. Controleer de chat voordat je uitdrukkelijk een nieuwe poging overweegt.</string>
+    <string name="futox_ig_status_prepare_failed">Het origineel kon niet worden voorbereid voor verzending. Er is geen verzoek aan het invoerveld gedaan. Controleer de sticker en probeer het uitdrukkelijk opnieuw als dat passend is.</string>
+</resources>

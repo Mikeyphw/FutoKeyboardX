@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Mifuatano</string>
+    <string name="futox_seq_collections">Mikusanyo</string>
+    <string name="futox_seq_favorites">Vipendwa</string>
+    <string name="futox_seq_all">Zote</string>
+    <string name="futox_seq_new">Mpya</string>
+    <string name="futox_seq_duplicate">Tengeneza nakala</string>
+    <string name="futox_seq_move">Hamisha</string>
+    <string name="futox_seq_label">Lebo</string>
+    <string name="futox_seq_text">Maandishi</string>
+    <string name="futox_seq_share">Shiriki</string>
+    <string name="futox_seq_export">Hamisha nje</string>
+    <string name="futox_seq_manage">Dhibiti</string>
+</resources>

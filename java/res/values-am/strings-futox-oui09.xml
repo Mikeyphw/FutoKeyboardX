@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ፍለጋን አጽዳ</string>
+    <string name="futox_sticker_panel_done">ተጠናቋል</string>
+    <string name="futox_sticker_panel_back">ወደ ተለጣፊዎች ተመለስ</string>
+    <string name="futox_sticker_panel_finish_search">ተለጣፊዎችን ለማየት፣ ለመላክ ወይም ለማስተዳደር ፍለጋውን ያጠናቅቁ።</string>
+    <string name="futox_sticker_panel_no_editor">ተለጣፊዎችን ይመልከቱ። ለመላክ ተስማሚ አርታዒ የለም።</string>
+    <string name="futox_sticker_panel_count">ተለጣፊዎች፦ %1$d</string>
+    <string name="futox_sticker_panel_empty">እስካሁን ተለጣፊዎች የሉም። ለመጀመር ምስል ያስመጡ።</string>
+    <string name="futox_sticker_panel_preview">የተለጣፊ ቅድመ ዕይታ</string>
+    <string name="futox_sticker_panel_animated">ተንቀሳቃሽ</string>
+    <string name="futox_sticker_panel_standard_ready">መደበኛ ምስል ማስገባት ይገኛል</string>
+    <string name="futox_sticker_panel_standard_unavailable">መደበኛ ምስል ማስገባት አይገኝም</string>
+    <string name="futox_sticker_panel_native_ready">የInstagram ኔቲቭ መንገድ ይገኛል</string>
+    <string name="futox_sticker_panel_native_unavailable">የInstagram ኔቲቭ መንገድ አይገኝም</string>
+    <string name="futox_sticker_panel_native_note">አርታዒው መቀበሉ ለማስኬድ ብቻ ነው፤ ለተቀባዩ መድረሱን አያረጋግጥም።</string>
+    <string name="futox_sticker_panel_native_send">በInstagram ኔቲቭ መንገድ ላክ</string>
+    <string name="futox_sticker_panel_stop">አኒሜሽን አቁም</string>
+    <string name="futox_sticker_panel_play">አኒሜሽን አጫውት</string>
+</resources>

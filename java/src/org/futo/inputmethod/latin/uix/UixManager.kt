@@ -83,6 +83,9 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -113,6 +116,12 @@ import org.futo.inputmethod.latin.BuildConfig
 import org.futo.inputmethod.latin.FoldingOptions
 import org.futo.inputmethod.latin.LanguageSwitcherDialog
 import org.futo.inputmethod.latin.LatinIME
+import org.futo.inputmethod.latin.uix.collections.LocalCollections
+import org.futo.inputmethod.latin.uix.collections.SequenceTarget
+import org.futo.inputmethod.latin.uix.collections.SequenceInsertResult
+import org.futo.inputmethod.latin.uix.stickers.StickerDelivery
+import org.futo.inputmethod.latin.uix.stickers.StickerDeliveryResult
+import org.futo.inputmethod.latin.uix.stickers.StickerTarget
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.RichInputMethodManager
 import org.futo.inputmethod.latin.SuggestedWords
@@ -279,6 +288,21 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         return latinIME.imeManager.createInputTransaction()
     }
 
+    override fun captureSequenceTarget(): SequenceTarget? {
+        if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null
+        return SequenceTarget.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+    }
+
+    override fun isSequenceTargetCurrent(target: SequenceTarget): Boolean = LocalCollections.unlocked(latinIME) &&
+        target.matches(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+
+    override fun insertSequence(target: SequenceTarget, text: String): SequenceInsertResult {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) return SequenceInsertResult.UNAVAILABLE
+        fun current() = !latinIME.isInputConnectionOverridden && isSequenceTargetCurrent(target)
+        if (!current()) return SequenceInsertResult.STALE
+        return latinIME.imeManager.commitSequenceText(text, target.connection, ::current)
+    }
+
     override fun typeText(v: String) {
         if(latinIME.isInputConnectionOverridden) {
             latinIME.getBaseInputConnection()?.commitText(v, 1)
@@ -294,6 +318,23 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
             latinIME.latinIMELegacy.onTextInputWithSpace(v)
         }
     }
+
+    override fun captureStickerTarget(): StickerTarget? {
+        if (!LocalCollections.unlocked(latinIME) || latinIME.isInputConnectionOverridden) return null
+        return StickerDelivery.capture(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch, latinIME)
+    }
+
+    // Search may temporarily own the current connection, but never owns the recipient identity.
+    override fun isStickerSearchTargetCurrent(target: StickerTarget): Boolean = LocalCollections.unlocked(latinIME) &&
+        target.matchesBase(latinIME.getBaseInputEditorInfo(), latinIME.getBaseInputConnection(), latinIME.sequenceEditorEpoch)
+
+    override fun isStickerTargetCurrent(target: StickerTarget): Boolean = captureStickerTarget()?.let(target::matches) == true
+
+    override fun deliverSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =
+        StickerDelivery.send(latinIME, target, ::captureStickerTarget, uri, animated)
+
+    override fun deliverNativeSticker(target: StickerTarget, uri: Uri, animated: Boolean): StickerDeliveryResult =
+        StickerDelivery.sendNative(latinIME, target, ::captureStickerTarget, uri, animated)
 
     override fun typeUri(
         uri: Uri,
@@ -448,6 +489,14 @@ class UixActionKeyboardManager(val uixManager: UixManager, val latinIME: LatinIM
         uixManager.isInputOverridden.value = true
     }
 
+    override fun ownsInputConnection(expected: InputConnection): Boolean =
+        latinIME.isInputConnectionOverridden && latinIME.currentInputConnection === expected
+
+    override fun unsetInputConnection(expected: InputConnection): Boolean {
+        if (!ownsInputConnection(expected)) return false
+        return unsetInputConnection()
+    }
+
     override fun unsetInputConnection(): Boolean {
         val wasOverridden = uixManager.isInputOverridden.value
         latinIME.overrideInputConnection(null, null)
@@ -550,6 +599,9 @@ class UixManager(private val latinIME: LatinIME) {
         @OptIn(DebugOnly::class)
         UixManagerInstanceForDebug = this
     }
+
+    @DebugOnly
+    fun debugLatinIME(): LatinIME = latinIME
 
     internal val composeView: ComposeView?
         get() = latinIME.composeView
@@ -753,6 +805,7 @@ class UixManager(private val latinIME: LatinIME) {
     private fun enterActionWindowView(action: Action) {
         assert(action.windowImpl != null)
 
+        if (currWindowActionWindow.value?.hasPrivateCollectionSession == true || latinIME.isPrivateInputConnectionOverridden) invalidatePrivateCollection(resumeKeyboard = true)
         currWindowAction.value = action
 
         if (persistentStates[action] == null) {
@@ -774,10 +827,11 @@ class UixManager(private val latinIME: LatinIME) {
             ))
     }
 
-    private fun returnBackToMainKeyboardViewFromAction(allowSkipClosing: Boolean): Boolean {
+    private fun returnBackToMainKeyboardViewFromAction(allowSkipClosing: Boolean, resumeKeyboard: Boolean = true): Boolean {
         if(currWindowActionWindow.value == null) return true
 
         val name = latinIME.resources.getString(currWindowAction.value!!.name)
+        val privateCollection = currWindowActionWindow.value?.hasPrivateCollectionSession == true
 
         if(currWindowActionWindow.value!!.close() == CloseResult.PreventClosing
             && allowSkipClosing
@@ -785,16 +839,22 @@ class UixManager(private val latinIME: LatinIME) {
             return false
         }
 
+        // Disposal is asynchronous. Do not allow a closed private action to retain input ownership.
+        if (latinIME.isPrivateInputConnectionOverridden) releasePrivateEditor(resumeKeyboard)
+        if (privateCollection) {
+            activeDialogRequestDismissed.value = true
+            activeDialogRequest.value = null
+        }
         currWindowAction.value = null
         currWindowActionWindow.value = null
 
         mainKeyboardHidden.value = false
 
-        latinIME.onKeyboardShown()
+        if (resumeKeyboard) latinIME.onKeyboardShown()
 
         latinIME.window.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        keyboardManagerForAction.announce(latinIME.getString(R.string.action_menu_closed, name))
+        if (resumeKeyboard) keyboardManagerForAction.announce(latinIME.getString(R.string.action_menu_closed, name))
         return true
     }
 
@@ -826,12 +886,16 @@ class UixManager(private val latinIME: LatinIME) {
                 )
             ) {
                 if (mainKeyboardHidden.value || isInputOverridden.value) {
-                    ActionWindowBar(
-                        onBack = { closeActionWindow(true) },
-                        canExpand = currWindowAction.value!!.canShowKeyboard,
-                        onExpand = { toggleExpandAction() },
-                        windowTitleBar = { windowImpl.WindowTitleBar(this) }
-                    )
+                    val bar: @Composable () -> Unit = {
+                        ActionWindowBar(
+                            onBack = { closeActionWindow(true) },
+                            canExpand = currWindowAction.value!!.canShowKeyboard,
+                            onExpand = { toggleExpandAction() },
+                            windowTitleBar = { windowImpl.WindowTitleBar(this) },
+                            collectionDirection = windowImpl.hasPrivateCollectionSession
+                        )
+                    }
+                    if (windowImpl.hasPrivateCollectionSession) CollectionLayoutDirection(bar) else bar()
                 }
 
                 Box(
@@ -845,7 +909,9 @@ class UixManager(private val latinIME: LatinIME) {
                         })
                         .safeKeyboardPadding()
                 ) {
-                    windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
+                    if (windowImpl.hasPrivateCollectionSession) CollectionLayoutDirection {
+                        windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
+                    } else windowImpl.WindowContents(keyboardShown = !mainKeyboardHidden.value)
                 }
             }
 
@@ -1247,10 +1313,20 @@ class UixManager(private val latinIME: LatinIME) {
     var prevSize: IntSize = IntSize.Zero
     @Composable
     private fun ProvidersAndWrapper(content: @Composable () -> Unit) {
+        // Compose's ambient configuration normally comes from the attached View.
+        // A subtype-driven locale change can occur without a framework config event.
+        val frameworkConfiguration = LocalConfiguration.current
+        val locale = uiLocale.value
+        val uiConfiguration = remember(frameworkConfiguration, locale) {
+            Configuration(frameworkConfiguration).apply { if (locale != null) setLocale(locale) }
+        }
+        val resources = remember(uiConfiguration) { latinIME.createConfigurationContext(uiConfiguration).resources }
         UixThemeWrapper(latinIME.colorScheme) {
             DataStoreCacheProvider {
                 CompositionLocalProvider(
                     LocalManager provides keyboardManagerForAction,
+                    LocalConfiguration provides uiConfiguration,
+                    LocalResources provides resources,
                     LocalThemeProvider provides latinIME.getDrawableProvider(),
                     LocalLayoutDirection provides LayoutDirection.Ltr,
                     LocalFoldingState provides foldingOptions.value
@@ -1638,6 +1714,24 @@ class UixManager(private val latinIME: LatinIME) {
         floatingPreeditEditing.value = false
     }
 
+    private fun releasePrivateEditor(resumeKeyboard: Boolean) {
+        latinIME.overrideInputConnection(null, null, restartInput = resumeKeyboard)
+        isInputOverridden.value = false
+    }
+
+    fun invalidatePrivateCollection(resumeKeyboard: Boolean = false) {
+        if (currWindowActionWindow.value?.hasPrivateCollectionSession == true || latinIME.isPrivateInputConnectionOverridden) {
+            returnBackToMainKeyboardViewFromAction(false, resumeKeyboard)
+            // Also cover a private editor whose action window was already detached.
+            if (latinIME.isPrivateInputConnectionOverridden) releasePrivateEditor(resumeKeyboard)
+        }
+    }
+
+    fun validatePrivateCollectionTarget() {
+        val action = currWindowActionWindow.value ?: return
+        if (action.hasPrivateCollectionSession && !action.isPrivateCollectionTargetCurrent()) invalidatePrivateCollection(resumeKeyboard = true)
+    }
+
     fun onInputFinishing() {
         closeActionWindow()
         languageSwitcherDialog?.dismiss()
@@ -1662,6 +1756,7 @@ class UixManager(private val latinIME: LatinIME) {
         }
     }
 
+    private val uiLocale = mutableStateOf<Locale?>(null)
     private var prevLocale: Locale? = null
     fun updateLocale(locale: Locale): Configuration? {
         var result: Configuration? = null
@@ -1673,6 +1768,7 @@ class UixManager(private val latinIME: LatinIME) {
                 result = config
                 updateConfiguration(config, displayMetrics)
             }
+            uiLocale.value = locale
             setContent()
         }
 

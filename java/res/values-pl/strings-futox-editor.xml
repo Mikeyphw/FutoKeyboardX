@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Zapisz</string>
+    <string name="futox_editor_preview">Podgląd</string>
+    <string name="futox_editor_invalid">Nieprawidłowe dane wejściowe</string>
+</resources>

@@ -23,11 +23,12 @@
     <application android:label="@string/app_name"
         android:icon="@drawable/ic_app">
         <uses-library android:name="android.test.runner" />
+        <!-- Only installed with the test APK; no production content or grants. -->
+        <provider android:name="org.futo.inputmethod.latin.uix.collections.LifecycleDocumentFixtureProvider"
+            android:authorities="org.futo.inputmethod.latin.tests.lifecycle-documents"
+            android:exported="true" />
         <!-- meta-data android:name="com.android.contacts.iconset" android:resource="@xml/iconset" /-->
     </application>
 
-    <instrumentation android:name="androidx.test.runner.AndroidJUnitRunner"
-        android:targetPackage="org.futo.inputmethod.latin.tests"
-        android:label="LatinIME tests">
-    </instrumentation>
+    <!-- AGP generates the runner and target package for the selected build variant. -->
 </manifest>

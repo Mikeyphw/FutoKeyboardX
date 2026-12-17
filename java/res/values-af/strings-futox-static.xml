@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Merkers (kommas geskei)</string>
+    <string name="futox_sticker_sort">Sorteer</string>
+    <string name="futox_sticker_order_default">Oorspronklike volgorde</string>
+    <string name="futox_sticker_order_size">Lêergrootte</string>
+    <string name="futox_sticker_order_format">Formaat</string>
+    <string name="futox_sticker_send">Stuur beeld</string>
+    <string name="futox_sticker_editor_accepted">Redigeerder het beeld aanvaar; aflewering is nie bevestig nie.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redigeerder het aflewering nie bevestig nie.</string>
+    <string name="futox_sticker_unsupported">Hierdie redigeerder of formaat ondersteun nie statiese beelde nie.</string>
+    <string name="futox_sticker_pack_delete">Verwyder versameling? Oorspronklike plakkers en reekse bly behoue.</string>
+</resources>

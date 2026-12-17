@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Effacer la recherche</string>
+    <string name="futox_sticker_panel_done">Terminé</string>
+    <string name="futox_sticker_panel_back">Retour aux autocollants</string>
+    <string name="futox_sticker_panel_finish_search">Terminez la recherche pour afficher, envoyer ou gérer les autocollants.</string>
+    <string name="futox_sticker_panel_no_editor">Parcourez les autocollants. Aucun champ de saisie compatible n’est disponible pour l’envoi.</string>
+    <string name="futox_sticker_panel_count">Autocollants : %1$d</string>
+    <string name="futox_sticker_panel_empty">Aucun autocollant pour le moment. Importez une image pour commencer.</string>
+    <string name="futox_sticker_panel_preview">Afficher l’autocollant</string>
+    <string name="futox_sticker_panel_animated">Animé</string>
+    <string name="futox_sticker_panel_standard_ready">Insertion standard d’images disponible</string>
+    <string name="futox_sticker_panel_standard_unavailable">Insertion standard d’images indisponible</string>
+    <string name="futox_sticker_panel_native_ready">Envoi natif Instagram disponible</string>
+    <string name="futox_sticker_panel_native_unavailable">Envoi natif Instagram indisponible</string>
+    <string name="futox_sticker_panel_native_note">L’acceptation par le champ de saisie indique uniquement la prise en charge du traitement, pas la remise confirmée au destinataire.</string>
+    <string name="futox_sticker_panel_native_send">Envoyer via le mode natif Instagram</string>
+    <string name="futox_sticker_panel_stop">Arrêter l’animation</string>
+    <string name="futox_sticker_panel_play">Lire l’animation</string>
+</resources>

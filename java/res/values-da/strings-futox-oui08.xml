@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Sekvenser er ikke tilgængelige i denne editor.</string>
+    <string name="futox_panel_retry">Prøv igen</string>
+    <string name="futox_panel_results">Sekvenser: %1$d</string>
+    <string name="futox_panel_finish_search">Afslut søgningen for at indsætte eller administrere sekvenser.</string>
+    <string name="futox_panel_no_history">Ny brug af sekvenser registreres ikke i denne editor.</string>
+    <string name="futox_panel_history_failed">Indsat, men historikken over senest brugte kunne ikke opdateres.</string>
+    <string name="futox_panel_empty">Ingen gemte sekvenser. Opret en for at komme i gang.</string>
+    <string name="futox_panel_insert">Indsæt sekvens</string>
+    <string name="futox_panel_clear_confirm">Ryd historikken over senest brugte sekvenser? Gemte sekvenser og favoritter bevares.</string>
+    <string name="futox_panel_clear_search">Ryd sekvenssøgning</string>
+</resources>

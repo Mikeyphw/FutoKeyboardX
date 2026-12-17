@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">اسٹیکرز درآمد کریں</string>
+    <string name="futox_import_share_title">شیئر کی گئی تصاویر درآمد کریں</string>
+    <string name="futox_import_choose">تصاویر منتخب کریں</string>
+    <string name="futox_import_choose_notice">زیادہ سے زیادہ 16 PNG، WebP، JPEG یا GIF تصاویر منتخب کریں۔ درآمد سے پہلے منزل کا جائزہ لیا جا سکتا ہے۔</string>
+    <string name="futox_import_review">جائزہ (تعداد: %1$d)</string>
+    <string name="futox_import_share_notice">دوسری ایپ نے یہ تصاویر شیئر کی ہیں۔ نیچے تصدیق کرنے تک کوئی تصویر نہیں کھولی یا درآمد کی جائے گی۔</string>
+    <string name="futox_import_review_notice">تصاویر کے اصل بائٹس محفوظ رہتے ہیں۔ مجموعہ منتخب کریں یا کسی مجموعے میں شامل کیے بغیر درآمد کریں۔</string>
+    <string name="futox_import_missing_pack">مطلوبہ مجموعہ دستیاب نہیں ہے۔ واضح طور پر منزل منتخب کریں۔</string>
+    <string name="futox_import_no_pack">بغیر مجموعے کے</string>
+    <string name="futox_import_destination">منزل: %1$s</string>
+    <string name="futox_import_confirm">درآمد کریں (تعداد: %1$d)</string>
+    <string name="futox_import_running">تصاویر درآمد ہو رہی ہیں…</string>
+    <string name="futox_import_stopping">موجودہ تصویر کے بعد عمل رک رہا ہے…</string>
+    <string name="futox_import_stop">موجودہ تصویر کے بعد روکیں</string>
+    <string name="futox_import_progress">عمل شدہ: %1$d / %2$d</string>
+    <string name="futox_import_result">درآمد کے نتائج</string>
+    <string name="futox_import_existing">لائبریری میں پہلے سے موجود</string>
+    <string name="futox_import_unconfirmed">غیر مصدقہ</string>
+    <string name="futox_import_remaining">باقی</string>
+    <string name="futox_import_not_attempted">کوشش نہیں کی گئی</string>
+    <string name="futox_import_uncertain_notice">کچھ درآمدات کی تصدیق نہیں ہو سکی۔ اصل فائل یا مجموعے میں تبدیلی پہلے سے موجود ہو سکتی ہے۔ دوبارہ کوشش کرنے سے پہلے اسٹیکر لائبریری دیکھیں۔</string>
+</resources>

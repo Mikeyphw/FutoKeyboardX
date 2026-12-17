@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Öryggisafrit safna</string>
+    <string name="futox_backup_warning">Öryggisafrit innihalda einkalímmiða og vistaðar raðir í ódulritaðri skrá. Notkunarsaga, heimildir viðtakenda og innskráningarupplýsingar eru undanskildar. Veldu traustan áfangastað.</string>
+    <string name="futox_backup_cleanup">Hreinsa tilvísanir sem vantar</string>
+    <string name="futox_backup_cleanup_confirm">Fjarlægja tilvísanir í atriði sem vantar og yfirgefnar tímabundnar öryggisafritsskrár? Fyrirliggjandi miðlum og runum verður ekki eytt.</string>
+    <string name="futox_backup_done">Aðgerð lokið</string>
+    <string name="futox_backup_working">Athuga eða flyt söfn…</string>
+    <string name="futox_backup_failed">Aðgerð ekki lokið. Fyrirliggjandi gögn eru varðveitt; misheppnuð endurheimt getur skilið eftir óflokkaða límmiða. Athugaðu skrána og reyndu aftur með skýrri aðgerð.</string>
+    <string name="futox_backup_counts">Söfn: %1$d · Runur: %2$d · Límmiðar: %3$d · Bæti upprunalegra miðla: %4$d</string>
+    <string name="futox_backup_restore_confirm">Sameina þessi staðfestu söfn við safnið? Aldrei er skrifað yfir fyrirliggjandi færslur; árekstrum er hafnað.</string>
+</resources>

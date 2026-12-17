@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Интеграция с Instagram</string>
+    <string name="futox_ig_status_hide">Скрыть сведения об интеграции</string>
+    <string name="futox_ig_status_details">Сведения об интеграции</string>
+    <string name="futox_ig_status_reviewed_version">Проверенная версия Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Нативная отправка требует Android 13 или новее, проверенной сборки и подходящего поля ввода личных сообщений с включённой интеграцией HookLab. После любых изменений заново откройте панель стикеров в этом чате.</string>
+    <string name="futox_ig_status_no_fallback">Стандартная и нативная отправка независимы. Автоматические повторы и переход на другой способ не выполняются.</string>
+    <string name="futox_ig_status_not_instagram">Активное поле ввода не относится к Instagram.</string>
+    <string name="futox_ig_status_api">Нативная отправка требует Android 13 или новее.</string>
+    <string name="futox_ig_status_not_advertised">Это поле ввода не заявило поддержку нативных стикеров. Проверьте сопутствующую интеграцию и заново откройте панель в подходящем личном чате.</string>
+    <string name="futox_ig_status_invalid_session">Сеанс нативного ввода отсутствует или недействителен. Заново откройте панель в текущем личном чате.</string>
+    <string name="futox_ig_status_build">Не удалось подтвердить соответствие установленной сборки проверенной сборке Instagram. Нативная отправка остаётся отключённой.</string>
+    <string name="futox_ig_status_stale">Сеанс ввода изменился или истёк. Заново откройте панель стикеров в текущем чате.</string>
+    <string name="futox_ig_status_ready">Возможность нативного ввода проверена. Выберите подходящий оригинал, чтобы проверить отправку.</string>
+    <string name="futox_ig_status_media_animated">Нативная отправка не поддерживает анимированные оригиналы. Выберите статическое изображение PNG или WebP.</string>
+    <string name="futox_ig_status_media_format">Для нативной отправки требуется статический оригинал PNG или WebP.</string>
+    <string name="futox_ig_status_media_size">Этот оригинал превышает ограничение нативной отправки в 8 МиБ.</string>
+    <string name="futox_ig_status_media_dimensions">Этот оригинал превышает ограничение нативной отправки в 2048 пикселей по каждой стороне.</string>
+    <string name="futox_ig_status_media_ready">Формат, размеры и объём оригинала соответствуют ограничениям нативной отправки.</string>
+    <string name="futox_ig_status_standard_editor">Нет подходящего поля ввода. Завершите поиск или заново откройте панель в текстовом поле.</string>
+    <string name="futox_ig_status_standard_api">Стандартная вставка изображений требует Android 7.1 или новее.</string>
+    <string name="futox_ig_status_standard_format">Этот исходный формат не поддерживается для стандартной вставки изображений.</string>
+    <string name="futox_ig_status_standard_profile">Этот профиль ввода не поддерживает вставку анимации или GIF.</string>
+    <string name="futox_ig_status_standard_exact">Поле ввода должно явно заявлять MIME-тип исходного анимированного изображения.</string>
+    <string name="futox_ig_status_standard_mime">Поле ввода не заявило поддержку MIME-типа исходного изображения.</string>
+    <string name="futox_ig_status_result_native_accepted">Поле ввода приняло нативный запрос для обработки. Проверьте обратную связь сопутствующей интеграции; доставка получателю не подтверждена.</string>
+    <string name="futox_ig_status_result_rejected">Поле ввода отклонило запрос. Автоматические повторы и альтернативные способы не использовались.</string>
+    <string name="futox_ig_status_result_unsupported">Выбранный способ отправки больше не поддерживается. Заново откройте панель и проверьте совместимость.</string>
+    <string name="futox_ig_status_result_invalid">Не удалось проверить оригинал или разрешение на его отправку. Проверьте стикер перед новой явной попыткой.</string>
+    <string name="futox_ig_status_result_error">Результат отправки не удалось подтвердить. Проверьте чат, прежде чем явно повторять попытку.</string>
+    <string name="futox_ig_status_prepare_failed">Не удалось подготовить оригинал к отправке. Запрос в поле ввода не отправлялся. Проверьте стикер и при необходимости явно повторите попытку.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Uvezi naljepnice</string>
+    <string name="futox_import_share_title">Uvezi podijeljene slike</string>
+    <string name="futox_import_choose">Odaberi slike</string>
+    <string name="futox_import_choose_notice">Odaberite do 16 PNG, WebP, JPEG ili GIF slika. Prije uvoza možete pregledati odredište.</string>
+    <string name="futox_import_review">Pregledaj (broj: %1$d)</string>
+    <string name="futox_import_share_notice">Druga aplikacija je podijelila ove slike. Nijedna slika neće biti otvorena niti uvezena dok to ne potvrdite ispod.</string>
+    <string name="futox_import_review_notice">Izvorni bajtovi slike ostaju sačuvani. Odaberite zbirku ili uvezite bez dodavanja u zbirku.</string>
+    <string name="futox_import_missing_pack">Zatražena kolekcija nije dostupna. Izričito odaberite odredište.</string>
+    <string name="futox_import_no_pack">Bez kolekcije</string>
+    <string name="futox_import_destination">Odredište: %1$s</string>
+    <string name="futox_import_confirm">Uvezi (broj: %1$d)</string>
+    <string name="futox_import_running">Uvoz slika…</string>
+    <string name="futox_import_stopping">Zaustavljanje nakon trenutne slike…</string>
+    <string name="futox_import_stop">Zaustavi nakon trenutne slike</string>
+    <string name="futox_import_progress">Obrađeno: %1$d / %2$d</string>
+    <string name="futox_import_result">Rezultati uvoza</string>
+    <string name="futox_import_existing">Već u biblioteci</string>
+    <string name="futox_import_unconfirmed">Nepotvrđeno</string>
+    <string name="futox_import_remaining">Preostalo</string>
+    <string name="futox_import_not_attempted">Nije pokušano</string>
+    <string name="futox_import_uncertain_notice">Neke uvoze nije bilo moguće potvrditi. Original ili promjena zbirke možda već postoje. Provjerite biblioteku naljepnica prije novog pokušaja.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">私人庫儲存空間</string>
+    <string name="futox_backup_overview_loading">正在讀取庫的儲存資訊…</string>
+    <string name="futox_backup_overview_unavailable">儲存概覽不可用。請刷新後重試。</string>
+    <string name="futox_backup_refresh">刷新儲存概覽</string>
+    <string name="futox_backup_transfer_title">備份與還原</string>
+    <string name="futox_backup_maintenance_title">儲存維護</string>
+    <string name="futox_backup_summary_counts">收藏集：%1$d · 序列：%2$d · 貼圖：%3$d</string>
+    <string name="futox_backup_summary_bytes">原始媒體：%1$s</string>
+    <string name="futox_backup_byte_limit">媒體容量：%1$s / %2$s</string>
+    <string name="futox_backup_item_limit">貼圖容量：%1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">僅統計原始貼圖媒體，不代表應用程式總儲存佔用或裝置剩餘空間。</string>
+    <string name="futox_backup_missing_counts">遺失參照：%1$d · 孤立元資料：%2$d · 遺失的最近使用記錄：%3$d</string>
+    <string name="futox_backup_restore_action">還原備份</string>
+    <string name="futox_backup_review_title">檢查已驗證的備份</string>
+    <string name="futox_backup_archive_contents">封存內容</string>
+    <string name="futox_backup_review_new">新收藏集：%1$d · 新序列：%2$d · 新貼圖：%3$d</string>
+    <string name="futox_backup_review_existing">已儲存的貼圖：%1$d</string>
+    <string name="futox_backup_review_bytes">新增原始媒體：%1$s</string>
+    <string name="futox_backup_review_notice">還原時合併已驗證的封存，不覆蓋現有記錄。如果本地庫發生變化，請重新選擇並檢查備份。</string>
+    <string name="futox_backup_preparing">正在準備並驗證私人封存…</string>
+    <string name="futox_backup_writing">正在將備份寫入選中的文件…</string>
+    <string name="futox_backup_verifying">正在讀取並驗證選中的封存…</string>
+    <string name="futox_backup_restoring">正在還原已驗證的收藏集…</string>
+    <string name="futox_backup_cleaning">正在清理遺失參照和遺留暫存檔案…</string>
+    <string name="futox_backup_discarding">正在丟棄私人暫存封存…</string>
+    <string name="futox_backup_busy_notice">請等待操作完成後再離開此頁面。鎖定裝置將撤銷訪問權限。</string>
+    <string name="futox_backup_transfer">已寫入：%1$s / %2$s</string>
+    <string name="futox_backup_export_done">備份已寫入選中的文件。</string>
+    <string name="futox_backup_export_uncertain">備份未確認。選中的文件可能不完整。請通過文件提供者檢查或移除該文件。</string>
+    <string name="futox_backup_restore_uncertain">還原未確認。不會覆蓋現有資料，但可能留下新的未分組貼圖。重試前請再次檢查封存。</string>
+</resources>

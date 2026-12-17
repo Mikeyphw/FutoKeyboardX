@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">نسخ المجموعات احتياطيًا</string>
+    <string name="futox_backup_warning">تحتوي النسخ الاحتياطية على الملصقات الخاصة والتسلسلات المحفوظة في ملف غير مشفّر. لا تتضمن سجل الاستخدام أو أذونات المستلمين أو بيانات الاعتماد. اختر وجهة موثوقة.</string>
+    <string name="futox_backup_cleanup">تنظيف المراجع المفقودة</string>
+    <string name="futox_backup_cleanup_confirm">هل تريد إزالة المراجع إلى العناصر المفقودة وملفات النسخ الاحتياطية المؤقتة المهجورة؟ لن تُحذف الوسائط والتسلسلات الموجودة.</string>
+    <string name="futox_backup_done">اكتملت العملية</string>
+    <string name="futox_backup_working">جارٍ التحقق من المجموعات أو نقلها…</string>
+    <string name="futox_backup_failed">لم تكتمل العملية. تم الاحتفاظ بالبيانات الموجودة؛ وقد تترك الاستعادة الفاشلة ملصقات خارج المجموعات. تحقق من الملف وحاول مجددًا بشكل صريح.</string>
+    <string name="futox_backup_counts">المجموعات: %1$d · التسلسلات: %2$d · الملصقات: %3$d · بايتات الوسائط الأصلية: %4$d</string>
+    <string name="futox_backup_restore_confirm">هل تريد دمج هذه المجموعات التي تم التحقق منها مع المكتبة؟ لا تُستبدل السجلات الموجودة مطلقًا؛ وتُرفض التعارضات.</string>
+</resources>

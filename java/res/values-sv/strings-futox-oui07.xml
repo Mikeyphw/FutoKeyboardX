@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Privat biblioteks lagringsutrymme</string>
+    <string name="futox_backup_overview_loading">Läser bibliotekets lagringsutrymme…</string>
+    <string name="futox_backup_overview_unavailable">Lagringsöversikten är inte tillgänglig. Uppdatera för att försöka igen.</string>
+    <string name="futox_backup_refresh">Uppdatera lagringsöversikt</string>
+    <string name="futox_backup_transfer_title">Säkerhetskopiering och återställning</string>
+    <string name="futox_backup_maintenance_title">Lagringsunderhåll</string>
+    <string name="futox_backup_summary_counts">Samlingar: %1$d · Sekvenser: %2$d · Klistermärken: %3$d</string>
+    <string name="futox_backup_summary_bytes">Originalmedier: %1$s</string>
+    <string name="futox_backup_byte_limit">Mediekapacitet: %1$s av %2$s</string>
+    <string name="futox_backup_item_limit">Klistermärkeskapacitet: %1$d av %2$d</string>
+    <string name="futox_backup_storage_scope">Endast originalmedier för klistermärken. Detta är inte appens totala lagringsutrymme eller enhetens lediga utrymme.</string>
+    <string name="futox_backup_missing_counts">Saknade referenser: %1$d · Föräldralösa metadata: %2$d · Saknade historikposter: %3$d</string>
+    <string name="futox_backup_restore_action">Återställ säkerhetskopia</string>
+    <string name="futox_backup_review_title">Granska verifierad säkerhetskopia</string>
+    <string name="futox_backup_archive_contents">Arkivinnehåll</string>
+    <string name="futox_backup_review_new">Nya samlingar: %1$d · Nya sekvenser: %2$d · Nya klistermärken: %3$d</string>
+    <string name="futox_backup_review_existing">Redan sparade klistermärken: %1$d</string>
+    <string name="futox_backup_review_bytes">Ytterligare originalmedier: %1$s</string>
+    <string name="futox_backup_review_notice">Återställningen slår samman det verifierade arkivet utan att skriva över befintliga poster. Om det lokala biblioteket ändras måste du välja och granska säkerhetskopian igen.</string>
+    <string name="futox_backup_preparing">Förbereder och verifierar det privata arkivet…</string>
+    <string name="futox_backup_writing">Skriver säkerhetskopian till valt dokument…</string>
+    <string name="futox_backup_verifying">Läser och verifierar valt arkiv…</string>
+    <string name="futox_backup_restoring">Återställer verifierade samlingar…</string>
+    <string name="futox_backup_cleaning">Rensar saknade referenser och övergivna tillfälliga filer…</string>
+    <string name="futox_backup_discarding">Kasserar tillfälligt privat arkiv…</string>
+    <string name="futox_backup_busy_notice">Vänta tills åtgärden är klar innan du lämnar den här vyn. När enheten låses återkallas åtkomsten.</string>
+    <string name="futox_backup_transfer">Skrivet: %1$s av %2$s</string>
+    <string name="futox_backup_export_done">Säkerhetskopian har skrivits till valt dokument.</string>
+    <string name="futox_backup_export_uncertain">Säkerhetskopian är inte bekräftad. Det valda dokumentet kan vara ofullständigt. Kontrollera eller ta bort det via dokumentleverantören.</string>
+    <string name="futox_backup_restore_uncertain">Återställningen är inte bekräftad. Befintliga data skrivs inte över, men nya klistermärken utan samling kan finnas kvar. Granska arkivet igen före ett nytt försök.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ស្លាក (បំបែកដោយសញ្ញាក្បៀស)</string>
+    <string name="futox_sticker_sort">តម្រៀប</string>
+    <string name="futox_sticker_order_default">លំដាប់ដើម</string>
+    <string name="futox_sticker_order_size">ទំហំឯកសារ</string>
+    <string name="futox_sticker_order_format">ទម្រង់</string>
+    <string name="futox_sticker_send">ផ្ញើរូបភាព</string>
+    <string name="futox_sticker_editor_accepted">កម្មវិធីកែសម្រួលបានទទួលរូបភាព ប៉ុន្តែមិនបានបញ្ជាក់ការបញ្ជូន។</string>
+    <string name="futox_sticker_editor_unconfirmed">កម្មវិធីកែសម្រួលមិនបានបញ្ជាក់ការបញ្ជូន។</string>
+    <string name="futox_sticker_unsupported">កម្មវិធីកែសម្រួល ឬទម្រង់នេះមិនគាំទ្ររូបភាពស្ងៀមទេ។</string>
+    <string name="futox_sticker_pack_delete">លុបបណ្ដុំ? ស្ទីគ័រ និងលំដាប់ដើមនឹងនៅដដែល។</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Մաքրել որոնումը</string>
+    <string name="futox_sticker_panel_done">Պատրաստ է</string>
+    <string name="futox_sticker_panel_back">Վերադառնալ սթիքերներին</string>
+    <string name="futox_sticker_panel_finish_search">Ավարտեք որոնումը՝ սթիքերները դիտելու, ուղարկելու կամ կառավարելու համար։</string>
+    <string name="futox_sticker_panel_no_editor">Դիտեք սթիքերները։ Առաքման համար համապատասխան խմբագրիչ չկա։</string>
+    <string name="futox_sticker_panel_count">Սթիքերներ՝ %1$d</string>
+    <string name="futox_sticker_panel_empty">Դեռ սթիքերներ չկան։ Սկսելու համար ներմուծեք պատկեր։</string>
+    <string name="futox_sticker_panel_preview">Նախադիտել սթիքերը</string>
+    <string name="futox_sticker_panel_animated">Անիմացված</string>
+    <string name="futox_sticker_panel_standard_ready">Ստանդարտ պատկերի զետեղումը հասանելի է</string>
+    <string name="futox_sticker_panel_standard_unavailable">Ստանդարտ պատկերի զետեղումը հասանելի չէ</string>
+    <string name="futox_sticker_panel_native_ready">Instagram-ի նատիվ ուղին հասանելի է</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram-ի նատիվ ուղին հասանելի չէ</string>
+    <string name="futox_sticker_panel_native_note">Խմբագրիչի ընդունումը նշանակում է միայն մշակում, ոչ թե ստացողին հաստատված առաքում։</string>
+    <string name="futox_sticker_panel_native_send">Ուղարկել Instagram-ի նատիվ ուղով</string>
+    <string name="futox_sticker_panel_stop">Կանգնեցնել անիմացիան</string>
+    <string name="futox_sticker_panel_play">Նվագարկել անիմացիան</string>
+</resources>

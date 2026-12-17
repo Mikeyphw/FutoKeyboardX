@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Išvalyti paiešką</string>
+    <string name="futox_sticker_panel_done">Atlikta</string>
+    <string name="futox_sticker_panel_back">Grįžti prie lipdukų</string>
+    <string name="futox_sticker_panel_finish_search">Baikite paiešką, kad galėtumėte peržiūrėti, siųsti arba tvarkyti lipdukus.</string>
+    <string name="futox_sticker_panel_no_editor">Naršykite lipdukus. Nėra tinkamo redaktoriaus siuntimui.</string>
+    <string name="futox_sticker_panel_count">Lipdukai: %1$d</string>
+    <string name="futox_sticker_panel_empty">Lipdukų dar nėra. Norėdami pradėti, importuokite vaizdą.</string>
+    <string name="futox_sticker_panel_preview">Peržiūrėti lipduką</string>
+    <string name="futox_sticker_panel_animated">Animuotas</string>
+    <string name="futox_sticker_panel_standard_ready">Standartinis vaizdų įterpimas pasiekiamas</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standartinis vaizdų įterpimas nepasiekiamas</string>
+    <string name="futox_sticker_panel_native_ready">Integruotas Instagram siuntimas pasiekiamas</string>
+    <string name="futox_sticker_panel_native_unavailable">Integruotas Instagram siuntimas nepasiekiamas</string>
+    <string name="futox_sticker_panel_native_note">Redaktoriaus priėmimas reiškia tik apdorojimą, o ne patvirtintą pristatymą gavėjui.</string>
+    <string name="futox_sticker_panel_native_send">Siųsti integruotu Instagram būdu</string>
+    <string name="futox_sticker_panel_stop">Sustabdyti animaciją</string>
+    <string name="futox_sticker_panel_play">Leisti animaciją</string>
+</resources>

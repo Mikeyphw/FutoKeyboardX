@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Bildumen babeskopia</string>
+    <string name="futox_backup_warning">Babeskopiek eranskailu pribatuak eta gordetako sekuentziak zifratu gabeko fitxategi batean dituzte. Erabilera-historia, hartzaileen baimenak eta saioa hasteko kredentzialak kanpoan geratzen dira. Aukeratu helmuga fidagarri bat.</string>
+    <string name="futox_backup_cleanup">Garbitu falta diren erreferentziak</string>
+    <string name="futox_backup_cleanup_confirm">Falta diren elementuen erreferentziak eta utzitako babeskopien behin-behineko fitxategiak kendu? Lehendik dauden multimedia eta sekuentziak ez dira ezabatuko.</string>
+    <string name="futox_backup_done">Eragiketa osatu da</string>
+    <string name="futox_backup_working">Bildumak egiaztatzen edo transferitzen…</string>
+    <string name="futox_backup_failed">Eragiketa ez da osatu. Lehendik dauden datuak mantentzen dira; huts egindako leheneratzeak taldekatu gabeko eranskailuak utz ditzake. Egiaztatu fitxategia eta saiatu berriro berariaz.</string>
+    <string name="futox_backup_counts">Bildumak: %1$d · Sekuentziak: %2$d · Eranskailuak: %3$d · Jatorrizko multimediaren byteak: %4$d</string>
+    <string name="futox_backup_restore_confirm">Egiaztatutako bilduma hauek liburutegiarekin bateratu? Lehendik dauden erregistroak ez dira inoiz gainidazten; gatazkak baztertzen dira.</string>
+</resources>

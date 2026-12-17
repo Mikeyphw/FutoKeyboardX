@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">Saqlash</string>
+    <string name="futox_editor_preview">Oldindan ko‘rish</string>
+    <string name="futox_editor_invalid">Noto‘g‘ri kiritish</string>
+</resources>

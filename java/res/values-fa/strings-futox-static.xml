@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">برچسب‌ها (جداشده با ویرگول)</string>
+    <string name="futox_sticker_sort">مرتب‌سازی</string>
+    <string name="futox_sticker_order_default">ترتیب اصلی</string>
+    <string name="futox_sticker_order_size">اندازه فایل</string>
+    <string name="futox_sticker_order_format">قالب</string>
+    <string name="futox_sticker_send">ارسال تصویر</string>
+    <string name="futox_sticker_editor_accepted">ویرایشگر پذیرفت. تحویل به گیرنده تأیید نشده است.</string>
+    <string name="futox_sticker_editor_unconfirmed">ارسال تصویر توسط ویرایشگر تأیید نشد.</string>
+    <string name="futox_sticker_unsupported">این ویرایشگر یا قالب تصویر از درج تصویر ثابت پشتیبانی نمی‌کند.</string>
+    <string name="futox_sticker_pack_delete">این مجموعه حذف شود؟ استیکرهای اصلی و دنباله‌های ایموجی باقی می‌مانند.</string>
+</resources>

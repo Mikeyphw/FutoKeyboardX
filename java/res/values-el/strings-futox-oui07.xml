@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Ιδιωτικός αποθηκευτικός χώρος βιβλιοθήκης</string>
+    <string name="futox_backup_overview_loading">Ανάγνωση αποθηκευτικού χώρου βιβλιοθήκης…</string>
+    <string name="futox_backup_overview_unavailable">Η επισκόπηση αποθήκευσης δεν είναι διαθέσιμη. Ανανεώστε για νέα προσπάθεια.</string>
+    <string name="futox_backup_refresh">Ανανέωση επισκόπησης αποθήκευσης</string>
+    <string name="futox_backup_transfer_title">Δημιουργία αντιγράφων και επαναφορά</string>
+    <string name="futox_backup_maintenance_title">Συντήρηση αποθήκευσης</string>
+    <string name="futox_backup_summary_counts">Συλλογές: %1$d · Ακολουθίες: %2$d · Αυτοκόλλητα: %3$d</string>
+    <string name="futox_backup_summary_bytes">Αρχικά πολυμέσα: %1$s</string>
+    <string name="futox_backup_byte_limit">Χωρητικότητα πολυμέσων: %1$s από %2$s</string>
+    <string name="futox_backup_item_limit">Χωρητικότητα αυτοκόλλητων: %1$d από %2$d</string>
+    <string name="futox_backup_storage_scope">Μόνο τα αρχικά αρχεία πολυμέσων αυτοκόλλητων. Δεν πρόκειται για τον συνολικό χώρο της εφαρμογής ή τον ελεύθερο χώρο της συσκευής.</string>
+    <string name="futox_backup_missing_counts">Αναφορές που λείπουν: %1$d · Ορφανά μεταδεδομένα: %2$d · Πρόσφατα στοιχεία που λείπουν: %3$d</string>
+    <string name="futox_backup_restore_action">Επαναφορά αντιγράφου ασφαλείας</string>
+    <string name="futox_backup_review_title">Έλεγχος επαληθευμένου αντιγράφου ασφαλείας</string>
+    <string name="futox_backup_archive_contents">Περιεχόμενα αρχείου</string>
+    <string name="futox_backup_review_new">Νέες συλλογές: %1$d · Νέες ακολουθίες: %2$d · Νέα αυτοκόλλητα: %3$d</string>
+    <string name="futox_backup_review_existing">Ήδη αποθηκευμένα αυτοκόλλητα: %1$d</string>
+    <string name="futox_backup_review_bytes">Πρόσθετα αρχικά πολυμέσα: %1$s</string>
+    <string name="futox_backup_review_notice">Η επαναφορά συγχωνεύει το επαληθευμένο αρχείο χωρίς αντικατάσταση υπαρχουσών εγγραφών. Εάν αλλάξει η τοπική βιβλιοθήκη, επιλέξτε και ελέγξτε ξανά το αντίγραφο ασφαλείας.</string>
+    <string name="futox_backup_preparing">Προετοιμασία και επαλήθευση ιδιωτικού αρχείου…</string>
+    <string name="futox_backup_writing">Εγγραφή αντιγράφου ασφαλείας στο επιλεγμένο έγγραφο…</string>
+    <string name="futox_backup_verifying">Ανάγνωση και επαλήθευση επιλεγμένου αρχείου…</string>
+    <string name="futox_backup_restoring">Επαναφορά επαληθευμένων συλλογών…</string>
+    <string name="futox_backup_cleaning">Εκκαθάριση αναφορών που λείπουν και εγκαταλελειμμένων προσωρινών αρχείων…</string>
+    <string name="futox_backup_discarding">Απόρριψη προσωρινού ιδιωτικού αρχείου…</string>
+    <string name="futox_backup_busy_notice">Περιμένετε να ολοκληρωθεί η λειτουργία πριν φύγετε από αυτή την οθόνη. Το κλείδωμα της συσκευής ανακαλεί την πρόσβαση.</string>
+    <string name="futox_backup_transfer">Εγγράφηκαν %1$s από %2$s</string>
+    <string name="futox_backup_export_done">Το αντίγραφο ασφαλείας γράφτηκε στο επιλεγμένο έγγραφο.</string>
+    <string name="futox_backup_export_uncertain">Η δημιουργία αντιγράφου ασφαλείας δεν επιβεβαιώθηκε. Το επιλεγμένο έγγραφο μπορεί να είναι ελλιπές. Ελέγξτε το ή αφαιρέστε το μέσω του παρόχου εγγράφων.</string>
+    <string name="futox_backup_restore_uncertain">Η επαναφορά δεν επιβεβαιώθηκε. Τα υπάρχοντα δεδομένα δεν αντικαθίστανται, αλλά ενδέχεται να παραμείνουν νέα αυτοκόλλητα εκτός συλλογών. Ελέγξτε ξανά το αρχείο πριν από νέα προσπάθεια.</string>
+</resources>

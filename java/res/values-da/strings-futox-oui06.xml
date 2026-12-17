@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importér klistermærker</string>
+    <string name="futox_import_share_title">Importér delte billeder</string>
+    <string name="futox_import_choose">Vælg billeder</string>
+    <string name="futox_import_choose_notice">Vælg op til 16 PNG-, WebP-, JPEG- eller GIF-billeder. Du kan gennemgå destinationen før import.</string>
+    <string name="futox_import_review">Gennemgå (antal: %1$d)</string>
+    <string name="futox_import_share_notice">En anden app delte disse billeder. Intet billede åbnes eller importeres, før du bekræfter nedenfor.</string>
+    <string name="futox_import_review_notice">Billedets originale bytes bevares. Vælg en samling, eller importér uden at tilføje til en samling.</string>
+    <string name="futox_import_missing_pack">Den ønskede samling er ikke tilgængelig. Vælg udtrykkeligt en destination.</string>
+    <string name="futox_import_no_pack">Ingen samling</string>
+    <string name="futox_import_destination">Destination: %1$s</string>
+    <string name="futox_import_confirm">Importér (antal: %1$d)</string>
+    <string name="futox_import_running">Importerer billeder…</string>
+    <string name="futox_import_stopping">Stopper efter det aktuelle billede…</string>
+    <string name="futox_import_stop">Stop efter det aktuelle billede</string>
+    <string name="futox_import_progress">Behandlet: %1$d / %2$d</string>
+    <string name="futox_import_result">Importresultater</string>
+    <string name="futox_import_existing">Allerede i biblioteket</string>
+    <string name="futox_import_unconfirmed">Ikke bekræftet</string>
+    <string name="futox_import_remaining">Resterende</string>
+    <string name="futox_import_not_attempted">Ikke forsøgt</string>
+    <string name="futox_import_uncertain_notice">Nogle importer kunne ikke bekræftes. En original eller ændring af en samling kan allerede findes. Kontrollér klistermærkebiblioteket, før du prøver igen.</string>
+</resources>

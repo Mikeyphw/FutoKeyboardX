@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Urutan</string>
+    <string name="futox_seq_collections">Koleksi</string>
+    <string name="futox_seq_favorites">Favorit</string>
+    <string name="futox_seq_all">Semua</string>
+    <string name="futox_seq_new">Baru</string>
+    <string name="futox_seq_duplicate">Gandakan</string>
+    <string name="futox_seq_move">Pindahkan</string>
+    <string name="futox_seq_label">Label</string>
+    <string name="futox_seq_text">Teks</string>
+    <string name="futox_seq_share">Bagikan</string>
+    <string name="futox_seq_export">Ekspor</string>
+    <string name="futox_seq_manage">Kelola</string>
+</resources>

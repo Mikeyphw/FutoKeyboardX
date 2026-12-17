@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Tryggingskopi av samlingar</string>
+    <string name="futox_backup_warning">Tryggingskopiar inneheld private klistremerke og lagra sekvensar i ei ukryptert fil. Brukshistorikk, mottakarløyve og innloggingsopplysningar er ikkje med. Vel ein påliteleg lagringsstad.</string>
+    <string name="futox_backup_cleanup">Fjern referansar til manglande element</string>
+    <string name="futox_backup_cleanup_confirm">Fjerne referansar til manglande element og etterlatne mellombelse tryggingskopifiler? Eksisterande medium og sekvensar blir ikkje sletta.</string>
+    <string name="futox_backup_done">Operasjonen er fullført</string>
+    <string name="futox_backup_working">Kontrollerer eller overfører samlingar…</string>
+    <string name="futox_backup_failed">Operasjonen vart ikkje fullført. Eksisterande data blir bevarte; ei mislukka gjenoppretting kan etterlate klistremerke utan samling. Kontroller fila, og start sjølv eit nytt forsøk dersom det er aktuelt.</string>
+    <string name="futox_backup_counts">Samlingar: %1$d · Sekvensar: %2$d · Klistremerke: %3$d · Originalfiler: %4$d byte</string>
+    <string name="futox_backup_restore_confirm">Slå saman desse verifiserte samlingane med biblioteket? Eksisterande oppføringar blir aldri overskrivne; konfliktar blir avviste.</string>
+</resources>

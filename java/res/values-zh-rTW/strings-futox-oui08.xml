@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">此編輯器無法使用序列。</string>
+    <string name="futox_panel_retry">再試一次</string>
+    <string name="futox_panel_results">序列：%1$d</string>
+    <string name="futox_panel_finish_search">請結束搜尋後再插入或管理序列。</string>
+    <string name="futox_panel_no_history">此編輯器不紀錄新的序列使用歷史。</string>
+    <string name="futox_panel_history_failed">已插入，但無法更新最近使用紀錄。</string>
+    <string name="futox_panel_empty">尚無已儲存的序列。請先創建一個。</string>
+    <string name="futox_panel_insert">插入序列</string>
+    <string name="futox_panel_clear_confirm">清除最近使用的序列紀錄？已儲存的序列和我的最愛內容將保留。</string>
+    <string name="futox_panel_clear_search">清除序列搜尋</string>
+</resources>

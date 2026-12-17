@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Kolleksiyanın ehtiyat nüsxəsi</string>
+    <string name="futox_backup_warning">Ehtiyat nüsxələrində şəxsi stikerlər və saxlanmış ardıcıllıqlar şifrələnməmiş faylda olur. İstifadə tarixçəsi, alıcıların icazələri və giriş məlumatları daxil edilmir. Etibarlı təyinat seçin.</string>
+    <string name="futox_backup_cleanup">İtkin istinadları təmizlə</string>
+    <string name="futox_backup_cleanup_confirm">Çatışmayan elementlərə istinadlar və yarımçıq qalmış müvəqqəti ehtiyat nüsxə faylları silinsin? Mövcud media və ardıcıllıqlar silinməyəcək.</string>
+    <string name="futox_backup_done">Əməliyyat tamamlandı</string>
+    <string name="futox_backup_working">Kolleksiyalar yoxlanılır və ya köçürülür…</string>
+    <string name="futox_backup_failed">Əməliyyat tamamlanmadı. Mövcud məlumatlar saxlanılır; uğursuz bərpa qruplaşdırılmamış stikerlər qoya bilər. Faylı yoxlayın və açıq şəkildə yenidən cəhd edin.</string>
+    <string name="futox_backup_counts">Kolleksiyalar: %1$d · Ardıcıllıqlar: %2$d · Stikerlər: %3$d · Orijinal media baytları: %4$d</string>
+    <string name="futox_backup_restore_confirm">Yoxlanmış bu kolleksiyalar kitabxana ilə birləşdirilsin? Mövcud qeydlər heç vaxt üzərindən yazılmır; ziddiyyətlər rədd edilir.</string>
+</resources>

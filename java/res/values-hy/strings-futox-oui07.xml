@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Անձնական գրադարանի պահեստը</string>
+    <string name="futox_backup_overview_loading">Կարդացվում է գրադարանի պահեստը…</string>
+    <string name="futox_backup_overview_unavailable">Պահեստի ամփոփումը հասանելի չէ։ Թարմացրեք՝ կրկին փորձելու համար։</string>
+    <string name="futox_backup_refresh">Թարմացնել պահեստի ամփոփումը</string>
+    <string name="futox_backup_transfer_title">Պահուստավորում և վերականգնում</string>
+    <string name="futox_backup_maintenance_title">Պահեստի սպասարկում</string>
+    <string name="futox_backup_summary_counts">Հավաքածուներ՝ %1$d · Հաջորդականություններ՝ %2$d · Սթիքերներ՝ %3$d</string>
+    <string name="futox_backup_summary_bytes">Բնօրինակ մեդիա՝ %1$s</string>
+    <string name="futox_backup_byte_limit">Մեդիայի տարողությունը՝ %1$s / %2$s</string>
+    <string name="futox_backup_item_limit">Սթիքերների տարողությունը՝ %1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">Միայն սթիքերների բնօրինակ մեդիան։ Սա հավելվածի ընդհանուր պահեստը կամ սարքի ազատ տարածքը չէ։</string>
+    <string name="futox_backup_missing_counts">Բացակայող հղումներ՝ %1$d · Չկապակցված մետատվյալներ՝ %2$d · Բացակայող վերջին գրառումներ՝ %3$d</string>
+    <string name="futox_backup_restore_action">Վերականգնել պահուստային պատճենը</string>
+    <string name="futox_backup_review_title">Վերանայել ստուգված պահուստային պատճենը</string>
+    <string name="futox_backup_archive_contents">Արխիվի պարունակությունը</string>
+    <string name="futox_backup_review_new">Նոր հավաքածուներ՝ %1$d · Նոր հաջորդականություններ՝ %2$d · Նոր սթիքերներ՝ %3$d</string>
+    <string name="futox_backup_review_existing">Արդեն պահված սթիքերներ՝ %1$d</string>
+    <string name="futox_backup_review_bytes">Լրացուցիչ բնօրինակ մեդիա՝ %1$s</string>
+    <string name="futox_backup_review_notice">Վերականգնումը միավորում է ստուգված արխիվը՝ առանց առկա գրառումները վերագրելու։ Եթե տեղական գրադարանը փոխվել է, նորից ընտրեք և ստուգեք պահուստային պատճենը։</string>
+    <string name="futox_backup_preparing">Անձնական արխիվը պատրաստվում և ստուգվում է…</string>
+    <string name="futox_backup_writing">Պահուստային պատճենը գրվում է ընտրված փաստաթղթում…</string>
+    <string name="futox_backup_verifying">Ընտրված արխիվը կարդացվում և ստուգվում է…</string>
+    <string name="futox_backup_restoring">Վերականգնվում են ստուգված հավաքածուները…</string>
+    <string name="futox_backup_cleaning">Մաքրվում են բացակայող հղումներն ու լքված ժամանակավոր ֆայլերը…</string>
+    <string name="futox_backup_discarding">Հեռացվում է անձնական ժամանակավոր արխիվը…</string>
+    <string name="futox_backup_busy_notice">Սպասեք գործողության ավարտին՝ այս էկրանից դուրս գալուց առաջ։ Սարքի կողպումը չեղարկում է հասանելիությունը։</string>
+    <string name="futox_backup_transfer">Գրվել է %1$s՝ %2$s-ից</string>
+    <string name="futox_backup_export_done">Պահուստային պատճենը գրվեց ընտրված փաստաթղթում։</string>
+    <string name="futox_backup_export_uncertain">Պահուստավորումը չի հաստատվել։ Ընտրված փաստաթուղթը կարող է թերի լինել։ Ստուգեք կամ հեռացրեք այն փաստաթղթերի մատակարարի միջոցով։</string>
+    <string name="futox_backup_restore_uncertain">Վերականգնումը չի հաստատվել։ Առկա տվյալները չեն վերագրվում, սակայն կարող են մնալ նոր չխմբավորված սթիքերներ։ Կրկին փորձելուց առաջ նորից ստուգեք արխիվը։</string>
+</resources>

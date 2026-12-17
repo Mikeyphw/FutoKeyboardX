@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Цуглуулгын нөөц хуулбар</string>
+    <string name="futox_backup_warning">Нөөц хуулбар нь хувийн наалт болон хадгалсан дарааллыг шифрлээгүй файлд агуулна. Ашиглалтын түүх, хүлээн авагчийн зөвшөөрөл, нэвтрэх мэдээллийг оруулахгүй. Найдвартай хадгалах байршил сонгоно уу.</string>
+    <string name="futox_backup_cleanup">Алга болсон холбоосыг цэвэрлэх</string>
+    <string name="futox_backup_cleanup_confirm">Байхгүй болсон зүйлсийн холбоос болон орхигдсон нөөцлөлтийн түр файлуудыг устгах уу? Одоо байгаа медиа болон дарааллууд устахгүй.</string>
+    <string name="futox_backup_done">Үйлдэл дууслаа</string>
+    <string name="futox_backup_working">Цуглуулгыг шалгаж эсвэл шилжүүлж байна…</string>
+    <string name="futox_backup_failed">Үйлдэл дуусаагүй. Одоо байгаа өгөгдөл хадгалагдана; амжилтгүй сэргээхэд бүлэглээгүй стикер үлдэж болзошгүй. Файлыг шалгаад өөрөө дахин оролдоно уу.</string>
+    <string name="futox_backup_counts">Цуглуулга: %1$d · Дараалал: %2$d · Наалт: %3$d · Эх медиа байт: %4$d</string>
+    <string name="futox_backup_restore_confirm">Баталгаажуулсан эдгээр цуглуулгыг сантай нэгтгэх үү? Одоо байгаа бүртгэлийг хэзээ ч дарж бичихгүй; зөрчлийг хүлээн авахгүй.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">مساحة تخزين المكتبة الخاصة</string>
+    <string name="futox_backup_overview_loading">جارٍ قراءة مساحة تخزين المكتبة…</string>
+    <string name="futox_backup_overview_unavailable">ملخص التخزين غير متاح. حدّثه لإعادة المحاولة.</string>
+    <string name="futox_backup_refresh">تحديث ملخص التخزين</string>
+    <string name="futox_backup_transfer_title">النسخ الاحتياطي والاستعادة</string>
+    <string name="futox_backup_maintenance_title">صيانة التخزين</string>
+    <string name="futox_backup_summary_counts">المجموعات: %1$d · التسلسلات: %2$d · الملصقات: %3$d</string>
+    <string name="futox_backup_summary_bytes">الوسائط الأصلية: %1$s</string>
+    <string name="futox_backup_byte_limit">سعة الوسائط: %1$s من %2$s</string>
+    <string name="futox_backup_item_limit">سعة الملصقات: %1$d من %2$d</string>
+    <string name="futox_backup_storage_scope">وسائط الملصقات الأصلية فقط. لا يمثل ذلك إجمالي مساحة التطبيق أو المساحة الحرة على الجهاز.</string>
+    <string name="futox_backup_missing_counts">المراجع المفقودة: %1$d · البيانات الوصفية بلا عناصر: %2$d · الإدخالات الحديثة المفقودة: %3$d</string>
+    <string name="futox_backup_restore_action">استعادة نسخة احتياطية</string>
+    <string name="futox_backup_review_title">مراجعة النسخة الاحتياطية التي تم التحقق منها</string>
+    <string name="futox_backup_archive_contents">محتويات الأرشيف</string>
+    <string name="futox_backup_review_new">المجموعات الجديدة: %1$d · التسلسلات الجديدة: %2$d · الملصقات الجديدة: %3$d</string>
+    <string name="futox_backup_review_existing">الملصقات المخزنة بالفعل: %1$d</string>
+    <string name="futox_backup_review_bytes">الوسائط الأصلية الإضافية: %1$s</string>
+    <string name="futox_backup_review_notice">تدمج الاستعادة الأرشيف الذي تم التحقق منه دون استبدال السجلات الموجودة. إذا تغيرت المكتبة المحلية، اختر النسخة الاحتياطية وراجعها من جديد.</string>
+    <string name="futox_backup_preparing">جارٍ إعداد الأرشيف الخاص والتحقق منه…</string>
+    <string name="futox_backup_writing">جارٍ كتابة النسخة الاحتياطية في المستند المحدد…</string>
+    <string name="futox_backup_verifying">جارٍ قراءة الأرشيف المحدد والتحقق منه…</string>
+    <string name="futox_backup_restoring">جارٍ استعادة المجموعات التي تم التحقق منها…</string>
+    <string name="futox_backup_cleaning">جارٍ تنظيف المراجع المفقودة والملفات المؤقتة المهجورة…</string>
+    <string name="futox_backup_discarding">جارٍ التخلص من الأرشيف الخاص المؤقت…</string>
+    <string name="futox_backup_busy_notice">انتظر انتهاء هذه العملية قبل مغادرة الشاشة. يؤدي قفل الجهاز إلى إلغاء الوصول.</string>
+    <string name="futox_backup_transfer">تمت كتابة %1$s من %2$s</string>
+    <string name="futox_backup_export_done">كُتبت النسخة الاحتياطية في المستند المحدد.</string>
+    <string name="futox_backup_export_uncertain">لم يتم تأكيد النسخ الاحتياطي. قد يكون المستند المحدد غير مكتمل. تحقق منه أو أزله باستخدام مزود المستندات.</string>
+    <string name="futox_backup_restore_uncertain">لم يتم تأكيد الاستعادة. لا تُستبدل البيانات الموجودة، ولكن قد تبقى ملصقات جديدة خارج المجموعات. راجع الأرشيف مرة أخرى قبل إعادة المحاولة.</string>
+</resources>

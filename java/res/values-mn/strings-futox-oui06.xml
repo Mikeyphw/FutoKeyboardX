@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Наалт импортлох</string>
+    <string name="futox_import_share_title">Хуваалцсан зургийг импортлох</string>
+    <string name="futox_import_choose">Зураг сонгох</string>
+    <string name="futox_import_choose_notice">16 хүртэл PNG, WebP, JPEG эсвэл GIF зураг сонгоно уу. Импортлохын өмнө хадгалах газрыг хянаж болно.</string>
+    <string name="futox_import_review">Хянах (тоо: %1$d)</string>
+    <string name="futox_import_share_notice">Өөр апп эдгээр зургийг хуваалцсан. Доор баталгаажуулах хүртэл ямар ч зураг нээхгүй, импортлохгүй.</string>
+    <string name="futox_import_review_notice">Эх зургийн байтууд хадгалагдана. Цуглуулга сонгох эсвэл цуглуулгад нэмэлгүй импортолно уу.</string>
+    <string name="futox_import_missing_pack">Хүссэн цуглуулга боломжгүй. Хадгалах газрыг тодорхой сонгоно уу.</string>
+    <string name="futox_import_no_pack">Цуглуулга байхгүй</string>
+    <string name="futox_import_destination">Хадгалах газар: %1$s</string>
+    <string name="futox_import_confirm">Импортлох (тоо: %1$d)</string>
+    <string name="futox_import_running">Зургийг импортлож байна…</string>
+    <string name="futox_import_stopping">Одоогийн зургийн дараа зогсоож байна…</string>
+    <string name="futox_import_stop">Одоогийн зургийн дараа зогсоох</string>
+    <string name="futox_import_progress">Боловсруулсан: %1$d / %2$d</string>
+    <string name="futox_import_result">Импортын үр дүн</string>
+    <string name="futox_import_existing">Санд аль хэдийн байна</string>
+    <string name="futox_import_unconfirmed">Баталгаажаагүй</string>
+    <string name="futox_import_remaining">Үлдсэн</string>
+    <string name="futox_import_not_attempted">Оролдоогүй</string>
+    <string name="futox_import_uncertain_notice">Зарим импортыг баталгаажуулж чадсангүй. Эх файл эсвэл цуглуулгын өөрчлөлт аль хэдийн байж болзошгүй. Дахин оролдохын өмнө стикерийн санг шалгана уу.</string>
+</resources>

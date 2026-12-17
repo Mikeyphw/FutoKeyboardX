@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Opslag van privébibliotheek</string>
+    <string name="futox_backup_overview_loading">Bibliotheekopslag lezen…</string>
+    <string name="futox_backup_overview_unavailable">Opslagoverzicht niet beschikbaar. Vernieuw om het opnieuw te proberen.</string>
+    <string name="futox_backup_refresh">Opslagoverzicht vernieuwen</string>
+    <string name="futox_backup_transfer_title">Back-up en herstel</string>
+    <string name="futox_backup_maintenance_title">Opslagonderhoud</string>
+    <string name="futox_backup_summary_counts">Verzamelingen: %1$d · Reeksen: %2$d · Stickers: %3$d</string>
+    <string name="futox_backup_summary_bytes">Originele media: %1$s</string>
+    <string name="futox_backup_byte_limit">Mediacapaciteit: %1$s van %2$s</string>
+    <string name="futox_backup_item_limit">Stickercapaciteit: %1$d van %2$d</string>
+    <string name="futox_backup_storage_scope">Alleen originele stickermedia. Dit is niet de totale app-opslag of de vrije ruimte op het apparaat.</string>
+    <string name="futox_backup_missing_counts">Ontbrekende verwijzingen: %1$d · Verweesde metagegevens: %2$d · Ontbrekende recente items: %3$d</string>
+    <string name="futox_backup_restore_action">Back-up terugzetten</string>
+    <string name="futox_backup_review_title">Gecontroleerde back-up beoordelen</string>
+    <string name="futox_backup_archive_contents">Archiefinhoud</string>
+    <string name="futox_backup_review_new">Nieuwe verzamelingen: %1$d · Nieuwe reeksen: %2$d · Nieuwe stickers: %3$d</string>
+    <string name="futox_backup_review_existing">Al opgeslagen stickers: %1$d</string>
+    <string name="futox_backup_review_bytes">Extra originele media: %1$s</string>
+    <string name="futox_backup_review_notice">Bij herstel wordt het gecontroleerde archief samengevoegd zonder bestaande items te overschrijven. Als de lokale bibliotheek verandert, selecteer en controleer de back-up dan opnieuw.</string>
+    <string name="futox_backup_preparing">Privéarchief voorbereiden en controleren…</string>
+    <string name="futox_backup_writing">Back-up naar het geselecteerde document schrijven…</string>
+    <string name="futox_backup_verifying">Geselecteerd archief lezen en controleren…</string>
+    <string name="futox_backup_restoring">Gecontroleerde verzamelingen herstellen…</string>
+    <string name="futox_backup_cleaning">Ontbrekende verwijzingen en achtergebleven tijdelijke bestanden opruimen…</string>
+    <string name="futox_backup_discarding">Tijdelijk privéarchief verwijderen…</string>
+    <string name="futox_backup_busy_notice">Wacht tot deze bewerking is voltooid voordat je dit scherm verlaat. Het vergrendelen van het apparaat trekt de toegang in.</string>
+    <string name="futox_backup_transfer">Geschreven: %1$s van %2$s</string>
+    <string name="futox_backup_export_done">Back-up is naar het geselecteerde document geschreven.</string>
+    <string name="futox_backup_export_uncertain">Back-up niet bevestigd. Het geselecteerde document kan onvolledig zijn. Controleer of verwijder het via je documentprovider.</string>
+    <string name="futox_backup_restore_uncertain">Herstel niet bevestigd. Bestaande gegevens worden niet overschreven, maar nieuwe stickers zonder verzameling kunnen achterblijven. Controleer het archief opnieuw voordat je het opnieuw probeert.</string>
+</resources>

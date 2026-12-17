@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">רצפים</string>
+    <string name="futox_seq_collections">אוספים</string>
+    <string name="futox_seq_favorites">מועדפים</string>
+    <string name="futox_seq_all">הכול</string>
+    <string name="futox_seq_new">חדש</string>
+    <string name="futox_seq_duplicate">שכפול</string>
+    <string name="futox_seq_move">העברה</string>
+    <string name="futox_seq_label">תווית</string>
+    <string name="futox_seq_text">טקסט</string>
+    <string name="futox_seq_share">שיתוף</string>
+    <string name="futox_seq_export">ייצוא</string>
+    <string name="futox_seq_manage">ניהול</string>
+</resources>

@@ -1,0 +1,254 @@
+name: FutoKeyboardX compatibility qualification
+on:
+  workflow_call:
+    inputs:
+      source:
+        required: true
+        type: string
+      checkout_ref:
+        required: true
+        type: string
+      upstream:
+        required: true
+        type: boolean
+      profile:
+        required: true
+        type: string
+      api:
+        required: true
+        type: number
+      shared_sha:
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  GIT_TERMINAL_PROMPT: "0"
+defaults:
+  run:
+    shell: bash {0}
+jobs:
+  collection-instrumentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      manifest_sha256: ${{ steps.seal_evidence.outputs.manifest_sha256 }}
+    env:
+      EXPECTED_SHA: ${{ inputs.source }}
+      SHARED_BUILD_SHA: ${{ inputs.shared_sha }}
+      FUTOX_COMPAT_PROFILE: ${{ inputs.profile }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.checkout_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: inputs.upstream
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Import exact scheduled candidate
+        if: inputs.upstream
+        run: |
+          set -euo pipefail
+          python3 futox/sync/upstream.py import "$RUNNER_TEMP/futox-candidate" --expected-candidate "$EXPECTED_SHA"
+          git checkout --detach "$EXPECTED_SHA"
+      - name: Validate fixed compatibility profile
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          python3 -B futox/sync/collection_profiles.py | grep -Fx "api=$PROFILE_API"
+        env:
+          PROFILE_API: ${{ inputs.api }}
+      - name: Prepare exact instrumented source and toolchain
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/futox-collection-gradle"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\n' "$JAVA_HOME" "$GRADLE_USER_HOME" >> "$GITHUB_ENV"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          python3 -B futox/sync/android_sdk.py
+          python3 -B futox/sync/build_inputs.py --initialize --output "$RUNNER_TEMP/collection-inputs.json"
+      - name: Download exact same-attempt shared APK build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build
+      - name: Restore and verify shared APK pair without compiling
+        run: |
+          set -euo pipefail
+          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
+          python3 -B futox/sync/collection_build.py restore "$RUNNER_TEMP" "$RUNNER_TEMP/collection-shared-build" "$SHARED_BUILD_SHA"
+      - name: Discover SDK system-image revision
+        id: sdk_image
+        run: python3 -B futox/sync/collection_cache.py image-key
+      - name: Restore immutable SDK image only
+        id: sdk_image_restore
+        if: steps.sdk_image.outputs.key != ''
+        uses: actions/cache/restore@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
+      - name: Verify cached system-image bytes
+        if: steps.sdk_image.outputs.key != ''
+        env:
+          CACHE_MATCH: ${{ steps.sdk_image_restore.outputs.cache-matched-key }}
+        run: python3 -B futox/sync/collection_cache.py image-verify
+      - name: Require KVM, SDK image and sufficient AVD storage
+        run: bash futox/sync/collection-instrumentation.sh preflight
+      - name: Snapshot SDK image before emulator startup
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        run: python3 -B futox/sync/collection_cache.py image-snapshot
+      - name: Save verified SDK image, never AVD state
+        if: steps.sdk_image.outputs.key != '' && steps.sdk_image_restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+        with:
+          path: |
+            ${{ steps.sdk_image.outputs.path }}
+            ${{ steps.sdk_image.outputs.manifest }}
+          key: ${{ steps.sdk_image.outputs.key }}
+      - name: Execute isolated collection scenarios on a fresh compatibility emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: ${{ inputs.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 3072M
+          force-avd-creation: true
+          avd-name: futox-collection-hf16-1
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run
+      - name: Decide fresh emulator recovery
+        id: admission_recovery
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/collection-evidence"
+          case "$(cat "$evidence/state.txt")" in
+            EXECUTED)
+              printf 'retry=false\n' >> "$GITHUB_OUTPUT"
+              ;;
+            INFRASTRUCTURE_BLOCKED)
+              test ! -e "$evidence/test-started.txt"
+              test ! -e "$evidence/direct-execution"
+              test ! -e build/outputs/androidTest-results/connected
+              printf 'retry=true\n' >> "$GITHUB_OUTPUT"
+              ;;
+            *) echo "Unexpected instrumentation state" >&2; exit 1 ;;
+          esac
+      - name: Recover one fresh AOSP emulator after blocked admission
+        if: steps.admission_recovery.outputs.retry == 'true'
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: ${{ inputs.api }}
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 4096M
+          disk-size: 3072M
+          force-avd-creation: true
+          avd-name: futox-collection-hf16-2
+          emulator-port: 5554
+          emulator-boot-timeout: 600
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -wipe-data -noaudio -no-boot-anim -camera-back none -camera-front none -accel on
+          script: bash futox/sync/collection-instrumentation.sh run 2
+      - name: Independently verify isolated scenarios, reset evidence, APKs and source inputs
+        run: bash futox/sync/collection-instrumentation.sh verify
+      - name: Seal exact APK pair and verified evidence
+        id: seal_evidence
+        run: |
+          set -euo pipefail
+          python3 -B futox/sync/collection_evidence.py seal "$RUNNER_TEMP" "$RUNNER_TEMP/collection-qualified"
+          digest=$(sha256sum "$RUNNER_TEMP/collection-qualified/manifest.json" | cut -d' ' -f1)
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest_sha256=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Transfer qualification inputs to independent verifier
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-qualification-${{ inputs.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/collection-qualified/
+            !${{ runner.temp }}/collection-qualified/build/**
+          if-no-files-found: error
+          compression-level: 0
+      - name: Retain collection instrumentation reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-instrumentation-diagnostics-${{ inputs.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/collection-evidence/
+            ${{ runner.temp }}/collection-inputs.json
+            ${{ runner.temp }}/collection-post-inputs.json
+          if-no-files-found: warn
+
+  collection-evidence:
+    needs: collection-instrumentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED_SHA: ${{ inputs.source }}
+      SHARED_BUILD_SHA: ${{ inputs.shared_sha }}
+      FUTOX_COMPAT_PROFILE: ${{ inputs.profile }}
+      PRODUCER_MANIFEST_SHA: ${{ needs.collection-instrumentation.outputs.manifest_sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ inputs.checkout_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        if: inputs.upstream
+        with:
+          name: sync-candidate
+          path: ${{ runner.temp }}/futox-candidate
+      - name: Import exact scheduled candidate
+        if: inputs.upstream
+        run: |
+          set -euo pipefail
+          python3 futox/sync/upstream.py import "$RUNNER_TEMP/futox-candidate" --expected-candidate "$EXPECTED_SHA"
+          git checkout --detach "$EXPECTED_SHA"
+      - name: Download same-run and same-attempt qualification evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-qualification-${{ inputs.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-qualified
+      - name: Download original shared APK artifact for independent replay
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: collection-shared-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-shared-build
+      - name: Independently reverify source, APKs and every raw scenario
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ "$PRODUCER_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SHARED_BUILD_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ -x "$JAVA_HOME_21_X64/bin/java" ]]
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt" || ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'build-tools;35.0.0'
+          fi
+          python3 -B futox/sync/collection_build.py attach "$RUNNER_TEMP/collection-qualified" "$RUNNER_TEMP/collection-shared-build" "$SHARED_BUILD_SHA"
+          python3 -B futox/sync/collection_evidence.py verify "$RUNNER_TEMP/collection-qualified" "$PRODUCER_MANIFEST_SHA" "$RUNNER_TEMP/collection-independent-receipt.json"
+      - name: Retain independent verification receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: collection-independent-verification-${{ inputs.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-independent-receipt.json
+          if-no-files-found: error

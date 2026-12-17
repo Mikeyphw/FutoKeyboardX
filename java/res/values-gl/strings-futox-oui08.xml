@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">As secuencias non están dispoñibles para este editor.</string>
+    <string name="futox_panel_retry">Tentar de novo</string>
+    <string name="futox_panel_results">Secuencias: %1$d</string>
+    <string name="futox_panel_finish_search">Remate a busca para inserir ou xestionar secuencias.</string>
+    <string name="futox_panel_no_history">Non se rexistra o novo uso de secuencias neste editor.</string>
+    <string name="futox_panel_history_failed">Inserida, mais non se puido actualizar o historial recente.</string>
+    <string name="futox_panel_empty">Non hai secuencias gardadas. Cree unha para comezar.</string>
+    <string name="futox_panel_insert">Inserir secuencia</string>
+    <string name="futox_panel_clear_confirm">Limpar o historial recente de secuencias? Consérvanse as secuencias gardadas e os favoritos.</string>
+    <string name="futox_panel_clear_search">Limpar a busca de secuencias</string>
+</resources>

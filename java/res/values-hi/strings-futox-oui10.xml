@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram एकीकरण</string>
+    <string name="futox_ig_status_hide">एकीकरण का विवरण छिपाएँ</string>
+    <string name="futox_ig_status_details">एकीकरण का विवरण</string>
+    <string name="futox_ig_status_reviewed_version">समीक्षित Instagram संस्करण: %1$s</string>
+    <string name="futox_ig_status_requirements">नेटिव भेजने के लिए Android 13 या नया संस्करण, समीक्षित बिल्ड और HookLab एकीकरण सक्षम वाला उपयुक्त निजी संदेश संपादक आवश्यक है। किसी बदलाव के बाद उस चैट में स्टिकर पैनल फिर खोलें।</string>
+    <string name="futox_ig_status_no_fallback">मानक और नेटिव डिलीवरी स्वतंत्र हैं। अपने आप दोबारा कोशिश नहीं की जाती और न ही दूसरा तरीका अपनाया जाता है।</string>
+    <string name="futox_ig_status_not_instagram">सक्रिय संपादक Instagram नहीं है।</string>
+    <string name="futox_ig_status_api">नेटिव प्रेषण के लिए Android 13 या बाद का संस्करण चाहिए।</string>
+    <string name="futox_ig_status_not_advertised">इस संपादक ने नेटिव स्टिकर समर्थन घोषित नहीं किया है। सहायक एकीकरण जाँचें और योग्य DM में पैनल फिर खोलें।</string>
+    <string name="futox_ig_status_invalid_session">नेटिव संपादक सत्र गुम या अमान्य है। वर्तमान DM में पैनल फिर खोलें।</string>
+    <string name="futox_ig_status_build">स्थापित बिल्ड का समीक्षित Instagram बिल्ड से सत्यापन नहीं हो सका। नेटिव प्रेषण अक्षम रहेगा।</string>
+    <string name="futox_ig_status_stale">संपादक सत्र बदल गया है या समाप्त हो गया है। वर्तमान चैट में स्टिकर पैनल फिर खोलें।</string>
+    <string name="futox_ig_status_ready">नेटिव संपादक की क्षमता सत्यापित है। प्रेषण की समीक्षा के लिए योग्य मूल फ़ाइल चुनें।</string>
+    <string name="futox_ig_status_media_animated">नेटिव प्रेषण एनिमेटेड मूल फ़ाइलों का समर्थन नहीं करता। स्थिर PNG या WebP चुनें।</string>
+    <string name="futox_ig_status_media_format">नेटिव प्रेषण के लिए मूल स्थिर PNG या WebP चाहिए।</string>
+    <string name="futox_ig_status_media_size">यह मूल फ़ाइल नेटिव मार्ग की 8 MiB सीमा से बड़ी है।</string>
+    <string name="futox_ig_status_media_dimensions">यह मूल फ़ाइल नेटिव मार्ग की प्रति किनारा 2048 पिक्सेल की सीमा से बड़ी है।</string>
+    <string name="futox_ig_status_media_ready">मूल फ़ॉर्मैट, आयाम और आकार नेटिव मार्ग की सीमाओं के अनुरूप हैं।</string>
+    <string name="futox_ig_status_standard_editor">कोई योग्य संपादक उपलब्ध नहीं है। खोज पूरी करें या टेक्स्ट फ़ील्ड में पैनल फिर खोलें।</string>
+    <string name="futox_ig_status_standard_api">मानक चित्र सम्मिलन के लिए Android 7.1 या बाद का संस्करण चाहिए।</string>
+    <string name="futox_ig_status_standard_format">मानक चित्र सम्मिलन के लिए यह मूल फ़ॉर्मैट समर्थित नहीं है।</string>
+    <string name="futox_ig_status_standard_profile">यह संपादक प्रोफ़ाइल एनिमेशन या GIF सम्मिलन का समर्थन नहीं करती।</string>
+    <string name="futox_ig_status_standard_exact">इस संपादक को मूल एनिमेटेड चित्र का MIME प्रकार स्पष्ट रूप से घोषित करना होगा।</string>
+    <string name="futox_ig_status_standard_mime">इस संपादक ने मूल चित्र के MIME प्रकार के समर्थन की घोषणा नहीं की है।</string>
+    <string name="futox_ig_status_result_native_accepted">संपादक ने नेटिव अनुरोध को संसाधित करने के लिए स्वीकार किया है। सहयोगी ऐप की प्रतिक्रिया देखें; प्राप्तकर्ता तक पहुँचने की पुष्टि नहीं हुई है।</string>
+    <string name="futox_ig_status_result_rejected">संपादक ने अनुरोध अस्वीकार किया। कोई स्वचालित पुनः प्रयास या वैकल्पिक मार्ग नहीं आज़माया गया।</string>
+    <string name="futox_ig_status_result_unsupported">चुना हुआ मार्ग अब समर्थित नहीं है। पैनल फिर खोलें और संगतता की समीक्षा करें।</string>
+    <string name="futox_ig_status_result_invalid">मूल फ़ाइल या उसे भेजने की अनुमति सत्यापित नहीं हो सकी। स्वयं अगला प्रयास करने से पहले स्टिकर की समीक्षा करें।</string>
+    <string name="futox_ig_status_result_error">भेजने के परिणाम की पुष्टि नहीं हो सकी। स्वयं फिर प्रयास करने से पहले चैट जाँचें।</string>
+    <string name="futox_ig_status_prepare_failed">मूल फ़ाइल को भेजने के लिए तैयार नहीं किया जा सका। संपादक को कोई अनुरोध नहीं किया गया। स्टिकर की समीक्षा करें और उचित होने पर स्वयं फिर से प्रयास करें।</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">ষ্টিকাৰ আমদানি কৰক</string>
+    <string name="futox_import_share_title">শ্বেয়াৰ কৰা ছবি আমদানি কৰক</string>
+    <string name="futox_import_choose">ছবি বাছক</string>
+    <string name="futox_import_choose_notice">সৰ্বাধিক 16 খন PNG, WebP, JPEG বা GIF ছবি বাছক। আমদানিৰ আগতে গন্তব্য পৰ্যালোচনা কৰিব পাৰে।</string>
+    <string name="futox_import_review">পৰ্যালোচনা কৰক (সংখ্যা: %1$d)</string>
+    <string name="futox_import_share_notice">আন এটা এপে এই ছবিসমূহ শ্বেয়াৰ কৰিছে। তলত নিশ্চিত নকৰালৈকে কোনো ছবি খোলা বা আমদানি কৰা নহ’ব।</string>
+    <string name="futox_import_review_notice">মূল ছবিৰ বাইট সংৰক্ষণ কৰা হয়। সংগ্ৰহ বাছনি কৰক বা কোনো সংগ্ৰহত যোগ নিদিয়াকৈ আমদানি কৰক।</string>
+    <string name="futox_import_missing_pack">অনুৰোধ কৰা সংগ্ৰহটো উপলব্ধ নহয়। গন্তব্য স্পষ্টকৈ বাছক।</string>
+    <string name="futox_import_no_pack">কোনো সংগ্ৰহ নাই</string>
+    <string name="futox_import_destination">গন্তব্য: %1$s</string>
+    <string name="futox_import_confirm">আমদানি কৰক (সংখ্যা: %1$d)</string>
+    <string name="futox_import_running">ছবি আমদানি কৰি থকা হৈছে…</string>
+    <string name="futox_import_stopping">বৰ্তমানৰ ছবিখনৰ পিছত ৰখোৱা হৈছে…</string>
+    <string name="futox_import_stop">বৰ্তমানৰ ছবিখনৰ পিছত ৰওক</string>
+    <string name="futox_import_progress">প্ৰক্ৰিয়াকৃত: %1$d / %2$d</string>
+    <string name="futox_import_result">আমদানিৰ ফলাফল</string>
+    <string name="futox_import_existing">লাইব্ৰেৰীত ইতিমধ্যে আছে</string>
+    <string name="futox_import_unconfirmed">নিশ্চিত হোৱা নাই</string>
+    <string name="futox_import_remaining">বাকী</string>
+    <string name="futox_import_not_attempted">চেষ্টা কৰা হোৱা নাই</string>
+    <string name="futox_import_uncertain_notice">কিছুমান আমদানি নিশ্চিত কৰিব পৰা নগ’ল। মূল ফাইল বা সংগ্ৰহৰ পৰিৱৰ্তন ইতিমধ্যে থাকিব পাৰে। পুনৰ চেষ্টাৰ আগতে ষ্টিকাৰ লাইব্ৰেৰী পৰীক্ষা কৰক।</string>
+</resources>

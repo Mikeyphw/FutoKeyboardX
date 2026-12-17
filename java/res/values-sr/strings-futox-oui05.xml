@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Детаљи налепнице</string>
+    <string name="futox_sticker_selected">Изабрано: %1$d</string>
+    <string name="futox_sticker_select">Изабери налепницу</string>
+    <string name="futox_sticker_select_all">Изабери видљиве</string>
+    <string name="futox_sticker_batch_actions">Радње избора</string>
+    <string name="futox_sticker_batch_favorite">Додај у омиљено</string>
+    <string name="futox_sticker_batch_unfavorite">Уклони из омиљеног</string>
+    <string name="futox_sticker_batch_add">Додај у колекцију</string>
+    <string name="futox_sticker_batch_remove">Уклони из ове колекције</string>
+    <string name="futox_sticker_batch_remove_confirm">Уклонити изабране ставке из ове збирке? Оригинали остају. Изабрано: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Трајно обрисати изабране оригинале и њихове метаподатке? Налепнице се бришу једна по једна и брисање се не може опозвати. Изабрано: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Напредак брисања: %1$d / %2$d. Поново отворите библиотеку да проверите преостале налепнице.</string>
+    <string name="futox_sticker_play">Покрени анимацију</string>
+    <string name="futox_sticker_stop">Заустави преглед</string>
+    <string name="futox_sticker_animation_unavailable">Анимирани преглед није доступан на овом уређају.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Бајтови: %4$d · Кадрови: %5$d</string>
+    <string name="futox_sticker_pack_count">Налепнице: %1$d</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">စတစ်ကာများ တင်သွင်းရန်</string>
+    <string name="futox_import_share_title">မျှဝေထားသော ပုံများ တင်သွင်းရန်</string>
+    <string name="futox_import_choose">ပုံများရွေးရန်</string>
+    <string name="futox_import_choose_notice">PNG, WebP, JPEG သို့မဟုတ် GIF ပုံ 16 ပုံအထိ ရွေးပါ။ တင်သွင်းခြင်းမပြုမီ သိမ်းမည့်နေရာကို သုံးသပ်နိုင်သည်။</string>
+    <string name="futox_import_review">သုံးသပ်ရန် (အရေအတွက်: %1$d)</string>
+    <string name="futox_import_share_notice">အခြားအက်ပ်တစ်ခုက ဤပုံများကို မျှဝေထားသည်။ အောက်တွင် အတည်မပြုမချင်း မည်သည့်ပုံကိုမျှ ဖွင့်ခြင်း သို့မဟုတ် တင်သွင်းခြင်း မပြုလုပ်ပါ။</string>
+    <string name="futox_import_review_notice">မူရင်းပုံ၏ ဘိုက်များကို ထိန်းသိမ်းထားသည်။ စုစည်းမှုတစ်ခုကို ရွေးပါ သို့မဟုတ် စုစည်းမှုတွင် မထည့်ဘဲ တင်သွင်းပါ။</string>
+    <string name="futox_import_missing_pack">တောင်းဆိုထားသော စုစည်းမှုကို မရနိုင်ပါ။ သိမ်းမည့်နေရာကို အတိအကျ ရွေးပါ။</string>
+    <string name="futox_import_no_pack">စုစည်းမှုမရှိ</string>
+    <string name="futox_import_destination">သိမ်းမည့်နေရာ: %1$s</string>
+    <string name="futox_import_confirm">တင်သွင်းရန် (အရေအတွက်: %1$d)</string>
+    <string name="futox_import_running">ပုံများ တင်သွင်းနေသည်…</string>
+    <string name="futox_import_stopping">လက်ရှိပုံပြီးနောက် ရပ်နေသည်…</string>
+    <string name="futox_import_stop">လက်ရှိပုံပြီးနောက် ရပ်ရန်</string>
+    <string name="futox_import_progress">လုပ်ဆောင်ပြီး: %1$d / %2$d</string>
+    <string name="futox_import_result">တင်သွင်းမှုရလဒ်များ</string>
+    <string name="futox_import_existing">စာကြည့်တိုက်တွင် ရှိပြီးသား</string>
+    <string name="futox_import_unconfirmed">အတည်မပြုရသေး</string>
+    <string name="futox_import_remaining">ကျန်ရှိ</string>
+    <string name="futox_import_not_attempted">မကြိုးစားရသေးပါ</string>
+    <string name="futox_import_uncertain_notice">တင်သွင်းမှုအချို့ကို အတည်မပြုနိုင်ခဲ့ပါ။ မူရင်းဖိုင် သို့မဟုတ် စုစည်းမှု ပြောင်းလဲချက် ရှိပြီးသား ဖြစ်နိုင်သည်။ ပြန်မကြိုးစားမီ စတစ်ကာစာကြည့်တိုက်ကို စစ်ဆေးပါ။</string>
+</resources>

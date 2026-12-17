@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Тэгі (праз коску)</string>
+    <string name="futox_sticker_sort">Сартаваць</string>
+    <string name="futox_sticker_order_default">Зыходны парадак</string>
+    <string name="futox_sticker_order_size">Памер файла</string>
+    <string name="futox_sticker_order_format">Фармат</string>
+    <string name="futox_sticker_send">Адправіць выяву</string>
+    <string name="futox_sticker_editor_accepted">Рэдактар прыняў выяву; дастаўка не пацверджана.</string>
+    <string name="futox_sticker_editor_unconfirmed">Рэдактар не пацвердзіў дастаўку.</string>
+    <string name="futox_sticker_unsupported">Гэты рэдактар або фармат не падтрымлівае статычныя выявы.</string>
+    <string name="futox_sticker_pack_delete">Выдаліць калекцыю? Арыгінальныя стыкеры і паслядоўнасці застануцца.</string>
+</resources>

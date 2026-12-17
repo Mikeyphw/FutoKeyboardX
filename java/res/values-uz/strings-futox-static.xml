@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Teglar (vergul bilan ajratilgan)</string>
+    <string name="futox_sticker_sort">Saralash</string>
+    <string name="futox_sticker_order_default">Asl tartib</string>
+    <string name="futox_sticker_order_size">Fayl hajmi</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Rasm yuborish</string>
+    <string name="futox_sticker_editor_accepted">Muharrir rasmni qabul qildi; yetkazilgani tasdiqlanmadi.</string>
+    <string name="futox_sticker_editor_unconfirmed">Muharrir yetkazilganini tasdiqlamadi.</string>
+    <string name="futox_sticker_unsupported">Bu muharrir yoki format statik rasmlarni qo‘llamaydi.</string>
+    <string name="futox_sticker_pack_delete">To‘plam olib tashlansinmi? Asl stikerlar va ketma-ketliklar qoladi.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Зберегти</string>
+    <string name="futox_editor_preview">Попередній перегляд</string>
+    <string name="futox_editor_invalid">Неприпустимі вхідні дані</string>
+</resources>

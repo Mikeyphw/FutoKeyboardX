@@ -1,5 +1,7 @@
 package org.futo.inputmethod.latin.uix.actions
 
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionTextButton
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionVisualTheme
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
@@ -24,6 +26,9 @@ import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,14 +37,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -100,8 +109,12 @@ import kotlinx.serialization.json.jsonPrimitive
 import org.futo.inputmethod.latin.R
 import org.futo.inputmethod.latin.common.Constants
 import org.futo.inputmethod.latin.uix.Action
+import org.futo.inputmethod.latin.uix.ActionTextEditor
+import org.futo.inputmethod.latin.uix.ActionEditTextInputConnection
+import org.futo.inputmethod.latin.uix.collections.ui.CollectionViewport
 import org.futo.inputmethod.latin.uix.ActionHeaderSearch
 import org.futo.inputmethod.latin.uix.ActionWindow
+import org.futo.inputmethod.latin.uix.CloseResult
 import org.futo.inputmethod.latin.uix.AutoFitText
 import org.futo.inputmethod.latin.uix.DataStoreHelper
 import org.futo.inputmethod.latin.uix.DialogRequestItem
@@ -114,6 +127,10 @@ import org.futo.inputmethod.latin.uix.PersistentActionState
 import org.futo.inputmethod.latin.uix.SettingsKey
 import org.futo.inputmethod.latin.uix.actions.emoji.EmojiItem
 import org.futo.inputmethod.latin.uix.actions.emoji.EmojiView
+import org.futo.inputmethod.latin.uix.actions.emoji.SequencePanel
+import org.futo.inputmethod.latin.uix.actions.emoji.SequencePanelBrowseState
+import org.futo.inputmethod.latin.uix.collections.PrivatePanelMounts
+import org.futo.inputmethod.latin.uix.collections.SequenceTarget
 import org.futo.inputmethod.latin.uix.settings.useDataStore
 import org.futo.inputmethod.latin.uix.settings.useDataStoreValue
 import org.futo.inputmethod.latin.uix.theme.LocalCompatEmojiFamily
@@ -1169,6 +1186,53 @@ val EmojiAction = Action(
         object : ActionWindow() {
             private val searchText = mutableStateOf("")
             private val searching = mutableStateOf(false)
+            private val sequences = mutableStateOf(false)
+            private val sequenceSearch = mutableStateOf("")
+            private val sequenceSearchEditing = mutableStateOf(false)
+            private val sequenceSearchReleasing = mutableStateOf(false)
+            private var sequenceSearchGeneration = 0L
+            private var windowOpen = true
+            private var sequenceSessionGeneration = 0L
+            private var sequenceBrowse = SequencePanelBrowseState()
+            private var sequenceMounts = PrivatePanelMounts()
+            private var searchConnection: android.view.inputmethod.InputConnection? = null
+            override val hasPrivateCollectionSession: Boolean get() = sequences.value
+            override fun isPrivateCollectionTargetCurrent() = sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true
+            override fun close(): CloseResult {
+                windowOpen = false
+                clearSequenceState()
+                return CloseResult.Default
+            }
+
+            private fun finishSequenceSearch() {
+                if (!windowOpen || !sequenceSearchEditing.value) return
+                if (sequences.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                    (searchConnection as? ActionEditTextInputConnection)?.takeIf(manager::ownsInputConnection)
+                        ?.snapshotPrivateQuery()?.let { sequenceSearch.value = it }
+                }
+                sequenceSearchReleasing.value = true
+                sequenceSearchEditing.value = false
+                searchConnection?.let { manager.unsetInputConnection(it) }
+                searchConnection = null
+                sequenceSearchReleasing.value = false
+                // Search temporarily docks the panel to expose the real keyboard.
+                // Return to the full results surface only for the same live recipient.
+                if (windowOpen && sequences.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                    manager.forceActionWindowAboveKeyboard(false)
+                }
+            }
+            private val sequenceTarget = mutableStateOf<SequenceTarget?>(null)
+
+            private fun clearSequenceState() {
+                sequenceMounts.close()
+                sequenceBrowse = SequencePanelBrowseState()
+                sequenceSessionGeneration++
+                sequenceSearchGeneration++
+                if (windowOpen) searchConnection?.let { manager.unsetInputConnection(it) }
+                searchConnection = null
+                sequences.value = false; sequenceSearch.value = ""
+                sequenceSearchEditing.value = false; sequenceSearchReleasing.value = false; sequenceTarget.value = null
+            }
 
             @Composable
             override fun windowName(): String {
@@ -1177,6 +1241,39 @@ val EmojiAction = Action(
 
             @Composable
             override fun WindowContents(keyboardShown: Boolean) {
+                if (sequences.value) {
+                    val session = sequenceSessionGeneration
+                    val mounts = sequenceMounts
+                    val browse = sequenceBrowse
+                    val mount = remember(mounts) { mounts.attach() }
+                    fun mounted() = windowOpen && sequences.value && session == sequenceSessionGeneration && mounts.isCurrent(mount)
+                    DisposableEffect(mounts, mount) { onDispose { mounts.detach(mount) } }
+                    CollectionVisualTheme {
+                        CollectionViewport { geometry ->
+                            Column(Modifier.fillMaxSize()) {
+                                if (sequenceSearchEditing.value) {
+                                    val generation = sequenceSearchGeneration
+                                    Column(Modifier.fillMaxWidth().heightIn(max = geometry.searchLimit.dp).verticalScroll(rememberScrollState())) {
+                                        val editorHeight = with(LocalDensity.current) { maxOf(48.dp, 16.sp.toDp() * 1.6f) }
+                                        ActionTextEditor(text = sequenceSearch, modifier = Modifier.fillMaxWidth().heightIn(min = editorHeight),
+                                            privateText = true, placeholder = stringResource(R.string.settings_search_menu_title), onEnter = { if (mounted() && generation == sequenceSearchGeneration) finishSequenceSearch() },
+                                            mayAcquirePrivateConnection = { mounted() && generation == sequenceSearchGeneration && sequenceSearchEditing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true },
+                                            onConnectionAcquired = { if (mounted() && generation == sequenceSearchGeneration) searchConnection = it },
+                                            afterUnOverride = { if (mounted() && generation == sequenceSearchGeneration) sequenceSearchReleasing.value = false })
+                                        CollectionTextButton(onClick = { if (mounted() && generation == sequenceSearchGeneration) finishSequenceSearch() }) { Text(stringResource(R.string.label_done_key)) }
+                                    }
+                                }
+                                Box(Modifier.fillMaxWidth().weight(1f)) {
+                                    val interaction = sequenceSearchGeneration
+                                    SequencePanel(manager, sequenceTarget.value, sequenceSearch.value, sequenceSearchEditing.value || sequenceSearchReleasing.value, ::mounted, ::clearSequenceState, browse,
+                                        searchActive = { sequenceSearchEditing.value || sequenceSearchReleasing.value },
+                                        currentQuery = { sequenceSearch.value }, interactionCurrent = { mounted() && interaction == sequenceSearchGeneration })
+                                }
+                            }
+                        }
+                    }
+                    return
+                }
                 val view = LocalView.current
                 PersistentEmojiState.emojis.value?.let { emojis ->
                     EmojiGrid(onClick = {
@@ -1209,31 +1306,46 @@ val EmojiAction = Action(
             @Composable
             override fun WindowTitleBar(rowScope: RowScope) {
                 val resources = LocalResources.current
+                if (sequences.value) {
+                    val session = sequenceSessionGeneration
+                    fun titleCurrent() = windowOpen && sequences.value && session == sequenceSessionGeneration
+                    with(rowScope) {
+                        if (sequenceSearchEditing.value) {
+                            Text(stringResource(R.string.futox_seq_title), Modifier.weight(1f), maxLines = 1)
+                        } else {
+                            IconButton(onClick = { if (titleCurrent()) clearSequenceState() }) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_keyboard_modes_go_back))
+                            }
+                            Text(stringResource(R.string.futox_seq_title), Modifier.weight(1f), maxLines = 1)
+                            IconButton(onClick = { if (titleCurrent() && !sequenceSearchEditing.value && !sequenceSearchReleasing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) { sequenceSearchGeneration++; sequenceSearchEditing.value = true } },
+                                enabled = !sequenceSearchReleasing.value && sequenceTarget.value?.let(manager::isSequenceTargetCurrent) == true) {
+                                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.label_search_key))
+                            }
+                            if (sequenceSearch.value.isNotEmpty()) IconButton(onClick = { if (titleCurrent()) sequenceSearch.value = "" }) {
+                                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.futox_panel_clear_search))
+                            }
+                        }
+                    }
+                    return
+                }
                 if(searching.value) {
                     with(rowScope) {
                         ActionHeaderSearch(searchText, Modifier.weight(1.0f))
                     }
                 } else {
                     super.WindowTitleBar(rowScope)
-                    Surface(
-                        color = LocalKeyboardScheme.current.keyboardContainer,
-                        contentColor = LocalKeyboardScheme.current.onKeyboardContainer,
-                        shape = RoundedCornerShape(24.dp),
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .padding(2.dp)
-                            .width(128.dp),
-                        onClick = { searching.value = true }
-                    ) {
-                        Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.CenterStart) {
-                            Row {
-                                Icon(Icons.Default.Search, contentDescription = null)
-                                Text(
-                                    stringResource(R.string.action_emoji_search_for_emojis), style = Typography.SmallMl, modifier = Modifier
-                                        .alpha(0.75f)
-                                        .align(Alignment.CenterVertically))
-                            }
+                    TextButton(onClick = {
+                        if (windowOpen && !sequences.value) {
+                            sequenceMounts.close()
+                            sequenceMounts = PrivatePanelMounts()
+                            sequenceBrowse = SequencePanelBrowseState()
+                            sequenceSessionGeneration++
+                            sequenceTarget.value = manager.captureSequenceTarget()
+                            sequences.value = true
                         }
+                    }) { Text(stringResource(R.string.futox_seq_title)) }
+                    IconButton(onClick = { searching.value = true }) {
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_emoji_search_for_emojis))
                     }
 
                     IconButton(onClick = {

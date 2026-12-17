@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Наалтын дэлгэрэнгүй</string>
+    <string name="futox_sticker_selected">Сонгосон: %1$d</string>
+    <string name="futox_sticker_select">Наалт сонгох</string>
+    <string name="futox_sticker_select_all">Харагдаж буйг сонгох</string>
+    <string name="futox_sticker_batch_actions">Сонголтын үйлдэл</string>
+    <string name="futox_sticker_batch_favorite">Дуртай жагсаалтад нэмэх</string>
+    <string name="futox_sticker_batch_unfavorite">Дуртай жагсаалтаас хасах</string>
+    <string name="futox_sticker_batch_add">Цуглуулгад нэмэх</string>
+    <string name="futox_sticker_batch_remove">Энэ цуглуулгаас хасах</string>
+    <string name="futox_sticker_batch_remove_confirm">Сонгосон зүйлсийг энэ цуглуулгаас хасах уу? Эх файлууд үлдэнэ. Сонгосон: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Сонгосон эх файлууд болон тэдгээрийн мета өгөгдлийг бүрмөсөн устгах уу? Наалтыг нэг нэгээр нь устгах бөгөөд буцаах боломжгүй. Сонгосон: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Устгалын явц: %1$d / %2$d. Үлдсэн стикерийг шалгахын тулд санг дахин нээнэ үү.</string>
+    <string name="futox_sticker_play">Хөдөлгөөнт дүрс тоглуулах</string>
+    <string name="futox_sticker_stop">Урьдчилан харахыг зогсоох</string>
+    <string name="futox_sticker_animation_unavailable">Энэ төхөөрөмжид хөдөлгөөнт урьдчилсан харагдац боломжгүй.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байт: %4$d · Кадр: %5$d</string>
+    <string name="futox_sticker_pack_count">Наалт: %1$d</string>
+</resources>

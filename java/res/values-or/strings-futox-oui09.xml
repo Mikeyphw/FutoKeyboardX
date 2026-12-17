@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ସନ୍ଧାନ ସଫା କରନ୍ତୁ</string>
+    <string name="futox_sticker_panel_done">ସମାପ୍ତ</string>
+    <string name="futox_sticker_panel_back">ଷ୍ଟିକର୍‌କୁ ଫେରନ୍ତୁ</string>
+    <string name="futox_sticker_panel_finish_search">ଷ୍ଟିକର୍ ପୂର୍ବାବଲୋକନ, ପ୍ରେରଣ କିମ୍ବା ପରିଚାଳନା କରିବାକୁ ସନ୍ଧାନ ସମାପ୍ତ କରନ୍ତୁ।</string>
+    <string name="futox_sticker_panel_no_editor">ଷ୍ଟିକର୍ ଦେଖନ୍ତୁ। ପ୍ରେରଣ ପାଇଁ ଯୋଗ୍ୟ ସମ୍ପାଦକ ଉପଲବ୍ଧ ନାହିଁ।</string>
+    <string name="futox_sticker_panel_count">ଷ୍ଟିକର୍: %1$d</string>
+    <string name="futox_sticker_panel_empty">ଏପର୍ଯ୍ୟନ୍ତ ଷ୍ଟିକର୍ ନାହିଁ। ଆରମ୍ଭ କରିବାକୁ ଏକ ଛବି ଆମଦାନି କରନ୍ତୁ।</string>
+    <string name="futox_sticker_panel_preview">ଷ୍ଟିକର୍ ପୂର୍ବାବଲୋକନ</string>
+    <string name="futox_sticker_panel_animated">ଆନିମେଟେଡ୍</string>
+    <string name="futox_sticker_panel_standard_ready">ମାନକ ଛବି ସନ୍ନିବେଶ ଉପଲବ୍ଧ</string>
+    <string name="futox_sticker_panel_standard_unavailable">ମାନକ ଛବି ସନ୍ନିବେଶ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="futox_sticker_panel_native_ready">Instagram ନେଟିଭ୍ ମାର୍ଗ ଉପଲବ୍ଧ</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram ନେଟିଭ୍ ମାର୍ଗ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="futox_sticker_panel_native_note">ସମ୍ପାଦକର ଗ୍ରହଣ କେବଳ ପ୍ରକ୍ରିୟାକରଣକୁ ସୂଚାଏ, ପ୍ରାପକଙ୍କ ପାଖରେ ପହଞ୍ଚିବାର ନିଶ୍ଚିତତା ନୁହେଁ।</string>
+    <string name="futox_sticker_panel_native_send">Instagram ନେଟିଭ୍ ମାର୍ଗରେ ପଠାନ୍ତୁ</string>
+    <string name="futox_sticker_panel_stop">ଆନିମେସନ୍ ଅଟକାନ୍ତୁ</string>
+    <string name="futox_sticker_panel_play">ଆନିମେସନ୍ ଚଲାନ୍ତୁ</string>
+</resources>

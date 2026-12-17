@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Stikerlarni import qilish</string>
+    <string name="futox_import_share_title">Ulashilgan rasmlarni import qilish</string>
+    <string name="futox_import_choose">Rasmlarni tanlash</string>
+    <string name="futox_import_choose_notice">16 tagacha PNG, WebP, JPEG yoki GIF rasm tanlang. Importdan oldin manzilni ko‘rib chiqishingiz mumkin.</string>
+    <string name="futox_import_review">Ko‘rib chiqish (soni: %1$d)</string>
+    <string name="futox_import_share_notice">Bu rasmlarni boshqa ilova ulashdi. Quyida tasdiqlamaguningizcha hech bir rasm ochilmaydi yoki import qilinmaydi.</string>
+    <string name="futox_import_review_notice">Asl rasm baytlari saqlanadi. Toʻplamni tanlang yoki toʻplamga qoʻshmasdan import qiling.</string>
+    <string name="futox_import_missing_pack">So‘ralgan to‘plam mavjud emas. Manzilni aniq tanlang.</string>
+    <string name="futox_import_no_pack">To‘plam yo‘q</string>
+    <string name="futox_import_destination">Manzil: %1$s</string>
+    <string name="futox_import_confirm">Import qilish (soni: %1$d)</string>
+    <string name="futox_import_running">Rasmlar import qilinmoqda…</string>
+    <string name="futox_import_stopping">Joriy rasmdan keyin to‘xtatilmoqda…</string>
+    <string name="futox_import_stop">Joriy rasmdan keyin to‘xtatish</string>
+    <string name="futox_import_progress">Ishlov berildi: %1$d / %2$d</string>
+    <string name="futox_import_result">Import natijalari</string>
+    <string name="futox_import_existing">Kutubxonada avvaldan mavjud</string>
+    <string name="futox_import_unconfirmed">Tasdiqlanmagan</string>
+    <string name="futox_import_remaining">Qolgan</string>
+    <string name="futox_import_not_attempted">Urinilmagan</string>
+    <string name="futox_import_uncertain_notice">Ayrim importlar tasdiqlanmadi. Asl fayl yoki toʻplamdagi oʻzgarish allaqachon mavjud boʻlishi mumkin. Qayta urinishdan oldin stikerlar kutubxonasini tekshiring.</string>
+</resources>

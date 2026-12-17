@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Import pelekat</string>
+    <string name="futox_import_share_title">Import imej yang dikongsi</string>
+    <string name="futox_import_choose">Pilih imej</string>
+    <string name="futox_import_choose_notice">Pilih sehingga 16 imej PNG, WebP, JPEG atau GIF. Anda boleh menyemak destinasi sebelum mengimport.</string>
+    <string name="futox_import_review">Semak (bilangan: %1$d)</string>
+    <string name="futox_import_share_notice">Aplikasi lain berkongsi imej ini. Tiada imej dibuka atau diimport sehingga anda mengesahkan di bawah.</string>
+    <string name="futox_import_review_notice">Bait imej asal dikekalkan. Pilih koleksi atau import tanpa menambah pada koleksi.</string>
+    <string name="futox_import_missing_pack">Koleksi yang diminta tidak tersedia. Pilih destinasi secara nyata.</string>
+    <string name="futox_import_no_pack">Tiada koleksi</string>
+    <string name="futox_import_destination">Destinasi: %1$s</string>
+    <string name="futox_import_confirm">Import (bilangan: %1$d)</string>
+    <string name="futox_import_running">Mengimport imej…</string>
+    <string name="futox_import_stopping">Akan berhenti selepas imej semasa selesai diproses…</string>
+    <string name="futox_import_stop">Berhenti selepas imej semasa</string>
+    <string name="futox_import_progress">Diproses: %1$d / %2$d</string>
+    <string name="futox_import_result">Hasil import</string>
+    <string name="futox_import_existing">Sudah ada dalam pustaka</string>
+    <string name="futox_import_unconfirmed">Belum disahkan</string>
+    <string name="futox_import_remaining">Baki</string>
+    <string name="futox_import_not_attempted">Belum dicuba</string>
+    <string name="futox_import_uncertain_notice">Sesetengah import tidak dapat disahkan. Fail asal atau perubahan koleksi mungkin sudah wujud. Semak pustaka pelekat sebelum mencuba lagi.</string>
+</resources>

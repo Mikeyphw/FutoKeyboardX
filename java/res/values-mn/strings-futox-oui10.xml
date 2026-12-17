@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram интеграци</string>
+    <string name="futox_ig_status_hide">Интеграцийн дэлгэрэнгүйг нуух</string>
+    <string name="futox_ig_status_details">Интеграцийн дэлгэрэнгүй</string>
+    <string name="futox_ig_status_reviewed_version">Хянасан Instagram хувилбар: %1$s</string>
+    <string name="futox_ig_status_requirements">Үндсэн системээр илгээхэд Android 13 буюу түүнээс шинэ хувилбар, хянасан бүтээлт болон HookLab интеграцыг идэвхжүүлсэн тохирох шууд мессежийн засварлагч шаардлагатай. Өөрчлөлтийн дараа тухайн чатад стикерийн самбарыг дахин нээнэ үү.</string>
+    <string name="futox_ig_status_no_fallback">Стандарт болон натив хүргэлт нь бие даасан. Автоматаар дахин оролдох эсвэл өөр арга руу шилжихгүй.</string>
+    <string name="futox_ig_status_not_instagram">Идэвхтэй засварлагч Instagram биш.</string>
+    <string name="futox_ig_status_api">Натив хүргэлтэд Android 13 буюу түүнээс шинэ хувилбар шаардлагатай.</string>
+    <string name="futox_ig_status_not_advertised">Энэ засварлагч натив наалтыг дэмжихээ мэдэгдээгүй. Дагалдах интеграцийг шалгаад тохирох DM дотор самбарыг дахин нээнэ үү.</string>
+    <string name="futox_ig_status_invalid_session">Натив засварлагчийн сесс байхгүй эсвэл хүчингүй. Одоогийн DM дотор самбарыг дахин нээнэ үү.</string>
+    <string name="futox_ig_status_build">Суулгасан хувилбарыг хянасан Instagram хувилбартай тулгаж баталгаажуулж чадсангүй. Натив хүргэлт идэвхгүй хэвээр байна.</string>
+    <string name="futox_ig_status_stale">Засварлагчийн сесс өөрчлөгдсөн эсвэл хугацаа дууссан. Одоогийн чатад наалтын самбарыг дахин нээнэ үү.</string>
+    <string name="futox_ig_status_ready">Натив засварлагчийн чадварыг шалгалаа. Хүргэлтийг хянахын тулд тохирох эх файлыг сонгоно уу.</string>
+    <string name="futox_ig_status_media_animated">Натив хүргэлт хөдөлгөөнт эх файлыг дэмжихгүй. Хөдөлгөөнгүй PNG эсвэл WebP сонгоно уу.</string>
+    <string name="futox_ig_status_media_format">Натив хүргэлтэд эх хөдөлгөөнгүй PNG эсвэл WebP шаардлагатай.</string>
+    <string name="futox_ig_status_media_size">Энэ эх файл натив замын 8 MiB хязгаараас хэтэрсэн.</string>
+    <string name="futox_ig_status_media_dimensions">Энэ эх файл натив замын тал бүрийн 2048 пикселийн хязгаараас хэтэрсэн.</string>
+    <string name="futox_ig_status_media_ready">Эх файлын формат, хэмжээс, хэмжээ натив замын хязгаарт нийцэж байна.</string>
+    <string name="futox_ig_status_standard_editor">Тохирох засварлагч алга. Хайлтаа дуусгах эсвэл бичвэрийн талбарт самбарыг дахин нээнэ үү.</string>
+    <string name="futox_ig_status_standard_api">Стандарт зураг оруулахад Android 7.1 буюу түүнээс шинэ хувилбар шаардлагатай.</string>
+    <string name="futox_ig_status_standard_format">Энэ эх форматыг стандарт зураг оруулахад дэмжихгүй.</string>
+    <string name="futox_ig_status_standard_profile">Энэ засварлагчийн профайл хөдөлгөөнт зураг эсвэл GIF оруулахыг дэмжихгүй.</string>
+    <string name="futox_ig_status_standard_exact">Энэ засварлагч эх хөдөлгөөнт зургийн MIME төрлийг тодорхой мэдэгдэх ёстой.</string>
+    <string name="futox_ig_status_standard_mime">Энэ засварлагч эх зургийн MIME төрлийг дэмжихээ мэдэгдээгүй.</string>
+    <string name="futox_ig_status_result_native_accepted">Засварлагч натив хүсэлтийг боловсруулахын тулд хүлээн авсан. Дагалдах аппын хариуг шалгана уу; хүлээн авагчид хүргэсэн нь баталгаажаагүй.</string>
+    <string name="futox_ig_status_result_rejected">Засварлагч хүсэлтийг татгалзсан. Автомат давтан оролдлого болон өөр замыг туршаагүй.</string>
+    <string name="futox_ig_status_result_unsupported">Сонгосон замыг цаашид дэмжихгүй. Самбарыг дахин нээж нийцтэй байдлыг шалгана уу.</string>
+    <string name="futox_ig_status_result_invalid">Эх файл эсвэл түүнийг илгээх зөвшөөрлийг баталгаажуулж чадсангүй. Өөрөө дахин оролдохын өмнө стикерийг шалгана уу.</string>
+    <string name="futox_ig_status_result_error">Илгээсэн үр дүнг баталгаажуулж чадсангүй. Өөрөө дахин оролдох эсэхээ шийдэхээс өмнө чатыг шалгана уу.</string>
+    <string name="futox_ig_status_prepare_failed">Эх файлыг илгээхэд бэлтгэж чадсангүй. Засварлагчид ямар ч хүсэлт илгээгээгүй. Стикерийг шалгаад тохиромжтой бол өөрөө дахин оролдоно уу.</string>
+</resources>

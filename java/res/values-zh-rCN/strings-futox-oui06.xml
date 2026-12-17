@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">导入贴纸</string>
+    <string name="futox_import_share_title">导入共享图片</string>
+    <string name="futox_import_choose">选择图片</string>
+    <string name="futox_import_choose_notice">最多选择 16 张 PNG、WebP、JPEG 或 GIF 图片。导入前可检查目标位置。</string>
+    <string name="futox_import_review">检查（数量：%1$d）</string>
+    <string name="futox_import_share_notice">另一应用共享了这些图片。在您下方确认前，不会打开或导入任何图片。</string>
+    <string name="futox_import_review_notice">保留图片的原始字节。请选择收藏集，或直接导入而不加入收藏集。</string>
+    <string name="futox_import_missing_pack">请求的收藏集不可用。请明确选择目标位置。</string>
+    <string name="futox_import_no_pack">无收藏集</string>
+    <string name="futox_import_destination">目标位置：%1$s</string>
+    <string name="futox_import_confirm">导入（数量：%1$d）</string>
+    <string name="futox_import_running">正在导入图片…</string>
+    <string name="futox_import_stopping">正在停止，当前图片处理完毕后结束…</string>
+    <string name="futox_import_stop">处理完当前图片后停止</string>
+    <string name="futox_import_progress">已处理：%1$d / %2$d</string>
+    <string name="futox_import_result">导入结果</string>
+    <string name="futox_import_existing">已在库中</string>
+    <string name="futox_import_unconfirmed">未确认</string>
+    <string name="futox_import_remaining">剩余</string>
+    <string name="futox_import_not_attempted">未尝试</string>
+    <string name="futox_import_uncertain_notice">部分导入无法确认。原始文件或收藏集更改可能已经存在。请先检查贴纸库，再重试。</string>
+</resources>

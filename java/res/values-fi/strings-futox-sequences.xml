@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sarjat</string>
+    <string name="futox_seq_collections">Kokoelmat</string>
+    <string name="futox_seq_favorites">Suosikit</string>
+    <string name="futox_seq_all">Kaikki</string>
+    <string name="futox_seq_new">Uusi</string>
+    <string name="futox_seq_duplicate">Monista</string>
+    <string name="futox_seq_move">Siirrä</string>
+    <string name="futox_seq_label">Nimiö</string>
+    <string name="futox_seq_text">Teksti</string>
+    <string name="futox_seq_share">Jaa</string>
+    <string name="futox_seq_export">Vie</string>
+    <string name="futox_seq_manage">Hallitse</string>
+</resources>

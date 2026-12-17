@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram integratsiyasi</string>
+    <string name="futox_ig_status_hide">Integratsiya tafsilotlarini yashirish</string>
+    <string name="futox_ig_status_details">Integratsiya tafsilotlari</string>
+    <string name="futox_ig_status_reviewed_version">Ko‘rib chiqilgan Instagram versiyasi: %1$s</string>
+    <string name="futox_ig_status_requirements">Mahalliy yuborish uchun Android 13 yoki yangiroq versiya, koʻrib chiqilgan dastur yigʻilmasi va HookLab integratsiyasi yoqilgan mos shaxsiy xabar muharriri kerak. Har qanday oʻzgarishdan keyin oʻsha suhbatdagi stikerlar panelini qayta oching.</string>
+    <string name="futox_ig_status_no_fallback">Standart va nativ yetkazish bir-biridan mustaqil. Avtomatik qayta urinish yoki boshqa usulga o‘tish amalga oshirilmaydi.</string>
+    <string name="futox_ig_status_not_instagram">Faol muharrir Instagram emas.</string>
+    <string name="futox_ig_status_api">Nativ yuborish uchun Android 13 yoki yangiroq versiya kerak.</string>
+    <string name="futox_ig_status_not_advertised">Bu muharrir nativ stiker yordamini e’lon qilmagan. Hamroh integratsiyani tekshiring va mos DM da panelni qayta oching.</string>
+    <string name="futox_ig_status_invalid_session">Nativ muharrir seansi yo‘q yoki yaroqsiz. Joriy DM da panelni qayta oching.</string>
+    <string name="futox_ig_status_build">O‘rnatilgan tuzilmani tekshirilgan Instagram tuzilmasiga muvofiqligi bo‘yicha tasdiqlab bo‘lmadi. Nativ yuborish o‘chiq qoladi.</string>
+    <string name="futox_ig_status_stale">Muharrir seansi o‘zgargan yoki muddati tugagan. Joriy suhbatda stiker panelini qayta oching.</string>
+    <string name="futox_ig_status_ready">Nativ muharrir imkoniyati tekshirildi. Yuborishni ko‘rib chiqish uchun mos asl faylni tanlang.</string>
+    <string name="futox_ig_status_media_animated">Nativ yuborish animatsiyali asl fayllarni qo‘llamaydi. Statik PNG yoki WebP tanlang.</string>
+    <string name="futox_ig_status_media_format">Nativ yuborish uchun asl statik PNG yoki WebP kerak.</string>
+    <string name="futox_ig_status_media_size">Bu asl fayl nativ yo‘lning 8 MiB chegarasidan oshadi.</string>
+    <string name="futox_ig_status_media_dimensions">Bu asl fayl nativ yo‘lning har bir tomon uchun 2048 piksel chegarasidan oshadi.</string>
+    <string name="futox_ig_status_media_ready">Asl format, o‘lchamlar va fayl hajmi nativ yo‘l chegaralariga mos.</string>
+    <string name="futox_ig_status_standard_editor">Mos muharrir mavjud emas. Qidiruvni tugating yoki matn maydonida panelni qayta oching.</string>
+    <string name="futox_ig_status_standard_api">Standart rasm kiritish uchun Android 7.1 yoki yangiroq versiya kerak.</string>
+    <string name="futox_ig_status_standard_format">Bu asl format standart rasm kiritish uchun qo‘llanmaydi.</string>
+    <string name="futox_ig_status_standard_profile">Bu muharrir profili animatsiya yoki GIF kiritishni qo‘llamaydi.</string>
+    <string name="futox_ig_status_standard_exact">Bu muharrir asl animatsiyali rasmning MIME turini aniq e’lon qilishi kerak.</string>
+    <string name="futox_ig_status_standard_mime">Bu muharrir asl rasmning MIME turini qo‘llashini e’lon qilmagan.</string>
+    <string name="futox_ig_status_result_native_accepted">Muharrir nativ so‘rovni qayta ishlash uchun qabul qildi. Hamroh ilovaning javobini tekshiring; oluvchiga yetkazilgani tasdiqlanmagan.</string>
+    <string name="futox_ig_status_result_rejected">Muharrir soʻrovni rad etdi. Avtomatik qayta urinish yoki muqobil yoʻl sinab koʻrilmadi.</string>
+    <string name="futox_ig_status_result_unsupported">Tanlangan yo‘l endi qo‘llanmaydi. Panelni qayta ochib moslikni tekshiring.</string>
+    <string name="futox_ig_status_result_invalid">Asl fayl yoki uni yuborish ruxsati tekshirilmadi. Keyingi ongli urinishdan oldin stikerni koʻrib chiqing.</string>
+    <string name="futox_ig_status_result_error">Yuborish natijasi tasdiqlanmadi. Yana bir ongli urinishni koʻrib chiqishdan oldin suhbatni tekshiring.</string>
+    <string name="futox_ig_status_prepare_failed">Asl faylni yuborishga tayyorlab boʻlmadi. Muharrirga hech qanday soʻrov yuborilmadi. Stikerni koʻrib chiqing va oʻrinli boʻlsa, ongli ravishda qayta urinib koʻring.</string>
+</resources>

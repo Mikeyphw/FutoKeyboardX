@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">یکپارچه‌سازی با اینستاگرام</string>
+    <string name="futox_ig_status_hide">پنهان کردن جزئیات یکپارچه‌سازی</string>
+    <string name="futox_ig_status_details">جزئیات یکپارچه‌سازی</string>
+    <string name="futox_ig_status_reviewed_version">نسخه بررسی‌شده اینستاگرام: %1$s</string>
+    <string name="futox_ig_status_requirements">ارسال بومی به اندروید ۱۳ یا بالاتر، نسخه بررسی‌شده و ویرایشگر پیام مستقیم واجد شرایط با یکپارچه‌سازی فعال HookLab نیاز دارد. پس از هر تغییری پنل استیکر را در همان گفتگو دوباره باز کنید.</string>
+    <string name="futox_ig_status_no_fallback">ارسال استاندارد و بومی مستقل هستند. تلاش مجدد یا تغییر مسیر خودکار انجام نمی‌شود.</string>
+    <string name="futox_ig_status_not_instagram">ویرایشگر فعال اینستاگرام نیست.</string>
+    <string name="futox_ig_status_api">ارسال بومی به اندروید ۱۳ یا بالاتر نیاز دارد.</string>
+    <string name="futox_ig_status_not_advertised">این ویرایشگر پشتیبانی از استیکر بومی را اعلام نکرده است. یکپارچه‌سازی همراه را بررسی کنید و پنل را در گفتگوی واجد شرایط دوباره باز کنید.</string>
+    <string name="futox_ig_status_invalid_session">نشست ویرایشگر بومی وجود ندارد یا نامعتبر است. پنل را در گفتگوی فعلی دوباره باز کنید.</string>
+    <string name="futox_ig_status_build">نسخه نصب‌شده در برابر نسخه بررسی‌شده اینستاگرام قابل تأیید نبود. ارسال بومی غیرفعال می‌ماند.</string>
+    <string name="futox_ig_status_stale">نشست ویرایشگر تغییر کرده یا منقضی شده است. پنل استیکر را در گفتگوی فعلی دوباره باز کنید.</string>
+    <string name="futox_ig_status_ready">قابلیت ویرایشگر بومی تأیید شد. برای بررسی ارسال، فایل اصلی واجد شرایطی انتخاب کنید.</string>
+    <string name="futox_ig_status_media_animated">ارسال بومی از فایل‌های اصلی متحرک پشتیبانی نمی‌کند. PNG یا WebP ثابت انتخاب کنید.</string>
+    <string name="futox_ig_status_media_format">ارسال بومی به PNG یا WebP ثابت و اصلی نیاز دارد.</string>
+    <string name="futox_ig_status_media_size">این فایل اصلی از حد ۸ MiB مسیر بومی فراتر است.</string>
+    <string name="futox_ig_status_media_dimensions">این فایل اصلی از حد ۲۰۴۸ پیکسل برای هر ضلع در مسیر بومی فراتر است.</string>
+    <string name="futox_ig_status_media_ready">قالب، ابعاد و اندازه فایل اصلی با محدودیت‌های مسیر بومی سازگارند.</string>
+    <string name="futox_ig_status_standard_editor">ویرایشگر واجد شرایطی در دسترس نیست. جستجو را پایان دهید یا پنل را در یک فیلد متنی دوباره باز کنید.</string>
+    <string name="futox_ig_status_standard_api">درج استاندارد تصویر به اندروید ۷٫۱ یا بالاتر نیاز دارد.</string>
+    <string name="futox_ig_status_standard_format">قالب این فایل اصلی برای درج استاندارد تصویر پشتیبانی نمی‌شود.</string>
+    <string name="futox_ig_status_standard_profile">این نمایه ویرایشگر از درج پویانمایی یا GIF پشتیبانی نمی‌کند.</string>
+    <string name="futox_ig_status_standard_exact">این ویرایشگر باید صریحاً نوع MIME اصلی تصویر متحرک را اعلام کند.</string>
+    <string name="futox_ig_status_standard_mime">این ویرایشگر پشتیبانی از نوع MIME اصلی تصویر را اعلام نکرده است.</string>
+    <string name="futox_ig_status_result_native_accepted">ویرایشگر درخواست بومی را برای پردازش پذیرفت. بازخورد یکپارچه‌سازی همراه را بررسی کنید؛ تحویل به گیرنده تأیید نشده است.</string>
+    <string name="futox_ig_status_result_rejected">ویرایشگر درخواست را رد کرد. تلاش مجدد خودکار یا مسیر جایگزینی امتحان نشد.</string>
+    <string name="futox_ig_status_result_unsupported">مسیر انتخاب‌شده دیگر پشتیبانی نمی‌شود. پنل را دوباره باز کنید و سازگاری را بررسی کنید.</string>
+    <string name="futox_ig_status_result_invalid">تأیید فایل اصلی یا مجوز ارسال آن ممکن نبود. پیش از تلاش صریح دیگری استیکر را بررسی کنید.</string>
+    <string name="futox_ig_status_result_error">نتیجه ارسال قابل تأیید نبود. پیش از در نظر گرفتن تلاش صریح دیگری، گفتگو را بررسی کنید.</string>
+    <string name="futox_ig_status_prepare_failed">آماده‌سازی فایل اصلی برای ارسال ممکن نبود. هیچ درخواستی به ویرایشگر ارسال نشد. استیکر را بررسی کنید و در صورت مناسب بودن، به‌طور صریح دوباره تلاش کنید.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Detail stiker</string>
+    <string name="futox_sticker_selected">Dipilih: %1$d</string>
+    <string name="futox_sticker_select">Pilih stiker</string>
+    <string name="futox_sticker_select_all">Pilih item yang terlihat</string>
+    <string name="futox_sticker_batch_actions">Tindakan untuk pilihan</string>
+    <string name="futox_sticker_batch_favorite">Tambahkan ke favorit</string>
+    <string name="futox_sticker_batch_unfavorite">Hapus dari favorit</string>
+    <string name="futox_sticker_batch_add">Tambahkan ke koleksi</string>
+    <string name="futox_sticker_batch_remove">Hapus dari koleksi ini</string>
+    <string name="futox_sticker_batch_remove_confirm">Hapus pilihan dari koleksi ini? Berkas asli tetap ada. Dipilih: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Hapus permanen berkas asli yang dipilih beserta metadatanya? Stiker dihapus satu per satu dan tidak dapat dikembalikan. Dipilih: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progres penghapusan: %1$d / %2$d. Buka kembali pustaka untuk memeriksa stiker yang tersisa.</string>
+    <string name="futox_sticker_play">Putar animasi</string>
+    <string name="futox_sticker_stop">Hentikan pratinjau</string>
+    <string name="futox_sticker_animation_unavailable">Pratinjau animasi tidak tersedia di perangkat ini.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bita: %4$d · Bingkai: %5$d</string>
+    <string name="futox_sticker_pack_count">Stiker: %1$d</string>
+</resources>

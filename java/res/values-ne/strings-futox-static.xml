@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ट्यागहरू (अल्पविरामले छुट्याइएको)</string>
+    <string name="futox_sticker_sort">क्रमबद्ध गर्नुहोस्</string>
+    <string name="futox_sticker_order_default">मूल क्रम</string>
+    <string name="futox_sticker_order_size">फाइलको आकार</string>
+    <string name="futox_sticker_order_format">ढाँचा</string>
+    <string name="futox_sticker_send">तस्बिर पठाउनुहोस्</string>
+    <string name="futox_sticker_editor_accepted">सम्पादकले तस्बिर स्वीकार गर्‍यो; डेलिभरी पुष्टि भएको छैन।</string>
+    <string name="futox_sticker_editor_unconfirmed">सम्पादकले डेलिभरी पुष्टि गरेन।</string>
+    <string name="futox_sticker_unsupported">यो सम्पादक वा ढाँचाले स्थिर तस्बिर समर्थन गर्दैन।</string>
+    <string name="futox_sticker_pack_delete">सङ्ग्रह हटाउने? मूल स्टिकर र क्रमहरू रहनेछन्।</string>
+</resources>

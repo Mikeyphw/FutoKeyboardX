@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Versamelingrugsteun</string>
+    <string name="futox_backup_warning">Rugsteunkopieë bevat private plakkers en gestoorde reekse in ’n ongeënkripteerde lêer. Gebruiksgeskiedenis, ontvangertoestemmings en aanmeldbesonderhede word uitgesluit. Kies ’n betroubare bestemming.</string>
+    <string name="futox_backup_cleanup">Verwyder ontbrekende verwysings</string>
+    <string name="futox_backup_cleanup_confirm">Verwyder verwysings na ontbrekende items en verlate tydelike rugsteunlêers? Bestaande media en reekse sal nie uitgevee word nie.</string>
+    <string name="futox_backup_done">Bewerking voltooi</string>
+    <string name="futox_backup_working">Kontroleer of dra versamelings oor…</string>
+    <string name="futox_backup_failed">Bewerking nie voltooi nie. Bestaande data word behou; ’n mislukte herstel kan ongegroepeerde plakkers agterlaat. Kontroleer die lêer en probeer uitdruklik weer.</string>
+    <string name="futox_backup_counts">Versamelings: %1$d · Reekse: %2$d · Plakkers: %3$d · Oorspronklike mediagrepe: %4$d</string>
+    <string name="futox_backup_restore_confirm">Voeg hierdie geverifieerde versamelings by die biblioteek? Bestaande rekords word nooit oorskryf nie; konflikte word geweier.</string>
+</resources>

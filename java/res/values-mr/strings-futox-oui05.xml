@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">स्टिकरचे तपशील</string>
+    <string name="futox_sticker_selected">निवडलेले: %1$d</string>
+    <string name="futox_sticker_select">स्टिकर निवडा</string>
+    <string name="futox_sticker_select_all">दिसणारे स्टिकर्स निवडा</string>
+    <string name="futox_sticker_batch_actions">निवडीच्या क्रिया</string>
+    <string name="futox_sticker_batch_favorite">आवडींमध्ये जोडा</string>
+    <string name="futox_sticker_batch_unfavorite">आवडींमधून काढा</string>
+    <string name="futox_sticker_batch_add">संग्रहात जोडा</string>
+    <string name="futox_sticker_batch_remove">या संग्रहातून काढा</string>
+    <string name="futox_sticker_batch_remove_confirm">निवडलेले घटक या संग्रहातून काढायचे? मूळ प्रतिमा कायम राहतील. निवडलेले: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">निवडलेल्या मूळ प्रतिमा आणि त्यांचा मेटाडेटा कायमचे हटवायचे? स्टिकर्स एकेक करून हटवले जातात आणि ही क्रिया पूर्ववत करता येत नाही. निवडलेले: %1$d.</string>
+    <string name="futox_sticker_batch_partial">हटवण्याची प्रगती: %1$d / %2$d. उरलेले स्टिकर्स पडताळण्यासाठी लायब्ररी पुन्हा उघडा.</string>
+    <string name="futox_sticker_play">ॲनिमेशन चालवा</string>
+    <string name="futox_sticker_stop">पूर्वावलोकन थांबवा</string>
+    <string name="futox_sticker_animation_unavailable">या डिव्हाइसवर ॲनिमेटेड पूर्वावलोकन उपलब्ध नाही.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · बाइट्स: %4$d · फ्रेम्स: %5$d</string>
+    <string name="futox_sticker_pack_count">स्टिकर्स: %1$d</string>
+</resources>

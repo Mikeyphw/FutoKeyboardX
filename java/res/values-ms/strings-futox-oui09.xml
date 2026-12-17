@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_panel_clear">Kosongkan carian</string>
+    <string name="futox_sticker_panel_done">Selesai</string>
+    <string name="futox_sticker_panel_back">Kembali ke pelekat</string>
+    <string name="futox_sticker_panel_finish_search">Tamatkan carian untuk pratonton, menghantar atau mengurus pelekat.</string>
+    <string name="futox_sticker_panel_no_editor">Semak imbas pelekat. Tiada medan input yang layak untuk penghantaran.</string>
+    <string name="futox_sticker_panel_count">Pelekat: %1$d</string>
+    <string name="futox_sticker_panel_empty">Belum ada pelekat. Import imej untuk bermula.</string>
+    <string name="futox_sticker_panel_preview">Pratonton pelekat</string>
+    <string name="futox_sticker_panel_animated">Beranimasi</string>
+    <string name="futox_sticker_panel_standard_ready">Penyisipan imej standard tersedia</string>
+    <string name="futox_sticker_panel_standard_unavailable">Penyisipan imej standard tidak tersedia</string>
+    <string name="futox_sticker_panel_native_ready">Laluan penghantaran natif Instagram tersedia</string>
+    <string name="futox_sticker_panel_native_unavailable">Laluan penghantaran natif Instagram tidak tersedia</string>
+    <string name="futox_sticker_panel_native_note">Penerimaan oleh medan input hanya menunjukkan pemprosesan, bukan pengesahan bahawa imej sampai kepada penerima.</string>
+    <string name="futox_sticker_panel_native_send">Hantar melalui laluan natif Instagram</string>
+    <string name="futox_sticker_panel_stop">Hentikan animasi</string>
+    <string name="futox_sticker_panel_play">Mainkan animasi</string>
+</resources>

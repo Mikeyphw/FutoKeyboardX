@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Sticker importieren</string>
+    <string name="futox_import_share_title">Geteilte Bilder importieren</string>
+    <string name="futox_import_choose">Bilder auswählen</string>
+    <string name="futox_import_choose_notice">Wählen Sie bis zu 16 PNG-, WebP-, JPEG- oder GIF-Bilder. Vor dem Import können Sie das Ziel prüfen.</string>
+    <string name="futox_import_review">Prüfen (Anzahl: %1$d)</string>
+    <string name="futox_import_share_notice">Eine andere App hat diese Bilder geteilt. Kein Bild wird geöffnet oder importiert, bevor Sie unten bestätigen.</string>
+    <string name="futox_import_review_notice">Die ursprünglichen Bilddaten bleiben bytegenau erhalten. Wählen Sie eine Sammlung oder importieren Sie ohne Zuordnung zu einer Sammlung.</string>
+    <string name="futox_import_missing_pack">Die angeforderte Sammlung ist nicht verfügbar. Wählen Sie ausdrücklich ein Ziel.</string>
+    <string name="futox_import_no_pack">Keine Sammlung</string>
+    <string name="futox_import_destination">Ziel: %1$s</string>
+    <string name="futox_import_confirm">Importieren (Anzahl: %1$d)</string>
+    <string name="futox_import_running">Bilder werden importiert…</string>
+    <string name="futox_import_stopping">Wird nach dem aktuellen Bild beendet…</string>
+    <string name="futox_import_stop">Nach aktuellem Bild beenden</string>
+    <string name="futox_import_progress">Verarbeitet: %1$d / %2$d</string>
+    <string name="futox_import_result">Importergebnisse</string>
+    <string name="futox_import_existing">Bereits in der Bibliothek</string>
+    <string name="futox_import_unconfirmed">Nicht bestätigt</string>
+    <string name="futox_import_remaining">Verbleibend</string>
+    <string name="futox_import_not_attempted">Nicht versucht</string>
+    <string name="futox_import_uncertain_notice">Einige Importe konnten nicht bestätigt werden. Ein Original oder eine Sammlungsänderung kann bereits vorhanden sein. Prüfen Sie vor einem neuen Versuch die Stickerbibliothek.</string>
+</resources>

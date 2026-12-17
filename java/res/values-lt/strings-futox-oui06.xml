@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importuoti lipdukus</string>
+    <string name="futox_import_share_title">Importuoti bendrinamus vaizdus</string>
+    <string name="futox_import_choose">Pasirinkti vaizdus</string>
+    <string name="futox_import_choose_notice">Pasirinkite iki 16 PNG, WebP, JPEG arba GIF vaizdų. Prieš importuodami galite peržiūrėti paskirtį.</string>
+    <string name="futox_import_review">Peržiūrėti (kiekis: %1$d)</string>
+    <string name="futox_import_share_notice">Šiais vaizdais pasidalijo kita programa. Joks vaizdas nebus atvertas ar importuotas, kol toliau nepatvirtinsite.</string>
+    <string name="futox_import_review_notice">Originalaus vaizdo baitai išsaugomi. Pasirinkite kolekciją arba importuokite nepridėdami į kolekciją.</string>
+    <string name="futox_import_missing_pack">Prašoma kolekcija nepasiekiama. Aiškiai pasirinkite paskirtį.</string>
+    <string name="futox_import_no_pack">Be kolekcijos</string>
+    <string name="futox_import_destination">Paskirtis: %1$s</string>
+    <string name="futox_import_confirm">Importuoti (kiekis: %1$d)</string>
+    <string name="futox_import_running">Importuojami vaizdai…</string>
+    <string name="futox_import_stopping">Stabdoma po dabartinio vaizdo…</string>
+    <string name="futox_import_stop">Sustabdyti po dabartinio vaizdo</string>
+    <string name="futox_import_progress">Apdorota: %1$d / %2$d</string>
+    <string name="futox_import_result">Importavimo rezultatai</string>
+    <string name="futox_import_existing">Jau bibliotekoje</string>
+    <string name="futox_import_unconfirmed">Nepatvirtinta</string>
+    <string name="futox_import_remaining">Liko</string>
+    <string name="futox_import_not_attempted">Nebandyta</string>
+    <string name="futox_import_uncertain_notice">Kai kurių importų patvirtinti nepavyko. Originalas arba kolekcijos pakeitimas jau gali egzistuoti. Prieš bandydami dar kartą patikrinkite lipdukų biblioteką.</string>
+</resources>

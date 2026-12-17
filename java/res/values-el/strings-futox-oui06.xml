@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Εισαγωγή αυτοκόλλητων</string>
+    <string name="futox_import_share_title">Εισαγωγή κοινόχρηστων εικόνων</string>
+    <string name="futox_import_choose">Επιλογή εικόνων</string>
+    <string name="futox_import_choose_notice">Επιλέξτε έως 16 εικόνες PNG, WebP, JPEG ή GIF. Μπορείτε να ελέγξετε τον προορισμό πριν από την εισαγωγή.</string>
+    <string name="futox_import_review">Έλεγχος (πλήθος: %1$d)</string>
+    <string name="futox_import_share_notice">Μια άλλη εφαρμογή κοινοποίησε αυτές τις εικόνες. Καμία εικόνα δεν ανοίγεται ούτε εισάγεται μέχρι να επιβεβαιώσετε παρακάτω.</string>
+    <string name="futox_import_review_notice">Τα αρχικά byte της εικόνας διατηρούνται. Επιλέξτε συλλογή ή εισαγάγετε την εικόνα χωρίς προσθήκη σε συλλογή.</string>
+    <string name="futox_import_missing_pack">Η ζητούμενη συλλογή δεν είναι διαθέσιμη. Επιλέξτε ρητά προορισμό.</string>
+    <string name="futox_import_no_pack">Χωρίς συλλογή</string>
+    <string name="futox_import_destination">Προορισμός: %1$s</string>
+    <string name="futox_import_confirm">Εισαγωγή (πλήθος: %1$d)</string>
+    <string name="futox_import_running">Εισαγωγή εικόνων…</string>
+    <string name="futox_import_stopping">Η εισαγωγή θα σταματήσει μετά την τρέχουσα εικόνα…</string>
+    <string name="futox_import_stop">Διακοπή μετά την τρέχουσα εικόνα</string>
+    <string name="futox_import_progress">Επεξεργασμένα: %1$d / %2$d</string>
+    <string name="futox_import_result">Αποτελέσματα εισαγωγής</string>
+    <string name="futox_import_existing">Ήδη στη βιβλιοθήκη</string>
+    <string name="futox_import_unconfirmed">Μη επιβεβαιωμένο</string>
+    <string name="futox_import_remaining">Απομένουν</string>
+    <string name="futox_import_not_attempted">Δεν επιχειρήθηκε</string>
+    <string name="futox_import_uncertain_notice">Ορισμένες εισαγωγές δεν ήταν δυνατό να επιβεβαιωθούν. Ένα πρωτότυπο ή μια αλλαγή συλλογής μπορεί να υπάρχει ήδη. Ελέγξτε τη βιβλιοθήκη αυτοκόλλητων πριν δοκιμάσετε ξανά.</string>
+</resources>

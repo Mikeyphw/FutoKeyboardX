@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Matricák importálása</string>
+    <string name="futox_import_share_title">Megosztott képek importálása</string>
+    <string name="futox_import_choose">Képek kiválasztása</string>
+    <string name="futox_import_choose_notice">Válasszon legfeljebb 16 PNG, WebP, JPEG vagy GIF képet. Importálás előtt áttekintheti a célhelyet.</string>
+    <string name="futox_import_review">Áttekintés (darab: %1$d)</string>
+    <string name="futox_import_share_notice">Ezeket a képeket egy másik alkalmazás osztotta meg. Egyetlen kép sem nyílik meg és nem importálódik az alábbi megerősítés előtt.</string>
+    <string name="futox_import_review_notice">A kép eredeti bájtjai megmaradnak. Válasszon gyűjteményt, vagy importáljon gyűjteményhez adás nélkül.</string>
+    <string name="futox_import_missing_pack">A kért gyűjtemény nem érhető el. Válassza ki kifejezetten a célhelyet.</string>
+    <string name="futox_import_no_pack">Nincs gyűjtemény</string>
+    <string name="futox_import_destination">Célhely: %1$s</string>
+    <string name="futox_import_confirm">Importálás (darab: %1$d)</string>
+    <string name="futox_import_running">Képek importálása…</string>
+    <string name="futox_import_stopping">Leállítás az aktuális kép után folyamatban…</string>
+    <string name="futox_import_stop">Leállítás az aktuális kép után</string>
+    <string name="futox_import_progress">Feldolgozva: %1$d / %2$d</string>
+    <string name="futox_import_result">Importálás eredményei</string>
+    <string name="futox_import_existing">Már a könyvtárban van</string>
+    <string name="futox_import_unconfirmed">Nem megerősített</string>
+    <string name="futox_import_remaining">Hátralévő</string>
+    <string name="futox_import_not_attempted">Nem történt kísérlet</string>
+    <string name="futox_import_uncertain_notice">Egyes importálások nem voltak megerősíthetők. Lehet, hogy egy eredeti kép vagy gyűjteménymódosítás már létezik. Újrapróbálkozás előtt ellenőrizze a matricakönyvtárat.</string>
+</resources>

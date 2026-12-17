@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Bu redaktor üçün ardıcıllıqlar əlçatan deyil.</string>
+    <string name="futox_panel_retry">Yenidən cəhd et</string>
+    <string name="futox_panel_results">Ardıcıllıqlar: %1$d</string>
+    <string name="futox_panel_finish_search">Ardıcıllıqları əlavə etmək və ya idarə etmək üçün axtarışı bitirin.</string>
+    <string name="futox_panel_no_history">Bu redaktorda yeni ardıcıllıq istifadəsi qeydə alınmır.</string>
+    <string name="futox_panel_history_failed">Əlavə olundu, lakin son istifadə tarixçəsi yenilənmədi.</string>
+    <string name="futox_panel_empty">Saxlanmış ardıcıllıq yoxdur. Başlamaq üçün birini yaradın.</string>
+    <string name="futox_panel_insert">Ardıcıllıq əlavə et</string>
+    <string name="futox_panel_clear_confirm">Son ardıcıllıqların tarixçəsi təmizlənsin? Saxlanmış ardıcıllıqlar və sevimlilər qorunur.</string>
+    <string name="futox_panel_clear_search">Ardıcıllıq axtarışını təmizlə</string>
+</resources>

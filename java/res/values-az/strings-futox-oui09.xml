@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Axtarışı təmizlə</string>
+    <string name="futox_sticker_panel_done">Hazır</string>
+    <string name="futox_sticker_panel_back">Stikerlərə qayıt</string>
+    <string name="futox_sticker_panel_finish_search">Stikerləri önizləmək, göndərmək və ya idarə etmək üçün axtarışı bitirin.</string>
+    <string name="futox_sticker_panel_no_editor">Stikerlərə baxın. Göndəriş üçün uyğun redaktor yoxdur.</string>
+    <string name="futox_sticker_panel_count">Stikerlər: %1$d</string>
+    <string name="futox_sticker_panel_empty">Hələ stiker yoxdur. Başlamaq üçün şəkil idxal edin.</string>
+    <string name="futox_sticker_panel_preview">Stikerin önizləməsi</string>
+    <string name="futox_sticker_panel_animated">Animasiyalı</string>
+    <string name="futox_sticker_panel_standard_ready">Standart şəkil əlavə etmək mümkündür</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standart şəkil əlavə etmək mümkün deyil</string>
+    <string name="futox_sticker_panel_native_ready">Instagram nativ yolu əlçatandır</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram nativ yolu əlçatan deyil</string>
+    <string name="futox_sticker_panel_native_note">Redaktorun qəbulu yalnız emalı bildirir, alıcıya çatdırılmanın təsdiqi deyil.</string>
+    <string name="futox_sticker_panel_native_send">Instagram nativ yolu ilə göndər</string>
+    <string name="futox_sticker_panel_stop">Animasiyanı dayandır</string>
+    <string name="futox_sticker_panel_play">Animasiyanı oynat</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">التكامل مع إنستغرام</string>
+    <string name="futox_ig_status_hide">إخفاء تفاصيل التكامل</string>
+    <string name="futox_ig_status_details">تفاصيل التكامل</string>
+    <string name="futox_ig_status_reviewed_version">إصدار إنستغرام الذي تمت مراجعته: %1$s</string>
+    <string name="futox_ig_status_requirements">يتطلب الإرسال الأصلي أندرويد 13 أو أحدث، والإصدار الذي تمت مراجعته، ومحرر رسائل مباشرة مؤهلًا مع تفعيل تكامل HookLab. أعد فتح لوحة الملصقات في تلك المحادثة بعد أي تغييرات.</string>
+    <string name="futox_ig_status_no_fallback">الإرسال القياسي والأصلي مستقلان. لا تحدث إعادة محاولة أو عملية انتقال إلى مسار بديل تلقائيًا.</string>
+    <string name="futox_ig_status_not_instagram">المحرر النشط ليس إنستغرام.</string>
+    <string name="futox_ig_status_api">يتطلب الإرسال الأصلي أندرويد 13 أو أحدث.</string>
+    <string name="futox_ig_status_not_advertised">لم يعلن هذا المحرر عن دعم الملصقات الأصلية. تحقق من التكامل المرافق وأعد فتح اللوحة في محادثة مؤهلة.</string>
+    <string name="futox_ig_status_invalid_session">جلسة المحرر الأصلي مفقودة أو غير صالحة. أعد فتح اللوحة في المحادثة الحالية.</string>
+    <string name="futox_ig_status_build">تعذر التحقق من الإصدار المثبت مقابل إصدار إنستغرام الذي تمت مراجعته. يظل الإرسال الأصلي معطلًا.</string>
+    <string name="futox_ig_status_stale">تغيرت جلسة المحرر أو انتهت صلاحيتها. أعد فتح لوحة الملصقات في المحادثة الحالية.</string>
+    <string name="futox_ig_status_ready">تم التحقق من إمكانات المحرر الأصلي. اختر ملفًا أصليًا مؤهلًا لمراجعة الإرسال.</string>
+    <string name="futox_ig_status_media_animated">لا يدعم الإرسال الأصلي الملفات الأصلية المتحركة. اختر صورة PNG أو WebP ثابتة.</string>
+    <string name="futox_ig_status_media_format">يتطلب الإرسال الأصلي ملف PNG أو WebP أصليًا ثابتًا.</string>
+    <string name="futox_ig_status_media_size">يتجاوز هذا الملف الأصلي حد المسار الأصلي البالغ 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">يتجاوز هذا الملف الأصلي حد المسار الأصلي البالغ 2048 بكسل لكل بُعد.</string>
+    <string name="futox_ig_status_media_ready">يتوافق تنسيق الملف الأصلي وأبعاده وحجمه مع حدود المسار الأصلي.</string>
+    <string name="futox_ig_status_standard_editor">لا يتوفر محرر مؤهل. أنه البحث أو أعد فتح اللوحة في حقل نصي.</string>
+    <string name="futox_ig_status_standard_api">يتطلب إدراج الصور القياسي أندرويد 7.1 أو أحدث.</string>
+    <string name="futox_ig_status_standard_format">لا يدعم إدراج الصور القياسي تنسيق هذا الملف الأصلي.</string>
+    <string name="futox_ig_status_standard_profile">لا يدعم ملف تعريف المحرر هذا إدراج الصور المتحركة أو GIF.</string>
+    <string name="futox_ig_status_standard_exact">يجب أن يعلن هذا المحرر صراحةً عن دعم نوع MIME الأصلي للصورة المتحركة.</string>
+    <string name="futox_ig_status_standard_mime">لم يعلن هذا المحرر عن دعم نوع MIME الأصلي للصورة.</string>
+    <string name="futox_ig_status_result_native_accepted">قبل المحرر الطلب الأصلي للمعالجة. تحقق من رد التكامل المرافق؛ لم يتم تأكيد التسليم إلى المستلم.</string>
+    <string name="futox_ig_status_result_rejected">رفض المحرر الطلب. لم تتم إعادة المحاولة تلقائيًا أو استخدام مسار بديل.</string>
+    <string name="futox_ig_status_result_unsupported">المسار المحدد لم يعد مدعومًا. أعد فتح اللوحة وراجع التوافق.</string>
+    <string name="futox_ig_status_result_invalid">تعذر التحقق من الملف الأصلي أو إذن إرساله. راجع الملصق قبل محاولة صريحة أخرى.</string>
+    <string name="futox_ig_status_result_error">تعذر تأكيد نتيجة الإرسال. تحقق من المحادثة قبل التفكير في محاولة صريحة أخرى.</string>
+    <string name="futox_ig_status_prepare_failed">تعذر إعداد الملف الأصلي للإرسال. لم يُرسل أي طلب إلى المحرر. راجع الملصق وحاول صراحةً إن كان ذلك مناسبًا.</string>
+</resources>

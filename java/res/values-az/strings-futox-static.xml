@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Teqlər (vergüllə ayırın)</string>
+    <string name="futox_sticker_sort">Sırala</string>
+    <string name="futox_sticker_order_default">İlkin sıra</string>
+    <string name="futox_sticker_order_size">Fayl ölçüsü</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Şəkli göndər</string>
+    <string name="futox_sticker_editor_accepted">Redaktor şəkli qəbul etdi; çatdırılma təsdiqlənməyib.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redaktor çatdırılmanı təsdiqləmədi.</string>
+    <string name="futox_sticker_unsupported">Bu redaktor və ya format statik şəkilləri dəstəkləmir.</string>
+    <string name="futox_sticker_pack_delete">Kolleksiya silinsin? Orijinal stikerlər və ardıcıllıqlar qalacaq.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">استيراد الملصقات</string>
+    <string name="futox_import_share_title">استيراد الصور المشتركة</string>
+    <string name="futox_import_choose">اختيار الصور</string>
+    <string name="futox_import_choose_notice">اختر حتى 16 صورة بتنسيق PNG أو WebP أو JPEG أو GIF. يمكنك مراجعة الوجهة قبل الاستيراد.</string>
+    <string name="futox_import_review">مراجعة (العدد: %1$d)</string>
+    <string name="futox_import_share_notice">شارك تطبيق آخر هذه الصور. لن تُفتح أو تُستورد أي صورة حتى تؤكد أدناه.</string>
+    <string name="futox_import_review_notice">يتم الاحتفاظ ببايتات الصورة الأصلية. اختر مجموعة أو استورد دون إضافة إلى مجموعة.</string>
+    <string name="futox_import_missing_pack">المجموعة المطلوبة غير متاحة. اختر وجهة بشكل صريح.</string>
+    <string name="futox_import_no_pack">بلا مجموعة</string>
+    <string name="futox_import_destination">الوجهة: %1$s</string>
+    <string name="futox_import_confirm">استيراد (العدد: %1$d)</string>
+    <string name="futox_import_running">جارٍ استيراد الصور…</string>
+    <string name="futox_import_stopping">جارٍ التوقف بعد الصورة الحالية…</string>
+    <string name="futox_import_stop">التوقف بعد الصورة الحالية</string>
+    <string name="futox_import_progress">تمت المعالجة: %1$d / %2$d</string>
+    <string name="futox_import_result">نتائج الاستيراد</string>
+    <string name="futox_import_existing">موجودة بالفعل في المكتبة</string>
+    <string name="futox_import_unconfirmed">غير مؤكدة</string>
+    <string name="futox_import_remaining">المتبقية</string>
+    <string name="futox_import_not_attempted">لم تُحاول</string>
+    <string name="futox_import_uncertain_notice">تعذر تأكيد بعض عمليات الاستيراد. قد يكون الملف الأصلي أو تغيير المجموعة موجودًا بالفعل. تحقق من مكتبة الملصقات قبل إعادة المحاولة.</string>
+</resources>

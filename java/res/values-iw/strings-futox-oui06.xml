@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">ייבוא מדבקות</string>
+    <string name="futox_import_share_title">ייבוא תמונות ששותפו</string>
+    <string name="futox_import_choose">בחירת תמונות</string>
+    <string name="futox_import_choose_notice">יש לבחור עד 16 תמונות מסוג PNG, WebP, JPEG או GIF. אפשר לבדוק את היעד לפני הייבוא.</string>
+    <string name="futox_import_review">סקירה (כמות: %1$d)</string>
+    <string name="futox_import_share_notice">אפליקציה אחרת שיתפה את התמונות האלה. אף תמונה לא תיפתח או תיובא עד לאישור שלהלן.</string>
+    <string name="futox_import_review_notice">הבתים המקוריים של התמונות נשמרים. אפשר לבחור אוסף או לייבא ללא הוספה לאוסף.</string>
+    <string name="futox_import_missing_pack">האוסף המבוקש אינו זמין. יש לבחור יעד במפורש.</string>
+    <string name="futox_import_no_pack">ללא אוסף</string>
+    <string name="futox_import_destination">יעד: %1$s</string>
+    <string name="futox_import_confirm">ייבוא (כמות: %1$d)</string>
+    <string name="futox_import_running">ייבוא תמונות…</string>
+    <string name="futox_import_stopping">הייבוא ייעצר לאחר סיום עיבוד התמונה הנוכחית…</string>
+    <string name="futox_import_stop">עצירה לאחר התמונה הנוכחית</string>
+    <string name="futox_import_progress">עובדו: %1$d / %2$d</string>
+    <string name="futox_import_result">תוצאות הייבוא</string>
+    <string name="futox_import_existing">כבר בספרייה</string>
+    <string name="futox_import_unconfirmed">לא אושר</string>
+    <string name="futox_import_remaining">נותרו</string>
+    <string name="futox_import_not_attempted">לא בוצע ניסיון</string>
+    <string name="futox_import_uncertain_notice">לא ניתן היה לאשר חלק מפעולות הייבוא. ייתכן שקובץ מקורי או שינוי באוסף כבר קיימים. יש לבדוק את ספריית המדבקות לפני ניסיון נוסף.</string>
+</resources>

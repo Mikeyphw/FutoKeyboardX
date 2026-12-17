@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">स्टिकर आयात गर्नुहोस्</string>
+    <string name="futox_import_share_title">साझा गरिएका तस्बिर आयात गर्नुहोस्</string>
+    <string name="futox_import_choose">तस्बिर छान्नुहोस्</string>
+    <string name="futox_import_choose_notice">16 वटासम्म PNG, WebP, JPEG वा GIF तस्बिर छान्नुहोस्। आयातअघि गन्तव्य समीक्षा गर्न सक्नुहुन्छ।</string>
+    <string name="futox_import_review">समीक्षा गर्नुहोस् (सङ्ख्या: %1$d)</string>
+    <string name="futox_import_share_notice">अर्को एपले यी चित्रहरू साझा गरेको छ। तल पुष्टि नगरेसम्म कुनै चित्र खोलिने वा आयात गरिने छैन।</string>
+    <string name="futox_import_review_notice">मूल चित्रका बाइटहरू जोगाइन्छन्। सङ्ग्रह छान्नुहोस् वा सङ्ग्रहमा नथपी आयात गर्नुहोस्।</string>
+    <string name="futox_import_missing_pack">अनुरोध गरिएको सङ्ग्रह उपलब्ध छैन। गन्तव्य स्पष्ट रूपमा छान्नुहोस्।</string>
+    <string name="futox_import_no_pack">सङ्ग्रह छैन</string>
+    <string name="futox_import_destination">गन्तव्य: %1$s</string>
+    <string name="futox_import_confirm">आयात गर्नुहोस् (सङ्ख्या: %1$d)</string>
+    <string name="futox_import_running">तस्बिर आयात गर्दै…</string>
+    <string name="futox_import_stopping">हालको तस्बिरपछि रोक्दै…</string>
+    <string name="futox_import_stop">हालको तस्बिरपछि रोक्नुहोस्</string>
+    <string name="futox_import_progress">प्रशोधन गरिएको: %1$d / %2$d</string>
+    <string name="futox_import_result">आयातका नतिजा</string>
+    <string name="futox_import_existing">लाइब्रेरीमा पहिले नै छ</string>
+    <string name="futox_import_unconfirmed">अपुष्ट</string>
+    <string name="futox_import_remaining">बाँकी</string>
+    <string name="futox_import_not_attempted">प्रयास गरिएको छैन</string>
+    <string name="futox_import_uncertain_notice">केही आयातहरू पुष्टि गर्न सकिएन। मूल फाइल वा सङ्ग्रहको परिवर्तन पहिले नै हुन सक्छ। फेरि प्रयास गर्नुअघि स्टिकर लाइब्रेरी जाँच्नुहोस्।</string>
+</resources>

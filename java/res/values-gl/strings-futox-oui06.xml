@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importar adhesivos</string>
+    <string name="futox_import_share_title">Importar imaxes compartidas</string>
+    <string name="futox_import_choose">Escoller imaxes</string>
+    <string name="futox_import_choose_notice">Escolla ata 16 imaxes PNG, WebP, JPEG ou GIF. Pode revisar o destino antes de importar.</string>
+    <string name="futox_import_review">Revisar (cantidade: %1$d)</string>
+    <string name="futox_import_share_notice">Outra aplicación compartiu estas imaxes. Non se abrirá nin importará ningunha imaxe ata que confirme abaixo.</string>
+    <string name="futox_import_review_notice">Consérvanse os bytes da imaxe orixinal. Escolla unha colección ou importe sen engadir a ningunha colección.</string>
+    <string name="futox_import_missing_pack">A colección solicitada non está dispoñible. Escolla un destino explicitamente.</string>
+    <string name="futox_import_no_pack">Sen colección</string>
+    <string name="futox_import_destination">Destino: %1$s</string>
+    <string name="futox_import_confirm">Importar (cantidade: %1$d)</string>
+    <string name="futox_import_running">Importando imaxes…</string>
+    <string name="futox_import_stopping">Detendo tras a imaxe actual…</string>
+    <string name="futox_import_stop">Deter tras a imaxe actual</string>
+    <string name="futox_import_progress">Procesados: %1$d / %2$d</string>
+    <string name="futox_import_result">Resultados da importación</string>
+    <string name="futox_import_existing">Xa está na biblioteca</string>
+    <string name="futox_import_unconfirmed">Non confirmado</string>
+    <string name="futox_import_remaining">Restantes</string>
+    <string name="futox_import_not_attempted">Non intentado</string>
+    <string name="futox_import_uncertain_notice">Non se puideron confirmar algunhas importacións. É posible que xa exista un orixinal ou un cambio nunha colección. Comprobe a biblioteca de adhesivos antes de volver intentalo.</string>
+</resources>

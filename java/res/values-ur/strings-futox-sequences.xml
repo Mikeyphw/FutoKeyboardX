@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">سلسلے</string>
+    <string name="futox_seq_collections">مجموعے</string>
+    <string name="futox_seq_favorites">پسندیدہ</string>
+    <string name="futox_seq_all">سب</string>
+    <string name="futox_seq_new">نیا</string>
+    <string name="futox_seq_duplicate">نقل بنائیں</string>
+    <string name="futox_seq_move">منتقل کریں</string>
+    <string name="futox_seq_label">لیبل</string>
+    <string name="futox_seq_text">متن</string>
+    <string name="futox_seq_share">شیئر کریں</string>
+    <string name="futox_seq_export">برآمد کریں</string>
+    <string name="futox_seq_manage">انتظام کریں</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Іздеуді тазарту</string>
+    <string name="futox_sticker_panel_done">Дайын</string>
+    <string name="futox_sticker_panel_back">Стикерлерге оралу</string>
+    <string name="futox_sticker_panel_finish_search">Стикерлерді қарау, жіберу немесе басқару үшін іздеуді аяқтаңыз.</string>
+    <string name="futox_sticker_panel_no_editor">Стикерлерді қараңыз. Жеткізуге жарамды өңдегіш жоқ.</string>
+    <string name="futox_sticker_panel_count">Стикерлер: %1$d</string>
+    <string name="futox_sticker_panel_empty">Әлі стикерлер жоқ. Бастау үшін сурет импорттаңыз.</string>
+    <string name="futox_sticker_panel_preview">Стикерді алдын ала қарау</string>
+    <string name="futox_sticker_panel_animated">Анимацияланған</string>
+    <string name="futox_sticker_panel_standard_ready">Стандартты сурет енгізу қолжетімді</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандартты сурет енгізу қолжетімсіз</string>
+    <string name="futox_sticker_panel_native_ready">Instagram нативті жолы қолжетімді</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram нативті жолы қолжетімсіз</string>
+    <string name="futox_sticker_panel_native_note">Өңдегіштің қабылдауы тек өңдеуді білдіреді, алушыға жеткізілгенін растамайды.</string>
+    <string name="futox_sticker_panel_native_send">Instagram нативті жолымен жіберу</string>
+    <string name="futox_sticker_panel_stop">Анимацияны тоқтату</string>
+    <string name="futox_sticker_panel_play">Анимацияны ойнату</string>
+</resources>

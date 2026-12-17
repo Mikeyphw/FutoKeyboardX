@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Uzlīmes informācija</string>
+    <string name="futox_sticker_selected">Atlasīts: %1$d</string>
+    <string name="futox_sticker_select">Atlasīt uzlīmi</string>
+    <string name="futox_sticker_select_all">Atlasīt redzamos</string>
+    <string name="futox_sticker_batch_actions">Atlases darbības</string>
+    <string name="futox_sticker_batch_favorite">Pievienot izlasei</string>
+    <string name="futox_sticker_batch_unfavorite">Noņemt no izlases</string>
+    <string name="futox_sticker_batch_add">Pievienot kolekcijai</string>
+    <string name="futox_sticker_batch_remove">Noņemt no šīs kolekcijas</string>
+    <string name="futox_sticker_batch_remove_confirm">Noņemt atlasītos vienumus no šīs kolekcijas? Oriģināli paliek. Atlasīts: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Neatgriezeniski dzēst atlasītos oriģinālus un to metadatus? Uzlīmes tiek dzēstas pa vienai, un dzēšanu nevar atsaukt. Atlasīts: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Dzēšanas progress: %1$d / %2$d. Atkārtoti atveriet bibliotēku, lai pārbaudītu atlikušās uzlīmes.</string>
+    <string name="futox_sticker_play">Atskaņot animāciju</string>
+    <string name="futox_sticker_stop">Apturēt priekšskatījumu</string>
+    <string name="futox_sticker_animation_unavailable">Animētais priekšskatījums šajā ierīcē nav pieejams.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baiti: %4$d · Kadri: %5$d</string>
+    <string name="futox_sticker_pack_count">Uzlīmes: %1$d</string>
+</resources>

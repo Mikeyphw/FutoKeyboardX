@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">ቅደም ተከተሎች</string>
+    <string name="futox_seq_collections">ስብስቦች</string>
+    <string name="futox_seq_favorites">ተወዳጆች</string>
+    <string name="futox_seq_all">ሁሉም</string>
+    <string name="futox_seq_new">አዲስ</string>
+    <string name="futox_seq_duplicate">ቅዳ</string>
+    <string name="futox_seq_move">አንቀሳቅስ</string>
+    <string name="futox_seq_label">መለያ</string>
+    <string name="futox_seq_text">ጽሑፍ</string>
+    <string name="futox_seq_share">አጋራ</string>
+    <string name="futox_seq_export">ላክ</string>
+    <string name="futox_seq_manage">አስተዳድር</string>
+</resources>

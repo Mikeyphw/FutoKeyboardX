@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ძიების გასუფთავება</string>
+    <string name="futox_sticker_panel_done">მზადაა</string>
+    <string name="futox_sticker_panel_back">სტიკერებთან დაბრუნება</string>
+    <string name="futox_sticker_panel_finish_search">დაასრულეთ ძიება სტიკერების სანახავად, გასაგზავნად ან სამართავად.</string>
+    <string name="futox_sticker_panel_no_editor">დაათვალიერეთ სტიკერები. მიწოდებისთვის შესაფერისი რედაქტორი არ არის.</string>
+    <string name="futox_sticker_panel_count">სტიკერები: %1$d</string>
+    <string name="futox_sticker_panel_empty">სტიკერები ჯერ არ არის. დასაწყებად შემოიტანეთ გამოსახულება.</string>
+    <string name="futox_sticker_panel_preview">სტიკერის წინასწარი ნახვა</string>
+    <string name="futox_sticker_panel_animated">ანიმაციური</string>
+    <string name="futox_sticker_panel_standard_ready">გამოსახულების სტანდარტული ჩასმა ხელმისაწვდომია</string>
+    <string name="futox_sticker_panel_standard_unavailable">გამოსახულების სტანდარტული ჩასმა მიუწვდომელია</string>
+    <string name="futox_sticker_panel_native_ready">Instagram-ის ნატიური გზა ხელმისაწვდომია</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram-ის ნატიური გზა მიუწვდომელია</string>
+    <string name="futox_sticker_panel_native_note">რედაქტორის მიერ მიღება მხოლოდ დამუშავებას ნიშნავს და არა მიმღებთან დადასტურებულ მიწოდებას.</string>
+    <string name="futox_sticker_panel_native_send">გაგზავნა Instagram-ის ნატიური გზით</string>
+    <string name="futox_sticker_panel_stop">ანიმაციის შეჩერება</string>
+    <string name="futox_sticker_panel_play">ანიმაციის დაკვრა</string>
+</resources>

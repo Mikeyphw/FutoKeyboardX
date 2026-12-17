@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">コレクションのバックアップ</string>
+    <string name="futox_backup_warning">バックアップには非公開のステッカーと保存済みシーケンスが暗号化されていないファイルに含まれます。使用履歴、受信者への送信権限、認証情報は含まれません。信頼できる保存先を選択してください。</string>
+    <string name="futox_backup_cleanup">参照切れを整理</string>
+    <string name="futox_backup_cleanup_confirm">存在しない項目への参照と残されたバックアップ用一時ファイルを削除しますか？既存のメディアとシーケンスは削除されません。</string>
+    <string name="futox_backup_done">操作が完了しました</string>
+    <string name="futox_backup_working">コレクションを確認または転送しています…</string>
+    <string name="futox_backup_failed">操作は完了しませんでした。既存データは保持されます。復元に失敗すると未分類のステッカーが残る場合があります。ファイルを確認し、明示的に再試行してください。</string>
+    <string name="futox_backup_counts">コレクション：%1$d · シーケンス：%2$d · ステッカー：%3$d · 元メディアのバイト数：%4$d</string>
+    <string name="futox_backup_restore_confirm">検証済みコレクションをライブラリに統合しますか？既存のレコードは上書きされず、競合は拒否されます。</string>
+</resources>

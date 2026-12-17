@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram انضمام</string>
+    <string name="futox_ig_status_hide">انضمام کی تفصیلات چھپائیں</string>
+    <string name="futox_ig_status_details">انضمام کی تفصیلات</string>
+    <string name="futox_ig_status_reviewed_version">Instagram کا جائزہ شدہ ورژن: %1$s</string>
+    <string name="futox_ig_status_requirements">مقامی ترسیل کے لیے Android 13 یا بعد کا ورژن، جائزہ شدہ بلڈ اور HookLab انضمام کے ساتھ اہل براہ راست پیغام ایڈیٹر ضروری ہیں۔ کسی بھی تبدیلی کے بعد اسی چیٹ میں اسٹیکر پینل دوبارہ کھولیں۔</string>
+    <string name="futox_ig_status_no_fallback">معیاری اور مقامی ترسیل الگ ہیں۔ خودکار دوبارہ کوشش یا متبادل راستہ استعمال نہیں ہوتا۔</string>
+    <string name="futox_ig_status_not_instagram">فعال ایڈیٹر Instagram نہیں ہے۔</string>
+    <string name="futox_ig_status_api">مقامی ترسیل کے لیے Android 13 یا بعد کا ورژن ضروری ہے۔</string>
+    <string name="futox_ig_status_not_advertised">اس ایڈیٹر نے مقامی اسٹیکر کی معاونت ظاہر نہیں کی۔ معاون انضمام چیک کریں اور اہل براہ راست پیغام میں پینل دوبارہ کھولیں۔</string>
+    <string name="futox_ig_status_invalid_session">مقامی ایڈیٹر کا سیشن موجود نہیں یا نامعتبر ہے۔ موجودہ براہ راست پیغام میں پینل دوبارہ کھولیں۔</string>
+    <string name="futox_ig_status_build">نصب شدہ بلڈ کی جائزہ شدہ Instagram بلڈ کے مطابق تصدیق نہیں ہو سکی۔ مقامی ترسیل غیر فعال رہے گی۔</string>
+    <string name="futox_ig_status_stale">ایڈیٹر کا سیشن بدل گیا یا ختم ہو گیا۔ موجودہ چیٹ میں اسٹیکر پینل دوبارہ کھولیں۔</string>
+    <string name="futox_ig_status_ready">مقامی ایڈیٹر کی صلاحیت کی تصدیق ہوئی۔ ترسیل کا جائزہ لینے کے لیے اہل اصل فائل منتخب کریں۔</string>
+    <string name="futox_ig_status_media_animated">مقامی ترسیل متحرک اصل فائلوں کی معاونت نہیں کرتی۔ جامد PNG یا WebP منتخب کریں۔</string>
+    <string name="futox_ig_status_media_format">مقامی ترسیل کے لیے اصل جامد PNG یا WebP ضروری ہے۔</string>
+    <string name="futox_ig_status_media_size">یہ اصل فائل مقامی راستے کی 8 MiB حد سے بڑی ہے۔</string>
+    <string name="futox_ig_status_media_dimensions">یہ اصل فائل مقامی راستے کی ہر ضلع کے لیے 2048 پکسل کی حد سے بڑی ہے۔</string>
+    <string name="futox_ig_status_media_ready">اصل فائل کا فارمیٹ، ابعاد اور سائز مقامی راستے کی حدود پر پورے اترتے ہیں۔</string>
+    <string name="futox_ig_status_standard_editor">کوئی اہل ایڈیٹر دستیاب نہیں ہے۔ تلاش ختم کریں یا کسی ٹیکسٹ فیلڈ میں پینل دوبارہ کھولیں۔</string>
+    <string name="futox_ig_status_standard_api">تصویر کے معیاری اندراج کے لیے Android 7.1 یا بعد کا ورژن ضروری ہے۔</string>
+    <string name="futox_ig_status_standard_format">اصل فائل کا یہ فارمیٹ تصویر کے معیاری اندراج کے لیے معاونت یافتہ نہیں ہے۔</string>
+    <string name="futox_ig_status_standard_profile">یہ ایڈیٹر پروفائل اینیمیشن یا GIF اندراج کی معاونت نہیں کرتا۔</string>
+    <string name="futox_ig_status_standard_exact">ایڈیٹر کو متحرک تصویر کی اصل MIME قسم کی معاونت واضح طور پر ظاہر کرنی ہوگی۔</string>
+    <string name="futox_ig_status_standard_mime">ایڈیٹر نے اصل تصویر کی MIME قسم کی معاونت ظاہر نہیں کی۔</string>
+    <string name="futox_ig_status_result_native_accepted">ایڈیٹر نے مقامی درخواست عمل کاری کے لیے قبول کی۔ معاون انضمام کا جواب چیک کریں؛ وصول کنندہ تک ترسیل کی تصدیق نہیں ہوئی۔</string>
+    <string name="futox_ig_status_result_rejected">ایڈیٹر نے درخواست مسترد کر دی۔ خودکار دوبارہ کوشش یا متبادل راستہ آزمایا نہیں گیا۔</string>
+    <string name="futox_ig_status_result_unsupported">منتخب راستہ اب معاونت یافتہ نہیں ہے۔ پینل دوبارہ کھولیں اور مطابقت کا جائزہ لیں۔</string>
+    <string name="futox_ig_status_result_invalid">اصل فائل یا اس کی ترسیل کی اجازت کی تصدیق نہیں ہو سکی۔ دوسری واضح کوشش سے پہلے اسٹیکر کا جائزہ لیں۔</string>
+    <string name="futox_ig_status_result_error">ترسیل کے نتیجے کی تصدیق نہیں ہو سکی۔ دوسری واضح کوشش پر غور کرنے سے پہلے چیٹ چیک کریں۔</string>
+    <string name="futox_ig_status_prepare_failed">اصل فائل ترسیل کے لیے تیار نہیں ہو سکی۔ ایڈیٹر کو کوئی درخواست نہیں بھیجی گئی۔ اسٹیکر کا جائزہ لیں اور اگر مناسب ہو تو واضح طور پر کوشش کریں۔</string>
+</resources>

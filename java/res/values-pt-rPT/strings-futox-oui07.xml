@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Armazenamento da biblioteca privada</string>
+    <string name="futox_backup_overview_loading">A ler o armazenamento da biblioteca…</string>
+    <string name="futox_backup_overview_unavailable">Resumo do armazenamento indisponível. Atualize para tentar novamente.</string>
+    <string name="futox_backup_refresh">Atualizar resumo do armazenamento</string>
+    <string name="futox_backup_transfer_title">Cópia de segurança e restauro</string>
+    <string name="futox_backup_maintenance_title">Manutenção do armazenamento</string>
+    <string name="futox_backup_summary_counts">Coleções: %1$d · Sequências: %2$d · Autocolantes: %3$d</string>
+    <string name="futox_backup_summary_bytes">Multimédia original: %1$s</string>
+    <string name="futox_backup_byte_limit">Capacidade de multimédia: %1$s de %2$s</string>
+    <string name="futox_backup_item_limit">Capacidade de autocolantes: %1$d de %2$d</string>
+    <string name="futox_backup_storage_scope">Apenas a multimédia original dos autocolantes. Isto não representa todo o armazenamento da aplicação nem o espaço livre do dispositivo.</string>
+    <string name="futox_backup_missing_counts">Referências ausentes: %1$d · Metadados órfãos: %2$d · Entradas recentes ausentes: %3$d</string>
+    <string name="futox_backup_restore_action">Restaurar cópia de segurança</string>
+    <string name="futox_backup_review_title">Rever cópia de segurança verificada</string>
+    <string name="futox_backup_archive_contents">Conteúdo do ficheiro</string>
+    <string name="futox_backup_review_new">Novas coleções: %1$d · Novas sequências: %2$d · Novos autocolantes: %3$d</string>
+    <string name="futox_backup_review_existing">Autocolantes já armazenados: %1$d</string>
+    <string name="futox_backup_review_bytes">Multimédia original adicional: %1$s</string>
+    <string name="futox_backup_review_notice">O restauro combina o ficheiro verificado sem substituir registos existentes. Se a biblioteca local mudar, selecione e reveja a cópia de segurança novamente.</string>
+    <string name="futox_backup_preparing">A preparar e verificar o ficheiro privado…</string>
+    <string name="futox_backup_writing">A gravar a cópia de segurança no documento selecionado…</string>
+    <string name="futox_backup_verifying">A ler e verificar o ficheiro selecionado…</string>
+    <string name="futox_backup_restoring">A restaurar coleções verificadas…</string>
+    <string name="futox_backup_cleaning">A limpar referências ausentes e ficheiros temporários abandonados…</string>
+    <string name="futox_backup_discarding">A eliminar o ficheiro privado temporário…</string>
+    <string name="futox_backup_busy_notice">Aguarde a conclusão desta operação antes de sair do ecrã. Bloquear o dispositivo revoga o acesso.</string>
+    <string name="futox_backup_transfer">Gravados %1$s de %2$s</string>
+    <string name="futox_backup_export_done">Cópia de segurança gravada no documento selecionado.</string>
+    <string name="futox_backup_export_uncertain">Cópia de segurança não confirmada. O documento selecionado pode estar incompleto. Verifique-o ou remova-o através do fornecedor de documentos.</string>
+    <string name="futox_backup_restore_uncertain">Restauro não confirmado. Os dados existentes não são substituídos, mas novos autocolantes sem coleção podem permanecer. Reveja o ficheiro antes de tentar novamente.</string>
+</resources>

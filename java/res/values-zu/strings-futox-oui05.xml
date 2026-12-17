@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Imininingwane yesitikha</string>
+    <string name="futox_sticker_selected">Okukhethiwe: %1$d</string>
+    <string name="futox_sticker_select">Khetha isitikha</string>
+    <string name="futox_sticker_select_all">Khetha okubonakalayo</string>
+    <string name="futox_sticker_batch_actions">Izenzo zokukhetha</string>
+    <string name="futox_sticker_batch_favorite">Engeza ezintandokazini</string>
+    <string name="futox_sticker_batch_unfavorite">Susa ezintandokazini</string>
+    <string name="futox_sticker_batch_add">Engeza eqoqweni</string>
+    <string name="futox_sticker_batch_remove">Susa kuleli qoqo</string>
+    <string name="futox_sticker_batch_remove_confirm">Susa izinto ezikhethiwe kuleli qoqo? Amafayela oqobo azohlala. Kukhethiwe: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Susa unomphela amafayela oqobo akhethiwe nemethadatha yawo? Izitikha zisuswa ngasinye futhi lokhu kususa akunakuhlehliswa. Kukhethiwe: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Inqubekela phambili yokususa: %1$d / %2$d. Vula umtapo kabusha ukuze uhlole izitikha ezisele.</string>
+    <string name="futox_sticker_play">Dlala ukunyakaza</string>
+    <string name="futox_sticker_stop">Misa ukubuka kuqala</string>
+    <string name="futox_sticker_animation_unavailable">Ukubuka kuqala okunyakazayo akutholakali kule divayisi.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Amabhayithi: %4$d · Amafreyimu: %5$d</string>
+    <string name="futox_sticker_pack_count">Izitikha: %1$d</string>
+</resources>

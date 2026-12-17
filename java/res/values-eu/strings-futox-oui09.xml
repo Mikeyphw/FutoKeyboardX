@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Garbitu bilaketa</string>
+    <string name="futox_sticker_panel_done">Eginda</string>
+    <string name="futox_sticker_panel_back">Itzuli eranskailuetara</string>
+    <string name="futox_sticker_panel_finish_search">Amaitu bilaketa eranskailuak aurreikusteko, bidaltzeko edo kudeatzeko.</string>
+    <string name="futox_sticker_panel_no_editor">Arakatu eranskailuak. Ez dago bidaltzeko editore egokirik.</string>
+    <string name="futox_sticker_panel_count">Eranskailuak: %1$d</string>
+    <string name="futox_sticker_panel_empty">Ez dago eranskailurik oraindik. Inportatu irudi bat hasteko.</string>
+    <string name="futox_sticker_panel_preview">Aurreikusi eranskailua</string>
+    <string name="futox_sticker_panel_animated">Animatua</string>
+    <string name="futox_sticker_panel_standard_ready">Irudien txertatze estandarra erabilgarri</string>
+    <string name="futox_sticker_panel_standard_unavailable">Irudien txertatze estandarra ez dago erabilgarri</string>
+    <string name="futox_sticker_panel_native_ready">Instagramen jatorrizko bidalketa erabilgarri</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagramen jatorrizko bidalketa ez dago erabilgarri</string>
+    <string name="futox_sticker_panel_native_note">Editorearen onarpenak prozesatzea baino ez du adierazten, ez hartzailearengana iritsi izanaren baieztapena.</string>
+    <string name="futox_sticker_panel_native_send">Bidali Instagramen jatorrizko bidetik</string>
+    <string name="futox_sticker_panel_stop">Gelditu animazioa</string>
+    <string name="futox_sticker_panel_play">Erreproduzitu animazioa</string>
+</resources>

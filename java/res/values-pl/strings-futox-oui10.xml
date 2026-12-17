@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Integracja z Instagramem</string>
+    <string name="futox_ig_status_hide">Ukryj szczegóły integracji</string>
+    <string name="futox_ig_status_details">Szczegóły integracji</string>
+    <string name="futox_ig_status_reviewed_version">Sprawdzona wersja Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Natywne wysyłanie wymaga systemu Android 13 lub nowszego, sprawdzonej kompilacji oraz odpowiedniego pola wiadomości prywatnych z włączoną integracją HookLab. Po zmianach otwórz ponownie panel naklejek w tej rozmowie.</string>
+    <string name="futox_ig_status_no_fallback">Standardowe i natywne wysyłanie są niezależne. Nie ma automatycznego ponawiania ani przełączania na metodę zastępczą.</string>
+    <string name="futox_ig_status_not_instagram">Aktywne pole wprowadzania nie należy do Instagram.</string>
+    <string name="futox_ig_status_api">Natywne wysyłanie wymaga systemu Android 13 lub nowszego.</string>
+    <string name="futox_ig_status_not_advertised">To pole wprowadzania nie zadeklarowało obsługi natywnych naklejek. Sprawdź powiązaną integrację i ponownie otwórz panel w odpowiedniej wiadomości prywatnej.</string>
+    <string name="futox_ig_status_invalid_session">Brakuje natywnej sesji wprowadzania lub jest ona nieprawidłowa. Otwórz ponownie panel w bieżącej wiadomości prywatnej.</string>
+    <string name="futox_ig_status_build">Nie udało się potwierdzić zgodności zainstalowanej kompilacji ze sprawdzoną kompilacją Instagram. Natywne wysyłanie pozostaje wyłączone.</string>
+    <string name="futox_ig_status_stale">Sesja wprowadzania zmieniła się lub wygasła. Otwórz ponownie panel naklejek w bieżącej rozmowie.</string>
+    <string name="futox_ig_status_ready">Zweryfikowano możliwość natywnego wprowadzania. Wybierz odpowiedni oryginał, aby sprawdzić warunki wysłania.</string>
+    <string name="futox_ig_status_media_animated">Natywne wysyłanie nie obsługuje animowanych oryginałów. Wybierz statyczny PNG lub WebP.</string>
+    <string name="futox_ig_status_media_format">Natywne wysyłanie wymaga oryginalnego statycznego PNG lub WebP.</string>
+    <string name="futox_ig_status_media_size">Ten oryginał przekracza limit 8 MiB natywnej metody wysyłania.</string>
+    <string name="futox_ig_status_media_dimensions">Ten oryginał przekracza limit 2048 pikseli na krawędź natywnej metody wysyłania.</string>
+    <string name="futox_ig_status_media_ready">Format, wymiary i rozmiar oryginału spełniają ograniczenia natywnej metody wysyłania.</string>
+    <string name="futox_ig_status_standard_editor">Brak odpowiedniego pola wprowadzania. Zakończ wyszukiwanie lub otwórz panel ponownie w polu tekstowym.</string>
+    <string name="futox_ig_status_standard_api">Standardowe wstawianie obrazów wymaga systemu Android 7.1 lub nowszego.</string>
+    <string name="futox_ig_status_standard_format">Ten format oryginału nie jest obsługiwany przy standardowym wstawianiu obrazów.</string>
+    <string name="futox_ig_status_standard_profile">Ten profil wprowadzania nie obsługuje wstawiania animacji ani GIF.</string>
+    <string name="futox_ig_status_standard_exact">Pole wprowadzania musi jawnie zadeklarować typ MIME oryginalnego obrazu animowanego.</string>
+    <string name="futox_ig_status_standard_mime">Pole wprowadzania nie zadeklarowało obsługi typu MIME oryginalnego obrazu.</string>
+    <string name="futox_ig_status_result_native_accepted">Pole wprowadzania zaakceptowało natywne żądanie do przetworzenia. Sprawdź informacje zwrotne powiązanej integracji; dostarczenie do odbiorcy nie jest potwierdzone.</string>
+    <string name="futox_ig_status_result_rejected">Pole wprowadzania odrzuciło żądanie. Nie podjęto automatycznej ponownej próby ani próby inną metodą.</string>
+    <string name="futox_ig_status_result_unsupported">Wybrana metoda nie jest już obsługiwana. Otwórz panel ponownie i sprawdź zgodność.</string>
+    <string name="futox_ig_status_result_invalid">Nie można było zweryfikować oryginału lub uprawnień do wysłania. Sprawdź naklejkę przed kolejną świadomą próbą.</string>
+    <string name="futox_ig_status_result_error">Nie można było potwierdzić wyniku wysłania. Sprawdź rozmowę przed rozważeniem kolejnej świadomej próby.</string>
+    <string name="futox_ig_status_prepare_failed">Nie udało się przygotować oryginału do wysłania. Nie wysłano żądania do pola wprowadzania. Sprawdź naklejkę i świadomie ponów próbę, jeśli to właściwe.</string>
+</resources>

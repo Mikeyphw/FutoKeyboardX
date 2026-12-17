@@ -1,0 +1,5 @@
+# OUI09 — Embedded sticker panel
+
+The embedded panel uses a scrollable adaptive card grid, selected filter and sort chips, result counts, explicit preview and management actions, and a separately scrollable detail section. The detail preview keeps original media unchanged and permits one explicitly requested bounded animation. Search uses the private input connection; delivery and management are blocked until that connection has been released. Stale editor sessions close the panel outside search. Standard and Instagram-native delivery remain separate explicit actions; no automatic retry, conversion, downgrade, or recipient-delivery claim is introduced. Deletion remains confirmed and bound to the selected record and live session.
+
+New resource strings are in the default values directory; localization is deferred to OUI11. JVM checks exercise catalog ordering, filtering, immutable record identity, and stale pack normalization. Source checks exercise the UI wiring and security guards. Full Compose compilation, hosted lint, and physical-device qualification are required separately, including search release, short windows, animation stop, and editor transitions.

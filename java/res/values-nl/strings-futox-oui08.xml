@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Reeksen zijn niet beschikbaar voor dit invoerveld.</string>
+    <string name="futox_panel_retry">Opnieuw proberen</string>
+    <string name="futox_panel_results">Reeksen: %1$d</string>
+    <string name="futox_panel_finish_search">Beëindig het zoeken om reeksen in te voegen of te beheren.</string>
+    <string name="futox_panel_no_history">Nieuw gebruik van reeksen wordt niet vastgelegd in dit invoerveld.</string>
+    <string name="futox_panel_history_failed">Ingevoegd, maar de recente geschiedenis kon niet worden bijgewerkt.</string>
+    <string name="futox_panel_empty">Geen opgeslagen reeksen. Maak er een om te beginnen.</string>
+    <string name="futox_panel_insert">Reeks invoegen</string>
+    <string name="futox_panel_clear_confirm">Recente reeksgeschiedenis wissen? Opgeslagen reeksen en favorieten blijven behouden.</string>
+    <string name="futox_panel_clear_search">Zoekopdracht voor reeksen wissen</string>
+</resources>

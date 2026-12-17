@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagrami lõiming</string>
+    <string name="futox_ig_status_hide">Peida lõimingu üksikasjad</string>
+    <string name="futox_ig_status_details">Lõimingu üksikasjad</string>
+    <string name="futox_ig_status_reviewed_version">Üle vaadatud Instagrami versioon: %1$s</string>
+    <string name="futox_ig_status_requirements">Natiivne saatmine nõuab Android 13 või uuemat versiooni, üle vaadatud järku ja sobivat otsesõnumiredaktorit, kus HookLab lõiming on lubatud. Pärast muudatusi avage selles vestluses kleebisepaneel uuesti.</string>
+    <string name="futox_ig_status_no_fallback">Tavaline ja natiivne kohaletoimetamine on sõltumatud. Automaatselt ei proovita uuesti ega minda üle teisele meetodile.</string>
+    <string name="futox_ig_status_not_instagram">Aktiivne redaktor ei ole Instagram.</string>
+    <string name="futox_ig_status_api">Natiivne saatmine nõuab Android 13 või uuemat versiooni.</string>
+    <string name="futox_ig_status_not_advertised">See redaktor ei ole teatanud natiivsete kleebiste toest. Kontrollige kaasrakenduse lõimingut ja avage paneel sobivas otsesõnumis uuesti.</string>
+    <string name="futox_ig_status_invalid_session">Natiivse redaktori seanss puudub või on kehtetu. Avage paneel praeguses otsesõnumis uuesti.</string>
+    <string name="futox_ig_status_build">Installitud järku ei õnnestunud üle vaadatud Instagrami järguga võrreldes kontrollida. Natiivne saatmine jääb keelatuks.</string>
+    <string name="futox_ig_status_stale">Redaktori seanss on muutunud või aegunud. Avage praeguses vestluses kleebisepaneel uuesti.</string>
+    <string name="futox_ig_status_ready">Redaktori natiivne võimekus on kontrollitud. Valige saatmise ülevaatamiseks sobiv originaal.</string>
+    <string name="futox_ig_status_media_animated">Natiivne saatmine ei toeta animeeritud originaale. Valige staatiline PNG- või WebP-pilt.</string>
+    <string name="futox_ig_status_media_format">Natiivne saatmine nõuab algset staatilist PNG- või WebP-pilti.</string>
+    <string name="futox_ig_status_media_size">See originaal ületab natiivse saatmise 8 MiB piirangut.</string>
+    <string name="futox_ig_status_media_dimensions">See originaal ületab natiivse saatmise piirangut, 2048 pikslit külje kohta.</string>
+    <string name="futox_ig_status_media_ready">Originaali vorming, mõõtmed ja maht vastavad natiivse saatmise piirangutele.</string>
+    <string name="futox_ig_status_standard_editor">Sobiv redaktor puudub. Lõpetage otsing või avage paneel tekstiväljal uuesti.</string>
+    <string name="futox_ig_status_standard_api">Tavaline pildi lisamine nõuab Android 7.1 või uuemat versiooni.</string>
+    <string name="futox_ig_status_standard_format">Seda originaalvormingut ei toetata tavalisel pildi lisamisel.</string>
+    <string name="futox_ig_status_standard_profile">See redaktori profiil ei toeta animatsiooni ega GIF-pildi lisamist.</string>
+    <string name="futox_ig_status_standard_exact">See redaktor peab sõnaselgelt teatama algse animeeritud pildi MIME-tüübi toest.</string>
+    <string name="futox_ig_status_standard_mime">See redaktor ei ole teatanud algse pildi MIME-tüübi toest.</string>
+    <string name="futox_ig_status_result_native_accepted">Redaktor võttis natiivse taotluse töötlemiseks vastu. Kontrolli kaasrakenduse tagasisidet; kohaletoimetamine vastuvõtjale pole kinnitatud.</string>
+    <string name="futox_ig_status_result_rejected">Redaktor lükkas päringu tagasi. Automaatset korduskatset ega alternatiivset teed ei kasutatud.</string>
+    <string name="futox_ig_status_result_unsupported">Valitud saatmisviis ei ole enam toetatud. Avage paneel uuesti ja kontrollige ühilduvust.</string>
+    <string name="futox_ig_status_result_invalid">Originaali või selle saatmisluba ei õnnestunud valideerida. Enne uut selgesõnalist katset vaadake kleebis üle.</string>
+    <string name="futox_ig_status_result_error">Saatmise tulemust ei õnnestunud kinnitada. Enne uue selgesõnalise katse kaalumist kontrollige vestlust.</string>
+    <string name="futox_ig_status_prepare_failed">Originaali ei õnnestunud saatmiseks ette valmistada. Redaktorile ei esitatud ühtki päringut. Vaadake kleebis üle ja proovige vajaduse korral selgesõnaliselt uuesti.</string>
+</resources>

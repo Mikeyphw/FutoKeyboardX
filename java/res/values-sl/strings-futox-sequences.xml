@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Zaporedja</string>
+    <string name="futox_seq_collections">Zbirke</string>
+    <string name="futox_seq_favorites">Priljubljene</string>
+    <string name="futox_seq_all">Vse</string>
+    <string name="futox_seq_new">Novo</string>
+    <string name="futox_seq_duplicate">Podvoji</string>
+    <string name="futox_seq_move">Premakni</string>
+    <string name="futox_seq_label">Oznaka</string>
+    <string name="futox_seq_text">Besedilo</string>
+    <string name="futox_seq_share">Deli</string>
+    <string name="futox_seq_export">Izvozi</string>
+    <string name="futox_seq_manage">Upravljaj</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importēt uzlīmes</string>
+    <string name="futox_import_share_title">Importēt kopīgotos attēlus</string>
+    <string name="futox_import_choose">Izvēlēties attēlus</string>
+    <string name="futox_import_choose_notice">Izvēlieties līdz 16 PNG, WebP, JPEG vai GIF attēliem. Pirms importēšanas varat pārskatīt mērķi.</string>
+    <string name="futox_import_review">Pārskatīt (skaits: %1$d)</string>
+    <string name="futox_import_share_notice">Cita lietotne kopīgoja šos attēlus. Neviens attēls netiks atvērts vai importēts, kamēr neapstiprināsiet tālāk.</string>
+    <string name="futox_import_review_notice">Oriģinālā attēla baiti tiek saglabāti. Izvēlieties kolekciju vai importējiet, nepievienojot kolekcijai.</string>
+    <string name="futox_import_missing_pack">Pieprasītā kolekcija nav pieejama. Nepārprotami izvēlieties mērķi.</string>
+    <string name="futox_import_no_pack">Bez kolekcijas</string>
+    <string name="futox_import_destination">Mērķis: %1$s</string>
+    <string name="futox_import_confirm">Importēt (skaits: %1$d)</string>
+    <string name="futox_import_running">Attēlu importēšana…</string>
+    <string name="futox_import_stopping">Apturēšana pēc pašreizējā attēla…</string>
+    <string name="futox_import_stop">Apturēt pēc pašreizējā attēla</string>
+    <string name="futox_import_progress">Apstrādāts: %1$d / %2$d</string>
+    <string name="futox_import_result">Importēšanas rezultāti</string>
+    <string name="futox_import_existing">Jau bibliotēkā</string>
+    <string name="futox_import_unconfirmed">Neapstiprināts</string>
+    <string name="futox_import_remaining">Atlikušie</string>
+    <string name="futox_import_not_attempted">Nav mēģināts</string>
+    <string name="futox_import_uncertain_notice">Dažus importēšanas rezultātus neizdevās apstiprināt. Oriģināls vai kolekcijas izmaiņas jau var pastāvēt. Pirms atkārtota mēģinājuma pārbaudiet uzlīmju bibliotēku.</string>
+</resources>

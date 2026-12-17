@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram entegrasyonu</string>
+    <string name="futox_ig_status_hide">Entegrasyon ayrıntılarını gizle</string>
+    <string name="futox_ig_status_details">Entegrasyon ayrıntıları</string>
+    <string name="futox_ig_status_reviewed_version">İncelenen Instagram sürümü: %1$s</string>
+    <string name="futox_ig_status_requirements">Yerel gönderim için Android 13 veya üzeri, incelenen derleme ve HookLab entegrasyonunun etkin olduğu uygun bir DM giriş alanı gerekir. Değişikliklerden sonra çıkartma panelini aynı sohbette yeniden açın.</string>
+    <string name="futox_ig_status_no_fallback">Standart ve yerel gönderim birbirinden bağımsızdır. Otomatik yeniden deneme veya başka yola geçiş yapılmaz.</string>
+    <string name="futox_ig_status_not_instagram">Etkin giriş alanı Instagram uygulamasına ait değil.</string>
+    <string name="futox_ig_status_api">Yerel gönderim için Android 13 veya üzeri gerekir.</string>
+    <string name="futox_ig_status_not_advertised">Bu giriş alanı yerel çıkartma desteği bildirmedi. Eşlik eden entegrasyonu kontrol edin ve paneli uygun bir DM içinde yeniden açın.</string>
+    <string name="futox_ig_status_invalid_session">Yerel giriş oturumu eksik veya geçersiz. Paneli geçerli DM içinde yeniden açın.</string>
+    <string name="futox_ig_status_build">Yüklü derleme, incelenen Instagram derlemesine göre doğrulanamadı. Yerel gönderim devre dışı kalır.</string>
+    <string name="futox_ig_status_stale">Giriş oturumu değişti veya süresi doldu. Çıkartma panelini geçerli sohbette yeniden açın.</string>
+    <string name="futox_ig_status_ready">Yerel giriş özelliği doğrulandı. Gönderimi incelemek için uygun bir özgün dosya seçin.</string>
+    <string name="futox_ig_status_media_animated">Yerel gönderim animasyonlu özgün dosyaları desteklemez. Statik PNG veya WebP seçin.</string>
+    <string name="futox_ig_status_media_format">Yerel gönderim için özgün statik PNG veya WebP gerekir.</string>
+    <string name="futox_ig_status_media_size">Bu özgün dosya yerel yolun 8 MiB sınırını aşıyor.</string>
+    <string name="futox_ig_status_media_dimensions">Bu özgün dosya yerel yolun kenar başına 2048 piksel sınırını aşıyor.</string>
+    <string name="futox_ig_status_media_ready">Özgün dosyanın biçimi, boyutları ve büyüklüğü yerel yol sınırlarına uygun.</string>
+    <string name="futox_ig_status_standard_editor">Uygun giriş alanı yok. Aramayı bitirin veya paneli bir metin alanında yeniden açın.</string>
+    <string name="futox_ig_status_standard_api">Standart görsel ekleme için Android 7.1 veya üzeri gerekir.</string>
+    <string name="futox_ig_status_standard_format">Bu özgün biçim standart görsel ekleme için desteklenmiyor.</string>
+    <string name="futox_ig_status_standard_profile">Bu giriş profili animasyon veya GIF eklemeyi desteklemiyor.</string>
+    <string name="futox_ig_status_standard_exact">Giriş alanı özgün animasyonlu görselin MIME türünü açıkça bildirmelidir.</string>
+    <string name="futox_ig_status_standard_mime">Bu giriş alanı özgün görselin MIME türünü desteklediğini bildirmedi.</string>
+    <string name="futox_ig_status_result_native_accepted">Giriş alanı yerel isteği işlemek üzere kabul etti. Eşlik eden entegrasyonun geri bildirimini kontrol edin; alıcıya teslimat doğrulanmadı.</string>
+    <string name="futox_ig_status_result_rejected">Giriş alanı isteği reddetti. Otomatik yeniden deneme veya başka bir yol denenmedi.</string>
+    <string name="futox_ig_status_result_unsupported">Seçilen yol artık desteklenmiyor. Paneli yeniden açın ve uyumluluğu inceleyin.</string>
+    <string name="futox_ig_status_result_invalid">Özgün dosya veya gönderim yetkisi doğrulanamadı. Açıkça yeniden denemeden önce çıkartmayı inceleyin.</string>
+    <string name="futox_ig_status_result_error">Gönderim sonucu doğrulanamadı. Açıkça yeniden denemeyi düşünmeden önce sohbeti kontrol edin.</string>
+    <string name="futox_ig_status_prepare_failed">Özgün dosya gönderime hazırlanamadı. Giriş alanına istek yapılmadı. Çıkartmayı inceleyin ve uygunsa açıkça yeniden deneyin.</string>
+</resources>

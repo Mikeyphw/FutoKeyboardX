@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Schlagwörter (durch Kommas getrennt)</string>
+    <string name="futox_sticker_sort">Sortieren</string>
+    <string name="futox_sticker_order_default">Ursprüngliche Reihenfolge</string>
+    <string name="futox_sticker_order_size">Dateigröße</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Bild senden</string>
+    <string name="futox_sticker_editor_accepted">Vom Eingabefeld angenommen. Die Zustellung an den Empfänger ist nicht bestätigt.</string>
+    <string name="futox_sticker_editor_unconfirmed">Die Bildübermittlung wurde vom Eingabefeld nicht bestätigt.</string>
+    <string name="futox_sticker_unsupported">Dieses Eingabefeld oder Bildformat unterstützt keine statische Bildeinfügung.</string>
+    <string name="futox_sticker_pack_delete">Diese Sammlung entfernen? Die Originalsticker und Emoji-Sequenzen bleiben erhalten.</string>
+</resources>

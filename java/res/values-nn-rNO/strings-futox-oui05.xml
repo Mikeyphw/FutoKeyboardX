@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Klistremerkedetaljar</string>
+    <string name="futox_sticker_selected">%1$d valde</string>
+    <string name="futox_sticker_select">Vel klistremerke</string>
+    <string name="futox_sticker_select_all">Vel synlege</string>
+    <string name="futox_sticker_batch_actions">Handlingar for utval</string>
+    <string name="futox_sticker_batch_favorite">Legg til i favorittar</string>
+    <string name="futox_sticker_batch_unfavorite">Fjern frå favorittar</string>
+    <string name="futox_sticker_batch_add">Legg til i samling</string>
+    <string name="futox_sticker_batch_remove">Fjern frå denne samlinga</string>
+    <string name="futox_sticker_batch_remove_confirm">Fjerne dei valde elementa frå denne samlinga? Originalane blir bevarte. Valde: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Slette dei valde originalane og metadataa permanent? Klistremerka blir sletta eitt om gongen, og slettinga kan ikkje gjerast om. Valde: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Framdrift for sletting: %1$d / %2$d. Opne biblioteket på nytt for å kontrollere klistremerka som er att.</string>
+    <string name="futox_sticker_play">Spel av animasjon</string>
+    <string name="futox_sticker_stop">Stopp førehandsvising</string>
+    <string name="futox_sticker_animation_unavailable">Animert førehandsvising er ikkje tilgjengeleg på denne eininga.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · %4$d byte · %5$d bilete</string>
+    <string name="futox_sticker_pack_count">%1$d klistremerke</string>
+</resources>

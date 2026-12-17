@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram ఇంటిగ్రేషన్</string>
+    <string name="futox_ig_status_hide">ఇంటిగ్రేషన్ వివరాలను దాచు</string>
+    <string name="futox_ig_status_details">ఇంటిగ్రేషన్ వివరాలు</string>
+    <string name="futox_ig_status_reviewed_version">సమీక్షించిన Instagram వెర్షన్: %1$s</string>
+    <string name="futox_ig_status_requirements">నేటివ్ పంపిణీకి Android 13 లేదా తదుపరి సంస్కరణ, సమీక్షించిన బిల్డ్ మరియు HookLab అనుసంధానం ప్రారంభించిన అర్హమైన ప్రత్యక్ష సందేశ ఎడిటర్ అవసరం. ఏదైనా మార్పు తర్వాత ఆ చాట్‌లో స్టిక్కర్ ప్యానెల్‌ను మళ్లీ తెరవండి.</string>
+    <string name="futox_ig_status_no_fallback">ప్రామాణిక డెలివరీ, నేటివ్ డెలివరీ వేర్వేరు. స్వయంచాలకంగా మళ్లీ ప్రయత్నించడం లేదా మరో పద్ధతికి మారడం జరగదు.</string>
+    <string name="futox_ig_status_not_instagram">క్రియాశీల ఎడిటర్ Instagram కాదు.</string>
+    <string name="futox_ig_status_api">నేటివ్ పంపిణీకి Android 13 లేదా తదుపరి వెర్షన్ అవసరం.</string>
+    <string name="futox_ig_status_not_advertised">ఈ ఎడిటర్ నేటివ్ స్టిక్కర్ మద్దతును ప్రకటించలేదు. సహాయక ఇంటిగ్రేషన్‌ను తనిఖీ చేసి తగిన DM లో ప్యానెల్‌ను మళ్లీ తెరవండి.</string>
+    <string name="futox_ig_status_invalid_session">నేటివ్ ఎడిటర్ సెషన్ లేదు లేదా చెల్లదు. ప్రస్తుత DM లో ప్యానెల్‌ను మళ్లీ తెరవండి.</string>
+    <string name="futox_ig_status_build">ఇన్‌స్టాల్ చేసిన బిల్డ్‌ను సమీక్షించిన Instagram బిల్డ్‌తో పోల్చి ధృవీకరించలేకపోయాము. నేటివ్ పంపిణీ నిలిపివేయబడే ఉంటుంది.</string>
+    <string name="futox_ig_status_stale">ఎడిటర్ సెషన్ మారింది లేదా గడువు ముగిసింది. ప్రస్తుత చాట్‌లో స్టిక్కర్ ప్యానెల్‌ను మళ్లీ తెరవండి.</string>
+    <string name="futox_ig_status_ready">నేటివ్ ఎడిటర్ సామర్థ్యం ధృవీకరించబడింది. పంపిణీని సమీక్షించడానికి అర్హమైన అసలు ఫైల్‌ను ఎంచుకోండి.</string>
+    <string name="futox_ig_status_media_animated">నేటివ్ పంపిణీ యానిమేటెడ్ అసలు ఫైళ్లకు మద్దతు ఇవ్వదు. స్థిర PNG లేదా WebP ఎంచుకోండి.</string>
+    <string name="futox_ig_status_media_format">నేటివ్ పంపిణీకి అసలు స్థిర PNG లేదా WebP అవసరం.</string>
+    <string name="futox_ig_status_media_size">ఈ అసలు ఫైల్ నేటివ్ మార్గం 8 MiB పరిమితిని మించుతుంది.</string>
+    <string name="futox_ig_status_media_dimensions">ఈ అసలు ఫైల్ నేటివ్ మార్గం ప్రతి అంచుకు 2048 పిక్సెల్ పరిమితిని మించుతుంది.</string>
+    <string name="futox_ig_status_media_ready">అసలు ఫార్మాట్, కొలతలు, పరిమాణం నేటివ్ మార్గం పరిమితులకు సరిపోతాయి.</string>
+    <string name="futox_ig_status_standard_editor">అర్హమైన ఎడిటర్ అందుబాటులో లేదు. శోధనను ముగించండి లేదా టెక్స్ట్ ఫీల్డ్‌లో ప్యానెల్‌ను మళ్లీ తెరవండి.</string>
+    <string name="futox_ig_status_standard_api">ప్రామాణిక చిత్రం చొప్పింపుకు Android 7.1 లేదా తదుపరి వెర్షన్ అవసరం.</string>
+    <string name="futox_ig_status_standard_format">ప్రామాణిక చిత్రం చొప్పింపుకు ఈ అసలు ఫార్మాట్‌కు మద్దతు లేదు.</string>
+    <string name="futox_ig_status_standard_profile">ఈ ఎడిటర్ ప్రొఫైల్ యానిమేషన్ లేదా GIF చొప్పింపుకు మద్దతు ఇవ్వదు.</string>
+    <string name="futox_ig_status_standard_exact">ఈ ఎడిటర్ అసలు యానిమేటెడ్ చిత్రం MIME రకాన్ని స్పష్టంగా ప్రకటించాలి.</string>
+    <string name="futox_ig_status_standard_mime">ఈ ఎడిటర్ అసలు చిత్రం MIME రకానికి మద్దతును ప్రకటించలేదు.</string>
+    <string name="futox_ig_status_result_native_accepted">ఎడిటర్ నేటివ్ అభ్యర్థనను ప్రాసెస్ చేయడానికి అంగీకరించింది. సహాయక యాప్ స్పందనను చూడండి; గ్రహీతకు చేరినట్లు నిర్ధారణ కాలేదు.</string>
+    <string name="futox_ig_status_result_rejected">ఎడిటర్ అభ్యర్థనను తిరస్కరించింది. స్వయంచాలక పునఃప్రయత్నం లేదా ప్రత్యామ్నాయ మార్గం ప్రయత్నించలేదు.</string>
+    <string name="futox_ig_status_result_unsupported">ఎంచుకున్న మార్గానికి ఇక మద్దతు లేదు. ప్యానెల్‌ను మళ్లీ తెరిచి అనుకూలతను సమీక్షించండి.</string>
+    <string name="futox_ig_status_result_invalid">అసలు ఫైలు లేదా దాన్ని పంపే అనుమతిని ధృవీకరించలేకపోయాము. మీరే మరో ప్రయత్నం చేసే ముందు స్టిక్కర్‌ను సమీక్షించండి.</string>
+    <string name="futox_ig_status_result_error">పంపిణీ ఫలితాన్ని నిర్ధారించలేకపోయాము. మీరే మరొక ప్రయత్నం చేయాలని ఆలోచించే ముందు చాట్‌ను తనిఖీ చేయండి.</string>
+    <string name="futox_ig_status_prepare_failed">అసలు ఫైలును పంపడానికి సిద్ధం చేయలేకపోయాము. ఎడిటర్‌కు ఎలాంటి అభ్యర్థన చేయలేదు. స్టిక్కర్‌ను సమీక్షించి తగినప్పుడు మీరే మళ్లీ ప్రయత్నించండి.</string>
+</resources>

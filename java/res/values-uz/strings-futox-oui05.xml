@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Stiker tafsilotlari</string>
+    <string name="futox_sticker_selected">Tanlangan: %1$d</string>
+    <string name="futox_sticker_select">Stikerni tanlash</string>
+    <string name="futox_sticker_select_all">Ko‘rinib turganlarni tanlash</string>
+    <string name="futox_sticker_batch_actions">Tanlov amallari</string>
+    <string name="futox_sticker_batch_favorite">Sevimlilarga qo‘shish</string>
+    <string name="futox_sticker_batch_unfavorite">Sevimlilardan olib tashlash</string>
+    <string name="futox_sticker_batch_add">To‘plamga qo‘shish</string>
+    <string name="futox_sticker_batch_remove">Ushbu to‘plamdan olib tashlash</string>
+    <string name="futox_sticker_batch_remove_confirm">Tanlangan elementlar bu to‘plamdan olib tashlansinmi? Asl fayllar qoladi. Tanlangan: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Tanlangan asl fayllar va ularning metama’lumotlari butunlay o‘chirilsinmi? Stikerlar bittadan o‘chiriladi va o‘chirishni ortga qaytarib bo‘lmaydi. Tanlangan: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Oʻchirish jarayoni: %1$d / %2$d. Qolgan stikerlarni tekshirish uchun kutubxonani qayta oching.</string>
+    <string name="futox_sticker_play">Animatsiyani ijro etish</string>
+    <string name="futox_sticker_stop">Oldindan ko‘rishni to‘xtatish</string>
+    <string name="futox_sticker_animation_unavailable">Bu qurilmada animatsiyali oldindan ko‘rish mavjud emas.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baytlar: %4$d · Kadrlar: %5$d</string>
+    <string name="futox_sticker_pack_count">Stikerlar: %1$d</string>
+</resources>

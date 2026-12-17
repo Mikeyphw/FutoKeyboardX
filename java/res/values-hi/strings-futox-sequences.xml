@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">क्रम</string>
+    <string name="futox_seq_collections">संग्रह</string>
+    <string name="futox_seq_favorites">पसंदीदा</string>
+    <string name="futox_seq_all">सभी</string>
+    <string name="futox_seq_new">नया</string>
+    <string name="futox_seq_duplicate">प्रतिलिपि बनाएँ</string>
+    <string name="futox_seq_move">स्थानांतरित करें</string>
+    <string name="futox_seq_label">लेबल</string>
+    <string name="futox_seq_text">पाठ</string>
+    <string name="futox_seq_share">साझा करें</string>
+    <string name="futox_seq_export">निर्यात करें</string>
+    <string name="futox_seq_manage">प्रबंधित करें</string>
+</resources>

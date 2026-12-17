@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Стикерлерді импорттау</string>
+    <string name="futox_import_share_title">Бөлісілген суреттерді импорттау</string>
+    <string name="futox_import_choose">Суреттерді таңдау</string>
+    <string name="futox_import_choose_notice">16-ға дейін PNG, WebP, JPEG немесе GIF суретін таңдаңыз. Импорттау алдында сақтау орнын қарай аласыз.</string>
+    <string name="futox_import_review">Қарау (саны: %1$d)</string>
+    <string name="futox_import_share_notice">Бұл кескіндерді басқа қолданба бөлісті. Төменде растағанша ешбір кескін ашылмайды немесе импортталмайды.</string>
+    <string name="futox_import_review_notice">Түпнұсқа кескіннің байттары сақталады. Жинақты таңдаңыз немесе жинаққа қоспай импорттаңыз.</string>
+    <string name="futox_import_missing_pack">Сұралған жинақ қолжетімсіз. Сақтау орнын нақты таңдаңыз.</string>
+    <string name="futox_import_no_pack">Жинақ жоқ</string>
+    <string name="futox_import_destination">Сақтау орны: %1$s</string>
+    <string name="futox_import_confirm">Импорттау (саны: %1$d)</string>
+    <string name="futox_import_running">Суреттер импортталуда…</string>
+    <string name="futox_import_stopping">Ағымдағы суреттен кейін тоқтатылуда…</string>
+    <string name="futox_import_stop">Ағымдағы суреттен кейін тоқтату</string>
+    <string name="futox_import_progress">Өңделді: %1$d / %2$d</string>
+    <string name="futox_import_result">Импорттау нәтижелері</string>
+    <string name="futox_import_existing">Кітапханада бұрыннан бар</string>
+    <string name="futox_import_unconfirmed">Расталмаған</string>
+    <string name="futox_import_remaining">Қалғаны</string>
+    <string name="futox_import_not_attempted">Әрекет жасалмады</string>
+    <string name="futox_import_uncertain_notice">Кейбір импорттарды растау мүмкін болмады. Түпнұсқа немесе жинақ өзгерісі бұрыннан болуы мүмкін. Қайта әрекеттен бұрын стикерлер кітапханасын тексеріңіз.</string>
+</resources>

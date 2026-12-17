@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integracija Instagrama</string>
+    <string name="futox_ig_status_hide">Sakrij pojedinosti integracije</string>
+    <string name="futox_ig_status_details">Pojedinosti integracije</string>
+    <string name="futox_ig_status_reviewed_version">Pregledana verzija Instagrama: %1$s</string>
+    <string name="futox_ig_status_requirements">Nativna isporuka zahtijeva Android 13 ili noviji, pregledanu verziju aplikacije i odgovarajući uređivač direktnih poruka s uključenom integracijom HookLab. Nakon promjena ponovo otvorite panel naljepnica u tom razgovoru.</string>
+    <string name="futox_ig_status_no_fallback">Standardna i nativna isporuka su nezavisne. Nema automatskog ponavljanja pokušaja niti prelaska na drugi način isporuke.</string>
+    <string name="futox_ig_status_not_instagram">Aktivni uređivač nije Instagram.</string>
+    <string name="futox_ig_status_api">Nativno slanje zahtijeva Android 13 ili noviji.</string>
+    <string name="futox_ig_status_not_advertised">Ovaj uređivač nije deklarirao podršku za izvorne naljepnice. Provjerite integraciju s pratećom aplikacijom i ponovno otvorite ploču u prikladnoj izravnoj poruci.</string>
+    <string name="futox_ig_status_invalid_session">Nativna sesija uređivača nedostaje ili nije valjana. Ponovno otvorite ploču u trenutnoj izravnoj poruci.</string>
+    <string name="futox_ig_status_build">Instaliranu verziju nije bilo moguće provjeriti u odnosu na pregledanu verziju Instagrama. Nativno slanje ostaje onemogućeno.</string>
+    <string name="futox_ig_status_stale">Sesija uređivača promijenila se ili istekla. Ponovno otvorite ploču naljepnica u trenutnom razgovoru.</string>
+    <string name="futox_ig_status_ready">Nativna mogućnost uređivača provjerena je. Odaberite prikladan original za pregled slanja.</string>
+    <string name="futox_ig_status_media_animated">Nativno slanje ne podržava animirane originale. Odaberite statičnu PNG ili WebP sliku.</string>
+    <string name="futox_ig_status_media_format">Nativno slanje zahtijeva izvornu statičnu PNG ili WebP sliku.</string>
+    <string name="futox_ig_status_media_size">Ovaj original premašuje ograničenje nativnog slanja od 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Ovaj original premašuje ograničenje nativnog slanja od 2048 piksela po stranici.</string>
+    <string name="futox_ig_status_media_ready">Format, dimenzije i veličina originala zadovoljavaju ograničenja nativnog slanja.</string>
+    <string name="futox_ig_status_standard_editor">Nema dostupnog prikladnog uređivača. Završite pretraživanje ili ponovno otvorite ploču u tekstnom polju.</string>
+    <string name="futox_ig_status_standard_api">Standardno umetanje slika zahtijeva Android 7.1 ili noviji.</string>
+    <string name="futox_ig_status_standard_format">Ovaj izvorni format nije podržan za standardno umetanje slika.</string>
+    <string name="futox_ig_status_standard_profile">Ovaj profil uređivača ne podržava umetanje animacija ni GIF slika.</string>
+    <string name="futox_ig_status_standard_exact">Ovaj uređivač mora izričito deklarirati podršku za MIME vrstu izvorne animirane slike.</string>
+    <string name="futox_ig_status_standard_mime">Ovaj uređivač nije deklarirao podršku za MIME vrstu izvorne slike.</string>
+    <string name="futox_ig_status_result_native_accepted">Uređivač je prihvatio nativni zahtjev za obradu. Provjerite povratne informacije prateće aplikacije; isporuka primaocu nije potvrđena.</string>
+    <string name="futox_ig_status_result_rejected">Uređivač je odbio zahtjev. Nije bilo automatskog ponavljanja pokušaja niti pokušaja drugim putem.</string>
+    <string name="futox_ig_status_result_unsupported">Odabrani način slanja više nije podržan. Ponovno otvorite ploču i provjerite kompatibilnost.</string>
+    <string name="futox_ig_status_result_invalid">Original ili njegova dozvola za isporuku nisu se mogli provjeriti. Pregledajte naljepnicu prije nego što sami pokrenete novi pokušaj.</string>
+    <string name="futox_ig_status_result_error">Ishod isporuke nije bilo moguće potvrditi. Provjerite razgovor prije nego što razmotrite novi pokušaj koji ćete sami pokrenuti.</string>
+    <string name="futox_ig_status_prepare_failed">Original nije bilo moguće pripremiti za isporuku. Uređivaču nije poslan nijedan zahtjev. Pregledajte naljepnicu i sami pokrenite novi pokušaj ako je prikladno.</string>
+</resources>

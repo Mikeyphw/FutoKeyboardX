@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ടാഗുകൾ (കോമ ഉപയോഗിച്ച് വേർതിരിക്കുക)</string>
+    <string name="futox_sticker_sort">അടുക്കുക</string>
+    <string name="futox_sticker_order_default">യഥാർഥ ക്രമം</string>
+    <string name="futox_sticker_order_size">ഫയൽ വലുപ്പം</string>
+    <string name="futox_sticker_order_format">ഫോർമാറ്റ്</string>
+    <string name="futox_sticker_send">ചിത്രം അയയ്‌ക്കുക</string>
+    <string name="futox_sticker_editor_accepted">എഡിറ്റർ ചിത്രം സ്വീകരിച്ചു; എത്തിച്ചേരൽ സ്ഥിരീകരിച്ചിട്ടില്ല.</string>
+    <string name="futox_sticker_editor_unconfirmed">എഡിറ്റർ എത്തിച്ചേരൽ സ്ഥിരീകരിച്ചില്ല.</string>
+    <string name="futox_sticker_unsupported">ഈ എഡിറ്ററോ ഫോർമാറ്റോ നിശ്ചല ചിത്രങ്ങൾ പിന്തുണയ്ക്കുന്നില്ല.</string>
+    <string name="futox_sticker_pack_delete">ശേഖരം നീക്കണോ? യഥാർഥ സ്റ്റിക്കറുകളും ക്രമങ്ങളും നിലനിൽക്കും.</string>
+</resources>

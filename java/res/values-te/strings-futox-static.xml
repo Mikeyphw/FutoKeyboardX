@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ట్యాగ్‌లు (కామాలతో వేరు చేయండి)</string>
+    <string name="futox_sticker_sort">క్రమబద్ధీకరించు</string>
+    <string name="futox_sticker_order_default">అసలు క్రమం</string>
+    <string name="futox_sticker_order_size">ఫైల్ పరిమాణం</string>
+    <string name="futox_sticker_order_format">ఫార్మాట్</string>
+    <string name="futox_sticker_send">చిత్రాన్ని పంపు</string>
+    <string name="futox_sticker_editor_accepted">ఎడిటర్ చిత్రాన్ని అంగీకరించింది; డెలివరీ నిర్ధారించబడలేదు.</string>
+    <string name="futox_sticker_editor_unconfirmed">ఎడిటర్ డెలివరీని నిర్ధారించలేదు.</string>
+    <string name="futox_sticker_unsupported">ఈ ఎడిటర్ లేదా ఫార్మాట్ స్థిర చిత్రాలకు మద్దతివ్వదు.</string>
+    <string name="futox_sticker_pack_delete">సేకరణను తొలగించాలా? అసలు స్టిక్కర్లు మరియు క్రమాలు ఉంటాయి.</string>
+</resources>

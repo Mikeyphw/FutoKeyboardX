@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">Salva</string>
+    <string name="futox_editor_preview">Anteprima</string>
+    <string name="futox_editor_invalid">Input non valido</string>
+</resources>

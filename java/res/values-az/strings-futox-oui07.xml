@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Şəxsi kitabxananın yaddaşı</string>
+    <string name="futox_backup_overview_loading">Kitabxananın yaddaşı oxunur…</string>
+    <string name="futox_backup_overview_unavailable">Yaddaş icmalı əlçatan deyil. Yenidən cəhd etmək üçün yeniləyin.</string>
+    <string name="futox_backup_refresh">Yaddaş icmalını yenilə</string>
+    <string name="futox_backup_transfer_title">Ehtiyat nüsxə və bərpa</string>
+    <string name="futox_backup_maintenance_title">Yaddaşa texniki qulluq</string>
+    <string name="futox_backup_summary_counts">Kolleksiyalar: %1$d · Ardıcıllıqlar: %2$d · Stikerlər: %3$d</string>
+    <string name="futox_backup_summary_bytes">Orijinal media: %1$s</string>
+    <string name="futox_backup_byte_limit">Media tutumu: %2$s-dən %1$s istifadə olunub</string>
+    <string name="futox_backup_item_limit">Stiker tutumu: %2$d-dən %1$d istifadə olunub</string>
+    <string name="futox_backup_storage_scope">Yalnız orijinal stiker mediası. Bu, tətbiqin ümumi yaddaşı və ya cihazın boş yeri deyil.</string>
+    <string name="futox_backup_missing_counts">İtkin istinadlar: %1$d · Əlaqəsiz metadata: %2$d · İtkin son qeydlər: %3$d</string>
+    <string name="futox_backup_restore_action">Ehtiyat nüsxəni bərpa et</string>
+    <string name="futox_backup_review_title">Yoxlanılmış ehtiyat nüsxəni nəzərdən keçir</string>
+    <string name="futox_backup_archive_contents">Arxivin məzmunu</string>
+    <string name="futox_backup_review_new">Yeni kolleksiyalar: %1$d · Yeni ardıcıllıqlar: %2$d · Yeni stikerlər: %3$d</string>
+    <string name="futox_backup_review_existing">Artıq saxlanmış stikerlər: %1$d</string>
+    <string name="futox_backup_review_bytes">Əlavə orijinal media: %1$s</string>
+    <string name="futox_backup_review_notice">Bərpa yoxlanmış arxivi mövcud qeydlərin üzərindən yazmadan birləşdirir. Yerli kitabxana dəyişərsə, ehtiyat nüsxəni yenidən seçin və nəzərdən keçirin.</string>
+    <string name="futox_backup_preparing">Şəxsi arxiv hazırlanır və yoxlanılır…</string>
+    <string name="futox_backup_writing">Ehtiyat nüsxə seçilmiş sənədə yazılır…</string>
+    <string name="futox_backup_verifying">Seçilmiş arxiv oxunur və yoxlanılır…</string>
+    <string name="futox_backup_restoring">Yoxlanılmış kolleksiyalar bərpa olunur…</string>
+    <string name="futox_backup_cleaning">İtkin istinadlar və yarımçıq müvəqqəti fayllar təmizlənir…</string>
+    <string name="futox_backup_discarding">Şəxsi müvəqqəti arxiv silinir…</string>
+    <string name="futox_backup_busy_notice">Bu ekrandan çıxmazdan əvvəl əməliyyatın bitməsini gözləyin. Cihaz kilidlənəndə giriş icazəsi ləğv edilir.</string>
+    <string name="futox_backup_transfer">%2$s həcmindən %1$s yazılıb</string>
+    <string name="futox_backup_export_done">Ehtiyat nüsxə seçilmiş sənədə yazıldı.</string>
+    <string name="futox_backup_export_uncertain">Ehtiyat nüsxə təsdiqlənmədi. Seçilmiş sənəd natamam ola bilər. Sənəd təminatçınız vasitəsilə onu yoxlayın və ya silin.</string>
+    <string name="futox_backup_restore_uncertain">Bərpa təsdiqlənmədi. Mövcud məlumatların üzərindən yazılmır, lakin yeni qruplaşdırılmamış stikerlər qala bilər. Yenidən cəhddən əvvəl arxivi bir daha nəzərdən keçirin.</string>
+</resources>

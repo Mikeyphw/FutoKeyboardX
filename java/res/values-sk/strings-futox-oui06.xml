@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importovať nálepky</string>
+    <string name="futox_import_share_title">Importovať zdieľané obrázky</string>
+    <string name="futox_import_choose">Vybrať obrázky</string>
+    <string name="futox_import_choose_notice">Vyberte najviac 16 obrázkov PNG, WebP, JPEG alebo GIF. Pred importom môžete skontrolovať cieľ.</string>
+    <string name="futox_import_review">Skontrolovať (počet: %1$d)</string>
+    <string name="futox_import_share_notice">Tieto obrázky zdieľala iná aplikácia. Žiadny obrázok sa neotvorí ani neimportuje, kým to nižšie nepotvrdíte.</string>
+    <string name="futox_import_review_notice">Pôvodné bajty obrázka sa zachovajú. Vyberte kolekciu alebo importujte bez pridania do kolekcie.</string>
+    <string name="futox_import_missing_pack">Požadovaná kolekcia nie je dostupná. Výslovne vyberte cieľ.</string>
+    <string name="futox_import_no_pack">Bez kolekcie</string>
+    <string name="futox_import_destination">Cieľ: %1$s</string>
+    <string name="futox_import_confirm">Importovať (počet: %1$d)</string>
+    <string name="futox_import_running">Importovanie obrázkov…</string>
+    <string name="futox_import_stopping">Zastavovanie po aktuálnom obrázku…</string>
+    <string name="futox_import_stop">Zastaviť po aktuálnom obrázku</string>
+    <string name="futox_import_progress">Spracované: %1$d / %2$d</string>
+    <string name="futox_import_result">Výsledky importu</string>
+    <string name="futox_import_existing">Už v knižnici</string>
+    <string name="futox_import_unconfirmed">Nepotvrdené</string>
+    <string name="futox_import_remaining">Zostáva</string>
+    <string name="futox_import_not_attempted">Bez pokusu</string>
+    <string name="futox_import_uncertain_notice">Niektoré importy sa nepodarilo potvrdiť. Originál alebo zmena kolekcie už môžu existovať. Pred ďalším pokusom skontrolujte knižnicu nálepiek.</string>
+</resources>

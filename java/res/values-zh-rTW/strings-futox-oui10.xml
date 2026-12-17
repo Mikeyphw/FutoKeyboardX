@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram 整合</string>
+    <string name="futox_ig_status_hide">隱藏整合詳情</string>
+    <string name="futox_ig_status_details">整合詳情</string>
+    <string name="futox_ig_status_reviewed_version">已審核的 Instagram 版本：%1$s</string>
+    <string name="futox_ig_status_requirements">原生傳送要求 Android 13 或更高版本、已審核的應用程式版本，以及啟用了 HookLab 整合且符合條件的私訊編輯器。任何更改後，請在該聊天室中重新開啟貼圖面板。</string>
+    <string name="futox_ig_status_no_fallback">標準傳送與原生傳送相互獨立。不會自動再試一次或切換管道。</string>
+    <string name="futox_ig_status_not_instagram">目前編輯器不屬於 Instagram。</string>
+    <string name="futox_ig_status_api">原生傳送要求 Android 13 或更高版本。</string>
+    <string name="futox_ig_status_not_advertised">此編輯器未宣告支援原生貼圖。請檢查配套整合，並在符合條件的私訊中重新開啟面板。</string>
+    <string name="futox_ig_status_invalid_session">原生編輯器工作階段遺失或無效。請在目前私訊中重新開啟面板。</string>
+    <string name="futox_ig_status_build">無法確認已安裝的應用程式版本與已審核的 Instagram 版本一致。原生傳送仍處於停用狀態。</string>
+    <string name="futox_ig_status_stale">編輯器工作階段已變更或過期。請在目前聊天室中重新開啟貼圖面板。</string>
+    <string name="futox_ig_status_ready">已驗證原生編輯器能力。請選擇符合條件的原始檔案以檢查傳送方式。</string>
+    <string name="futox_ig_status_media_animated">原生傳送不支援動態原始檔案。請選擇靜態 PNG 或 WebP 圖片。</string>
+    <string name="futox_ig_status_media_format">原生傳送要求原始檔案為靜態 PNG 或 WebP 圖片。</string>
+    <string name="futox_ig_status_media_size">此原始檔案超過原生管道的 8 MiB 限制。</string>
+    <string name="futox_ig_status_media_dimensions">此原始檔案超過原生管道每邊 2048 像素的限制。</string>
+    <string name="futox_ig_status_media_ready">原始檔案的格式、尺寸和大小均符合原生管道的限制。</string>
+    <string name="futox_ig_status_standard_editor">沒有符合條件的編輯器。請結束搜尋，或在文字輸入框中重新開啟面板。</string>
+    <string name="futox_ig_status_standard_api">標準圖片插入要求 Android 7.1 或更高版本。</string>
+    <string name="futox_ig_status_standard_format">標準圖片插入不支援此原始檔案格式。</string>
+    <string name="futox_ig_status_standard_profile">此編輯器設定不支援插入動畫或 GIF。</string>
+    <string name="futox_ig_status_standard_exact">此編輯器必須明確宣告原始動態圖片的 MIME 類型。</string>
+    <string name="futox_ig_status_standard_mime">此編輯器未宣告支援原始圖片的 MIME 類型。</string>
+    <string name="futox_ig_status_result_native_accepted">編輯器已接受原生請求進行處理。請檢查配套整合的回饋；尚未確認送達接收方。</string>
+    <string name="futox_ig_status_result_rejected">編輯器拒絕了請求。未自動再試一次或嘗試其他管道。</string>
+    <string name="futox_ig_status_result_unsupported">選中的傳送管道已不受支援。請重新開啟面板並檢查相容性。</string>
+    <string name="futox_ig_status_result_invalid">無法驗證原始檔案或其傳送授權。再次主動嘗試前請檢查貼圖。</string>
+    <string name="futox_ig_status_result_error">無法確認傳送結果。考慮再次主動嘗試前請檢查聊天室紀錄。</string>
+    <string name="futox_ig_status_prepare_failed">無法準備要傳送的原始檔案。未向編輯器發出請求。請檢查貼圖，並在適當時主動再試一次。</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Importa adhesius</string>
+    <string name="futox_import_share_title">Importa imatges compartides</string>
+    <string name="futox_import_choose">Tria imatges</string>
+    <string name="futox_import_choose_notice">Trieu fins a 16 imatges PNG, WebP, JPEG o GIF. Podeu revisar la destinació abans d’importar.</string>
+    <string name="futox_import_review">Revisa (quantitat: %1$d)</string>
+    <string name="futox_import_share_notice">Una altra aplicació ha compartit aquestes imatges. No s’obrirà ni s’importarà cap imatge fins que ho confirmeu a continuació.</string>
+    <string name="futox_import_review_notice">Es conserven els bytes de la imatge original. Trieu una col·lecció o importeu-la sense afegir-la a cap col·lecció.</string>
+    <string name="futox_import_missing_pack">La col·lecció sol·licitada no està disponible. Trieu explícitament una destinació.</string>
+    <string name="futox_import_no_pack">Sense col·lecció</string>
+    <string name="futox_import_destination">Destinació: %1$s</string>
+    <string name="futox_import_confirm">Importa (quantitat: %1$d)</string>
+    <string name="futox_import_running">S’estan important imatges…</string>
+    <string name="futox_import_stopping">S’està aturant després de la imatge actual…</string>
+    <string name="futox_import_stop">Atura després de la imatge actual</string>
+    <string name="futox_import_progress">Processat: %1$d / %2$d</string>
+    <string name="futox_import_result">Resultats de la importació</string>
+    <string name="futox_import_existing">Ja és a la biblioteca</string>
+    <string name="futox_import_unconfirmed">No confirmat</string>
+    <string name="futox_import_remaining">Restants</string>
+    <string name="futox_import_not_attempted">No intentat</string>
+    <string name="futox_import_uncertain_notice">No s’han pogut confirmar algunes importacions. És possible que ja existeixi un original o un canvi en una col·lecció. Comproveu la biblioteca d’adhesius abans de tornar-ho a intentar.</string>
+</resources>

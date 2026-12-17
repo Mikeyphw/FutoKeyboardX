@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">פרטי מדבקה</string>
+    <string name="futox_sticker_selected">נבחרו: %1$d</string>
+    <string name="futox_sticker_select">בחירת מדבקה</string>
+    <string name="futox_sticker_select_all">בחירת הפריטים המוצגים</string>
+    <string name="futox_sticker_batch_actions">פעולות על הבחירה</string>
+    <string name="futox_sticker_batch_favorite">הוספה למועדפים</string>
+    <string name="futox_sticker_batch_unfavorite">הסרה מהמועדפים</string>
+    <string name="futox_sticker_batch_add">הוספה לאוסף</string>
+    <string name="futox_sticker_batch_remove">הסרה מאוסף זה</string>
+    <string name="futox_sticker_batch_remove_confirm">להסיר את הפריטים שנבחרו מאוסף זה? הקבצים המקוריים יישארו. נבחרו: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">למחוק לצמיתות את הקבצים המקוריים שנבחרו ואת המטא-נתונים שלהם? המחיקה מתבצעת מדבקה אחר מדבקה ולא ניתן לבטל אותה. נבחרו: %1$d.</string>
+    <string name="futox_sticker_batch_partial">התקדמות המחיקה: %1$d / %2$d. יש לפתוח מחדש את הספרייה כדי לבדוק את המדבקות שנותרו.</string>
+    <string name="futox_sticker_play">הפעלת הנפשה</string>
+    <string name="futox_sticker_stop">עצירת תצוגה מקדימה</string>
+    <string name="futox_sticker_animation_unavailable">תצוגה מקדימה מונפשת אינה זמינה במכשיר זה.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · בתים: %4$d · פריימים: %5$d</string>
+    <string name="futox_sticker_pack_count">מדבקות: %1$d</string>
+</resources>

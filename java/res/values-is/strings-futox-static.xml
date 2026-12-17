@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Merki (aðskilin með kommum)</string>
+    <string name="futox_sticker_sort">Raða</string>
+    <string name="futox_sticker_order_default">Upprunaleg röð</string>
+    <string name="futox_sticker_order_size">Skráarstærð</string>
+    <string name="futox_sticker_order_format">Snið</string>
+    <string name="futox_sticker_send">Senda mynd</string>
+    <string name="futox_sticker_editor_accepted">Ritillinn tók við myndinni; afhending er óstaðfest.</string>
+    <string name="futox_sticker_editor_unconfirmed">Ritillinn staðfesti ekki afhendingu.</string>
+    <string name="futox_sticker_unsupported">Þessi ritill eða þetta snið styður ekki kyrrmyndir.</string>
+    <string name="futox_sticker_pack_delete">Fjarlægja safnið? Upprunalegir límmiðar og raðir haldast.</string>
+</resources>

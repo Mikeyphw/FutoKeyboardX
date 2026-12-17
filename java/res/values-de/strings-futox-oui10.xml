@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Instagram-Integration</string>
+    <string name="futox_ig_status_hide">Integrationsdetails ausblenden</string>
+    <string name="futox_ig_status_details">Integrationsdetails</string>
+    <string name="futox_ig_status_reviewed_version">Geprüfte Instagram-Version: %1$s</string>
+    <string name="futox_ig_status_requirements">Die native Übermittlung erfordert Android 13 oder neuer, die geprüfte Build-Version und ein geeignetes Direktnachrichten-Eingabefeld mit aktivierter HookLab-Integration. Öffnen Sie das Stickerpanel nach Änderungen in diesem Chat erneut.</string>
+    <string name="futox_ig_status_no_fallback">Standard- und native Übermittlung sind unabhängig. Es gibt weder einen automatischen erneuten Versuch noch einen automatischen Ausweichweg.</string>
+    <string name="futox_ig_status_not_instagram">Das aktive Eingabefeld gehört nicht zu Instagram.</string>
+    <string name="futox_ig_status_api">Die native Übermittlung erfordert Android 13 oder neuer.</string>
+    <string name="futox_ig_status_not_advertised">Dieses Eingabefeld hat keine Unterstützung für native Sticker gemeldet. Prüfen Sie die Begleitintegration und öffnen Sie das Panel in einer geeigneten Direktnachricht erneut.</string>
+    <string name="futox_ig_status_invalid_session">Die native Eingabesitzung fehlt oder ist ungültig. Öffnen Sie das Panel in der aktuellen Direktnachricht erneut.</string>
+    <string name="futox_ig_status_build">Die installierte Build-Version konnte nicht mit der geprüften Instagram-Version abgeglichen werden. Die native Übermittlung bleibt deaktiviert.</string>
+    <string name="futox_ig_status_stale">Die Eingabesitzung hat sich geändert oder ist abgelaufen. Öffnen Sie das Stickerpanel im aktuellen Chat erneut.</string>
+    <string name="futox_ig_status_ready">Die native Eingabefähigkeit ist geprüft. Wählen Sie ein geeignetes Original aus, um die Übermittlung zu prüfen.</string>
+    <string name="futox_ig_status_media_animated">Die native Übermittlung unterstützt keine animierten Originale. Wählen Sie ein statisches PNG oder WebP.</string>
+    <string name="futox_ig_status_media_format">Die native Übermittlung erfordert ein statisches PNG- oder WebP-Original.</string>
+    <string name="futox_ig_status_media_size">Dieses Original überschreitet die native Grenze von 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Dieses Original überschreitet die native Grenze von 2048 Pixeln pro Kante.</string>
+    <string name="futox_ig_status_media_ready">Originalformat, Abmessungen und Größe entsprechen den Grenzen des nativen Wegs.</string>
+    <string name="futox_ig_status_standard_editor">Kein geeignetes Eingabefeld verfügbar. Beenden Sie die Suche oder öffnen Sie das Panel in einem Textfeld erneut.</string>
+    <string name="futox_ig_status_standard_api">Die Standard-Bildeinfügung erfordert Android 7.1 oder neuer.</string>
+    <string name="futox_ig_status_standard_format">Dieses Originalformat wird für die Standard-Bildeinfügung nicht unterstützt.</string>
+    <string name="futox_ig_status_standard_profile">Dieses Eingabeprofil unterstützt keine Animationen oder GIF-Einfügungen.</string>
+    <string name="futox_ig_status_standard_exact">Dieses Eingabefeld muss den MIME-Typ des animierten Originals ausdrücklich melden.</string>
+    <string name="futox_ig_status_standard_mime">Dieses Eingabefeld hat keine Unterstützung für den MIME-Typ des Originalbildes gemeldet.</string>
+    <string name="futox_ig_status_result_native_accepted">Das Eingabefeld hat die native Anfrage zur Verarbeitung angenommen. Prüfen Sie die Rückmeldung der Begleitintegration; die Zustellung an den Empfänger ist nicht bestätigt.</string>
+    <string name="futox_ig_status_result_rejected">Das Eingabefeld hat die Anfrage abgelehnt. Es wurde weder ein automatischer erneuter Versuch noch ein alternativer Weg versucht.</string>
+    <string name="futox_ig_status_result_unsupported">Der ausgewählte Übermittlungsweg wird nicht mehr unterstützt. Öffnen Sie das Panel erneut und prüfen Sie die Kompatibilität.</string>
+    <string name="futox_ig_status_result_invalid">Das Original oder seine Übermittlungsberechtigung konnte nicht validiert werden. Prüfen Sie den Sticker vor einem weiteren ausdrücklichen Versuch.</string>
+    <string name="futox_ig_status_result_error">Das Übermittlungsergebnis konnte nicht bestätigt werden. Prüfen Sie den Chat, bevor Sie einen weiteren ausdrücklichen Versuch erwägen.</string>
+    <string name="futox_ig_status_prepare_failed">Das Original konnte nicht für die Übermittlung vorbereitet werden. Es wurde keine Anfrage an das Eingabefeld gestellt. Prüfen Sie den Sticker und versuchen Sie es gegebenenfalls ausdrücklich erneut.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">მიმდევრობები ამ რედაქტორისთვის მიუწვდომელია.</string>
+    <string name="futox_panel_retry">ხელახლა ცდა</string>
+    <string name="futox_panel_results">მიმდევრობები: %1$d</string>
+    <string name="futox_panel_finish_search">დაასრულეთ ძიება მიმდევრობების ჩასასმელად ან სამართავად.</string>
+    <string name="futox_panel_no_history">ამ რედაქტორში მიმდევრობების ახალი გამოყენება არ აღირიცხება.</string>
+    <string name="futox_panel_history_failed">ჩასმულია, მაგრამ ბოლო გამოყენების ისტორიის განახლება ვერ მოხერხდა.</string>
+    <string name="futox_panel_empty">შენახული მიმდევრობები არ არის. დასაწყებად შექმენით ერთი.</string>
+    <string name="futox_panel_insert">მიმდევრობის ჩასმა</string>
+    <string name="futox_panel_clear_confirm">გასუფთავდეს ბოლო მიმდევრობების ისტორია? შენახული მიმდევრობები და რჩეულები დარჩება.</string>
+    <string name="futox_panel_clear_search">მიმდევრობების ძიების გასუფთავება</string>
+</resources>

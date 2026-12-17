@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Kopje rezervë e koleksioneve</string>
+    <string name="futox_backup_warning">Kopjet rezervë përmbajnë ngjitëse private dhe sekuenca të ruajtura në një skedar të pakriptuar. Historiku i përdorimit, lejet e marrësve dhe kredencialet e hyrjes nuk përfshihen. Zgjidhni një destinacion të besueshëm.</string>
+    <string name="futox_backup_cleanup">Pastro referencat që mungojnë</string>
+    <string name="futox_backup_cleanup_confirm">Të hiqen referencat për elementet që mungojnë dhe skedarët e përkohshëm të braktisur të kopjeve rezervë? Mediat dhe sekuencat ekzistuese nuk do të fshihen.</string>
+    <string name="futox_backup_done">Veprimi përfundoi</string>
+    <string name="futox_backup_working">Kontrolli ose transferimi i koleksioneve…</string>
+    <string name="futox_backup_failed">Veprimi nuk përfundoi. Të dhënat ekzistuese ruhen; një rikthim i dështuar mund të lërë ngjitëse të pagrupuara. Kontrolloni skedarin dhe provoni sërish në mënyrë të shprehur.</string>
+    <string name="futox_backup_counts">Koleksione: %1$d · Sekuenca: %2$d · Ngjitëse: %3$d · Bajtet e mediave origjinale: %4$d</string>
+    <string name="futox_backup_restore_confirm">Të bashkohen këto koleksione të verifikuara me bibliotekën? Regjistrimet ekzistuese nuk mbishkruhen kurrë; konfliktet refuzohen.</string>
+</resources>

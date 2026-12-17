@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">အစဉ်များ</string>
+    <string name="futox_seq_collections">စုစည်းမှုများ</string>
+    <string name="futox_seq_favorites">အကြိုက်ဆုံးများ</string>
+    <string name="futox_seq_all">အားလုံး</string>
+    <string name="futox_seq_new">အသစ်</string>
+    <string name="futox_seq_duplicate">ပုံတူပွား</string>
+    <string name="futox_seq_move">ရွှေ့ရန်</string>
+    <string name="futox_seq_label">အညွှန်း</string>
+    <string name="futox_seq_text">စာသား</string>
+    <string name="futox_seq_share">မျှဝေ</string>
+    <string name="futox_seq_export">ထုတ်ယူရန်</string>
+    <string name="futox_seq_manage">စီမံရန်</string>
+</resources>

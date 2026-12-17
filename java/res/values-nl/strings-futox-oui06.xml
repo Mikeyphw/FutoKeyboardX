@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Stickers importeren</string>
+    <string name="futox_import_share_title">Gedeelde afbeeldingen importeren</string>
+    <string name="futox_import_choose">Afbeeldingen kiezen</string>
+    <string name="futox_import_choose_notice">Kies maximaal 16 PNG-, WebP-, JPEG- of GIF-afbeeldingen. Je kunt de bestemming controleren voordat je importeert.</string>
+    <string name="futox_import_review">Controleren (aantal: %1$d)</string>
+    <string name="futox_import_share_notice">Een andere app heeft deze afbeeldingen gedeeld. Er wordt geen afbeelding geopend of geïmporteerd totdat je hieronder bevestigt.</string>
+    <string name="futox_import_review_notice">De originele afbeeldingsbytes blijven behouden. Kies een verzameling of importeer zonder aan een verzameling toe te voegen.</string>
+    <string name="futox_import_missing_pack">De aangevraagde verzameling is niet beschikbaar. Kies uitdrukkelijk een bestemming.</string>
+    <string name="futox_import_no_pack">Geen verzameling</string>
+    <string name="futox_import_destination">Bestemming: %1$s</string>
+    <string name="futox_import_confirm">Importeren (aantal: %1$d)</string>
+    <string name="futox_import_running">Afbeeldingen importeren…</string>
+    <string name="futox_import_stopping">Stoppen na de huidige afbeelding…</string>
+    <string name="futox_import_stop">Stoppen na huidige afbeelding</string>
+    <string name="futox_import_progress">Verwerkt: %1$d / %2$d</string>
+    <string name="futox_import_result">Importresultaten</string>
+    <string name="futox_import_existing">Al in bibliotheek</string>
+    <string name="futox_import_unconfirmed">Niet bevestigd</string>
+    <string name="futox_import_remaining">Resterend</string>
+    <string name="futox_import_not_attempted">Niet geprobeerd</string>
+    <string name="futox_import_uncertain_notice">Sommige importbewerkingen konden niet worden bevestigd. Een origineel of een wijziging van een verzameling kan al bestaan. Controleer de stickerbibliotheek voordat je het opnieuw probeert.</string>
+</resources>

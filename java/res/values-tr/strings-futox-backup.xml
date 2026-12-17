@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Koleksiyon yedeği</string>
+    <string name="futox_backup_warning">Yedekler, özel çıkartmaları ve kayıtlı dizileri şifrelenmemiş bir dosyada içerir. Kullanım geçmişi, alıcı izinleri ve kimlik bilgileri dahil edilmez. Güvenilir bir hedef seçin.</string>
+    <string name="futox_backup_cleanup">Eksik başvuruları temizle</string>
+    <string name="futox_backup_cleanup_confirm">Eksik öğelere yönelik başvurular ve terk edilmiş geçici yedek dosyaları kaldırılsın mı? Mevcut medya ve diziler silinmeyecektir.</string>
+    <string name="futox_backup_done">İşlem tamamlandı</string>
+    <string name="futox_backup_working">Koleksiyonlar denetleniyor veya aktarılıyor…</string>
+    <string name="futox_backup_failed">İşlem tamamlanmadı. Mevcut veriler korunur; başarısız bir geri yükleme, koleksiyonsuz çıkartmalar bırakabilir. Dosyayı kontrol edin ve açıkça yeniden deneyin.</string>
+    <string name="futox_backup_counts">Koleksiyonlar: %1$d · Diziler: %2$d · Çıkartmalar: %3$d · Özgün medya baytları: %4$d</string>
+    <string name="futox_backup_restore_confirm">Doğrulanmış koleksiyonlar kitaplıkla birleştirilsin mi? Mevcut kayıtların üzerine asla yazılmaz; çakışmalar reddedilir.</string>
+</resources>

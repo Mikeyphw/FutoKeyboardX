@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ট্যাগ (কমা দিয়ে আলাদা)</string>
+    <string name="futox_sticker_sort">সাজান</string>
+    <string name="futox_sticker_order_default">মূল ক্রম</string>
+    <string name="futox_sticker_order_size">ফাইলের আকার</string>
+    <string name="futox_sticker_order_format">ফরম্যাট</string>
+    <string name="futox_sticker_send">ছবি পাঠান</string>
+    <string name="futox_sticker_editor_accepted">সম্পাদক ছবি গ্রহণ করেছে; পৌঁছানো নিশ্চিত নয়।</string>
+    <string name="futox_sticker_editor_unconfirmed">সম্পাদক পৌঁছানো নিশ্চিত করেনি।</string>
+    <string name="futox_sticker_unsupported">এই সম্পাদক বা ফরম্যাট স্থির ছবি সমর্থন করে না।</string>
+    <string name="futox_sticker_pack_delete">সংগ্রহ সরাবেন? মূল স্টিকার ও ক্রমগুলি থাকবে।</string>
+</resources>

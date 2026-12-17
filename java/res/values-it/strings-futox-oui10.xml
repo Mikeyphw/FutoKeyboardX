@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Integrazione Instagram</string>
+    <string name="futox_ig_status_hide">Nascondi dettagli integrazione</string>
+    <string name="futox_ig_status_details">Dettagli integrazione</string>
+    <string name="futox_ig_status_reviewed_version">Versione Instagram esaminata: %1$s</string>
+    <string name="futox_ig_status_requirements">L’invio nativo richiede Android 13 o successivo, la versione esaminata e un campo di messaggi diretti idoneo con l’integrazione HookLab attiva. Riapri il pannello sticker in quella chat dopo eventuali modifiche.</string>
+    <string name="futox_ig_status_no_fallback">L’invio standard e quello nativo sono indipendenti. Non vengono effettuati tentativi automatici né passaggi automatici a un’alternativa.</string>
+    <string name="futox_ig_status_not_instagram">Il campo di testo attivo non appartiene a Instagram.</string>
+    <string name="futox_ig_status_api">L’invio nativo richiede Android 13 o successivo.</string>
+    <string name="futox_ig_status_not_advertised">Questo campo di testo non ha dichiarato il supporto per gli sticker nativi. Controlla l’integrazione associata e riapri il pannello in un messaggio diretto idoneo.</string>
+    <string name="futox_ig_status_invalid_session">La sessione di immissione nativa è mancante o non valida. Riapri il pannello nel messaggio diretto corrente.</string>
+    <string name="futox_ig_status_build">Non è stato possibile verificare che la versione installata corrisponda a quella di Instagram esaminata. L’invio nativo resta disattivato.</string>
+    <string name="futox_ig_status_stale">La sessione di immissione è cambiata o scaduta. Riapri il pannello sticker nella chat corrente.</string>
+    <string name="futox_ig_status_ready">Funzionalità di immissione nativa verificata. Seleziona un originale idoneo per controllare l’invio.</string>
+    <string name="futox_ig_status_media_animated">L’invio nativo non supporta originali animati. Scegli un PNG o WebP statico.</string>
+    <string name="futox_ig_status_media_format">L’invio nativo richiede un originale PNG o WebP statico.</string>
+    <string name="futox_ig_status_media_size">Questo originale supera il limite della modalità nativa di 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Questo originale supera il limite della modalità nativa di 2048 pixel per lato.</string>
+    <string name="futox_ig_status_media_ready">Il formato, le dimensioni e la grandezza dell’originale rispettano i limiti della modalità nativa.</string>
+    <string name="futox_ig_status_standard_editor">Nessun campo di testo idoneo disponibile. Termina la ricerca o riapri il pannello in un campo di testo.</string>
+    <string name="futox_ig_status_standard_api">L’inserimento standard di immagini richiede Android 7.1 o successivo.</string>
+    <string name="futox_ig_status_standard_format">Questo formato originale non è supportato per l’inserimento standard di immagini.</string>
+    <string name="futox_ig_status_standard_profile">Questo profilo di immissione non supporta l’inserimento di animazioni o GIF.</string>
+    <string name="futox_ig_status_standard_exact">Il campo di testo deve dichiarare esplicitamente il tipo MIME dell’immagine animata originale.</string>
+    <string name="futox_ig_status_standard_mime">Il campo di testo non ha dichiarato il supporto per il tipo MIME dell’immagine originale.</string>
+    <string name="futox_ig_status_result_native_accepted">Il campo di testo ha accettato la richiesta nativa per l’elaborazione. Controlla il riscontro dell’integrazione associata; la consegna al destinatario non è confermata.</string>
+    <string name="futox_ig_status_result_rejected">Il campo di testo ha rifiutato la richiesta. Non è stato effettuato alcun nuovo tentativo automatico né utilizzata una modalità alternativa.</string>
+    <string name="futox_ig_status_result_unsupported">La modalità di invio selezionata non è più supportata. Riapri il pannello e controlla la compatibilità.</string>
+    <string name="futox_ig_status_result_invalid">Non è stato possibile convalidare l’originale o la relativa autorizzazione di invio. Controlla lo sticker prima di un altro tentativo esplicito.</string>
+    <string name="futox_ig_status_result_error">Non è stato possibile confermare l’esito dell’invio. Controlla la chat prima di valutare un altro tentativo esplicito.</string>
+    <string name="futox_ig_status_prepare_failed">Impossibile preparare l’originale per l’invio. Nessuna richiesta è stata inviata al campo di testo. Controlla lo sticker e riprova esplicitamente se opportuno.</string>
+</resources>

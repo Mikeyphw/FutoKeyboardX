@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">Voer plakkers in</string>
+    <string name="futox_import_share_title">Voer gedeelde beelde in</string>
+    <string name="futox_import_choose">Kies beelde</string>
+    <string name="futox_import_choose_notice">Kies hoogstens 16 PNG-, WebP-, JPEG- of GIF-beelde. Jy kan die bestemming voor invoer hersien.</string>
+    <string name="futox_import_review">Hersien (aantal: %1$d)</string>
+    <string name="futox_import_share_notice">’n Ander toepassing het hierdie beelde gedeel. Geen beeld word oopgemaak of ingevoer totdat jy hieronder bevestig nie.</string>
+    <string name="futox_import_review_notice">Die oorspronklike beeldgrepe word behou. Kies ’n versameling of voer in sonder om dit by ’n versameling te voeg.</string>
+    <string name="futox_import_missing_pack">Die aangevraagde versameling is onbeskikbaar. Kies uitdruklik ’n bestemming.</string>
+    <string name="futox_import_no_pack">Geen versameling</string>
+    <string name="futox_import_destination">Bestemming: %1$s</string>
+    <string name="futox_import_confirm">Voer in (aantal: %1$d)</string>
+    <string name="futox_import_running">Voer beelde in…</string>
+    <string name="futox_import_stopping">Besig om ná die huidige beeld te stop…</string>
+    <string name="futox_import_stop">Stop ná huidige beeld</string>
+    <string name="futox_import_progress">Verwerk: %1$d / %2$d</string>
+    <string name="futox_import_result">Invoerresultate</string>
+    <string name="futox_import_existing">Reeds in biblioteek</string>
+    <string name="futox_import_unconfirmed">Onbevestig</string>
+    <string name="futox_import_remaining">Oorblywend</string>
+    <string name="futox_import_not_attempted">Nie probeer nie</string>
+    <string name="futox_import_uncertain_notice">Sommige invoere kon nie bevestig word nie. ’n Oorspronklike of versamelingsverandering bestaan dalk reeds. Kontroleer die plakkerbiblioteek voordat jy weer probeer.</string>
+</resources>

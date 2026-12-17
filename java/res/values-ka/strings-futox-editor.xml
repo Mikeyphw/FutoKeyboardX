@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">შენახვა</string>
+    <string name="futox_editor_preview">წინასწარი ნახვა</string>
+    <string name="futox_editor_invalid">არასწორი შეყვანა</string>
+</resources>

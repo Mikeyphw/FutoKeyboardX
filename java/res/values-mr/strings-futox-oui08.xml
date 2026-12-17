@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">या संपादकासाठी क्रम उपलब्ध नाहीत.</string>
+    <string name="futox_panel_retry">पुन्हा प्रयत्न करा</string>
+    <string name="futox_panel_results">क्रम: %1$d</string>
+    <string name="futox_panel_finish_search">क्रम समाविष्ट किंवा व्यवस्थापित करण्यासाठी शोध पूर्ण करा.</string>
+    <string name="futox_panel_no_history">या संपादकात क्रमांच्या नवीन वापराची नोंद होत नाही.</string>
+    <string name="futox_panel_history_failed">समाविष्ट केले, पण अलीकडील इतिहास अद्ययावत करता आला नाही.</string>
+    <string name="futox_panel_empty">जतन केलेले क्रम नाहीत. सुरुवात करण्यासाठी एक तयार करा.</string>
+    <string name="futox_panel_insert">क्रम समाविष्ट करा</string>
+    <string name="futox_panel_clear_confirm">अलीकडील क्रमांचा इतिहास साफ करायचा? जतन केलेले क्रम आणि आवडते घटक राखले जातील.</string>
+    <string name="futox_panel_clear_search">क्रम शोध साफ करा</string>
+</resources>

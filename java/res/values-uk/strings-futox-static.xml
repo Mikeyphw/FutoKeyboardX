@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Теги (через кому)</string>
+    <string name="futox_sticker_sort">Сортувати</string>
+    <string name="futox_sticker_order_default">Початковий порядок</string>
+    <string name="futox_sticker_order_size">Розмір файлу</string>
+    <string name="futox_sticker_order_format">Формат</string>
+    <string name="futox_sticker_send">Надіслати зображення</string>
+    <string name="futox_sticker_editor_accepted">Прийнято полем введення. Доставлення одержувачу не підтверджено.</string>
+    <string name="futox_sticker_editor_unconfirmed">Поле введення не підтвердило надсилання зображення.</string>
+    <string name="futox_sticker_unsupported">Це поле введення або формат зображення не підтримує вставлення статичних зображень.</string>
+    <string name="futox_sticker_pack_delete">Вилучити цю колекцію? Оригінальні наліпки та послідовності емодзі залишаться.</string>
+</resources>

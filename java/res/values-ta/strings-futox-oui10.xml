@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram ஒருங்கிணைப்பு</string>
+    <string name="futox_ig_status_hide">ஒருங்கிணைப்பு விவரங்களை மறை</string>
+    <string name="futox_ig_status_details">ஒருங்கிணைப்பு விவரங்கள்</string>
+    <string name="futox_ig_status_reviewed_version">மதிப்பாய்வு செய்த Instagram பதிப்பு: %1$s</string>
+    <string name="futox_ig_status_requirements">நேட்டிவ் அனுப்புதலுக்கு Android 13 அல்லது அதற்குப் பிந்தைய பதிப்பு, பரிசீலிக்கப்பட்ட உருவாக்கம் மற்றும் HookLab ஒருங்கிணைப்பு இயக்கப்பட்ட தகுதியான நேரடிச் செய்தித் திருத்தி தேவை. மாற்றத்திற்குப் பின் அந்த உரையாடலில் ஸ்டிக்கர் பலகையை மீண்டும் திறக்கவும்.</string>
+    <string name="futox_ig_status_no_fallback">வழக்கமான அனுப்பலும் நேட்டிவ் அனுப்பலும் தனித்தனியானவை. தானாக மீண்டும் முயற்சி செய்யப்படுவதில்லை அல்லது வேறு முறைக்கு மாறுவதில்லை.</string>
+    <string name="futox_ig_status_not_instagram">செயலில் உள்ள திருத்தி Instagram அல்ல.</string>
+    <string name="futox_ig_status_api">நேட்டிவ் அனுப்பலுக்கு Android 13 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை.</string>
+    <string name="futox_ig_status_not_advertised">இந்தத் திருத்தி நேட்டிவ் ஸ்டிக்கர் ஆதரவை அறிவிக்கவில்லை. துணை ஒருங்கிணைப்பைச் சரிபார்த்து தகுதியான DM இல் பலகையை மீண்டும் திறக்கவும்.</string>
+    <string name="futox_ig_status_invalid_session">நேட்டிவ் திருத்தி அமர்வு இல்லை அல்லது செல்லாது. தற்போதைய DM இல் பலகையை மீண்டும் திறக்கவும்.</string>
+    <string name="futox_ig_status_build">நிறுவப்பட்ட கட்டமைப்பை மதிப்பாய்வு செய்த Instagram கட்டமைப்புடன் ஒப்பிட்டுச் சரிபார்க்க முடியவில்லை. நேட்டிவ் அனுப்பல் முடக்கப்பட்டிருக்கும்.</string>
+    <string name="futox_ig_status_stale">திருத்தி அமர்வு மாறியுள்ளது அல்லது காலாவதியானது. தற்போதைய அரட்டையில் ஸ்டிக்கர் பலகையை மீண்டும் திறக்கவும்.</string>
+    <string name="futox_ig_status_ready">நேட்டிவ் திருத்தியின் திறன் சரிபார்க்கப்பட்டது. அனுப்பலை மதிப்பாய்வு செய்யத் தகுதியான அசல் கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="futox_ig_status_media_animated">நேட்டிவ் அனுப்பல் அசல் அசைவூட்டப் படங்களை ஆதரிக்காது. நிலையான PNG அல்லது WebP ஐத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="futox_ig_status_media_format">நேட்டிவ் அனுப்பலுக்கு அசல் நிலையான PNG அல்லது WebP தேவை.</string>
+    <string name="futox_ig_status_media_size">இந்த அசல் கோப்பு நேட்டிவ் வழியின் 8 MiB வரம்பை மீறுகிறது.</string>
+    <string name="futox_ig_status_media_dimensions">இந்த அசல் கோப்பு நேட்டிவ் வழியின் ஒவ்வொரு பக்கத்திற்குமான 2048 பிக்சல் வரம்பை மீறுகிறது.</string>
+    <string name="futox_ig_status_media_ready">அசல் வடிவம், பரிமாணங்கள் மற்றும் அளவு நேட்டிவ் வழியின் வரம்புகளுக்குள் உள்ளன.</string>
+    <string name="futox_ig_status_standard_editor">தகுதியான திருத்தி கிடைக்கவில்லை. தேடலை முடிக்கவும் அல்லது உரைப் புலத்தில் பலகையை மீண்டும் திறக்கவும்.</string>
+    <string name="futox_ig_status_standard_api">வழக்கமான படச் செருகலுக்கு Android 7.1 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை.</string>
+    <string name="futox_ig_status_standard_format">வழக்கமான படச் செருகலுக்கு இந்த அசல் வடிவம் ஆதரிக்கப்படவில்லை.</string>
+    <string name="futox_ig_status_standard_profile">இந்தத் திருத்தி சுயவிவரம் அசைவூட்டம் அல்லது GIF செருகலை ஆதரிக்காது.</string>
+    <string name="futox_ig_status_standard_exact">இந்தத் திருத்தி அசல் அசைவூட்டப் படத்தின் MIME வகையை வெளிப்படையாக அறிவிக்க வேண்டும்.</string>
+    <string name="futox_ig_status_standard_mime">இந்தத் திருத்தி அசல் படத்தின் MIME வகைக்கான ஆதரவை அறிவிக்கவில்லை.</string>
+    <string name="futox_ig_status_result_native_accepted">திருத்தி நேட்டிவ் கோரிக்கையைச் செயலாக்க ஏற்றுள்ளது. துணைச் செயலியின் பின்னூட்டத்தைச் சரிபார்க்கவும்; பெறுநரிடம் சென்றடைந்தது உறுதிப்படுத்தப்படவில்லை.</string>
+    <string name="futox_ig_status_result_rejected">திருத்தி கோரிக்கையை நிராகரித்தது. தானியங்கி மறுமுயற்சியோ மாற்று வழியோ முயற்சிக்கப்படவில்லை.</string>
+    <string name="futox_ig_status_result_unsupported">தேர்ந்தெடுத்த வழி இனி ஆதரிக்கப்படவில்லை. பலகையை மீண்டும் திறந்து இணக்கத்தன்மையைச் சரிபார்க்கவும்.</string>
+    <string name="futox_ig_status_result_invalid">அசல் அல்லது அதை அனுப்புவதற்கான அனுமதியைச் சரிபார்க்க முடியவில்லை. நீங்களே மீண்டும் முயல்வதற்கு முன் ஸ்டிக்கரைப் பரிசீலிக்கவும்.</string>
+    <string name="futox_ig_status_result_error">அனுப்புதலின் முடிவை உறுதிப்படுத்த முடியவில்லை. நீங்களே மீண்டும் முயல்வதைப் பற்றி முடிவெடுக்கும் முன் உரையாடலைச் சரிபார்க்கவும்.</string>
+    <string name="futox_ig_status_prepare_failed">அசலை அனுப்பத் தயாரிக்க முடியவில்லை. திருத்திக்கு எந்தக் கோரிக்கையும் அனுப்பப்படவில்லை. ஸ்டிக்கரைப் பரிசீலித்து பொருத்தமானால் நீங்களே மீண்டும் முயலவும்.</string>
+</resources>

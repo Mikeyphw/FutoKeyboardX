@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Інтэграцыя Instagram</string>
+    <string name="futox_ig_status_hide">Схаваць падрабязнасці інтэграцыі</string>
+    <string name="futox_ig_status_details">Падрабязнасці інтэграцыі</string>
+    <string name="futox_ig_status_reviewed_version">Правераная версія Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Натыўная адпраўка патрабуе Android 13 або навейшай версіі, праверанай зборкі і прыдатнага рэдактара асабістых паведамленняў з уключанай інтэграцыяй HookLab. Пасля любых змен зноў адкрыйце панэль стыкераў у гэтым чаце.</string>
+    <string name="futox_ig_status_no_fallback">Стандартная і натыўная дастаўка незалежныя. Аўтаматычная паўторная спроба або пераход на іншы спосаб не выконваюцца.</string>
+    <string name="futox_ig_status_not_instagram">Актыўны рэдактар не з’яўляецца Instagram.</string>
+    <string name="futox_ig_status_api">Натыўная адпраўка патрабуе Android 13 або навейшай версіі.</string>
+    <string name="futox_ig_status_not_advertised">Гэты рэдактар не заявіў падтрымку натыўных стыкераў. Праверце інтэграцыю з дапаможнай праграмай і зноў адкрыйце панэль у прыдатным асабістым паведамленні.</string>
+    <string name="futox_ig_status_invalid_session">Сесія натыўнага рэдактара адсутнічае або несапраўдная. Зноў адкрыйце панэль у бягучым асабістым паведамленні.</string>
+    <string name="futox_ig_status_build">Не ўдалося праверыць усталяваную зборку адносна праверанай зборкі Instagram. Натыўная адпраўка застаецца выключанай.</string>
+    <string name="futox_ig_status_stale">Сесія рэдактара змянілася або скончылася. Зноў адкрыйце панэль стыкераў у бягучым чаце.</string>
+    <string name="futox_ig_status_ready">Натыўная магчымасць рэдактара правераная. Выберыце прыдатны арыгінал для прагляду адпраўкі.</string>
+    <string name="futox_ig_status_media_animated">Натыўная адпраўка не падтрымлівае анімаваныя арыгіналы. Выберыце статычную выяву PNG або WebP.</string>
+    <string name="futox_ig_status_media_format">Натыўная адпраўка патрабуе арыгінальную статычную выяву PNG або WebP.</string>
+    <string name="futox_ig_status_media_size">Гэты арыгінал перавышае абмежаванне натыўнай адпраўкі ў 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Гэты арыгінал перавышае абмежаванне натыўнай адпраўкі ў 2048 пікселяў на бок.</string>
+    <string name="futox_ig_status_media_ready">Фармат, памеры і аб’ём арыгінала адпавядаюць абмежаванням натыўнай адпраўкі.</string>
+    <string name="futox_ig_status_standard_editor">Няма прыдатнага рэдактара. Скончыце пошук або зноў адкрыйце панэль у тэкставым полі.</string>
+    <string name="futox_ig_status_standard_api">Стандартная ўстаўка выяў патрабуе Android 7.1 або навейшай версіі.</string>
+    <string name="futox_ig_status_standard_format">Гэты фармат арыгінала не падтрымліваецца для стандартнай ўстаўкі выяў.</string>
+    <string name="futox_ig_status_standard_profile">Гэты профіль рэдактара не падтрымлівае ўстаўку анімацый або выяў GIF.</string>
+    <string name="futox_ig_status_standard_exact">Гэты рэдактар мусіць яўна заявіць падтрымку тыпу MIME арыгінальнай анімаванай выявы.</string>
+    <string name="futox_ig_status_standard_mime">Гэты рэдактар не заявіў падтрымку тыпу MIME арыгінальнай выявы.</string>
+    <string name="futox_ig_status_result_native_accepted">Рэдактар прыняў натыўны запыт для апрацоўкі. Праверце водгук дапаможнай праграмы; дастаўка атрымальніку не пацверджана.</string>
+    <string name="futox_ig_status_result_rejected">Рэдактар адхіліў запыт. Аўтаматычнай паўторнай спробы або спробы праз іншы шлях не было.</string>
+    <string name="futox_ig_status_result_unsupported">Выбраны спосаб адпраўкі больш не падтрымліваецца. Зноў адкрыйце панэль і праверце сумяшчальнасць.</string>
+    <string name="futox_ig_status_result_invalid">Не ўдалося праверыць арыгінал або дазвол на яго адпраўку. Праглядзіце стыкер перад новай свядомай спробай.</string>
+    <string name="futox_ig_status_result_error">Не ўдалося пацвердзіць вынік адпраўкі. Праверце чат, перш чым вырашаць, ці рабіць новую свядомую спробу.</string>
+    <string name="futox_ig_status_prepare_failed">Не ўдалося падрыхтаваць арыгінал да адпраўкі. Запыт у рэдактар не быў зроблены. Праглядзіце стыкер і свядома паўтарыце спробу, калі гэта дарэчна.</string>
+</resources>

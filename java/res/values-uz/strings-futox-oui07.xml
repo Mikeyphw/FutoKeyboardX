@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Shaxsiy kutubxona xotirasi</string>
+    <string name="futox_backup_overview_loading">Kutubxona xotirasi o‘qilmoqda…</string>
+    <string name="futox_backup_overview_unavailable">Xotira haqida ma’lumot mavjud emas. Qayta urinish uchun yangilang.</string>
+    <string name="futox_backup_refresh">Xotira ma’lumotini yangilash</string>
+    <string name="futox_backup_transfer_title">Zaxiralash va tiklash</string>
+    <string name="futox_backup_maintenance_title">Xotiraga xizmat ko‘rsatish</string>
+    <string name="futox_backup_summary_counts">To‘plamlar: %1$d · Ketma-ketliklar: %2$d · Stikerlar: %3$d</string>
+    <string name="futox_backup_summary_bytes">Asl media: %1$s</string>
+    <string name="futox_backup_byte_limit">Media sig‘imi: %2$s dan %1$s</string>
+    <string name="futox_backup_item_limit">Stiker sig‘imi: %2$d dan %1$d</string>
+    <string name="futox_backup_storage_scope">Faqat asl stiker mediasiga tegishli. Bu ilovaning jami xotirasi yoki qurilmadagi bo‘sh joy emas.</string>
+    <string name="futox_backup_missing_counts">Yo‘qolgan havolalar: %1$d · Bog‘lanmagan metadata: %2$d · Yo‘qolgan so‘nggi yozuvlar: %3$d</string>
+    <string name="futox_backup_restore_action">Zaxira nusxani tiklash</string>
+    <string name="futox_backup_review_title">Tekshirilgan zaxira nusxani ko‘rib chiqish</string>
+    <string name="futox_backup_archive_contents">Arxiv tarkibi</string>
+    <string name="futox_backup_review_new">Yangi to‘plamlar: %1$d · Yangi ketma-ketliklar: %2$d · Yangi stikerlar: %3$d</string>
+    <string name="futox_backup_review_existing">Avvaldan saqlangan stikerlar: %1$d</string>
+    <string name="futox_backup_review_bytes">Qo‘shimcha asl media: %1$s</string>
+    <string name="futox_backup_review_notice">Tiklash tekshirilgan arxivni mavjud yozuvlar ustidan yozmasdan birlashtiradi. Mahalliy kutubxona oʻzgarsa, zaxira nusxasini qayta tanlang va koʻrib chiqing.</string>
+    <string name="futox_backup_preparing">Shaxsiy arxiv tayyorlanmoqda va tekshirilmoqda…</string>
+    <string name="futox_backup_writing">Zaxira nusxa tanlangan hujjatga yozilmoqda…</string>
+    <string name="futox_backup_verifying">Tanlangan arxiv o‘qilmoqda va tekshirilmoqda…</string>
+    <string name="futox_backup_restoring">Tekshirilgan to‘plamlar tiklanmoqda…</string>
+    <string name="futox_backup_cleaning">Yo‘qolgan havolalar va tashlab ketilgan vaqtinchalik fayllar tozalanmoqda…</string>
+    <string name="futox_backup_discarding">Shaxsiy vaqtinchalik arxiv o‘chirilmoqda…</string>
+    <string name="futox_backup_busy_notice">Bu ekrandan chiqishdan oldin amal tugashini kuting. Qurilma qulflanganda kirish huquqi bekor qilinadi.</string>
+    <string name="futox_backup_transfer">%2$s dan %1$s yozildi</string>
+    <string name="futox_backup_export_done">Zaxira nusxa tanlangan hujjatga yozildi.</string>
+    <string name="futox_backup_export_uncertain">Zaxira nusxasi tasdiqlanmadi. Tanlangan hujjat toʻliq boʻlmasligi mumkin. Hujjat provayderingiz orqali uni tekshiring yoki olib tashlang.</string>
+    <string name="futox_backup_restore_uncertain">Tiklash tasdiqlanmadi. Mavjud maʼlumotlar ustidan yozilmaydi, ammo yangi guruhlanmagan stikerlar qolishi mumkin. Qayta urinishdan oldin arxivni yana koʻrib chiqing.</string>
+</resources>

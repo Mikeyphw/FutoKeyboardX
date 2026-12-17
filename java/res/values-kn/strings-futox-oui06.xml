@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_import_title">ಸ್ಟಿಕ್ಕರ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಿ</string>
+    <string name="futox_import_share_title">ಹಂಚಿದ ಚಿತ್ರಗಳನ್ನು ಆಮದು ಮಾಡಿ</string>
+    <string name="futox_import_choose">ಚಿತ್ರಗಳನ್ನು ಆರಿಸಿ</string>
+    <string name="futox_import_choose_notice">16 ರವರೆಗೆ PNG, WebP, JPEG ಅಥವಾ GIF ಚಿತ್ರಗಳನ್ನು ಆರಿಸಿ. ಆಮದಿಗೂ ಮುನ್ನ ಗಮ್ಯಸ್ಥಾನವನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.</string>
+    <string name="futox_import_review">ಅವಲೋಕಿಸಿ (ಸಂಖ್ಯೆ: %1$d)</string>
+    <string name="futox_import_share_notice">ಬೇರೊಂದು ಆ್ಯಪ್ ಈ ಚಿತ್ರಗಳನ್ನು ಹಂಚಿಕೊಂಡಿದೆ. ಕೆಳಗೆ ದೃಢಪಡಿಸುವವರೆಗೆ ಯಾವುದೇ ಚಿತ್ರವನ್ನು ತೆರೆಯುವುದಿಲ್ಲ ಅಥವಾ ಆಮದು ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="futox_import_review_notice">ಮೂಲ ಚಿತ್ರದ ಬೈಟ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ. ಸಂಗ್ರಹವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸಂಗ್ರಹಕ್ಕೆ ಸೇರಿಸದೆ ಆಮದು ಮಾಡಿ.</string>
+    <string name="futox_import_missing_pack">ಕೋರಿದ ಸಂಗ್ರಹ ಲಭ್ಯವಿಲ್ಲ. ಗಮ್ಯಸ್ಥಾನವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="futox_import_no_pack">ಸಂಗ್ರಹ ಇಲ್ಲ</string>
+    <string name="futox_import_destination">ಗಮ್ಯಸ್ಥಾನ: %1$s</string>
+    <string name="futox_import_confirm">ಆಮದು ಮಾಡಿ (ಸಂಖ್ಯೆ: %1$d)</string>
+    <string name="futox_import_running">ಚಿತ್ರಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+    <string name="futox_import_stopping">ಪ್ರಸ್ತುತ ಚಿತ್ರದ ನಂತರ ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="futox_import_stop">ಪ್ರಸ್ತುತ ಚಿತ್ರದ ನಂತರ ನಿಲ್ಲಿಸಿ</string>
+    <string name="futox_import_progress">ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಿದವು: %1$d / %2$d</string>
+    <string name="futox_import_result">ಆಮದು ಫಲಿತಾಂಶಗಳು</string>
+    <string name="futox_import_existing">ಈಗಾಗಲೇ ಲೈಬ್ರರಿಯಲ್ಲಿದೆ</string>
+    <string name="futox_import_unconfirmed">ದೃಢಪಟ್ಟಿಲ್ಲ</string>
+    <string name="futox_import_remaining">ಉಳಿದವು</string>
+    <string name="futox_import_not_attempted">ಪ್ರಯತ್ನಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="futox_import_uncertain_notice">ಕೆಲವು ಆಮದುಗಳನ್ನು ದೃಢಪಡಿಸಲಾಗಲಿಲ್ಲ. ಮೂಲ ಫೈಲ್ ಅಥವಾ ಸಂಗ್ರಹದ ಬದಲಾವಣೆ ಈಗಾಗಲೇ ಇರಬಹುದು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಸ್ಟಿಕ್ಕರ್ ಲೈಬ್ರರಿ ಪರಿಶೀಲಿಸಿ.</string>
+</resources>

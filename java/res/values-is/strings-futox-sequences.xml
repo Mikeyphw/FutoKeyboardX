@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Runur</string>
+    <string name="futox_seq_collections">Söfn</string>
+    <string name="futox_seq_favorites">Eftirlæti</string>
+    <string name="futox_seq_all">Allt</string>
+    <string name="futox_seq_new">Nýtt</string>
+    <string name="futox_seq_duplicate">Afrita</string>
+    <string name="futox_seq_move">Færa</string>
+    <string name="futox_seq_label">Merki</string>
+    <string name="futox_seq_text">Texti</string>
+    <string name="futox_seq_share">Deila</string>
+    <string name="futox_seq_export">Flytja út</string>
+    <string name="futox_seq_manage">Stjórna</string>
+</resources>

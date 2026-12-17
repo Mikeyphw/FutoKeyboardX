@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Taggar (skilde med komma)</string>
+    <string name="futox_sticker_sort">Sorter</string>
+    <string name="futox_sticker_order_default">Opphavleg rekkjefølgje</string>
+    <string name="futox_sticker_order_size">Filstorleik</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Send bilete</string>
+    <string name="futox_sticker_editor_accepted">Redigeraren godtok biletet; levering er ikkje stadfesta.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redigeraren stadfesta ikkje levering.</string>
+    <string name="futox_sticker_unsupported">Denne redigeraren eller dette formatet støttar ikkje statiske bilete.</string>
+    <string name="futox_sticker_pack_delete">Fjerne samlinga? Dei opphavlege klistremerka og sekvensane blir verande.</string>
+</resources>

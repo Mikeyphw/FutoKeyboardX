@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_ig_status_title">Integração com o Instagram</string>
+    <string name="futox_ig_status_hide">Ocultar detalhes da integração</string>
+    <string name="futox_ig_status_details">Detalhes da integração</string>
+    <string name="futox_ig_status_reviewed_version">Versão verificada do Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">O envio nativo exige Android 13 ou posterior, a versão verificada e um editor de mensagens diretas compatível com a integração HookLab ativada. Reabra o painel de autocolantes nessa conversa após qualquer alteração.</string>
+    <string name="futox_ig_status_no_fallback">O envio normal e o nativo são independentes. Não há nova tentativa nem via alternativa automática.</string>
+    <string name="futox_ig_status_not_instagram">O editor ativo não é o Instagram.</string>
+    <string name="futox_ig_status_api">O envio nativo exige Android 13 ou posterior.</string>
+    <string name="futox_ig_status_not_advertised">Este editor não declarou suporte a autocolantes nativos. Verifique a integração complementar e reabra o painel numa conversa compatível.</string>
+    <string name="futox_ig_status_invalid_session">A sessão do editor nativo está ausente ou é inválida. Reabra o painel na conversa atual.</string>
+    <string name="futox_ig_status_build">Não foi possível verificar a versão instalada face à versão verificada do Instagram. O envio nativo permanece desativado.</string>
+    <string name="futox_ig_status_stale">A sessão do editor mudou ou expirou. Reabra o painel de autocolantes na conversa atual.</string>
+    <string name="futox_ig_status_ready">Capacidade do editor nativo verificada. Selecione um original compatível para rever o envio.</string>
+    <string name="futox_ig_status_media_animated">O envio nativo não aceita originais animados. Escolha um PNG ou WebP estático.</string>
+    <string name="futox_ig_status_media_format">O envio nativo exige um PNG ou WebP estático original.</string>
+    <string name="futox_ig_status_media_size">Este original excede o limite de 8 MiB da via nativa.</string>
+    <string name="futox_ig_status_media_dimensions">Este original excede o limite de 2048 píxeis por dimensão da via nativa.</string>
+    <string name="futox_ig_status_media_ready">O formato, as dimensões e o tamanho do original cumprem os limites da via nativa.</string>
+    <string name="futox_ig_status_standard_editor">Nenhum editor compatível está disponível. Conclua a pesquisa ou reabra o painel num campo de texto.</string>
+    <string name="futox_ig_status_standard_api">A inserção normal de imagens exige Android 7.1 ou posterior.</string>
+    <string name="futox_ig_status_standard_format">Este formato original não é compatível com a inserção normal de imagens.</string>
+    <string name="futox_ig_status_standard_profile">Este perfil de editor não aceita animações nem inserção de GIF.</string>
+    <string name="futox_ig_status_standard_exact">Este editor deve declarar explicitamente suporte ao tipo MIME original da imagem animada.</string>
+    <string name="futox_ig_status_standard_mime">Este editor não declarou suporte ao tipo MIME original da imagem.</string>
+    <string name="futox_ig_status_result_native_accepted">O editor aceitou o pedido nativo para processamento. Verifique a resposta da integração complementar; a entrega ao destinatário não foi confirmada.</string>
+    <string name="futox_ig_status_result_rejected">O editor recusou o pedido. Nenhuma nova tentativa automática ou via alternativa foi utilizada.</string>
+    <string name="futox_ig_status_result_unsupported">A via selecionada deixou de ser compatível. Reabra o painel e reveja a compatibilidade.</string>
+    <string name="futox_ig_status_result_invalid">Não foi possível validar o original ou a respetiva autorização de envio. Reveja o autocolante antes de outra tentativa explícita.</string>
+    <string name="futox_ig_status_result_error">Não foi possível confirmar o resultado do envio. Verifique a conversa antes de considerar outra tentativa explícita.</string>
+    <string name="futox_ig_status_prepare_failed">Não foi possível preparar o original para envio. Nenhum pedido foi feito ao editor. Reveja o autocolante e tente explicitamente, se apropriado.</string>
+</resources>

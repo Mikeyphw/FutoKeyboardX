@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">I-clear ang paghahanap</string>
+    <string name="futox_sticker_panel_done">Tapos na</string>
+    <string name="futox_sticker_panel_back">Bumalik sa mga sticker</string>
+    <string name="futox_sticker_panel_finish_search">Tapusin ang paghahanap para tingnan, ipadala o pamahalaan ang mga sticker.</string>
+    <string name="futox_sticker_panel_no_editor">Mag-browse ng mga sticker. Walang angkop na editor para sa paghahatid.</string>
+    <string name="futox_sticker_panel_count">Mga sticker: %1$d</string>
+    <string name="futox_sticker_panel_empty">Wala pang sticker. Mag-import ng larawan para magsimula.</string>
+    <string name="futox_sticker_panel_preview">Tingnan muna ang sticker</string>
+    <string name="futox_sticker_panel_animated">May animation</string>
+    <string name="futox_sticker_panel_standard_ready">Available ang karaniwang pagpasok ng larawan</string>
+    <string name="futox_sticker_panel_standard_unavailable">Hindi available ang karaniwang pagpasok ng larawan</string>
+    <string name="futox_sticker_panel_native_ready">Available ang native na ruta ng Instagram</string>
+    <string name="futox_sticker_panel_native_unavailable">Hindi available ang native na ruta ng Instagram</string>
+    <string name="futox_sticker_panel_native_note">Ang pagtanggap ng editor ay nangangahulugan lamang ng pagproseso, hindi kumpirmadong paghahatid sa tatanggap.</string>
+    <string name="futox_sticker_panel_native_send">Ipadala sa native na ruta ng Instagram</string>
+    <string name="futox_sticker_panel_stop">Itigil ang animation</string>
+    <string name="futox_sticker_panel_play">I-play ang animation</string>
+</resources>

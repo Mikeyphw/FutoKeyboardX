@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">Urutan tidak tersedia untuk kolom masukan ini.</string>
+    <string name="futox_panel_retry">Coba lagi</string>
+    <string name="futox_panel_results">Urutan: %1$d</string>
+    <string name="futox_panel_finish_search">Selesaikan pencarian untuk menyisipkan atau mengelola urutan.</string>
+    <string name="futox_panel_no_history">Penggunaan urutan baru tidak dicatat di kolom masukan ini.</string>
+    <string name="futox_panel_history_failed">Sudah disisipkan, tetapi riwayat terbaru tidak dapat diperbarui.</string>
+    <string name="futox_panel_empty">Belum ada urutan tersimpan. Buat satu untuk memulai.</string>
+    <string name="futox_panel_insert">Sisipkan urutan</string>
+    <string name="futox_panel_clear_confirm">Hapus riwayat urutan terbaru? Urutan tersimpan dan favorit tetap dipertahankan.</string>
+    <string name="futox_panel_clear_search">Hapus pencarian urutan</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Emmagatzematge de la biblioteca privada</string>
+    <string name="futox_backup_overview_loading">S’està llegint l’ús d’emmagatzematge de la biblioteca…</string>
+    <string name="futox_backup_overview_unavailable">El resum d’emmagatzematge no està disponible. Actualitzeu-lo per tornar-ho a intentar.</string>
+    <string name="futox_backup_refresh">Actualitza el resum d’emmagatzematge</string>
+    <string name="futox_backup_transfer_title">Còpia de seguretat i restauració</string>
+    <string name="futox_backup_maintenance_title">Manteniment de l’emmagatzematge</string>
+    <string name="futox_backup_summary_counts">Col·leccions: %1$d · Seqüències: %2$d · Adhesius: %3$d</string>
+    <string name="futox_backup_summary_bytes">Fitxers multimèdia originals: %1$s</string>
+    <string name="futox_backup_byte_limit">Capacitat multimèdia: %1$s de %2$s</string>
+    <string name="futox_backup_item_limit">Capacitat d’adhesius: %1$d de %2$d</string>
+    <string name="futox_backup_storage_scope">Només els fitxers multimèdia originals dels adhesius. No és l’emmagatzematge total de l’aplicació ni l’espai lliure del dispositiu.</string>
+    <string name="futox_backup_missing_counts">Referències que falten: %1$d · Metadades òrfenes: %2$d · Elements recents que falten: %3$d</string>
+    <string name="futox_backup_restore_action">Restaura la còpia de seguretat</string>
+    <string name="futox_backup_review_title">Revisa la còpia de seguretat verificada</string>
+    <string name="futox_backup_archive_contents">Contingut de l’arxiu</string>
+    <string name="futox_backup_review_new">Col·leccions noves: %1$d · Seqüències noves: %2$d · Adhesius nous: %3$d</string>
+    <string name="futox_backup_review_existing">Adhesius ja emmagatzemats: %1$d</string>
+    <string name="futox_backup_review_bytes">Fitxers multimèdia originals addicionals: %1$s</string>
+    <string name="futox_backup_review_notice">La restauració fusiona l’arxiu verificat sense sobreescriure els registres existents. Si canvia la biblioteca local, seleccioneu i reviseu de nou la còpia de seguretat.</string>
+    <string name="futox_backup_preparing">S’està preparant i verificant l’arxiu privat…</string>
+    <string name="futox_backup_writing">S’està escrivint la còpia de seguretat al document seleccionat…</string>
+    <string name="futox_backup_verifying">S’està llegint i verificant l’arxiu seleccionat…</string>
+    <string name="futox_backup_restoring">S’estan restaurant les col·leccions verificades…</string>
+    <string name="futox_backup_cleaning">S’estan eliminant les referències que falten i els fitxers temporals abandonats…</string>
+    <string name="futox_backup_discarding">S’està descartant l’arxiu privat temporal…</string>
+    <string name="futox_backup_busy_notice">Espereu que acabi l’operació abans de sortir d’aquesta pantalla. El bloqueig del dispositiu revoca l’accés.</string>
+    <string name="futox_backup_transfer">S’han escrit %1$s de %2$s</string>
+    <string name="futox_backup_export_done">S’ha escrit la còpia de seguretat al document seleccionat.</string>
+    <string name="futox_backup_export_uncertain">Còpia de seguretat no confirmada. El document seleccionat pot ser incomplet. Comproveu-lo o elimineu-lo mitjançant el vostre proveïdor de documents.</string>
+    <string name="futox_backup_restore_uncertain">Restauració no confirmada. No se sobreescriuen les dades existents, però poden quedar adhesius nous sense agrupar. Reviseu de nou l’arxiu abans de tornar-ho a intentar.</string>
+</resources>

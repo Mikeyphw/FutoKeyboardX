@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Atzīmes (atdalītas ar komatiem)</string>
+    <string name="futox_sticker_sort">Kārtot</string>
+    <string name="futox_sticker_order_default">Sākotnējā secība</string>
+    <string name="futox_sticker_order_size">Faila lielums</string>
+    <string name="futox_sticker_order_format">Formāts</string>
+    <string name="futox_sticker_send">Sūtīt attēlu</string>
+    <string name="futox_sticker_editor_accepted">Redaktors pieņēma attēlu; piegāde nav apstiprināta.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redaktors neapstiprināja piegādi.</string>
+    <string name="futox_sticker_unsupported">Šis redaktors vai formāts neatbalsta statiskus attēlus.</string>
+    <string name="futox_sticker_pack_delete">Noņemt kolekciju? Sākotnējās uzlīmes un secības paliks.</string>
+</resources>

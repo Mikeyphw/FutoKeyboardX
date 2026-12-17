@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integració amb Instagram</string>
+    <string name="futox_ig_status_hide">Amaga els detalls de la integració</string>
+    <string name="futox_ig_status_details">Detalls de la integració</string>
+    <string name="futox_ig_status_reviewed_version">Versió d’Instagram revisada: %1$s</string>
+    <string name="futox_ig_status_requirements">El lliurament natiu requereix Android 13 o posterior, la compilació revisada i un editor de missatges directes compatible amb la integració de HookLab activada. Torneu a obrir el tauler d’adhesius en aquell xat després de qualsevol canvi.</string>
+    <string name="futox_ig_status_no_fallback">El lliurament estàndard i el natiu són independents. No es fa cap reintent automàtic ni es passa a un altre mètode.</string>
+    <string name="futox_ig_status_not_instagram">L’editor actiu no és Instagram.</string>
+    <string name="futox_ig_status_api">El lliurament natiu requereix Android 13 o posterior.</string>
+    <string name="futox_ig_status_not_advertised">Aquest editor no ha declarat que admeti adhesius natius. Comproveu la integració amb l’aplicació complementària i torneu a obrir el tauler en un missatge directe compatible.</string>
+    <string name="futox_ig_status_invalid_session">La sessió de l’editor natiu no existeix o no és vàlida. Torneu a obrir el tauler al missatge directe actual.</string>
+    <string name="futox_ig_status_build">No s’ha pogut verificar la compilació instal·lada respecte de la compilació revisada d’Instagram. El lliurament natiu continua desactivat.</string>
+    <string name="futox_ig_status_stale">La sessió de l’editor ha canviat o ha caducat. Torneu a obrir el tauler d’adhesius al xat actual.</string>
+    <string name="futox_ig_status_ready">S’ha verificat la capacitat nativa de l’editor. Seleccioneu un original compatible per revisar el lliurament.</string>
+    <string name="futox_ig_status_media_animated">El lliurament natiu no admet originals animats. Trieu una imatge estàtica PNG o WebP.</string>
+    <string name="futox_ig_status_media_format">El lliurament natiu requereix una imatge original estàtica PNG o WebP.</string>
+    <string name="futox_ig_status_media_size">Aquest original supera el límit de 8 MiB de la via nativa.</string>
+    <string name="futox_ig_status_media_dimensions">Aquest original supera el límit de 2048 píxels per costat de la via nativa.</string>
+    <string name="futox_ig_status_media_ready">El format, les dimensions i la mida de l’original compleixen els límits de la via nativa.</string>
+    <string name="futox_ig_status_standard_editor">No hi ha cap editor compatible disponible. Acabeu la cerca o torneu a obrir el tauler en un camp de text.</string>
+    <string name="futox_ig_status_standard_api">La inserció estàndard d’imatges requereix Android 7.1 o posterior.</string>
+    <string name="futox_ig_status_standard_format">Aquest format original no és compatible amb la inserció estàndard d’imatges.</string>
+    <string name="futox_ig_status_standard_profile">Aquest perfil d’editor no admet la inserció d’animacions o imatges GIF.</string>
+    <string name="futox_ig_status_standard_exact">Aquest editor ha de declarar explícitament que admet el tipus MIME de la imatge animada original.</string>
+    <string name="futox_ig_status_standard_mime">Aquest editor no ha declarat que admeti el tipus MIME de la imatge original.</string>
+    <string name="futox_ig_status_result_native_accepted">L’editor ha acceptat la sol·licitud nativa per processar-la. Consulteu la resposta de l’aplicació complementària; el lliurament al destinatari no està confirmat.</string>
+    <string name="futox_ig_status_result_rejected">L’editor ha rebutjat la sol·licitud. No s’ha fet cap reintent automàtic ni s’ha provat cap via alternativa.</string>
+    <string name="futox_ig_status_result_unsupported">La via seleccionada ja no és compatible. Torneu a obrir el tauler i reviseu la compatibilitat.</string>
+    <string name="futox_ig_status_result_invalid">No s’ha pogut validar l’original o la seva autorització de lliurament. Reviseu l’adhesiu abans d’un altre intent explícit.</string>
+    <string name="futox_ig_status_result_error">No s’ha pogut confirmar el resultat del lliurament. Comproveu el xat abans de considerar un altre intent explícit.</string>
+    <string name="futox_ig_status_prepare_failed">No s’ha pogut preparar l’original per al lliurament. No s’ha enviat cap sol·licitud a l’editor. Reviseu l’adhesiu i feu un nou intent explícit si escau.</string>
+</resources>

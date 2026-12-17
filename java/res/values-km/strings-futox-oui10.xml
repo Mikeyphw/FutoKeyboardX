@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">ការភ្ជាប់ Instagram</string>
+    <string name="futox_ig_status_hide">លាក់ព័ត៌មានលម្អិតនៃការភ្ជាប់</string>
+    <string name="futox_ig_status_details">ព័ត៌មានលម្អិតនៃការភ្ជាប់</string>
+    <string name="futox_ig_status_reviewed_version">កំណែ Instagram ដែលបានពិនិត្យ៖ %1$s</string>
+    <string name="futox_ig_status_requirements">ការផ្ញើតាមប្រព័ន្ធដើមត្រូវការ Android 13 ឬថ្មីជាងនេះ កំណែកម្មវិធីដែលបានពិនិត្យ និងកម្មវិធីកែសម្រួលសារផ្ទាល់ដែលមានលក្ខណៈសមស្របដោយបានបើកការរួមបញ្ចូល HookLab។ បន្ទាប់ពីមានការផ្លាស់ប្ដូរ សូមបើកផ្ទាំងស្ទីគ័រឡើងវិញក្នុងការជជែកនោះ។</string>
+    <string name="futox_ig_status_no_fallback">ការបញ្ជូនស្តង់ដារ និងការបញ្ជូនបែប native ឯករាជ្យពីគ្នា។ មិនមានការសាកល្បងឡើងវិញដោយស្វ័យប្រវត្តិ ឬប្ដូរទៅវិធីផ្សេងទេ។</string>
+    <string name="futox_ig_status_not_instagram">កម្មវិធីកែសម្រួលសកម្មមិនមែនជា Instagram ទេ។</string>
+    <string name="futox_ig_status_api">ការបញ្ជូនបែប native ត្រូវការ Android 13 ឬថ្មីជាងនេះ។</string>
+    <string name="futox_ig_status_not_advertised">កម្មវិធីកែសម្រួលនេះមិនបានប្រកាសថាគាំទ្រស្ទីគ័របែប native ទេ។ ពិនិត្យការភ្ជាប់កម្មវិធីជំនួយ ហើយបើកផ្ទាំងឡើងវិញក្នុង DM ដែលសមស្រប។</string>
+    <string name="futox_ig_status_invalid_session">មិនមានសម័យកម្មវិធីកែសម្រួលបែប native ឬសម័យមិនត្រឹមត្រូវ។ បើកផ្ទាំងឡើងវិញក្នុង DM បច្ចុប្បន្ន។</string>
+    <string name="futox_ig_status_build">មិនអាចផ្ទៀងផ្ទាត់កំណែដែលបានដំឡើងជាមួយកំណែ Instagram ដែលបានពិនិត្យទេ។ ការបញ្ជូនបែប native នឹងនៅតែបិទ។</string>
+    <string name="futox_ig_status_stale">សម័យកម្មវិធីកែសម្រួលបានផ្លាស់ប្តូរ ឬផុតកំណត់។ បើកផ្ទាំងស្ទីគ័រឡើងវិញក្នុងការជជែកបច្ចុប្បន្ន។</string>
+    <string name="futox_ig_status_ready">បានផ្ទៀងផ្ទាត់សមត្ថភាពកម្មវិធីកែសម្រួលបែប native។ ជ្រើសឯកសារដើមដែលសមស្របដើម្បីពិនិត្យការបញ្ជូន។</string>
+    <string name="futox_ig_status_media_animated">ការបញ្ជូនបែប native មិនគាំទ្រឯកសារដើមមានចលនាទេ។ ជ្រើស PNG ឬ WebP មិនមានចលនា។</string>
+    <string name="futox_ig_status_media_format">ការបញ្ជូនបែប native ត្រូវការ PNG ឬ WebP ដើមមិនមានចលនា។</string>
+    <string name="futox_ig_status_media_size">ឯកសារដើមនេះលើសដែនកំណត់ 8 MiB នៃផ្លូវ native។</string>
+    <string name="futox_ig_status_media_dimensions">ឯកសារដើមនេះលើសដែនកំណត់ 2048 ភីកសែលក្នុងមួយជ្រុងនៃផ្លូវ native។</string>
+    <string name="futox_ig_status_media_ready">ទ្រង់ទ្រាយ វិមាត្រ និងទំហំដើមស្របតាមដែនកំណត់នៃផ្លូវ native។</string>
+    <string name="futox_ig_status_standard_editor">មិនមានកម្មវិធីកែសម្រួលដែលសមស្របទេ។ បញ្ចប់ការស្វែងរក ឬបើកផ្ទាំងឡើងវិញក្នុងវាលអត្ថបទ។</string>
+    <string name="futox_ig_status_standard_api">ការបញ្ចូលរូបភាពតាមស្តង់ដារត្រូវការ Android 7.1 ឬថ្មីជាងនេះ។</string>
+    <string name="futox_ig_status_standard_format">ទ្រង់ទ្រាយដើមនេះមិនត្រូវបានគាំទ្រសម្រាប់ការបញ្ចូលរូបភាពតាមស្តង់ដារទេ។</string>
+    <string name="futox_ig_status_standard_profile">ទម្រង់កម្មវិធីកែសម្រួលនេះមិនគាំទ្រការបញ្ចូលរូបភាពមានចលនា ឬ GIF ទេ។</string>
+    <string name="futox_ig_status_standard_exact">កម្មវិធីកែសម្រួលនេះត្រូវប្រកាសប្រភេទ MIME នៃរូបភាពដើមមានចលនាឱ្យច្បាស់។</string>
+    <string name="futox_ig_status_standard_mime">កម្មវិធីកែសម្រួលនេះមិនបានប្រកាសថាគាំទ្រប្រភេទ MIME នៃរូបភាពដើមទេ។</string>
+    <string name="futox_ig_status_result_native_accepted">កម្មវិធីកែសម្រួលបានទទួលសំណើបែប native សម្រាប់ដំណើរការ។ ពិនិត្យមតិត្រឡប់ពីកម្មវិធីជំនួយ; មិនទាន់បានបញ្ជាក់ថាបញ្ជូនដល់អ្នកទទួលទេ។</string>
+    <string name="futox_ig_status_result_rejected">កម្មវិធីកែសម្រួលបានបដិសេធសំណើ។ មិនបានសាកឡើងវិញដោយស្វ័យប្រវត្តិ ឬសាកផ្លូវជំនួសទេ។</string>
+    <string name="futox_ig_status_result_unsupported">ផ្លូវដែលបានជ្រើសមិនត្រូវបានគាំទ្រទៀតទេ។ បើកផ្ទាំងឡើងវិញ ហើយពិនិត្យភាពត្រូវគ្នា។</string>
+    <string name="futox_ig_status_result_invalid">មិនអាចផ្ទៀងផ្ទាត់ឯកសារដើម ឬការអនុញ្ញាតឱ្យផ្ញើវាបានទេ។ សូមពិនិត្យស្ទីគ័រមុននឹងសាកម្ដងទៀតដោយខ្លួនឯង។</string>
+    <string name="futox_ig_status_result_error">មិនអាចបញ្ជាក់លទ្ធផលនៃការផ្ញើបានទេ។ សូមពិនិត្យការជជែកមុននឹងពិចារណាសាកម្ដងទៀតដោយខ្លួនឯង។</string>
+    <string name="futox_ig_status_prepare_failed">មិនអាចរៀបចំឯកសារដើមសម្រាប់ផ្ញើបានទេ។ មិនបានធ្វើសំណើទៅកម្មវិធីកែសម្រួលទេ។ សូមពិនិត្យស្ទីគ័រ ហើយចាប់ផ្ដើមសាកម្ដងទៀតដោយខ្លួនឯងប្រសិនបើសមស្រប។</string>
+</resources>

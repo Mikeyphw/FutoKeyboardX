@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Detalhes da figurinha</string>
+    <string name="futox_sticker_selected">Selecionadas: %1$d</string>
+    <string name="futox_sticker_select">Selecionar figurinha</string>
+    <string name="futox_sticker_select_all">Selecionar visíveis</string>
+    <string name="futox_sticker_batch_actions">Ações da seleção</string>
+    <string name="futox_sticker_batch_favorite">Adicionar aos favoritos</string>
+    <string name="futox_sticker_batch_unfavorite">Remover dos favoritos</string>
+    <string name="futox_sticker_batch_add">Adicionar à coleção</string>
+    <string name="futox_sticker_batch_remove">Remover desta coleção</string>
+    <string name="futox_sticker_batch_remove_confirm">Remover a seleção desta coleção? Os originais serão mantidos. Selecionadas: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Excluir permanentemente os originais selecionados e seus metadados? A exclusão é feita uma figurinha por vez e não pode ser desfeita. Selecionadas: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progresso da exclusão: %1$d / %2$d. Reabra a biblioteca para verificar as figurinhas restantes.</string>
+    <string name="futox_sticker_play">Reproduzir animação</string>
+    <string name="futox_sticker_stop">Parar prévia</string>
+    <string name="futox_sticker_animation_unavailable">A prévia animada não está disponível neste dispositivo.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Quadros: %5$d</string>
+    <string name="futox_sticker_pack_count">Figurinhas: %1$d</string>
+</resources>

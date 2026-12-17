@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">Salvesta</string>
+    <string name="futox_editor_preview">Eelvaade</string>
+    <string name="futox_editor_invalid">Vigane sisend</string>
+</resources>

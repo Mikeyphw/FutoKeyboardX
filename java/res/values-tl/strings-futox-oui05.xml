@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Mga detalye ng sticker</string>
+    <string name="futox_sticker_selected">Napili: %1$d</string>
+    <string name="futox_sticker_select">Pumili ng sticker</string>
+    <string name="futox_sticker_select_all">Piliin ang nakikita</string>
+    <string name="futox_sticker_batch_actions">Mga aksyon sa pagpili</string>
+    <string name="futox_sticker_batch_favorite">Idagdag sa mga paborito</string>
+    <string name="futox_sticker_batch_unfavorite">Alisin sa mga paborito</string>
+    <string name="futox_sticker_batch_add">Idagdag sa koleksyon</string>
+    <string name="futox_sticker_batch_remove">Alisin sa koleksyong ito</string>
+    <string name="futox_sticker_batch_remove_confirm">Alisin ang napiling mga item sa koleksiyong ito? Mananatili ang mga orihinal. Napili: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Permanenteng burahin ang napiling mga orihinal at metadata ng mga ito? Paisa-isang binubura ang mga sticker at hindi na ito maaaring bawiin. Napili: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progreso ng pagbura: %1$d / %2$d. Buksan muli ang library upang suriin ang natitirang mga sticker.</string>
+    <string name="futox_sticker_play">I-play ang animation</string>
+    <string name="futox_sticker_stop">Itigil ang paunang tingin</string>
+    <string name="futox_sticker_animation_unavailable">Hindi available ang animated na paunang tingin sa device na ito.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Mga byte: %4$d · Mga frame: %5$d</string>
+    <string name="futox_sticker_pack_count">Mga sticker: %1$d</string>
+</resources>

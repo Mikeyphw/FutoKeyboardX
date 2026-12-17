@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Sildid (komadega eraldatud)</string>
+    <string name="futox_sticker_sort">Sordi</string>
+    <string name="futox_sticker_order_default">Algne järjestus</string>
+    <string name="futox_sticker_order_size">Faili suurus</string>
+    <string name="futox_sticker_order_format">Vorming</string>
+    <string name="futox_sticker_send">Saada pilt</string>
+    <string name="futox_sticker_editor_accepted">Redaktor võttis pildi vastu; kohaletoimetamine pole kinnitatud.</string>
+    <string name="futox_sticker_editor_unconfirmed">Redaktor ei kinnitanud kohaletoimetamist.</string>
+    <string name="futox_sticker_unsupported">See redaktor või vorming ei toeta staatilisi pilte.</string>
+    <string name="futox_sticker_pack_delete">Eemaldada kogu? Algsed kleebised ja jadad jäävad alles.</string>
+</resources>

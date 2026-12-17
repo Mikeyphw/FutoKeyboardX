@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Vymazat hledání</string>
+    <string name="futox_sticker_panel_done">Hotovo</string>
+    <string name="futox_sticker_panel_back">Zpět k nálepkám</string>
+    <string name="futox_sticker_panel_finish_search">Dokončete hledání, abyste mohli zobrazit náhled, odesílat nebo spravovat nálepky.</string>
+    <string name="futox_sticker_panel_no_editor">Procházejte nálepky. Není dostupný žádný vhodný editor pro odeslání.</string>
+    <string name="futox_sticker_panel_count">Nálepky: %1$d</string>
+    <string name="futox_sticker_panel_empty">Zatím žádné nálepky. Začněte importem obrázku.</string>
+    <string name="futox_sticker_panel_preview">Zobrazit náhled nálepky</string>
+    <string name="futox_sticker_panel_animated">Animované</string>
+    <string name="futox_sticker_panel_standard_ready">Standardní vkládání obrázků dostupné</string>
+    <string name="futox_sticker_panel_standard_unavailable">Standardní vkládání obrázků nedostupné</string>
+    <string name="futox_sticker_panel_native_ready">Nativní odesílání přes Instagram dostupné</string>
+    <string name="futox_sticker_panel_native_unavailable">Nativní odesílání přes Instagram nedostupné</string>
+    <string name="futox_sticker_panel_native_note">Přijetí editorem znamená pouze zpracování, nikoli potvrzené doručení příjemci.</string>
+    <string name="futox_sticker_panel_native_send">Odeslat nativně přes Instagram</string>
+    <string name="futox_sticker_panel_stop">Zastavit animaci</string>
+    <string name="futox_sticker_panel_play">Přehrát animaci</string>
+</resources>

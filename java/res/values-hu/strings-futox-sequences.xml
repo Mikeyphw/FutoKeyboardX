@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sorozatok</string>
+    <string name="futox_seq_collections">Gyűjtemények</string>
+    <string name="futox_seq_favorites">Kedvencek</string>
+    <string name="futox_seq_all">Összes</string>
+    <string name="futox_seq_new">Új</string>
+    <string name="futox_seq_duplicate">Duplikálás</string>
+    <string name="futox_seq_move">Áthelyezés</string>
+    <string name="futox_seq_label">Címke</string>
+    <string name="futox_seq_text">Szöveg</string>
+    <string name="futox_seq_share">Megosztás</string>
+    <string name="futox_seq_export">Exportálás</string>
+    <string name="futox_seq_manage">Kezelés</string>
+</resources>

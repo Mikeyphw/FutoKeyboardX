@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Тегтер (үтірмен бөлінген)</string>
+    <string name="futox_sticker_sort">Сұрыптау</string>
+    <string name="futox_sticker_order_default">Бастапқы рет</string>
+    <string name="futox_sticker_order_size">Файл өлшемі</string>
+    <string name="futox_sticker_order_format">Пішім</string>
+    <string name="futox_sticker_send">Сурет жіберу</string>
+    <string name="futox_sticker_editor_accepted">Өңдегіш суретті қабылдады; жеткізілуі расталмады.</string>
+    <string name="futox_sticker_editor_unconfirmed">Өңдегіш жеткізілгенін растаған жоқ.</string>
+    <string name="futox_sticker_unsupported">Бұл өңдегіш немесе пішім статикалық суреттерді қолдамайды.</string>
+    <string name="futox_sticker_pack_delete">Жинақты жою керек пе? Түпнұсқа стикерлер мен реттіліктер сақталады.</string>
+</resources>

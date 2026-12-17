@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_editor_save">သိမ်းရန်</string>
+    <string name="futox_editor_preview">အစမ်းကြည့်ရန်</string>
+    <string name="futox_editor_invalid">ထည့်သွင်းမှု မမှန်ကန်ပါ</string>
+</resources>

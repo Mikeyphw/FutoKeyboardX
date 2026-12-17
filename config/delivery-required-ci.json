@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "repository": "Mikeyphw/FutoKeyboardX",
+  "base_branch": "custom",
+  "event": "pull_request",
+  "required_workflows": [
+    {"name": "FutoKeyboardX qualification", "workflow_id": 451147329}
+  ],
+  "release_qualification": "separate"
+}

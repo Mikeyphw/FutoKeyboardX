@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ရှာဖွေမှုရှင်းရန်</string>
+    <string name="futox_sticker_panel_done">ပြီးပြီ</string>
+    <string name="futox_sticker_panel_back">စတစ်ကာများသို့ ပြန်သွားရန်</string>
+    <string name="futox_sticker_panel_finish_search">စတစ်ကာများ အစမ်းကြည့်ရန်၊ ပေးပို့ရန် သို့မဟုတ် စီမံရန် ရှာဖွေမှုကို အဆုံးသတ်ပါ။</string>
+    <string name="futox_sticker_panel_no_editor">စတစ်ကာများကို ကြည့်ပါ။ ပေးပို့ရန် သင့်လျော်သော တည်းဖြတ်ကိရိယာ မရှိပါ။</string>
+    <string name="futox_sticker_panel_count">စတစ်ကာများ: %1$d</string>
+    <string name="futox_sticker_panel_empty">စတစ်ကာမရှိသေးပါ။ စတင်ရန် ပုံတစ်ပုံ တင်သွင်းပါ။</string>
+    <string name="futox_sticker_panel_preview">စတစ်ကာ အစမ်းကြည့်ရန်</string>
+    <string name="futox_sticker_panel_animated">လှုပ်ရှားပုံ</string>
+    <string name="futox_sticker_panel_standard_ready">စံပုံထည့်သွင်းမှု ရနိုင်သည်</string>
+    <string name="futox_sticker_panel_standard_unavailable">စံပုံထည့်သွင်းမှု မရနိုင်ပါ</string>
+    <string name="futox_sticker_panel_native_ready">Instagram native လမ်းကြောင်း ရနိုင်သည်</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram native လမ်းကြောင်း မရနိုင်ပါ</string>
+    <string name="futox_sticker_panel_native_note">တည်းဖြတ်ကိရိယာက လက်ခံခြင်းသည် လုပ်ဆောင်မှုအတွက်သာ ဖြစ်ပြီး လက်ခံသူထံ ရောက်ရှိကြောင်း အတည်ပြုခြင်း မဟုတ်ပါ။</string>
+    <string name="futox_sticker_panel_native_send">Instagram native လမ်းကြောင်းမှ ပေးပို့ရန်</string>
+    <string name="futox_sticker_panel_stop">လှုပ်ရှားပုံ ရပ်ရန်</string>
+    <string name="futox_sticker_panel_play">လှုပ်ရှားပုံ ဖွင့်ရန်</string>
+</resources>

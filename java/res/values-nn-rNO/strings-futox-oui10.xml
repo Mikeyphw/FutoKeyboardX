@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram-integrasjon</string>
+    <string name="futox_ig_status_hide">Gøym integrasjonsdetaljar</string>
+    <string name="futox_ig_status_details">Integrasjonsdetaljar</string>
+    <string name="futox_ig_status_reviewed_version">Gjennomgått Instagram-versjon: %1$s</string>
+    <string name="futox_ig_status_requirements">Nativ levering krev Android 13 eller nyare, den gjennomgåtte programvareversjonen og ein eigna redigerar for direktemeldingar med HookLab-integrasjon slått på. Opne klistremerkepanelet på nytt i den aktuelle samtalen etter endringar.</string>
+    <string name="futox_ig_status_no_fallback">Standardlevering og nativ levering er uavhengige. Det blir ikkje gjort automatiske nye forsøk eller bytt til ein annan metode.</string>
+    <string name="futox_ig_status_not_instagram">Den aktive redigeraren er ikkje Instagram.</string>
+    <string name="futox_ig_status_api">Innebygd sending krev Android 13 eller nyare.</string>
+    <string name="futox_ig_status_not_advertised">Denne redigeraren har ikkje oppgjeve støtte for innebygde klistremerke. Kontroller integrasjonen med følgjeappen og opne panelet på nytt i ei eigna direktemelding.</string>
+    <string name="futox_ig_status_invalid_session">Den innebygde redigeringsøkta manglar eller er ugyldig. Opne panelet på nytt i den aktuelle direktemeldinga.</string>
+    <string name="futox_ig_status_build">Den installerte programversjonen kunne ikkje verifiserast mot den gjennomgåtte Instagram-versjonen. Innebygd sending blir verande deaktivert.</string>
+    <string name="futox_ig_status_stale">Redigeringsøkta er endra eller utløpt. Opne klistremerkepanelet på nytt i den aktuelle samtalen.</string>
+    <string name="futox_ig_status_ready">Den innebygde funksjonaliteten til redigeraren er verifisert. Vel ein eigna original for å gå gjennom sendinga.</string>
+    <string name="futox_ig_status_media_animated">Innebygd sending støttar ikkje animerte originalar. Vel eit statisk PNG- eller WebP-bilete.</string>
+    <string name="futox_ig_status_media_format">Innebygd sending krev eit originalt statisk PNG- eller WebP-bilete.</string>
+    <string name="futox_ig_status_media_size">Denne originalen overskrid grensa for innebygd sending på 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Denne originalen overskrid grensa for innebygd sending på 2048 pikslar per side.</string>
+    <string name="futox_ig_status_media_ready">Formatet, dimensjonane og storleiken til originalen oppfyller grensene for innebygd sending.</string>
+    <string name="futox_ig_status_standard_editor">Ingen eigna redigerar er tilgjengeleg. Avslutt søket eller opne panelet på nytt i eit tekstfelt.</string>
+    <string name="futox_ig_status_standard_api">Standard biletinnsetjing krev Android 7.1 eller nyare.</string>
+    <string name="futox_ig_status_standard_format">Dette originalformatet er ikkje støtta for standard biletinnsetjing.</string>
+    <string name="futox_ig_status_standard_profile">Denne redigerarprofilen støttar ikkje innsetjing av animasjonar eller GIF-bilete.</string>
+    <string name="futox_ig_status_standard_exact">Denne redigeraren må uttrykkeleg oppgje støtte for MIME-typen til det originale animerte biletet.</string>
+    <string name="futox_ig_status_standard_mime">Denne redigeraren har ikkje oppgjeve støtte for MIME-typen til originalbiletet.</string>
+    <string name="futox_ig_status_result_native_accepted">Redigeraren godtok den native førespurnaden til handsaming. Kontroller tilbakemeldinga frå følgjeappen; levering til mottakaren er ikkje stadfesta.</string>
+    <string name="futox_ig_status_result_rejected">Redigeraren avviste førespurnaden. Det vart ikkje automatisk gjort eit nytt forsøk eller prøvd ein annan leveringsmåte.</string>
+    <string name="futox_ig_status_result_unsupported">Den valde sendemåten er ikkje lenger støtta. Opne panelet på nytt og gå gjennom kompatibiliteten.</string>
+    <string name="futox_ig_status_result_invalid">Originalen eller leveringsløyvet kunne ikkje validerast. Sjå gjennom klistremerket før du sjølv startar eit nytt forsøk.</string>
+    <string name="futox_ig_status_result_error">Leveringsresultatet kunne ikkje stadfestast. Kontroller samtalen før du vurderer å starte eit nytt forsøk sjølv.</string>
+    <string name="futox_ig_status_prepare_failed">Originalen kunne ikkje klargjerast for levering. Ingen førespurnad vart send til redigeraren. Sjå gjennom klistremerket, og start sjølv eit nytt forsøk dersom det er aktuelt.</string>
+</resources>

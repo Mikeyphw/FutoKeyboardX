@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">यो सम्पादकका लागि क्रम उपलब्ध छैनन्।</string>
+    <string name="futox_panel_retry">फेरि प्रयास गर्नुहोस्</string>
+    <string name="futox_panel_results">क्रम: %1$d</string>
+    <string name="futox_panel_finish_search">क्रम सम्मिलित वा व्यवस्थापन गर्न खोज पूरा गर्नुहोस्।</string>
+    <string name="futox_panel_no_history">यस सम्पादकमा क्रमको नयाँ प्रयोग रेकर्ड हुँदैन।</string>
+    <string name="futox_panel_history_failed">सम्मिलित भयो, तर हालको इतिहास अद्यावधिक गर्न सकिएन।</string>
+    <string name="futox_panel_empty">सुरक्षित क्रम छैनन्। सुरु गर्न एउटा बनाउनुहोस्।</string>
+    <string name="futox_panel_insert">क्रम सम्मिलित गर्नुहोस्</string>
+    <string name="futox_panel_clear_confirm">हालैका क्रमहरूको इतिहास मेटाउने? सुरक्षित गरिएका क्रम र मनपर्ने वस्तुहरू राखिन्छन्।</string>
+    <string name="futox_panel_clear_search">क्रम खोज मेटाउनुहोस्</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Penyimpanan pustaka pribadi</string>
+    <string name="futox_backup_overview_loading">Membaca penyimpanan pustaka…</string>
+    <string name="futox_backup_overview_unavailable">Ringkasan penyimpanan tidak tersedia. Segarkan untuk mencoba lagi.</string>
+    <string name="futox_backup_refresh">Segarkan ringkasan penyimpanan</string>
+    <string name="futox_backup_transfer_title">Pencadangan dan pemulihan</string>
+    <string name="futox_backup_maintenance_title">Pemeliharaan penyimpanan</string>
+    <string name="futox_backup_summary_counts">Koleksi: %1$d · Urutan: %2$d · Stiker: %3$d</string>
+    <string name="futox_backup_summary_bytes">Media asli: %1$s</string>
+    <string name="futox_backup_byte_limit">Kapasitas media: %1$s dari %2$s</string>
+    <string name="futox_backup_item_limit">Kapasitas stiker: %1$d dari %2$d</string>
+    <string name="futox_backup_storage_scope">Hanya media stiker asli. Ini bukan total penyimpanan aplikasi atau ruang kosong perangkat.</string>
+    <string name="futox_backup_missing_counts">Referensi hilang: %1$d · Metadata tanpa induk: %2$d · Entri riwayat hilang: %3$d</string>
+    <string name="futox_backup_restore_action">Pulihkan cadangan</string>
+    <string name="futox_backup_review_title">Tinjau cadangan terverifikasi</string>
+    <string name="futox_backup_archive_contents">Isi arsip</string>
+    <string name="futox_backup_review_new">Koleksi baru: %1$d · Urutan baru: %2$d · Stiker baru: %3$d</string>
+    <string name="futox_backup_review_existing">Stiker yang sudah disimpan: %1$d</string>
+    <string name="futox_backup_review_bytes">Media asli tambahan: %1$s</string>
+    <string name="futox_backup_review_notice">Pemulihan menggabungkan arsip terverifikasi tanpa menimpa entri yang ada. Jika pustaka lokal berubah, pilih dan tinjau kembali cadangan.</string>
+    <string name="futox_backup_preparing">Menyiapkan dan memverifikasi arsip pribadi…</string>
+    <string name="futox_backup_writing">Menulis cadangan ke dokumen yang dipilih…</string>
+    <string name="futox_backup_verifying">Membaca dan memverifikasi arsip yang dipilih…</string>
+    <string name="futox_backup_restoring">Memulihkan koleksi terverifikasi…</string>
+    <string name="futox_backup_cleaning">Membersihkan referensi hilang dan berkas sementara yang terbengkalai…</string>
+    <string name="futox_backup_discarding">Membuang arsip pribadi sementara…</string>
+    <string name="futox_backup_busy_notice">Tunggu hingga operasi selesai sebelum meninggalkan layar ini. Mengunci perangkat mencabut akses.</string>
+    <string name="futox_backup_transfer">Ditulis: %1$s dari %2$s</string>
+    <string name="futox_backup_export_done">Cadangan ditulis ke dokumen yang dipilih.</string>
+    <string name="futox_backup_export_uncertain">Cadangan belum dikonfirmasi. Dokumen yang dipilih mungkin tidak lengkap. Periksa atau hapus melalui penyedia dokumen Anda.</string>
+    <string name="futox_backup_restore_uncertain">Pemulihan belum dikonfirmasi. Data yang ada tidak ditimpa, tetapi stiker baru tanpa koleksi mungkin tersisa. Tinjau kembali arsip sebelum mencoba lagi.</string>
+</resources>

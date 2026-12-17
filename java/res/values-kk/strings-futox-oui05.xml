@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Стикер мәліметтері</string>
+    <string name="futox_sticker_selected">Таңдалды: %1$d</string>
+    <string name="futox_sticker_select">Стикерді таңдау</string>
+    <string name="futox_sticker_select_all">Көрініп тұрғандарды таңдау</string>
+    <string name="futox_sticker_batch_actions">Таңдау әрекеттері</string>
+    <string name="futox_sticker_batch_favorite">Таңдаулыларға қосу</string>
+    <string name="futox_sticker_batch_unfavorite">Таңдаулылардан алып тастау</string>
+    <string name="futox_sticker_batch_add">Жинаққа қосу</string>
+    <string name="futox_sticker_batch_remove">Осы жинақтан алып тастау</string>
+    <string name="futox_sticker_batch_remove_confirm">Таңдалған элементтер осы жинақтан алынып тасталсын ба? Түпнұсқалар сақталады. Таңдалды: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Таңдалған түпнұсқалар мен олардың метадеректері біржола жойылсын ба? Стикерлер бір-бірден жойылады және жоюды қайтару мүмкін емес. Таңдалды: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Жою барысы: %1$d / %2$d. Қалған стикерлерді тексеру үшін кітапхананы қайта ашыңыз.</string>
+    <string name="futox_sticker_play">Анимацияны ойнату</string>
+    <string name="futox_sticker_stop">Алдын ала қарауды тоқтату</string>
+    <string name="futox_sticker_animation_unavailable">Бұл құрылғыда анимацияланған алдын ала қарау қолжетімсіз.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байттар: %4$d · Кадрлар: %5$d</string>
+    <string name="futox_sticker_pack_count">Стикерлер: %1$d</string>
+</resources>

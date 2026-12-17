@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integración con Instagram</string>
+    <string name="futox_ig_status_hide">Agochar os detalles da integración</string>
+    <string name="futox_ig_status_details">Detalles da integración</string>
+    <string name="futox_ig_status_reviewed_version">Versión de Instagram revisada: %1$s</string>
+    <string name="futox_ig_status_requirements">O envío nativo require Android 13 ou posterior, a compilación revisada e un editor de mensaxes directas apto coa integración de HookLab activada. Volva abrir o panel de adhesivos nesa conversa despois de calquera cambio.</string>
+    <string name="futox_ig_status_no_fallback">A entrega estándar e a nativa son independentes. Non se realiza ningún reintento automático nin se cambia a outro método.</string>
+    <string name="futox_ig_status_not_instagram">O editor activo non é Instagram.</string>
+    <string name="futox_ig_status_api">O envío nativo require Android 13 ou posterior.</string>
+    <string name="futox_ig_status_not_advertised">Este editor non declarou compatibilidade con adhesivos nativos. Comprobe a integración coa aplicación complementaria e volva abrir o panel nunha mensaxe directa apta.</string>
+    <string name="futox_ig_status_invalid_session">A sesión do editor nativo non existe ou non é válida. Volva abrir o panel na mensaxe directa actual.</string>
+    <string name="futox_ig_status_build">Non se puido verificar a compilación instalada respecto da compilación revisada de Instagram. O envío nativo segue desactivado.</string>
+    <string name="futox_ig_status_stale">A sesión do editor cambiou ou caducou. Volva abrir o panel de adhesivos na conversa actual.</string>
+    <string name="futox_ig_status_ready">Verificouse a capacidade nativa do editor. Seleccione un orixinal apto para revisar o envío.</string>
+    <string name="futox_ig_status_media_animated">O envío nativo non admite orixinais animados. Escolla unha imaxe estática PNG ou WebP.</string>
+    <string name="futox_ig_status_media_format">O envío nativo require unha imaxe orixinal estática PNG ou WebP.</string>
+    <string name="futox_ig_status_media_size">Este orixinal supera o límite de 8 MiB da vía nativa.</string>
+    <string name="futox_ig_status_media_dimensions">Este orixinal supera o límite de 2048 píxeles por lado da vía nativa.</string>
+    <string name="futox_ig_status_media_ready">O formato, as dimensións e o tamaño do orixinal cumpren os límites da vía nativa.</string>
+    <string name="futox_ig_status_standard_editor">Non hai ningún editor apto dispoñible. Remate a busca ou volva abrir o panel nun campo de texto.</string>
+    <string name="futox_ig_status_standard_api">A inserción estándar de imaxes require Android 7.1 ou posterior.</string>
+    <string name="futox_ig_status_standard_format">Este formato orixinal non é compatible coa inserción estándar de imaxes.</string>
+    <string name="futox_ig_status_standard_profile">Este perfil do editor non admite a inserción de animacións nin imaxes GIF.</string>
+    <string name="futox_ig_status_standard_exact">Este editor debe declarar explicitamente compatibilidade co tipo MIME da imaxe animada orixinal.</string>
+    <string name="futox_ig_status_standard_mime">Este editor non declarou compatibilidade co tipo MIME da imaxe orixinal.</string>
+    <string name="futox_ig_status_result_native_accepted">O editor aceptou a solicitude nativa para procesala. Consulta a resposta da aplicación complementaria; a entrega á persoa destinataria non está confirmada.</string>
+    <string name="futox_ig_status_result_rejected">O editor rexeitou a solicitude. Non se fixo ningún reintento automático nin se probou unha vía alternativa.</string>
+    <string name="futox_ig_status_result_unsupported">A vía seleccionada xa non é compatible. Volva abrir o panel e revise a compatibilidade.</string>
+    <string name="futox_ig_status_result_invalid">Non se puido validar o orixinal ou a súa autorización de envío. Revise o adhesivo antes doutro intento explícito.</string>
+    <string name="futox_ig_status_result_error">Non se puido confirmar o resultado do envío. Comprobe a conversa antes de considerar outro intento explícito.</string>
+    <string name="futox_ig_status_prepare_failed">Non foi posible preparar o orixinal para o envío. Non se fixo ningunha solicitude ao editor. Revise o adhesivo e ténteo explicitamente se procede.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Kopia zapasowa kolekcji</string>
+    <string name="futox_backup_warning">Kopie zapasowe zawierają prywatne naklejki i zapisane sekwencje w niezaszyfrowanym pliku. Nie obejmują historii użycia, uprawnień odbiorców ani danych uwierzytelniających. Wybierz zaufane miejsce docelowe.</string>
+    <string name="futox_backup_cleanup">Usuń brakujące odwołania</string>
+    <string name="futox_backup_cleanup_confirm">Usunąć odwołania do brakujących elementów i pozostawione pliki tymczasowe kopii zapasowych? Istniejące multimedia i sekwencje nie zostaną usunięte.</string>
+    <string name="futox_backup_done">Operacja zakończona</string>
+    <string name="futox_backup_working">Sprawdzanie lub przesyłanie kolekcji…</string>
+    <string name="futox_backup_failed">Operacja nie została zakończona. Istniejące dane pozostają zachowane; nieudane przywracanie może pozostawić naklejki bez kolekcji. Sprawdź plik i świadomie ponów próbę.</string>
+    <string name="futox_backup_counts">Kolekcje: %1$d · Sekwencje: %2$d · Naklejki: %3$d · Bajty oryginalnych multimediów: %4$d</string>
+    <string name="futox_backup_restore_confirm">Scalić zweryfikowane kolekcje z biblioteką? Istniejące wpisy nigdy nie są nadpisywane; konflikty są odrzucane.</string>
+</resources>

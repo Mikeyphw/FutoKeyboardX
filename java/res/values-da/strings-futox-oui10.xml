@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram-integration</string>
+    <string name="futox_ig_status_hide">Skjul integrationsdetaljer</string>
+    <string name="futox_ig_status_details">Integrationsdetaljer</string>
+    <string name="futox_ig_status_reviewed_version">Gennemgået Instagram-version: %1$s</string>
+    <string name="futox_ig_status_requirements">Nativ levering kræver Android 13 eller nyere, den gennemgåede build og en egnet editor til direkte beskeder med HookLab-integration aktiveret. Åbn klistermærkepanelet igen i den pågældende chat efter ændringer.</string>
+    <string name="futox_ig_status_no_fallback">Standardlevering og nativ levering er uafhængige. Der foretages ingen automatiske nye forsøg eller skift til en anden metode.</string>
+    <string name="futox_ig_status_not_instagram">Den aktive editor er ikke Instagram.</string>
+    <string name="futox_ig_status_api">Indbygget afsendelse kræver Android 13 eller nyere.</string>
+    <string name="futox_ig_status_not_advertised">Denne editor har ikke angivet understøttelse af indbyggede klistermærker. Kontroller integrationen med ledsagerappen, og åbn panelet igen i en egnet direkte besked.</string>
+    <string name="futox_ig_status_invalid_session">Den indbyggede redigeringssession mangler eller er ugyldig. Åbn panelet igen i den aktuelle direkte besked.</string>
+    <string name="futox_ig_status_build">Den installerede programversion kunne ikke verificeres mod den gennemgåede Instagram-version. Indbygget afsendelse forbliver deaktiveret.</string>
+    <string name="futox_ig_status_stale">Redigeringssessionen er ændret eller udløbet. Åbn klistermærkepanelet igen i den aktuelle samtale.</string>
+    <string name="futox_ig_status_ready">Editorens indbyggede funktionalitet er verificeret. Vælg en egnet original for at gennemgå afsendelsen.</string>
+    <string name="futox_ig_status_media_animated">Indbygget afsendelse understøtter ikke animerede originaler. Vælg et statisk PNG- eller WebP-billede.</string>
+    <string name="futox_ig_status_media_format">Indbygget afsendelse kræver et originalt statisk PNG- eller WebP-billede.</string>
+    <string name="futox_ig_status_media_size">Denne original overskrider grænsen for indbygget afsendelse på 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Denne original overskrider grænsen for indbygget afsendelse på 2048 pixels pr. side.</string>
+    <string name="futox_ig_status_media_ready">Originalens format, dimensioner og størrelse overholder grænserne for indbygget afsendelse.</string>
+    <string name="futox_ig_status_standard_editor">Ingen egnet editor er tilgængelig. Afslut søgningen, eller åbn panelet igen i et tekstfelt.</string>
+    <string name="futox_ig_status_standard_api">Standardindsættelse af billeder kræver Android 7.1 eller nyere.</string>
+    <string name="futox_ig_status_standard_format">Dette originalformat understøttes ikke ved standardindsættelse af billeder.</string>
+    <string name="futox_ig_status_standard_profile">Denne editorprofil understøtter ikke indsættelse af animationer eller GIF-billeder.</string>
+    <string name="futox_ig_status_standard_exact">Denne editor skal udtrykkeligt angive understøttelse af det originale animerede billedes MIME-type.</string>
+    <string name="futox_ig_status_standard_mime">Denne editor har ikke angivet understøttelse af originalbilledets MIME-type.</string>
+    <string name="futox_ig_status_result_native_accepted">Editoren accepterede den native anmodning til behandling. Kontrollér feedback fra ledsagerappen; levering til modtageren er ikke bekræftet.</string>
+    <string name="futox_ig_status_result_rejected">Editoren afviste anmodningen. Der blev ikke automatisk forsøgt igen eller prøvet en anden leveringsvej.</string>
+    <string name="futox_ig_status_result_unsupported">Den valgte afsendelsesmetode understøttes ikke længere. Åbn panelet igen, og gennemgå kompatibiliteten.</string>
+    <string name="futox_ig_status_result_invalid">Originalen eller dens leveringstilladelse kunne ikke valideres. Gennemgå klistermærket, før du selv forsøger igen.</string>
+    <string name="futox_ig_status_result_error">Leveringsresultatet kunne ikke bekræftes. Kontrollér chatten, før du overvejer selv at forsøge igen.</string>
+    <string name="futox_ig_status_prepare_failed">Originalen kunne ikke klargøres til levering. Der blev ikke sendt nogen anmodning til editoren. Gennemgå klistermærket, og start selv et nyt forsøg, hvis det er relevant.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">මෙම සංස්කාරකයට අනුක්‍රම නොමැත.</string>
+    <string name="futox_panel_retry">නැවත උත්සාහ කරන්න</string>
+    <string name="futox_panel_results">අනුක්‍රම: %1$d</string>
+    <string name="futox_panel_finish_search">අනුක්‍රම ඇතුළත් කිරීමට හෝ කළමනාකරණය කිරීමට සෙවීම අවසන් කරන්න.</string>
+    <string name="futox_panel_no_history">මෙම සංස්කාරකයේ අනුක්‍රම නව භාවිතය වාර්තා නොවේ.</string>
+    <string name="futox_panel_history_failed">ඇතුළත් කළ නමුත් මෑත ඉතිහාසය යාවත්කාලීන කළ නොහැකි විය.</string>
+    <string name="futox_panel_empty">සුරැකි අනුක්‍රම නැත. ආරම්භ කිරීමට එකක් සාදන්න.</string>
+    <string name="futox_panel_insert">අනුක්‍රමය ඇතුළත් කරන්න</string>
+    <string name="futox_panel_clear_confirm">මෑත අනුක්‍රම ඉතිහාසය හිස් කරන්නද? සුරැකි අනුක්‍රම සහ ප්‍රියතම අයිතම රඳවා ගනී.</string>
+    <string name="futox_panel_clear_search">අනුක්‍රම සෙවීම හිස් කරන්න</string>
+</resources>

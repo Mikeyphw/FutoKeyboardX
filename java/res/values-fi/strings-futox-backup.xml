@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Kokoelmien varmuuskopio</string>
+    <string name="futox_backup_warning">Varmuuskopiot sisältävät yksityisiä tarroja ja tallennettuja sekvenssejä salaamattomassa tiedostossa. Käyttöhistoriaa, vastaanottajien käyttöoikeuksia ja kirjautumistietoja ei sisällytetä. Valitse luotettava kohde.</string>
+    <string name="futox_backup_cleanup">Poista puuttuvat viittaukset</string>
+    <string name="futox_backup_cleanup_confirm">Poistetaanko viittaukset puuttuviin kohteisiin ja hylätyt varmuuskopioinnin väliaikaistiedostot? Olemassa olevaa mediaa ja sekvenssejä ei poisteta.</string>
+    <string name="futox_backup_done">Toiminto suoritettu</string>
+    <string name="futox_backup_working">Tarkistetaan tai siirretään kokoelmia…</string>
+    <string name="futox_backup_failed">Toimintoa ei suoritettu loppuun. Olemassa olevat tiedot säilyvät; epäonnistunut palautus voi jättää tarroja kokoelmien ulkopuolelle. Tarkista tiedosto ja käynnistä uusi yritys itse tarvittaessa.</string>
+    <string name="futox_backup_counts">Kokoelmat: %1$d · Sarjat: %2$d · Tarrat: %3$d · Alkuperäinen media tavuina: %4$d</string>
+    <string name="futox_backup_restore_confirm">Yhdistetäänkö nämä tarkistetut kokoelmat kirjastoon? Olemassa olevia tietueita ei koskaan korvata; ristiriidat hylätään.</string>
+</resources>

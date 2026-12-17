@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ล้างการค้นหา</string>
+    <string name="futox_sticker_panel_done">เสร็จสิ้น</string>
+    <string name="futox_sticker_panel_back">กลับไปยังสติกเกอร์</string>
+    <string name="futox_sticker_panel_finish_search">สิ้นสุดการค้นหาเพื่อดูตัวอย่าง ส่ง หรือจัดการสติกเกอร์</string>
+    <string name="futox_sticker_panel_no_editor">เรียกดูสติกเกอร์ ไม่มีตัวแก้ไขที่รองรับการส่ง</string>
+    <string name="futox_sticker_panel_count">สติกเกอร์: %1$d</string>
+    <string name="futox_sticker_panel_empty">ยังไม่มีสติกเกอร์ นำเข้ารูปภาพเพื่อเริ่มต้น</string>
+    <string name="futox_sticker_panel_preview">ดูตัวอย่างสติกเกอร์</string>
+    <string name="futox_sticker_panel_animated">เคลื่อนไหว</string>
+    <string name="futox_sticker_panel_standard_ready">การแทรกรูปภาพแบบมาตรฐานพร้อมใช้งาน</string>
+    <string name="futox_sticker_panel_standard_unavailable">การแทรกรูปภาพแบบมาตรฐานไม่พร้อมใช้งาน</string>
+    <string name="futox_sticker_panel_native_ready">เส้นทางเนทีฟของ Instagram พร้อมใช้งาน</string>
+    <string name="futox_sticker_panel_native_unavailable">เส้นทางเนทีฟของ Instagram ไม่พร้อมใช้งาน</string>
+    <string name="futox_sticker_panel_native_note">การยอมรับโดยตัวแก้ไขหมายถึงการประมวลผลเท่านั้น ไม่ใช่การยืนยันว่าข้อมูลส่งถึงผู้รับ</string>
+    <string name="futox_sticker_panel_native_send">ส่งผ่านเส้นทางเนทีฟของ Instagram</string>
+    <string name="futox_sticker_panel_stop">หยุดภาพเคลื่อนไหว</string>
+    <string name="futox_sticker_panel_play">เล่นภาพเคลื่อนไหว</string>
+</resources>

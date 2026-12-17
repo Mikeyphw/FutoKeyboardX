@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Privát könyvtár tárhelye</string>
+    <string name="futox_backup_overview_loading">Könyvtár tárhelyhasználatának beolvasása…</string>
+    <string name="futox_backup_overview_unavailable">A tárhelyáttekintés nem érhető el. Frissítse az újrapróbálkozáshoz.</string>
+    <string name="futox_backup_refresh">Tárhelyáttekintés frissítése</string>
+    <string name="futox_backup_transfer_title">Biztonsági mentés és visszaállítás</string>
+    <string name="futox_backup_maintenance_title">Tárhelykarbantartás</string>
+    <string name="futox_backup_summary_counts">Gyűjtemények: %1$d · Sorozatok: %2$d · Matricák: %3$d</string>
+    <string name="futox_backup_summary_bytes">Eredeti média: %1$s</string>
+    <string name="futox_backup_byte_limit">Médiakapacitás: %1$s / %2$s</string>
+    <string name="futox_backup_item_limit">Matricakapacitás: %1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">Csak az eredeti matrica-médiafájlok. Ez nem az alkalmazás teljes tárhelyhasználata vagy az eszköz szabad tárhelye.</string>
+    <string name="futox_backup_missing_counts">Hiányzó hivatkozások: %1$d · Árva metaadatok: %2$d · Hiányzó legutóbbi elemek: %3$d</string>
+    <string name="futox_backup_restore_action">Biztonsági mentés visszaállítása</string>
+    <string name="futox_backup_review_title">Ellenőrzött biztonsági mentés áttekintése</string>
+    <string name="futox_backup_archive_contents">Archívum tartalma</string>
+    <string name="futox_backup_review_new">Új gyűjtemények: %1$d · Új sorozatok: %2$d · Új matricák: %3$d</string>
+    <string name="futox_backup_review_existing">Már tárolt matricák: %1$d</string>
+    <string name="futox_backup_review_bytes">További eredeti média: %1$s</string>
+    <string name="futox_backup_review_notice">A visszaállítás a meglévő rekordok felülírása nélkül egyesíti az ellenőrzött archívumot. Ha a helyi könyvtár változik, válassza ki és ellenőrizze újra a biztonsági mentést.</string>
+    <string name="futox_backup_preparing">Privát archívum előkészítése és ellenőrzése…</string>
+    <string name="futox_backup_writing">Biztonsági mentés írása a kiválasztott dokumentumba…</string>
+    <string name="futox_backup_verifying">A kiválasztott archívum beolvasása és ellenőrzése…</string>
+    <string name="futox_backup_restoring">Ellenőrzött gyűjtemények visszaállítása…</string>
+    <string name="futox_backup_cleaning">Hiányzó hivatkozások és félbehagyott ideiglenes fájlok törlése…</string>
+    <string name="futox_backup_discarding">Az előkészített privát archívum elvetése…</string>
+    <string name="futox_backup_busy_notice">Várja meg a művelet befejezését, mielőtt elhagyja ezt a képernyőt. A készülék zárolása visszavonja a hozzáférést.</string>
+    <string name="futox_backup_transfer">Kiírva: %1$s / %2$s</string>
+    <string name="futox_backup_export_done">A biztonsági mentés a kiválasztott dokumentumba lett írva.</string>
+    <string name="futox_backup_export_uncertain">A biztonsági mentés nem lett megerősítve. A kiválasztott dokumentum hiányos lehet. Ellenőrizze vagy távolítsa el a dokumentumszolgáltatón keresztül.</string>
+    <string name="futox_backup_restore_uncertain">A visszaállítás nem lett megerősítve. A meglévő adatok nem íródnak felül, de új, gyűjteményen kívüli matricák maradhatnak. Újrapróbálkozás előtt ellenőrizze ismét az archívumot.</string>
+</resources>

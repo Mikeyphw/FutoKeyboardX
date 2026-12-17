@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Maelezo ya kibandiko</string>
+    <string name="futox_sticker_selected">Vilivyochaguliwa: %1$d</string>
+    <string name="futox_sticker_select">Chagua kibandiko</string>
+    <string name="futox_sticker_select_all">Chagua vinavyoonekana</string>
+    <string name="futox_sticker_batch_actions">Vitendo vya uteuzi</string>
+    <string name="futox_sticker_batch_favorite">Ongeza kwenye vipendwa</string>
+    <string name="futox_sticker_batch_unfavorite">Ondoa kwenye vipendwa</string>
+    <string name="futox_sticker_batch_add">Ongeza kwenye mkusanyo</string>
+    <string name="futox_sticker_batch_remove">Ondoa kutoka mkusanyo huu</string>
+    <string name="futox_sticker_batch_remove_confirm">Uondoe vipengee vilivyochaguliwa kutoka kwenye mkusanyiko huu? Picha asili zitabaki. Vilivyochaguliwa: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Ufute kabisa picha asili zilizochaguliwa na metadata zake? Vibandiko vinafutwa kimoja baada ya kingine na ufutaji hauwezi kutenduliwa. Vilivyochaguliwa: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Maendeleo ya ufutaji: %1$d / %2$d. Fungua tena maktaba ili uhakikishe vibandiko vilivyobaki.</string>
+    <string name="futox_sticker_play">Cheza uhuishaji</string>
+    <string name="futox_sticker_stop">Simamisha onyesho la awali</string>
+    <string name="futox_sticker_animation_unavailable">Onyesho la awali lenye uhuishaji halipatikani kwenye kifaa hiki.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Baiti: %4$d · Fremu: %5$d</string>
+    <string name="futox_sticker_pack_count">Vibandiko: %1$d</string>
+</resources>

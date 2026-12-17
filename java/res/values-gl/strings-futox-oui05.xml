@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Detalles do adhesivo</string>
+    <string name="futox_sticker_selected">Seleccionados: %1$d</string>
+    <string name="futox_sticker_select">Seleccionar adhesivo</string>
+    <string name="futox_sticker_select_all">Seleccionar os visibles</string>
+    <string name="futox_sticker_batch_actions">Accións de selección</string>
+    <string name="futox_sticker_batch_favorite">Engadir aos favoritos</string>
+    <string name="futox_sticker_batch_unfavorite">Retirar dos favoritos</string>
+    <string name="futox_sticker_batch_add">Engadir á colección</string>
+    <string name="futox_sticker_batch_remove">Retirar desta colección</string>
+    <string name="futox_sticker_batch_remove_confirm">Retirar os elementos seleccionados desta colección? Conservaranse os orixinais. Seleccionados: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Eliminar permanentemente os orixinais seleccionados e os seus metadatos? Os adhesivos elimínanse un a un e a eliminación non se pode desfacer. Seleccionados: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Progreso da eliminación: %1$d / %2$d. Volva abrir a biblioteca para verificar os adhesivos restantes.</string>
+    <string name="futox_sticker_play">Reproducir animación</string>
+    <string name="futox_sticker_stop">Deter vista previa</string>
+    <string name="futox_sticker_animation_unavailable">A vista previa animada non está dispoñible neste dispositivo.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Fotogramas: %5$d</string>
+    <string name="futox_sticker_pack_count">Adhesivos: %1$d</string>
+</resources>

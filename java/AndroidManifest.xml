@@ -100,6 +100,59 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".uix.stickers.StickerImportActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_sticker_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+
+        <activity android:name=".uix.stickers.StickerShareActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_sticker_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/png" />
+                <data android:mimeType="image/webp" />
+                <data android:mimeType="image/jpeg" />
+                <data android:mimeType="image/gif" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".uix.stickers.CollectionBackupActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_backup_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+
+        <activity android:name=".uix.stickers.StickerManagerActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_sticker_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+
+        <activity android:name=".uix.collections.SequenceManagerActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_seq_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="false" />
+        <activity android:name=".uix.collections.SequenceShareActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|keyboard|navigation|density|fontScale"
+            android:label="@string/futox_seq_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity>
+
         <activity android:name=".uix.ImportResourceActivity"
             android:label="@string/language_settings_import_dictionary_or_model"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
@@ -214,14 +267,21 @@
             android:grantUriPermissions="true" />
 
         <provider
+            android:authorities="${applicationId}.futox.stickers"
+            android:name=".uix.stickers.StickerShareProvider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <provider
             android:authorities="${applicationId}.clipboard"
             android:name=".uix.actions.clipboard.ClipboardProvider"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>
 
-    <!-- To query enabled input methods for voice IME detection -->
+    <!-- Voice IME detection and exact Instagram native-sticker compatibility. -->
     <queries>
+        <package android:name="com.instagram.android" />
         <intent>
             <action android:name="android.view.InputMethod" />
         </intent>

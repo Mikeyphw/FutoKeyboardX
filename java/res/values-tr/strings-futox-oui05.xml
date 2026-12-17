@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Çıkartma ayrıntıları</string>
+    <string name="futox_sticker_selected">Seçilen: %1$d</string>
+    <string name="futox_sticker_select">Çıkartma seç</string>
+    <string name="futox_sticker_select_all">Görünür öğeleri seç</string>
+    <string name="futox_sticker_batch_actions">Seçim işlemleri</string>
+    <string name="futox_sticker_batch_favorite">Favorilere ekle</string>
+    <string name="futox_sticker_batch_unfavorite">Favorilerden kaldır</string>
+    <string name="futox_sticker_batch_add">Koleksiyona ekle</string>
+    <string name="futox_sticker_batch_remove">Bu koleksiyondan kaldır</string>
+    <string name="futox_sticker_batch_remove_confirm">Seçilenler bu koleksiyondan kaldırılsın mı? Özgün dosyalar korunur. Seçilen: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Seçilen özgün dosyalar ve üst verileri kalıcı olarak silinsin mi? Her çıkartma ayrı olarak silinir ve işlem geri alınamaz. Seçilen: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Silme ilerlemesi: %1$d / %2$d. Kalan çıkartmaları doğrulamak için kitaplığı yeniden açın.</string>
+    <string name="futox_sticker_play">Animasyonu oynat</string>
+    <string name="futox_sticker_stop">Önizlemeyi durdur</string>
+    <string name="futox_sticker_animation_unavailable">Bu cihazda animasyonlu önizleme kullanılamıyor.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bayt: %4$d · Kare: %5$d</string>
+    <string name="futox_sticker_pack_count">Çıkartmalar: %1$d</string>
+</resources>

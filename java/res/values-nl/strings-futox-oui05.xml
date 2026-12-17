@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Stickerdetails</string>
+    <string name="futox_sticker_selected">Geselecteerd: %1$d</string>
+    <string name="futox_sticker_select">Sticker selecteren</string>
+    <string name="futox_sticker_select_all">Zichtbare items selecteren</string>
+    <string name="futox_sticker_batch_actions">Selectieacties</string>
+    <string name="futox_sticker_batch_favorite">Toevoegen aan favorieten</string>
+    <string name="futox_sticker_batch_unfavorite">Verwijderen uit favorieten</string>
+    <string name="futox_sticker_batch_add">Toevoegen aan verzameling</string>
+    <string name="futox_sticker_batch_remove">Verwijderen uit deze verzameling</string>
+    <string name="futox_sticker_batch_remove_confirm">Selectie uit deze verzameling verwijderen? Originelen blijven behouden. Geselecteerd: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">De geselecteerde originelen en hun metagegevens definitief verwijderen? Stickers worden één voor één verwijderd en dit kan niet ongedaan worden gemaakt. Geselecteerd: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Voortgang verwijderen: %1$d / %2$d. Open de bibliotheek opnieuw om de resterende stickers te controleren.</string>
+    <string name="futox_sticker_play">Animatie afspelen</string>
+    <string name="futox_sticker_stop">Voorbeeld stoppen</string>
+    <string name="futox_sticker_animation_unavailable">Een geanimeerd voorbeeld is niet beschikbaar op dit apparaat.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bytes: %4$d · Beelden: %5$d</string>
+    <string name="futox_sticker_pack_count">Stickers: %1$d</string>
+</resources>

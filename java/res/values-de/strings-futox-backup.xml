@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_title">Sammlungssicherung</string>
+    <string name="futox_backup_warning">Sicherungen enthalten private Sticker und gespeicherte Sequenzen in einer unverschlüsselten Datei. Nutzungsverlauf, Empfängerberechtigungen und Zugangsdaten sind ausgeschlossen. Wählen Sie ein vertrauenswürdiges Ziel.</string>
+    <string name="futox_backup_cleanup">Fehlende Verweise bereinigen</string>
+    <string name="futox_backup_cleanup_confirm">Verweise auf fehlende Einträge und verwaiste temporäre Sicherungsdateien entfernen? Vorhandene Medien und Sequenzen werden nicht gelöscht.</string>
+    <string name="futox_backup_done">Vorgang abgeschlossen</string>
+    <string name="futox_backup_working">Sammlungen werden geprüft oder übertragen…</string>
+    <string name="futox_backup_failed">Vorgang nicht abgeschlossen. Vorhandene Daten bleiben erhalten; eine fehlgeschlagene Wiederherstellung kann Sticker ohne Sammlung hinterlassen. Prüfen Sie die Datei und starten Sie ausdrücklich einen neuen Versuch.</string>
+    <string name="futox_backup_counts">Sammlungen: %1$d · Sequenzen: %2$d · Sticker: %3$d · Originalmediendaten in Byte: %4$d</string>
+    <string name="futox_backup_restore_confirm">Diese geprüften Sammlungen mit der Bibliothek zusammenführen? Vorhandene Einträge werden nie überschrieben; Konflikte werden abgelehnt.</string>
+</resources>

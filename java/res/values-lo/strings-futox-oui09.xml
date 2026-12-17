@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">ລ້າງການຄົ້ນຫາ</string>
+    <string name="futox_sticker_panel_done">ສຳເລັດ</string>
+    <string name="futox_sticker_panel_back">ກັບໄປຫາສະຕິກເກີ</string>
+    <string name="futox_sticker_panel_finish_search">ສິ້ນສຸດການຄົ້ນຫາເພື່ອເບິ່ງຕົວຢ່າງ, ສົ່ງ ຫຼືຈັດການສະຕິກເກີ.</string>
+    <string name="futox_sticker_panel_no_editor">ເບິ່ງສະຕິກເກີ. ບໍ່ມີຕົວແກ້ໄຂທີ່ເໝາະສົມສຳລັບການສົ່ງ.</string>
+    <string name="futox_sticker_panel_count">ສະຕິກເກີ: %1$d</string>
+    <string name="futox_sticker_panel_empty">ຍັງບໍ່ມີສະຕິກເກີ. ນຳເຂົ້າຮູບເພື່ອເລີ່ມ.</string>
+    <string name="futox_sticker_panel_preview">ເບິ່ງຕົວຢ່າງສະຕິກເກີ</string>
+    <string name="futox_sticker_panel_animated">ເຄື່ອນໄຫວ</string>
+    <string name="futox_sticker_panel_standard_ready">ການແຊກຮູບແບບມາດຕະຖານພ້ອມໃຊ້</string>
+    <string name="futox_sticker_panel_standard_unavailable">ການແຊກຮູບແບບມາດຕະຖານບໍ່ພ້ອມໃຊ້</string>
+    <string name="futox_sticker_panel_native_ready">ເສັ້ນທາງ native ຂອງ Instagram ພ້ອມໃຊ້</string>
+    <string name="futox_sticker_panel_native_unavailable">ເສັ້ນທາງ native ຂອງ Instagram ບໍ່ພ້ອມໃຊ້</string>
+    <string name="futox_sticker_panel_native_note">ການຍອມຮັບຂອງຕົວແກ້ໄຂໝາຍເຖິງການປະມວນຜົນເທົ່ານັ້ນ ບໍ່ແມ່ນການຢືນຢັນວ່າສົ່ງເຖິງຜູ້ຮັບ.</string>
+    <string name="futox_sticker_panel_native_send">ສົ່ງຜ່ານເສັ້ນທາງ native ຂອງ Instagram</string>
+    <string name="futox_sticker_panel_stop">ຢຸດພາບເຄື່ອນໄຫວ</string>
+    <string name="futox_sticker_panel_play">ຫຼິ້ນພາບເຄື່ອນໄຫວ</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">รายละเอียดสติกเกอร์</string>
+    <string name="futox_sticker_selected">เลือกแล้ว: %1$d</string>
+    <string name="futox_sticker_select">เลือกสติกเกอร์</string>
+    <string name="futox_sticker_select_all">เลือกรายการที่มองเห็น</string>
+    <string name="futox_sticker_batch_actions">การดำเนินการกับรายการที่เลือก</string>
+    <string name="futox_sticker_batch_favorite">เพิ่มในรายการโปรด</string>
+    <string name="futox_sticker_batch_unfavorite">นำออกจากรายการโปรด</string>
+    <string name="futox_sticker_batch_add">เพิ่มลงในคอลเล็กชัน</string>
+    <string name="futox_sticker_batch_remove">นำออกจากคอลเล็กชันนี้</string>
+    <string name="futox_sticker_batch_remove_confirm">นำรายการที่เลือกออกจากคอลเลกชันนี้หรือไม่ ต้นฉบับจะยังอยู่ เลือกแล้ว: %1$d</string>
+    <string name="futox_sticker_batch_delete_confirm">ลบต้นฉบับที่เลือกและข้อมูลเมตาอย่างถาวรหรือไม่ สติกเกอร์จะถูกลบทีละรายการและไม่สามารถย้อนกลับได้ เลือกแล้ว: %1$d</string>
+    <string name="futox_sticker_batch_partial">ความคืบหน้าการลบ: %1$d / %2$d เปิดไลบรารีอีกครั้งเพื่อตรวจสอบสติกเกอร์ที่เหลือ</string>
+    <string name="futox_sticker_play">เล่นภาพเคลื่อนไหว</string>
+    <string name="futox_sticker_stop">หยุดดูตัวอย่าง</string>
+    <string name="futox_sticker_animation_unavailable">อุปกรณ์นี้ไม่สามารถดูตัวอย่างแบบเคลื่อนไหวได้</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · ไบต์: %4$d · เฟรม: %5$d</string>
+    <string name="futox_sticker_pack_count">สติกเกอร์: %1$d</string>
+</resources>

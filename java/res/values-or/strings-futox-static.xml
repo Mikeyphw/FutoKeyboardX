@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ଟ୍ୟାଗ୍ (କମା ଦ୍ୱାରା ପୃଥକ)</string>
+    <string name="futox_sticker_sort">ସଜାନ୍ତୁ</string>
+    <string name="futox_sticker_order_default">ମୂଳ କ୍ରମ</string>
+    <string name="futox_sticker_order_size">ଫାଇଲ୍ ଆକାର</string>
+    <string name="futox_sticker_order_format">ଫର୍ମାଟ୍</string>
+    <string name="futox_sticker_send">ଛବି ପଠାନ୍ତୁ</string>
+    <string name="futox_sticker_editor_accepted">ସମ୍ପାଦକ ଛବିକୁ ଗ୍ରହଣ କରିଛି; ପହଞ୍ଚିବା ନିଶ୍ଚିତ ହୋଇନାହିଁ।</string>
+    <string name="futox_sticker_editor_unconfirmed">ସମ୍ପାଦକ ପହଞ୍ଚିବା ନିଶ୍ଚିତ କରିନାହିଁ।</string>
+    <string name="futox_sticker_unsupported">ଏହି ସମ୍ପାଦକ କିମ୍ବା ଫର୍ମାଟ୍ ସ୍ଥିର ଛବି ସମର୍ଥନ କରେନାହିଁ।</string>
+    <string name="futox_sticker_pack_delete">ସଂଗ୍ରହ ହଟାଇବେ? ମୂଳ ଷ୍ଟିକର୍ ଓ କ୍ରମ ରହିବ।</string>
+</resources>

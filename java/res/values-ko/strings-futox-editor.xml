@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_editor_save">저장</string>
+    <string name="futox_editor_preview">미리보기</string>
+    <string name="futox_editor_invalid">잘못된 입력</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram integrācija</string>
+    <string name="futox_ig_status_hide">Slēpt integrācijas informāciju</string>
+    <string name="futox_ig_status_details">Integrācijas informācija</string>
+    <string name="futox_ig_status_reviewed_version">Pārskatītā Instagram versija: %1$s</string>
+    <string name="futox_ig_status_requirements">Vietējai nosūtīšanai nepieciešams Android 13 vai jaunāks, pārskatīts būvējums un piemērots tiešo ziņojumu redaktors ar iespējotu HookLab integrāciju. Pēc izmaiņām šajā sarunā atkārtoti atveriet uzlīmju paneli.</string>
+    <string name="futox_ig_status_no_fallback">Standarta un vietējā piegāde ir neatkarīgas. Automātiski netiek mēģināts vēlreiz un netiek pāriets uz citu metodi.</string>
+    <string name="futox_ig_status_not_instagram">Aktīvais redaktors nav Instagram.</string>
+    <string name="futox_ig_status_api">Iebūvētajai nosūtīšanai nepieciešams Android 13 vai jaunāks.</string>
+    <string name="futox_ig_status_not_advertised">Šis redaktors nav paziņojis par iebūvēto uzlīmju atbalstu. Pārbaudiet pavadošās lietotnes integrāciju un atkārtoti atveriet paneli piemērotā tiešajā ziņojumā.</string>
+    <string name="futox_ig_status_invalid_session">Iebūvētā redaktora sesijas nav vai tā nav derīga. Atkārtoti atveriet paneli pašreizējā tiešajā ziņojumā.</string>
+    <string name="futox_ig_status_build">Instalēto būvējumu neizdevās pārbaudīt pret pārskatīto Instagram būvējumu. Iebūvētā nosūtīšana paliek atspējota.</string>
+    <string name="futox_ig_status_stale">Redaktora sesija ir mainījusies vai beigusies. Atkārtoti atveriet uzlīmju paneli pašreizējā sarunā.</string>
+    <string name="futox_ig_status_ready">Redaktora iebūvētā iespēja ir pārbaudīta. Izvēlieties piemērotu oriģinālu, lai pārskatītu nosūtīšanu.</string>
+    <string name="futox_ig_status_media_animated">Iebūvētā nosūtīšana neatbalsta animētus oriģinālus. Izvēlieties statisku PNG vai WebP attēlu.</string>
+    <string name="futox_ig_status_media_format">Iebūvētajai nosūtīšanai nepieciešams oriģināls statisks PNG vai WebP attēls.</string>
+    <string name="futox_ig_status_media_size">Šis oriģināls pārsniedz iebūvētās nosūtīšanas 8 MiB ierobežojumu.</string>
+    <string name="futox_ig_status_media_dimensions">Šis oriģināls pārsniedz iebūvētās nosūtīšanas ierobežojumu — 2048 pikseļi katrā malā.</string>
+    <string name="futox_ig_status_media_ready">Oriģināla formāts, izmēri un lielums atbilst iebūvētās nosūtīšanas ierobežojumiem.</string>
+    <string name="futox_ig_status_standard_editor">Nav pieejams piemērots redaktors. Pabeidziet meklēšanu vai atkārtoti atveriet paneli teksta laukā.</string>
+    <string name="futox_ig_status_standard_api">Standarta attēlu ievietošanai nepieciešams Android 7.1 vai jaunāks.</string>
+    <string name="futox_ig_status_standard_format">Šis oriģināla formāts netiek atbalstīts standarta attēlu ievietošanai.</string>
+    <string name="futox_ig_status_standard_profile">Šis redaktora profils neatbalsta animāciju vai GIF attēlu ievietošanu.</string>
+    <string name="futox_ig_status_standard_exact">Šim redaktoram nepārprotami jāpaziņo sākotnējā animētā attēla MIME tipa atbalsts.</string>
+    <string name="futox_ig_status_standard_mime">Šis redaktors nav paziņojis par oriģinālā attēla MIME tipa atbalstu.</string>
+    <string name="futox_ig_status_result_native_accepted">Redaktors pieņēma vietējo pieprasījumu apstrādei. Pārbaudiet pavadošās lietotnes atsauksmi; piegāde saņēmējam nav apstiprināta.</string>
+    <string name="futox_ig_status_result_rejected">Redaktors noraidīja pieprasījumu. Netika veikts automātisks atkārtots mēģinājums un netika izmēģināts cits ceļš.</string>
+    <string name="futox_ig_status_result_unsupported">Atlasītais nosūtīšanas veids vairs netiek atbalstīts. Atkārtoti atveriet paneli un pārbaudiet saderību.</string>
+    <string name="futox_ig_status_result_invalid">Neizdevās validēt oriģinālu vai tā nosūtīšanas atļauju. Pirms nākamā nepārprotami sāktā mēģinājuma pārskatiet uzlīmi.</string>
+    <string name="futox_ig_status_result_error">Nosūtīšanas iznākumu neizdevās apstiprināt. Pirms apsverat vēl vienu nepārprotami sāktu mēģinājumu, pārbaudiet sarunu.</string>
+    <string name="futox_ig_status_prepare_failed">Neizdevās sagatavot oriģinālu nosūtīšanai. Redaktoram netika iesniegts neviens pieprasījums. Pārskatiet uzlīmi un, ja atbilstoši, nepārprotami sāciet jaunu mēģinājumu.</string>
+</resources>

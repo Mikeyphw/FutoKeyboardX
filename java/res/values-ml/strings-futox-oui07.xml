@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">സ്വകാര്യ ലൈബ്രറിയുടെ സംഭരണം</string>
+    <string name="futox_backup_overview_loading">ലൈബ്രറിയുടെ സംഭരണം വായിക്കുന്നു…</string>
+    <string name="futox_backup_overview_unavailable">സംഭരണ അവലോകനം ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കാൻ പുതുക്കുക.</string>
+    <string name="futox_backup_refresh">സംഭരണ അവലോകനം പുതുക്കുക</string>
+    <string name="futox_backup_transfer_title">ബാക്കപ്പും പുനഃസ്ഥാപനവും</string>
+    <string name="futox_backup_maintenance_title">സംഭരണ പരിപാലനം</string>
+    <string name="futox_backup_summary_counts">ശേഖരങ്ങൾ: %1$d · ക്രമങ്ങൾ: %2$d · സ്റ്റിക്കറുകൾ: %3$d</string>
+    <string name="futox_backup_summary_bytes">യഥാർഥ മീഡിയ: %1$s</string>
+    <string name="futox_backup_byte_limit">മീഡിയ ശേഷി: %2$s ൽ %1$s</string>
+    <string name="futox_backup_item_limit">സ്റ്റിക്കർ ശേഷി: %2$d ൽ %1$d</string>
+    <string name="futox_backup_storage_scope">യഥാർഥ സ്റ്റിക്കർ മീഡിയ മാത്രം. ഇത് ആപ്പിന്റെ മൊത്തം സംഭരണമോ ഉപകരണത്തിലെ ഒഴിവുള്ള സ്ഥലമോ അല്ല.</string>
+    <string name="futox_backup_missing_counts">കാണാതായ റഫറൻസുകൾ: %1$d · ബന്ധമില്ലാത്ത മെറ്റാഡാറ്റ: %2$d · കാണാതായ സമീപകാല എൻട്രികൾ: %3$d</string>
+    <string name="futox_backup_restore_action">ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
+    <string name="futox_backup_review_title">പരിശോധിച്ച ബാക്കപ്പ് അവലോകനം ചെയ്യുക</string>
+    <string name="futox_backup_archive_contents">ആർക്കൈവിലെ ഉള്ളടക്കം</string>
+    <string name="futox_backup_review_new">പുതിയ ശേഖരങ്ങൾ: %1$d · പുതിയ ക്രമങ്ങൾ: %2$d · പുതിയ സ്റ്റിക്കറുകൾ: %3$d</string>
+    <string name="futox_backup_review_existing">ഇതിനകം സംഭരിച്ച സ്റ്റിക്കറുകൾ: %1$d</string>
+    <string name="futox_backup_review_bytes">അധിക യഥാർഥ മീഡിയ: %1$s</string>
+    <string name="futox_backup_review_notice">നിലവിലുള്ള രേഖകൾ തിരുത്തിയെഴുതാതെ പരിശോധിച്ച ആർക്കൈവ് പുനഃസ്ഥാപനം ലയിപ്പിക്കുന്നു. പ്രാദേശിക ലൈബ്രറി മാറിയാൽ ബാക്കപ്പ് വീണ്ടും തിരഞ്ഞെടുത്ത് പരിശോധിക്കുക.</string>
+    <string name="futox_backup_preparing">സ്വകാര്യ ആർക്കൈവ് തയ്യാറാക്കി പരിശോധിക്കുന്നു…</string>
+    <string name="futox_backup_writing">തിരഞ്ഞെടുത്ത പ്രമാണത്തിൽ ബാക്കപ്പ് എഴുതുന്നു…</string>
+    <string name="futox_backup_verifying">തിരഞ്ഞെടുത്ത ആർക്കൈവ് വായിച്ച് പരിശോധിക്കുന്നു…</string>
+    <string name="futox_backup_restoring">പരിശോധിച്ച ശേഖരങ്ങൾ പുനഃസ്ഥാപിക്കുന്നു…</string>
+    <string name="futox_backup_cleaning">കാണാതായ റഫറൻസുകളും ഉപേക്ഷിച്ച താൽക്കാലിക ഫയലുകളും വൃത്തിയാക്കുന്നു…</string>
+    <string name="futox_backup_discarding">സ്വകാര്യ താൽക്കാലിക ആർക്കൈവ് നീക്കം ചെയ്യുന്നു…</string>
+    <string name="futox_backup_busy_notice">ഈ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുന്നതിന് മുമ്പ് പ്രവർത്തനം പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക. ഉപകരണം ലോക്ക് ചെയ്താൽ പ്രവേശനാനുമതി റദ്ദാകും.</string>
+    <string name="futox_backup_transfer">%2$s ൽ %1$s എഴുതി</string>
+    <string name="futox_backup_export_done">തിരഞ്ഞെടുത്ത പ്രമാണത്തിൽ ബാക്കപ്പ് എഴുതി.</string>
+    <string name="futox_backup_export_uncertain">ബാക്കപ്പ് സ്ഥിരീകരിച്ചിട്ടില്ല. തിരഞ്ഞെടുത്ത രേഖ അപൂർണ്ണമായിരിക്കാം. നിങ്ങളുടെ രേഖാ ദാതാവിലൂടെ അത് പരിശോധിക്കുകയോ നീക്കുകയോ ചെയ്യുക.</string>
+    <string name="futox_backup_restore_uncertain">പുനഃസ്ഥാപനം സ്ഥിരീകരിച്ചിട്ടില്ല. നിലവിലുള്ള ഡാറ്റ തിരുത്തിയെഴുതില്ല, എന്നാൽ പുതിയ ഗ്രൂപ്പിലില്ലാത്ത സ്റ്റിക്കറുകൾ അവശേഷിച്ചേക്കാം. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ആർക്കൈവ് വീണ്ടും പരിശോധിക്കുക.</string>
+</resources>

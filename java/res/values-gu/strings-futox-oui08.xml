@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">આ સંપાદક માટે ક્રમો ઉપલબ્ધ નથી.</string>
+    <string name="futox_panel_retry">ફરી પ્રયાસ કરો</string>
+    <string name="futox_panel_results">ક્રમો: %1$d</string>
+    <string name="futox_panel_finish_search">ક્રમો દાખલ કરવા કે સંચાલિત કરવા શોધ પૂરી કરો.</string>
+    <string name="futox_panel_no_history">આ સંપાદકમાં ક્રમોનો નવો ઉપયોગ નોંધાતો નથી.</string>
+    <string name="futox_panel_history_failed">દાખલ થયું, પરંતુ તાજેતરનો ઇતિહાસ અપડેટ થઈ શક્યો નહીં.</string>
+    <string name="futox_panel_empty">કોઈ સાચવેલા ક્રમો નથી. શરૂ કરવા એક બનાવો.</string>
+    <string name="futox_panel_insert">ક્રમ દાખલ કરો</string>
+    <string name="futox_panel_clear_confirm">તાજેતરના ક્રમોનો ઇતિહાસ સાફ કરવો છે? સાચવેલા ક્રમો અને મનપસંદ વસ્તુઓ જાળવવામાં આવશે.</string>
+    <string name="futox_panel_clear_search">ક્રમની શોધ સાફ કરો</string>
+</resources>

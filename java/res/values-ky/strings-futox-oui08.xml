@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">Бул редактор үчүн тизмектер жеткиликсиз.</string>
+    <string name="futox_panel_retry">Кайра аракет кылуу</string>
+    <string name="futox_panel_results">Тизмектер: %1$d</string>
+    <string name="futox_panel_finish_search">Тизмектерди киргизүү же башкаруу үчүн издөөнү аяктаңыз.</string>
+    <string name="futox_panel_no_history">Бул редактордо тизмектерди жаңы колдонуу жазылбайт.</string>
+    <string name="futox_panel_history_failed">Киргизилди, бирок акыркы колдонуу таржымалы жаңырган жок.</string>
+    <string name="futox_panel_empty">Сакталган тизмектер жок. Баштоо үчүн бирин түзүңүз.</string>
+    <string name="futox_panel_insert">Тизмекти киргизүү</string>
+    <string name="futox_panel_clear_confirm">Акыркы тизмектер таржымалы тазалансынбы? Сакталган тизмектер жана тандалмалар сакталат.</string>
+    <string name="futox_panel_clear_search">Тизмек издөөсүн тазалоо</string>
+</resources>

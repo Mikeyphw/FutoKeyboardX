@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integrimi me Instagram</string>
+    <string name="futox_ig_status_hide">Fshih hollësitë e integrimit</string>
+    <string name="futox_ig_status_details">Hollësi të integrimit</string>
+    <string name="futox_ig_status_reviewed_version">Versioni i shqyrtuar i Instagram: %1$s</string>
+    <string name="futox_ig_status_requirements">Dërgimi vendas kërkon Android 13 ose më të ri, versionin e shqyrtuar dhe një redaktor të përshtatshëm të mesazheve direkte me integrimin HookLab të aktivizuar. Rihapni panelin e ngjitëseve në atë bisedë pas çdo ndryshimi.</string>
+    <string name="futox_ig_status_no_fallback">Dorëzimi standard dhe ai nativ janë të pavarur. Nuk ka riprovim automatik ose kalim në një metodë tjetër.</string>
+    <string name="futox_ig_status_not_instagram">Redaktori aktiv nuk është Instagram.</string>
+    <string name="futox_ig_status_api">Dërgimi vendas kërkon Android 13 ose më të ri.</string>
+    <string name="futox_ig_status_not_advertised">Ky redaktor nuk ka deklaruar mbështetje për ngjitëset vendase. Kontrolloni integrimin me aplikacionin shoqërues dhe rihapni panelin në një mesazh direkt të përshtatshëm.</string>
+    <string name="futox_ig_status_invalid_session">Sesioni vendas i redaktorit mungon ose është i pavlefshëm. Rihapni panelin në mesazhin direkt aktual.</string>
+    <string name="futox_ig_status_build">Versioni i instaluar nuk mund të verifikohej kundrejt versionit të shqyrtuar të Instagram. Dërgimi vendas mbetet i çaktivizuar.</string>
+    <string name="futox_ig_status_stale">Sesioni i redaktorit ka ndryshuar ose ka skaduar. Rihapni panelin e ngjitëseve në bisedën aktuale.</string>
+    <string name="futox_ig_status_ready">Aftësia vendase e redaktorit është verifikuar. Zgjidhni një origjinal të përshtatshëm për të rishikuar dërgimin.</string>
+    <string name="futox_ig_status_media_animated">Dërgimi vendas nuk mbështet origjinalet e animuara. Zgjidhni një imazh statik PNG ose WebP.</string>
+    <string name="futox_ig_status_media_format">Dërgimi vendas kërkon një imazh origjinal statik PNG ose WebP.</string>
+    <string name="futox_ig_status_media_size">Ky origjinal tejkalon kufirin e dërgimit vendas prej 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Ky origjinal tejkalon kufirin e dërgimit vendas prej 2048 pikselësh për anë.</string>
+    <string name="futox_ig_status_media_ready">Formati, përmasat dhe madhësia e origjinalit plotësojnë kufijtë e dërgimit vendas.</string>
+    <string name="futox_ig_status_standard_editor">Nuk ka redaktor të përshtatshëm. Përfundoni kërkimin ose rihapni panelin në një fushë teksti.</string>
+    <string name="futox_ig_status_standard_api">Futja standarde e imazheve kërkon Android 7.1 ose më të ri.</string>
+    <string name="futox_ig_status_standard_format">Ky format origjinal nuk mbështetet për futjen standarde të imazheve.</string>
+    <string name="futox_ig_status_standard_profile">Ky profil redaktori nuk mbështet futjen e animacioneve ose imazheve GIF.</string>
+    <string name="futox_ig_status_standard_exact">Ky redaktor duhet të deklarojë shprehimisht mbështetjen për llojin MIME të imazhit origjinal të animuar.</string>
+    <string name="futox_ig_status_standard_mime">Ky redaktor nuk ka deklaruar mbështetje për llojin MIME të imazhit origjinal.</string>
+    <string name="futox_ig_status_result_native_accepted">Redaktuesi pranoi kërkesën native për përpunim. Kontrolloni përgjigjen nga aplikacioni shoqërues; dorëzimi te marrësi nuk është konfirmuar.</string>
+    <string name="futox_ig_status_result_rejected">Redaktori e refuzoi kërkesën. Nuk u bë asnjë riprovim automatik dhe nuk u provua asnjë rrugë alternative.</string>
+    <string name="futox_ig_status_result_unsupported">Mënyra e zgjedhur e dërgimit nuk mbështetet më. Rihapni panelin dhe kontrolloni përputhshmërinë.</string>
+    <string name="futox_ig_status_result_invalid">Origjinali ose autorizimi për dërgimin e tij nuk mund të verifikohej. Rishikoni ngjitësen para një tjetër përpjekjeje të shprehur.</string>
+    <string name="futox_ig_status_result_error">Rezultati i dërgimit nuk mund të konfirmohej. Kontrolloni bisedën para se të merrni parasysh një tjetër përpjekje të shprehur.</string>
+    <string name="futox_ig_status_prepare_failed">Origjinali nuk mund të përgatitej për dërgim. Nuk iu bë asnjë kërkesë redaktorit. Rishikoni ngjitësen dhe provoni sërish në mënyrë të shprehur, nëse është e përshtatshme.</string>
+</resources>

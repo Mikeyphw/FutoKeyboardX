@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Рэзервовая копія калекцый</string>
+    <string name="futox_backup_warning">Рэзервовыя копіі змяшчаюць прыватныя стыкеры і захаваныя паслядоўнасці ў незашыфраваным файле. Гісторыя выкарыстання, дазволы атрымальнікаў і ўліковыя даныя не ўключаюцца. Выберыце надзейнае месца прызначэння.</string>
+    <string name="futox_backup_cleanup">Ачысціць адсутныя спасылкі</string>
+    <string name="futox_backup_cleanup_confirm">Выдаліць спасылкі на адсутныя элементы і пакінутыя часовыя файлы рэзервовага капіявання? Існыя медыяфайлы і паслядоўнасці не будуць выдаленыя.</string>
+    <string name="futox_backup_done">Аперацыя завершаная</string>
+    <string name="futox_backup_working">Праверка або перанос калекцый…</string>
+    <string name="futox_backup_failed">Аперацыя не завершаная. Існыя даныя захаваныя; няўдалае аднаўленне можа пакінуць незгрупаваныя стыкеры. Праверце файл і свядома паўтарыце спробу.</string>
+    <string name="futox_backup_counts">Калекцыі: %1$d · Паслядоўнасці: %2$d · Стыкеры: %3$d · Байты арыгінальных медыя: %4$d</string>
+    <string name="futox_backup_restore_confirm">Аб’яднаць гэтыя правераныя калекцыі з бібліятэкай? Існыя запісы ніколі не перазапісваюцца; канфлікты адхіляюцца.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Integrácia Instagramu</string>
+    <string name="futox_ig_status_hide">Skryť podrobnosti integrácie</string>
+    <string name="futox_ig_status_details">Podrobnosti integrácie</string>
+    <string name="futox_ig_status_reviewed_version">Preskúmaná verzia Instagramu: %1$s</string>
+    <string name="futox_ig_status_requirements">Natívne doručovanie vyžaduje Android 13 alebo novší, skontrolovanú zostavu a vhodný editor priamych správ so zapnutou integráciou HookLab. Po zmenách znova otvorte panel nálepiek v danom chate.</string>
+    <string name="futox_ig_status_no_fallback">Štandardné a natívne doručovanie sú nezávislé. Nevykonáva sa automatický opakovaný pokus ani prechod na inú metódu.</string>
+    <string name="futox_ig_status_not_instagram">Aktívnym editorom nie je Instagram.</string>
+    <string name="futox_ig_status_api">Natívne odosielanie vyžaduje Android 13 alebo novší.</string>
+    <string name="futox_ig_status_not_advertised">Tento editor nedeklaroval podporu natívnych nálepiek. Skontrolujte integráciu so sprievodnou aplikáciou a znova otvorte panel vo vhodnej priamej správe.</string>
+    <string name="futox_ig_status_invalid_session">Natívna relácia editora chýba alebo je neplatná. Znova otvorte panel v aktuálnej priamej správe.</string>
+    <string name="futox_ig_status_build">Nainštalované zostavenie sa nepodarilo overiť voči preskúmanému zostaveniu Instagramu. Natívne odosielanie zostáva vypnuté.</string>
+    <string name="futox_ig_status_stale">Relácia editora sa zmenila alebo vypršala. Znova otvorte panel nálepiek v aktuálnej konverzácii.</string>
+    <string name="futox_ig_status_ready">Natívna schopnosť editora bola overená. Vyberte vhodný originál a skontrolujte odoslanie.</string>
+    <string name="futox_ig_status_media_animated">Natívne odosielanie nepodporuje animované originály. Vyberte statický obrázok PNG alebo WebP.</string>
+    <string name="futox_ig_status_media_format">Natívne odosielanie vyžaduje pôvodný statický obrázok PNG alebo WebP.</string>
+    <string name="futox_ig_status_media_size">Tento originál prekračuje limit natívneho odosielania 8 MiB.</string>
+    <string name="futox_ig_status_media_dimensions">Tento originál prekračuje limit natívneho odosielania 2048 pixelov na stranu.</string>
+    <string name="futox_ig_status_media_ready">Formát, rozmery a veľkosť originálu spĺňajú limity natívneho odosielania.</string>
+    <string name="futox_ig_status_standard_editor">Nie je dostupný žiadny vhodný editor. Dokončite vyhľadávanie alebo znova otvorte panel v textovom poli.</string>
+    <string name="futox_ig_status_standard_api">Štandardné vkladanie obrázkov vyžaduje Android 7.1 alebo novší.</string>
+    <string name="futox_ig_status_standard_format">Tento formát originálu nie je podporovaný pre štandardné vkladanie obrázkov.</string>
+    <string name="futox_ig_status_standard_profile">Tento profil editora nepodporuje vkladanie animácií ani obrázkov GIF.</string>
+    <string name="futox_ig_status_standard_exact">Tento editor musí výslovne deklarovať podporu typu MIME pôvodného animovaného obrázka.</string>
+    <string name="futox_ig_status_standard_mime">Tento editor nedeklaroval podporu typu MIME pôvodného obrázka.</string>
+    <string name="futox_ig_status_result_native_accepted">Editor prijal natívnu požiadavku na spracovanie. Skontrolujte spätnú väzbu sprievodnej aplikácie; doručenie príjemcovi nie je potvrdené.</string>
+    <string name="futox_ig_status_result_rejected">Editor požiadavku odmietol. Nevykonal sa žiadny automatický opakovaný pokus ani pokus inou cestou.</string>
+    <string name="futox_ig_status_result_unsupported">Vybraný spôsob odosielania už nie je podporovaný. Znova otvorte panel a skontrolujte kompatibilitu.</string>
+    <string name="futox_ig_status_result_invalid">Originál alebo oprávnenie na jeho doručenie sa nepodarilo overiť. Pred ďalším výslovným pokusom skontrolujte nálepku.</string>
+    <string name="futox_ig_status_result_error">Výsledok doručenia sa nepodarilo potvrdiť. Pred zvážením ďalšieho výslovného pokusu skontrolujte chat.</string>
+    <string name="futox_ig_status_prepare_failed">Originál sa nepodarilo pripraviť na doručenie. Editoru nebola odoslaná žiadna požiadavka. Skontrolujte nálepku a prípadne výslovne spustite nový pokus.</string>
+</resources>

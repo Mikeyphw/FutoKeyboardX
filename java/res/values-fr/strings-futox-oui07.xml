@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">Stockage de la bibliothèque privée</string>
+    <string name="futox_backup_overview_loading">Lecture du stockage de la bibliothèque…</string>
+    <string name="futox_backup_overview_unavailable">Vue d’ensemble du stockage indisponible. Actualisez pour réessayer.</string>
+    <string name="futox_backup_refresh">Actualiser la vue d’ensemble du stockage</string>
+    <string name="futox_backup_transfer_title">Sauvegarde et restauration</string>
+    <string name="futox_backup_maintenance_title">Entretien du stockage</string>
+    <string name="futox_backup_summary_counts">Collections : %1$d · Séquences : %2$d · Autocollants : %3$d</string>
+    <string name="futox_backup_summary_bytes">Médias originaux : %1$s</string>
+    <string name="futox_backup_byte_limit">Capacité des médias : %1$s sur %2$s</string>
+    <string name="futox_backup_item_limit">Capacité en autocollants : %1$d sur %2$d</string>
+    <string name="futox_backup_storage_scope">Médias originaux des autocollants uniquement. Il ne s’agit ni du stockage total de l’application ni de l’espace libre de l’appareil.</string>
+    <string name="futox_backup_missing_counts">Références manquantes : %1$d · Métadonnées orphelines : %2$d · Entrées récentes manquantes : %3$d</string>
+    <string name="futox_backup_restore_action">Restaurer une sauvegarde</string>
+    <string name="futox_backup_review_title">Vérifier la sauvegarde validée</string>
+    <string name="futox_backup_archive_contents">Contenu de l’archive</string>
+    <string name="futox_backup_review_new">Nouvelles collections : %1$d · Nouvelles séquences : %2$d · Nouveaux autocollants : %3$d</string>
+    <string name="futox_backup_review_existing">Autocollants déjà stockés : %1$d</string>
+    <string name="futox_backup_review_bytes">Médias originaux supplémentaires : %1$s</string>
+    <string name="futox_backup_review_notice">La restauration fusionne l’archive vérifiée sans écraser les éléments existants. Si la bibliothèque locale change, sélectionnez et vérifiez à nouveau la sauvegarde.</string>
+    <string name="futox_backup_preparing">Préparation et vérification de l’archive privée…</string>
+    <string name="futox_backup_writing">Écriture de la sauvegarde dans le document sélectionné…</string>
+    <string name="futox_backup_verifying">Lecture et vérification de l’archive sélectionnée…</string>
+    <string name="futox_backup_restoring">Restauration des collections vérifiées…</string>
+    <string name="futox_backup_cleaning">Nettoyage des références manquantes et des fichiers temporaires abandonnés…</string>
+    <string name="futox_backup_discarding">Abandon de l’archive privée temporaire…</string>
+    <string name="futox_backup_busy_notice">Attendez la fin de cette opération avant de quitter cet écran. Le verrouillage de l’appareil révoque l’accès.</string>
+    <string name="futox_backup_transfer">Écrit : %1$s sur %2$s</string>
+    <string name="futox_backup_export_done">Sauvegarde écrite dans le document sélectionné.</string>
+    <string name="futox_backup_export_uncertain">Sauvegarde non confirmée. Le document sélectionné est peut-être incomplet. Vérifiez-le ou supprimez-le à l’aide de votre fournisseur de documents.</string>
+    <string name="futox_backup_restore_uncertain">Restauration non confirmée. Les données existantes ne sont pas écrasées, mais de nouveaux autocollants sans collection peuvent subsister. Vérifiez à nouveau l’archive avant de réessayer.</string>
+</resources>

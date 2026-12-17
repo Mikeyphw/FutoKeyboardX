@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">క్రమాలు</string>
+    <string name="futox_seq_collections">సేకరణలు</string>
+    <string name="futox_seq_favorites">ఇష్టమైనవి</string>
+    <string name="futox_seq_all">అన్నీ</string>
+    <string name="futox_seq_new">కొత్తది</string>
+    <string name="futox_seq_duplicate">నకలు చేయండి</string>
+    <string name="futox_seq_move">తరలించండి</string>
+    <string name="futox_seq_label">లేబుల్</string>
+    <string name="futox_seq_text">వచనం</string>
+    <string name="futox_seq_share">భాగస్వామ్యం చేయండి</string>
+    <string name="futox_seq_export">ఎగుమతి చేయండి</string>
+    <string name="futox_seq_manage">నిర్వహించండి</string>
+</resources>

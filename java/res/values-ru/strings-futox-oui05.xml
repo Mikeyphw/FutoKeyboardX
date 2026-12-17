@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Сведения о стикере</string>
+    <string name="futox_sticker_selected">Выбрано: %1$d</string>
+    <string name="futox_sticker_select">Выбрать стикер</string>
+    <string name="futox_sticker_select_all">Выбрать видимые элементы</string>
+    <string name="futox_sticker_batch_actions">Действия с выбранным</string>
+    <string name="futox_sticker_batch_favorite">Добавить в избранное</string>
+    <string name="futox_sticker_batch_unfavorite">Удалить из избранного</string>
+    <string name="futox_sticker_batch_add">Добавить в коллекцию</string>
+    <string name="futox_sticker_batch_remove">Убрать из этой коллекции</string>
+    <string name="futox_sticker_batch_remove_confirm">Убрать выбранное из этой коллекции? Оригиналы сохранятся. Выбрано: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Безвозвратно удалить выбранные оригиналы и их метаданные? Стикеры удаляются по одному, отменить удаление нельзя. Выбрано: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Ход удаления: %1$d / %2$d. Откройте библиотеку заново, чтобы проверить оставшиеся стикеры.</string>
+    <string name="futox_sticker_play">Воспроизвести анимацию</string>
+    <string name="futox_sticker_stop">Остановить предпросмотр</string>
+    <string name="futox_sticker_animation_unavailable">Анимированный предпросмотр недоступен на этом устройстве.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Байты: %4$d · Кадры: %5$d</string>
+    <string name="futox_sticker_pack_count">Стикеры: %1$d</string>
+</resources>

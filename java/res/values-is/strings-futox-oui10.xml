@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram-samþætting</string>
+    <string name="futox_ig_status_hide">Fela upplýsingar um samþættingu</string>
+    <string name="futox_ig_status_details">Upplýsingar um samþættingu</string>
+    <string name="futox_ig_status_reviewed_version">Yfirfarin Instagram-útgáfa: %1$s</string>
+    <string name="futox_ig_status_requirements">Innbyggð sending krefst Android 13 eða nýrra, yfirfarinnar smíðar og viðeigandi ritils fyrir bein skilaboð með HookLab-samþættingu virka. Opnaðu límmiðaspjaldið aftur í því spjalli eftir breytingar.</string>
+    <string name="futox_ig_status_no_fallback">Venjuleg og innbyggð afhending eru óháðar hvor annarri. Engin sjálfvirk endurtilraun er gerð og ekki er skipt yfir í aðra aðferð.</string>
+    <string name="futox_ig_status_not_instagram">Virka ritilforritið er ekki Instagram.</string>
+    <string name="futox_ig_status_api">Innbyggð sending krefst Android 13 eða nýrra.</string>
+    <string name="futox_ig_status_not_advertised">Þessi ritill hefur ekki tilgreint stuðning við innbyggða límmiða. Athugaðu samþættingu fylgiforritsins og opnaðu spjaldið aftur í viðeigandi beinum skilaboðum.</string>
+    <string name="futox_ig_status_invalid_session">Innbyggða ritilsetu vantar eða hún er ógild. Opnaðu spjaldið aftur í núverandi beinum skilaboðum.</string>
+    <string name="futox_ig_status_build">Ekki tókst að sannreyna uppsettu útgáfuna gagnvart yfirfarinni Instagram-smíð. Innbyggð sending er áfram óvirk.</string>
+    <string name="futox_ig_status_stale">Ritilsetan hefur breyst eða runnið út. Opnaðu límmiðaspjaldið aftur í núverandi spjalli.</string>
+    <string name="futox_ig_status_ready">Innbyggð geta ritilsins hefur verið sannreynd. Veldu viðeigandi frumrit til að fara yfir sendinguna.</string>
+    <string name="futox_ig_status_media_animated">Innbyggð sending styður ekki hreyfimyndafrumrit. Veldu kyrrstæða PNG- eða WebP-mynd.</string>
+    <string name="futox_ig_status_media_format">Innbyggð sending krefst upprunalegrar kyrrstæðrar PNG- eða WebP-myndar.</string>
+    <string name="futox_ig_status_media_size">Þetta frumrit fer yfir 8 MiB mörk innbyggðrar sendingar.</string>
+    <string name="futox_ig_status_media_dimensions">Þetta frumrit fer yfir mörk innbyggðrar sendingar, 2048 pixla á hverri hlið.</string>
+    <string name="futox_ig_status_media_ready">Snið, mál og stærð frumritsins uppfylla mörk innbyggðrar sendingar.</string>
+    <string name="futox_ig_status_standard_editor">Enginn viðeigandi ritill er tiltækur. Ljúktu leit eða opnaðu spjaldið aftur í textareit.</string>
+    <string name="futox_ig_status_standard_api">Hefðbundin myndainnsetning krefst Android 7.1 eða nýrra.</string>
+    <string name="futox_ig_status_standard_format">Þetta upprunalega snið er ekki stutt fyrir hefðbundna myndainnsetningu.</string>
+    <string name="futox_ig_status_standard_profile">Þessi ritilstilling styður ekki innsetningu hreyfimynda eða GIF-mynda.</string>
+    <string name="futox_ig_status_standard_exact">Þessi ritill þarf sérstaklega að tilgreina stuðning við MIME-gerð upprunalegu hreyfimyndarinnar.</string>
+    <string name="futox_ig_status_standard_mime">Þessi ritill hefur ekki tilgreint stuðning við MIME-gerð upprunalegu myndarinnar.</string>
+    <string name="futox_ig_status_result_native_accepted">Ritillinn tók við innbyggðu beiðninni til vinnslu. Athugaðu svörun fylgiforritsins; afhending til viðtakanda hefur ekki verið staðfest.</string>
+    <string name="futox_ig_status_result_rejected">Ritillinn hafnaði beiðninni. Ekki var reynt sjálfvirkt aftur né önnur leið prófuð.</string>
+    <string name="futox_ig_status_result_unsupported">Valda sendingarleiðin er ekki lengur studd. Opnaðu spjaldið aftur og athugaðu samhæfni.</string>
+    <string name="futox_ig_status_result_invalid">Ekki tókst að sannreyna frumritið eða heimild til sendingar þess. Skoðaðu límmiðann áður en þú reynir aftur með skýrri aðgerð.</string>
+    <string name="futox_ig_status_result_error">Ekki tókst að staðfesta niðurstöðu sendingar. Athugaðu spjallið áður en þú íhugar að reyna aftur með skýrri aðgerð.</string>
+    <string name="futox_ig_status_prepare_failed">Ekki tókst að undirbúa frumritið fyrir sendingu. Engin beiðni var send ritlinum. Skoðaðu límmiðann og reyndu aftur með skýrri aðgerð ef við á.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Klistremerkedetaljer</string>
+    <string name="futox_sticker_selected">%1$d valgt</string>
+    <string name="futox_sticker_select">Velg klistremerke</string>
+    <string name="futox_sticker_select_all">Velg synlige</string>
+    <string name="futox_sticker_batch_actions">Handlinger for utvalg</string>
+    <string name="futox_sticker_batch_favorite">Legg til i favoritter</string>
+    <string name="futox_sticker_batch_unfavorite">Fjern fra favoritter</string>
+    <string name="futox_sticker_batch_add">Legg til i samling</string>
+    <string name="futox_sticker_batch_remove">Fjern fra denne samlingen</string>
+    <string name="futox_sticker_batch_remove_confirm">Fjerne %1$d valgte klistremerker fra denne samlingen? Originalene beholdes.</string>
+    <string name="futox_sticker_batch_delete_confirm">Slette %1$d valgte originaler og metadata permanent? Sletting skjer ett klistremerke om gangen og kan ikke angres.</string>
+    <string name="futox_sticker_batch_partial">Fullført sletting av %1$d av %2$d. Åpne biblioteket på nytt for å kontrollere resten.</string>
+    <string name="futox_sticker_play">Spill av animasjon</string>
+    <string name="futox_sticker_stop">Stopp forhåndsvisning</string>
+    <string name="futox_sticker_animation_unavailable">Animert forhåndsvisning er ikke tilgjengelig på denne enheten.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · %4$d byte · %5$d bilder</string>
+    <string name="futox_sticker_pack_count">%1$d klistremerker</string>
+</resources>

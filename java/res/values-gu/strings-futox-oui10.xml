@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram એકીકરણ</string>
+    <string name="futox_ig_status_hide">એકીકરણની વિગતો છુપાવો</string>
+    <string name="futox_ig_status_details">એકીકરણની વિગતો</string>
+    <string name="futox_ig_status_reviewed_version">સમીક્ષિત Instagram સંસ્કરણ: %1$s</string>
+    <string name="futox_ig_status_requirements">નેટિવ મોકલવા માટે Android 13 અથવા પછીનું સંસ્કરણ, સમીક્ષા કરેલું બિલ્ડ અને HookLab સંકલન સક્ષમ હોય તેવો યોગ્ય સીધા સંદેશાનો સંપાદક જરૂરી છે. કોઈપણ ફેરફાર પછી તે ચેટમાં સ્ટિકર પેનલ ફરી ખોલો.</string>
+    <string name="futox_ig_status_no_fallback">માનક અને નેટિવ ડિલિવરી એકબીજાથી સ્વતંત્ર છે. આપમેળે ફરી પ્રયાસ કે બીજી પદ્ધતિ પર બદલાવ થતો નથી.</string>
+    <string name="futox_ig_status_not_instagram">સક્રિય સંપાદક Instagram નથી.</string>
+    <string name="futox_ig_status_api">નેટિવ પ્રેષણ માટે Android 13 અથવા પછીનું સંસ્કરણ જરૂરી છે.</string>
+    <string name="futox_ig_status_not_advertised">આ સંપાદકે નેટિવ સ્ટિકર સમર્થન જાહેર કર્યું નથી. સહાયક એકીકરણ ચકાસો અને યોગ્ય DM માં પેનલ ફરી ખોલો.</string>
+    <string name="futox_ig_status_invalid_session">નેટિવ સંપાદક સત્ર ગેરહાજર કે અમાન્ય છે. વર્તમાન DM માં પેનલ ફરી ખોલો.</string>
+    <string name="futox_ig_status_build">ઇન્સ્ટોલ થયેલા બિલ્ડને સમીક્ષિત Instagram બિલ્ડ સામે ચકાસી શકાયું નથી. નેટિવ પ્રેષણ અક્ષમ રહેશે.</string>
+    <string name="futox_ig_status_stale">સંપાદક સત્ર બદલાયું છે અથવા સમાપ્ત થયું છે. વર્તમાન ચેટમાં સ્ટિકર પેનલ ફરી ખોલો.</string>
+    <string name="futox_ig_status_ready">નેટિવ સંપાદકની ક્ષમતા ચકાસાઈ છે. પ્રેષણની સમીક્ષા કરવા યોગ્ય મૂળ ફાઇલ પસંદ કરો.</string>
+    <string name="futox_ig_status_media_animated">નેટિવ પ્રેષણ એનિમેટેડ મૂળ ફાઇલોને સમર્થન આપતું નથી. સ્થિર PNG અથવા WebP પસંદ કરો.</string>
+    <string name="futox_ig_status_media_format">નેટિવ પ્રેષણ માટે મૂળ સ્થિર PNG અથવા WebP જરૂરી છે.</string>
+    <string name="futox_ig_status_media_size">આ મૂળ ફાઇલ નેટિવ માર્ગની 8 MiB મર્યાદા વટાવે છે.</string>
+    <string name="futox_ig_status_media_dimensions">આ મૂળ ફાઇલ નેટિવ માર્ગની દરેક બાજુની 2048 પિક્સેલ મર્યાદા વટાવે છે.</string>
+    <string name="futox_ig_status_media_ready">મૂળ ફોર્મેટ, પરિમાણો અને કદ નેટિવ માર્ગની મર્યાદામાં છે.</string>
+    <string name="futox_ig_status_standard_editor">યોગ્ય સંપાદક ઉપલબ્ધ નથી. શોધ પૂરી કરો અથવા ટેક્સ્ટ ક્ષેત્રમાં પેનલ ફરી ખોલો.</string>
+    <string name="futox_ig_status_standard_api">માનક છબી દાખલ કરવા Android 7.1 અથવા પછીનું સંસ્કરણ જરૂરી છે.</string>
+    <string name="futox_ig_status_standard_format">માનક છબી દાખલ કરવા માટે આ મૂળ ફોર્મેટ સમર્થિત નથી.</string>
+    <string name="futox_ig_status_standard_profile">આ સંપાદક પ્રોફાઇલ એનિમેશન અથવા GIF દાખલ કરવાનું સમર્થન કરતી નથી.</string>
+    <string name="futox_ig_status_standard_exact">આ સંપાદકે મૂળ એનિમેટેડ છબીનો MIME પ્રકાર સ્પષ્ટ રીતે જાહેર કરવો જરૂરી છે.</string>
+    <string name="futox_ig_status_standard_mime">આ સંપાદકે મૂળ છબીના MIME પ્રકારનું સમર્થન જાહેર કર્યું નથી.</string>
+    <string name="futox_ig_status_result_native_accepted">સંપાદકે નેટિવ વિનંતી પ્રક્રિયા માટે સ્વીકારી છે. સહાયક ઍપનો પ્રતિસાદ તપાસો; પ્રાપ્તકર્તા સુધી પહોંચવાની પુષ્ટિ નથી.</string>
+    <string name="futox_ig_status_result_rejected">સંપાદકે વિનંતી નકારી. કોઈ સ્વચાલિત પુનઃપ્રયાસ કે વૈકલ્પિક માર્ગ અજમાવવામાં આવ્યો નથી.</string>
+    <string name="futox_ig_status_result_unsupported">પસંદ કરેલો માર્ગ હવે સમર્થિત નથી. પેનલ ફરી ખોલો અને સુસંગતતા ચકાસો.</string>
+    <string name="futox_ig_status_result_invalid">મૂળ ફાઇલ અથવા તેને મોકલવાની પરવાનગી ચકાસી શકાઈ નહીં. જાતે ફરી પ્રયાસ કરતાં પહેલાં સ્ટિકર તપાસો.</string>
+    <string name="futox_ig_status_result_error">મોકલવાના પરિણામની પુષ્ટિ થઈ શકી નહીં. જાતે ફરી પ્રયાસ કરવાનું વિચારતાં પહેલાં ચેટ તપાસો.</string>
+    <string name="futox_ig_status_prepare_failed">મૂળ ફાઇલ મોકલવા માટે તૈયાર થઈ શકી નહીં. સંપાદકને કોઈ વિનંતી કરવામાં આવી નથી. સ્ટિકર તપાસો અને યોગ્ય હોય તો જાતે ફરી પ્રયાસ કરો.</string>
+</resources>

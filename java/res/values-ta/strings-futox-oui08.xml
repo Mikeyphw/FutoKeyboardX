@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">இந்தத் திருத்தியில் வரிசைகள் கிடைக்கவில்லை.</string>
+    <string name="futox_panel_retry">மீண்டும் முயல்</string>
+    <string name="futox_panel_results">வரிசைகள்: %1$d</string>
+    <string name="futox_panel_finish_search">வரிசைகளைச் செருக அல்லது நிர்வகிக்கத் தேடலை முடிக்கவும்.</string>
+    <string name="futox_panel_no_history">இந்தத் திருத்தியில் வரிசைகளின் புதிய பயன்பாடு பதிவு செய்யப்படாது.</string>
+    <string name="futox_panel_history_failed">செருகப்பட்டது, ஆனால் சமீபத்திய வரலாற்றைப் புதுப்பிக்க முடியவில்லை.</string>
+    <string name="futox_panel_empty">சேமித்த வரிசைகள் இல்லை. தொடங்க ஒன்றை உருவாக்கவும்.</string>
+    <string name="futox_panel_insert">வரிசையைச் செருகு</string>
+    <string name="futox_panel_clear_confirm">சமீபத்திய வரிசை வரலாற்றை அழிக்கவா? சேமித்த வரிசைகளும் பிடித்தவையும் தக்கவைக்கப்படும்.</string>
+    <string name="futox_panel_clear_search">வரிசைத் தேடலை அழி</string>
+</resources>

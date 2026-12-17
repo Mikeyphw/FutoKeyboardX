@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">ಟ್ಯಾಗ್‌ಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ)</string>
+    <string name="futox_sticker_sort">ವಿಂಗಡಿಸಿ</string>
+    <string name="futox_sticker_order_default">ಮೂಲ ಕ್ರಮ</string>
+    <string name="futox_sticker_order_size">ಫೈಲ್ ಗಾತ್ರ</string>
+    <string name="futox_sticker_order_format">ಸ್ವರೂಪ</string>
+    <string name="futox_sticker_send">ಚಿತ್ರ ಕಳುಹಿಸಿ</string>
+    <string name="futox_sticker_editor_accepted">ಸಂಪಾದಕ ಚಿತ್ರವನ್ನು ಸ್ವೀಕರಿಸಿದೆ; ತಲುಪಿರುವುದು ಖಚಿತವಾಗಿಲ್ಲ.</string>
+    <string name="futox_sticker_editor_unconfirmed">ಸಂಪಾದಕ ತಲುಪಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಲ್ಲ.</string>
+    <string name="futox_sticker_unsupported">ಈ ಸಂಪಾದಕ ಅಥವಾ ಸ್ವರೂಪ ಸ್ಥಿರ ಚಿತ್ರಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ.</string>
+    <string name="futox_sticker_pack_delete">ಸಂಗ್ರಹ ತೆಗೆದುಹಾಕಬೇಕೇ? ಮೂಲ ಸ್ಟಿಕ್ಕರ್‌ಗಳು ಮತ್ತು ಅನುಕ್ರಮಗಳು ಉಳಿಯುತ್ತವೆ.</string>
+</resources>

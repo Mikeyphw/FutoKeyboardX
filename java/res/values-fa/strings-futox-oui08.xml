@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_panel_unavailable">دنباله‌ها در این ویرایشگر در دسترس نیستند.</string>
+    <string name="futox_panel_retry">تلاش مجدد</string>
+    <string name="futox_panel_results">دنباله‌ها: %1$d</string>
+    <string name="futox_panel_finish_search">برای درج یا مدیریت دنباله‌ها، جستجو را پایان دهید.</string>
+    <string name="futox_panel_no_history">استفاده جدید از دنباله‌ها در این ویرایشگر ثبت نمی‌شود.</string>
+    <string name="futox_panel_history_failed">درج شد، اما به‌روزرسانی سابقه اخیر ممکن نبود.</string>
+    <string name="futox_panel_empty">دنباله ذخیره‌شده‌ای وجود ندارد. برای شروع یکی ایجاد کنید.</string>
+    <string name="futox_panel_insert">درج دنباله</string>
+    <string name="futox_panel_clear_confirm">سابقه دنباله‌های اخیر پاک شود؟ دنباله‌های ذخیره‌شده و علاقه‌مندی‌ها حفظ می‌شوند.</string>
+    <string name="futox_panel_clear_search">پاک کردن جستجوی دنباله‌ها</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_details">Upplýsingar um límmiða</string>
+    <string name="futox_sticker_selected">Valið: %1$d</string>
+    <string name="futox_sticker_select">Velja límmiða</string>
+    <string name="futox_sticker_select_all">Velja sýnileg atriði</string>
+    <string name="futox_sticker_batch_actions">Aðgerðir fyrir val</string>
+    <string name="futox_sticker_batch_favorite">Bæta við eftirlæti</string>
+    <string name="futox_sticker_batch_unfavorite">Fjarlægja úr eftirlæti</string>
+    <string name="futox_sticker_batch_add">Bæta við safn</string>
+    <string name="futox_sticker_batch_remove">Fjarlægja úr þessu safni</string>
+    <string name="futox_sticker_batch_remove_confirm">Fjarlægja valin atriði úr þessu safni? Frumritin haldast. Valið: %1$d.</string>
+    <string name="futox_sticker_batch_delete_confirm">Eyða völdum frumritum og lýsigögnum þeirra varanlega? Límmiðum er eytt einum í einu og ekki er hægt að afturkalla eyðinguna. Valið: %1$d.</string>
+    <string name="futox_sticker_batch_partial">Framvinda eyðingar: %1$d / %2$d. Opnaðu safnið aftur til að athuga límmiða sem eftir eru.</string>
+    <string name="futox_sticker_play">Spila hreyfimynd</string>
+    <string name="futox_sticker_stop">Stöðva forskoðun</string>
+    <string name="futox_sticker_animation_unavailable">Forskoðun hreyfimynda er ekki tiltæk á þessu tæki.</string>
+    <string name="futox_sticker_media_info">%1$s · \u2066%2$d × %3$d\u2069 · Bæti: %4$d · Rammar: %5$d</string>
+    <string name="futox_sticker_pack_count">Límmiðar: %1$d</string>
+</resources>

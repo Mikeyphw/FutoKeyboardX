@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending a reviewed translation. -->
+    <string name="futox_backup_title">Backup ng koleksyon</string>
+    <string name="futox_backup_warning">Ang mga backup ay naglalaman ng mga pribadong sticker at naka-save na sequence sa isang hindi naka-encrypt na file. Hindi kasama ang kasaysayan ng paggamit, mga pahintulot ng tatanggap at mga kredensyal sa pag-login. Pumili ng pinagkakatiwalaang destinasyon.</string>
+    <string name="futox_backup_cleanup">Linisin ang mga nawawalang sanggunian</string>
+    <string name="futox_backup_cleanup_confirm">Alisin ang mga sanggunian sa nawawalang item at mga pansamantalang file ng iniwang backup? Hindi mabubura ang kasalukuyang media at mga sequence.</string>
+    <string name="futox_backup_done">Nakumpleto ang operasyon</string>
+    <string name="futox_backup_working">Sinusuri o inililipat ang mga koleksyon…</string>
+    <string name="futox_backup_failed">Hindi natapos ang operasyon. Pinananatili ang kasalukuyang data; maaaring mag-iwan ng mga sticker na walang pangkat ang nabigong pag-restore. Suriin ang file at ikaw mismo ang magsimulang sumubok muli.</string>
+    <string name="futox_backup_counts">Mga koleksyon: %1$d · Mga sequence: %2$d · Mga sticker: %3$d · Mga byte ng orihinal na media: %4$d</string>
+    <string name="futox_backup_restore_confirm">Isama ang mga nasuring koleksiyong ito sa library? Hindi kailanman papatungan ang kasalukuyang mga tala; tatanggihan ang mga salungatan.</string>
+</resources>

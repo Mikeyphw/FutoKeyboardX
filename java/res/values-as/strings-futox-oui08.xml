@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">এই সম্পাদকৰ বাবে ক্ৰম উপলব্ধ নহয়।</string>
+    <string name="futox_panel_retry">পুনৰ চেষ্টা কৰক</string>
+    <string name="futox_panel_results">ক্ৰম: %1$d</string>
+    <string name="futox_panel_finish_search">ক্ৰম সন্নিৱেশ বা পৰিচালনা কৰিবলৈ সন্ধান শেষ কৰক।</string>
+    <string name="futox_panel_no_history">এই সম্পাদকত ক্ৰমৰ নতুন ব্যৱহাৰ ৰেকৰ্ড কৰা নহয়।</string>
+    <string name="futox_panel_history_failed">সন্নিৱেশ কৰা হ’ল, কিন্তু শেহতীয়া ইতিহাস আপডেট কৰিব পৰা নগ’ল।</string>
+    <string name="futox_panel_empty">সংৰক্ষিত ক্ৰম নাই। আৰম্ভ কৰিবলৈ এটা সৃষ্টি কৰক।</string>
+    <string name="futox_panel_insert">ক্ৰম সন্নিৱেশ কৰক</string>
+    <string name="futox_panel_clear_confirm">শেহতীয়া ক্ৰমৰ ইতিহাস মচিবনে? সাঁচি থোৱা ক্ৰম আৰু প্ৰিয়সমূহ ৰখা হ’ব।</string>
+    <string name="futox_panel_clear_search">ক্ৰমৰ সন্ধান মচক</string>
+</resources>

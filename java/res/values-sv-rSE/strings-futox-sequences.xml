@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">Sekvenser</string>
+    <string name="futox_seq_collections">Samlingar</string>
+    <string name="futox_seq_favorites">Favoriter</string>
+    <string name="futox_seq_all">Alla</string>
+    <string name="futox_seq_new">Ny</string>
+    <string name="futox_seq_duplicate">Duplicera</string>
+    <string name="futox_seq_move">Flytta</string>
+    <string name="futox_seq_label">Etikett</string>
+    <string name="futox_seq_text">Text</string>
+    <string name="futox_seq_share">Dela</string>
+    <string name="futox_seq_export">Exportera</string>
+    <string name="futox_seq_manage">Hantera</string>
+</resources>

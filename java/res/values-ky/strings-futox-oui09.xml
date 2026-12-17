@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_sticker_panel_clear">Издөөнү тазалоо</string>
+    <string name="futox_sticker_panel_done">Даяр</string>
+    <string name="futox_sticker_panel_back">Чаптамаларга кайтуу</string>
+    <string name="futox_sticker_panel_finish_search">Чаптамаларды көрүү, жөнөтүү же башкаруу үчүн издөөнү аяктаңыз.</string>
+    <string name="futox_sticker_panel_no_editor">Чаптамаларды караңыз. Жеткирүү үчүн ылайыктуу редактор жок.</string>
+    <string name="futox_sticker_panel_count">Чаптамалар: %1$d</string>
+    <string name="futox_sticker_panel_empty">Азырынча чаптама жок. Баштоо үчүн сүрөт импорттоңуз.</string>
+    <string name="futox_sticker_panel_preview">Чаптаманы алдын ала көрүү</string>
+    <string name="futox_sticker_panel_animated">Кыймылдуу</string>
+    <string name="futox_sticker_panel_standard_ready">Стандарттык сүрөт киргизүү жеткиликтүү</string>
+    <string name="futox_sticker_panel_standard_unavailable">Стандарттык сүрөт киргизүү жеткиликсиз</string>
+    <string name="futox_sticker_panel_native_ready">Instagram нативдик жолу жеткиликтүү</string>
+    <string name="futox_sticker_panel_native_unavailable">Instagram нативдик жолу жеткиликсиз</string>
+    <string name="futox_sticker_panel_native_note">Редактордун кабыл алышы иштетүүнү гана билдирет, алуучуга жеткирилгенин ырастабайт.</string>
+    <string name="futox_sticker_panel_native_send">Instagram нативдик жолу менен жөнөтүү</string>
+    <string name="futox_sticker_panel_stop">Анимацияны токтотуу</string>
+    <string name="futox_sticker_panel_play">Анимацияны ойнотуу</string>
+</resources>

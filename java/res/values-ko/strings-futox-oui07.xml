@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_backup_storage_title">비공개 라이브러리 저장공간</string>
+    <string name="futox_backup_overview_loading">라이브러리 저장공간 읽는 중…</string>
+    <string name="futox_backup_overview_unavailable">저장공간 개요를 사용할 수 없습니다. 새로고침하여 다시 시도하세요.</string>
+    <string name="futox_backup_refresh">저장공간 개요 새로고침</string>
+    <string name="futox_backup_transfer_title">백업 및 복원</string>
+    <string name="futox_backup_maintenance_title">저장공간 관리</string>
+    <string name="futox_backup_summary_counts">컬렉션: %1$d · 시퀀스: %2$d · 스티커: %3$d</string>
+    <string name="futox_backup_summary_bytes">원본 미디어: %1$s</string>
+    <string name="futox_backup_byte_limit">미디어 용량: %1$s / %2$s</string>
+    <string name="futox_backup_item_limit">스티커 용량: %1$d / %2$d</string>
+    <string name="futox_backup_storage_scope">스티커 원본 미디어만 해당합니다. 앱 전체 저장공간 또는 기기의 여유 공간이 아닙니다.</string>
+    <string name="futox_backup_missing_counts">누락된 참조: %1$d · 연결되지 않은 메타데이터: %2$d · 누락된 최근 기록: %3$d</string>
+    <string name="futox_backup_restore_action">백업 복원</string>
+    <string name="futox_backup_review_title">검증된 백업 검토</string>
+    <string name="futox_backup_archive_contents">아카이브 내용</string>
+    <string name="futox_backup_review_new">새 컬렉션: %1$d · 새 시퀀스: %2$d · 새 스티커: %3$d</string>
+    <string name="futox_backup_review_existing">이미 저장된 스티커: %1$d</string>
+    <string name="futox_backup_review_bytes">추가 원본 미디어: %1$s</string>
+    <string name="futox_backup_review_notice">복원은 검증된 아카이브를 병합하며 기존 레코드를 덮어쓰지 않습니다. 로컬 라이브러리가 변경되면 백업을 다시 선택하고 검토하세요.</string>
+    <string name="futox_backup_preparing">비공개 아카이브 준비 및 검증 중…</string>
+    <string name="futox_backup_writing">선택한 문서에 백업을 쓰는 중…</string>
+    <string name="futox_backup_verifying">선택한 아카이브 읽기 및 검증 중…</string>
+    <string name="futox_backup_restoring">검증된 컬렉션 복원 중…</string>
+    <string name="futox_backup_cleaning">누락된 참조와 남겨진 임시 파일 정리 중…</string>
+    <string name="futox_backup_discarding">임시 비공개 아카이브 삭제 중…</string>
+    <string name="futox_backup_busy_notice">작업이 완료될 때까지 이 화면을 벗어나지 마세요. 기기를 잠그면 접근 권한이 취소됩니다.</string>
+    <string name="futox_backup_transfer">기록됨: %1$s / %2$s</string>
+    <string name="futox_backup_export_done">선택한 문서에 백업을 기록했습니다.</string>
+    <string name="futox_backup_export_uncertain">백업이 확인되지 않았습니다. 선택한 문서가 불완전할 수 있습니다. 문서 제공자를 통해 확인하거나 제거하세요.</string>
+    <string name="futox_backup_restore_uncertain">복원이 확인되지 않았습니다. 기존 데이터는 덮어쓰지 않지만 컬렉션에 속하지 않은 새 스티커가 남을 수 있습니다. 다시 시도하기 전에 아카이브를 검토하세요.</string>
+</resources>

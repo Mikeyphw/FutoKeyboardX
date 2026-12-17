@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Tags (comma separated)</string>
+    <string name="futox_sticker_sort">Sort</string>
+    <string name="futox_sticker_order_default">Original order</string>
+    <string name="futox_sticker_order_size">File size</string>
+    <string name="futox_sticker_order_format">Format</string>
+    <string name="futox_sticker_send">Send image</string>
+    <string name="futox_sticker_editor_accepted">Accepted by the editor. Recipient delivery is not confirmed.</string>
+    <string name="futox_sticker_editor_unconfirmed">Image delivery was not confirmed by the editor.</string>
+    <string name="futox_sticker_unsupported">This editor or image format does not support static image insertion.</string>
+    <string name="futox_sticker_pack_delete">Remove this collection? The original stickers and emoji sequences will remain.</string>
+</resources>

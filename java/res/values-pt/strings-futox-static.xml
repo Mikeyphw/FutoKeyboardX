@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_sticker_tags">Etiquetas (separadas por vírgulas)</string>
+    <string name="futox_sticker_sort">Ordenar</string>
+    <string name="futox_sticker_order_default">Ordem original</string>
+    <string name="futox_sticker_order_size">Tamanho do arquivo</string>
+    <string name="futox_sticker_order_format">Formato</string>
+    <string name="futox_sticker_send">Enviar imagem</string>
+    <string name="futox_sticker_editor_accepted">Aceita pelo editor. A entrega ao destinatário não foi confirmada.</string>
+    <string name="futox_sticker_editor_unconfirmed">O envio da imagem não foi confirmado pelo editor.</string>
+    <string name="futox_sticker_unsupported">Este editor ou formato de imagem não aceita a inserção de imagens estáticas.</string>
+    <string name="futox_sticker_pack_delete">Remover esta coleção? As figurinhas originais e as sequências de emojis serão mantidas.</string>
+</resources>

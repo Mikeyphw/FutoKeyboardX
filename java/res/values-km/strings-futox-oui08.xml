@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_panel_unavailable">លំដាប់មិនអាចប្រើបានសម្រាប់កម្មវិធីកែសម្រួលនេះទេ។</string>
+    <string name="futox_panel_retry">ព្យាយាមម្តងទៀត</string>
+    <string name="futox_panel_results">លំដាប់៖ %1$d</string>
+    <string name="futox_panel_finish_search">បញ្ចប់ការស្វែងរកដើម្បីបញ្ចូល ឬគ្រប់គ្រងលំដាប់។</string>
+    <string name="futox_panel_no_history">ការប្រើលំដាប់ថ្មីមិនត្រូវបានកត់ត្រាក្នុងកម្មវិធីកែសម្រួលនេះទេ។</string>
+    <string name="futox_panel_history_failed">បានបញ្ចូល ប៉ុន្តែមិនអាចធ្វើបច្ចុប្បន្នភាពប្រវត្តិថ្មីៗបានទេ។</string>
+    <string name="futox_panel_empty">គ្មានលំដាប់ដែលបានរក្សាទុក។ បង្កើតមួយដើម្បីចាប់ផ្តើម។</string>
+    <string name="futox_panel_insert">បញ្ចូលលំដាប់</string>
+    <string name="futox_panel_clear_confirm">សម្អាតប្រវត្តិលំដាប់ថ្មីៗឬ? លំដាប់ដែលបានរក្សាទុក និងធាតុដែលពេញចិត្តនឹងនៅដដែល។</string>
+    <string name="futox_panel_clear_search">សម្អាតការស្វែងរកលំដាប់</string>
+</resources>

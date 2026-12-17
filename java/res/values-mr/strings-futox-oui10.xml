@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English fallback pending reviewed localization. -->
+    <string name="futox_ig_status_title">Instagram एकत्रीकरण</string>
+    <string name="futox_ig_status_hide">एकत्रीकरणाचे तपशील लपवा</string>
+    <string name="futox_ig_status_details">एकत्रीकरणाचे तपशील</string>
+    <string name="futox_ig_status_reviewed_version">पुनरावलोकन केलेली Instagram आवृत्ती: %1$s</string>
+    <string name="futox_ig_status_requirements">नेटिव्ह पाठवण्यासाठी Android 13 किंवा पुढील आवृत्ती, पुनरावलोकन केलेले बिल्ड आणि HookLab एकत्रीकरण सक्षम असलेला पात्र थेट संदेश संपादक आवश्यक आहे. कोणत्याही बदलानंतर त्या चॅटमध्ये स्टिकर पॅनल पुन्हा उघडा.</string>
+    <string name="futox_ig_status_no_fallback">मानक आणि नेटिव्ह वितरण एकमेकांपासून स्वतंत्र आहेत. आपोआप पुन्हा प्रयत्न केला जात नाही किंवा दुसऱ्या पद्धतीवर स्विच केले जात नाही.</string>
+    <string name="futox_ig_status_not_instagram">सक्रिय संपादक Instagram नाही.</string>
+    <string name="futox_ig_status_api">नेटिव्ह वितरणासाठी Android 13 किंवा त्यानंतरची आवृत्ती आवश्यक आहे.</string>
+    <string name="futox_ig_status_not_advertised">या संपादकाने नेटिव्ह स्टिकर समर्थन जाहीर केलेले नाही. सहयोगी एकत्रीकरण तपासा आणि पात्र DM मध्ये पॅनेल पुन्हा उघडा.</string>
+    <string name="futox_ig_status_invalid_session">नेटिव्ह संपादक सत्र गहाळ किंवा अवैध आहे. सध्याच्या DM मध्ये पॅनेल पुन्हा उघडा.</string>
+    <string name="futox_ig_status_build">स्थापित बिल्डची पुनरावलोकन केलेल्या Instagram बिल्डशी पडताळणी झाली नाही. नेटिव्ह वितरण अक्षम राहील.</string>
+    <string name="futox_ig_status_stale">संपादक सत्र बदलले आहे किंवा कालबाह्य झाले आहे. सध्याच्या चॅटमध्ये स्टिकर पॅनेल पुन्हा उघडा.</string>
+    <string name="futox_ig_status_ready">नेटिव्ह संपादकाची क्षमता सत्यापित झाली. वितरणाचे पुनरावलोकन करण्यासाठी पात्र मूळ फाइल निवडा.</string>
+    <string name="futox_ig_status_media_animated">नेटिव्ह वितरण ॲनिमेटेड मूळ फाइल्सना समर्थन देत नाही. स्थिर PNG किंवा WebP निवडा.</string>
+    <string name="futox_ig_status_media_format">नेटिव्ह वितरणासाठी मूळ स्थिर PNG किंवा WebP आवश्यक आहे.</string>
+    <string name="futox_ig_status_media_size">ही मूळ फाइल नेटिव्ह मार्गाच्या 8 MiB मर्यादेपेक्षा मोठी आहे.</string>
+    <string name="futox_ig_status_media_dimensions">ही मूळ फाइल नेटिव्ह मार्गाच्या प्रत्येक बाजूसाठी 2048 पिक्सेलच्या मर्यादेपेक्षा मोठी आहे.</string>
+    <string name="futox_ig_status_media_ready">मूळ स्वरूप, परिमाणे आणि आकार नेटिव्ह मार्गाच्या मर्यादांमध्ये आहेत.</string>
+    <string name="futox_ig_status_standard_editor">पात्र संपादक उपलब्ध नाही. शोध पूर्ण करा किंवा मजकूर क्षेत्रात पॅनेल पुन्हा उघडा.</string>
+    <string name="futox_ig_status_standard_api">मानक प्रतिमा समाविष्ट करण्यासाठी Android 7.1 किंवा त्यानंतरची आवृत्ती आवश्यक आहे.</string>
+    <string name="futox_ig_status_standard_format">मानक प्रतिमा समावेशासाठी या मूळ स्वरूपाला समर्थन नाही.</string>
+    <string name="futox_ig_status_standard_profile">हे संपादक प्रोफाइल ॲनिमेशन किंवा GIF समावेशाला समर्थन देत नाही.</string>
+    <string name="futox_ig_status_standard_exact">या संपादकाने मूळ ॲनिमेटेड प्रतिमेचा MIME प्रकार स्पष्टपणे जाहीर करणे आवश्यक आहे.</string>
+    <string name="futox_ig_status_standard_mime">या संपादकाने मूळ प्रतिमेच्या MIME प्रकाराचे समर्थन जाहीर केलेले नाही.</string>
+    <string name="futox_ig_status_result_native_accepted">संपादकाने नेटिव्ह विनंती प्रक्रियेसाठी स्वीकारली आहे. सहयोगी ॲपचा प्रतिसाद तपासा; प्राप्तकर्त्यापर्यंत पोहोचल्याची पुष्टी झालेली नाही.</string>
+    <string name="futox_ig_status_result_rejected">संपादकाने विनंती नाकारली. कोणताही स्वयंचलित पुनर्प्रयत्न किंवा पर्यायी मार्ग वापरला नाही.</string>
+    <string name="futox_ig_status_result_unsupported">निवडलेल्या मार्गाला आता समर्थन नाही. पॅनेल पुन्हा उघडा आणि सुसंगतता तपासा.</string>
+    <string name="futox_ig_status_result_invalid">मूळ फाइल किंवा ती पाठवण्याची परवानगी पडताळता आली नाही. स्वतः पुढील प्रयत्न करण्यापूर्वी स्टिकर तपासा.</string>
+    <string name="futox_ig_status_result_error">पाठवण्याच्या परिणामाची पुष्टी करता आली नाही. स्वतः आणखी एक प्रयत्न करण्याचा विचार करण्यापूर्वी चॅट तपासा.</string>
+    <string name="futox_ig_status_prepare_failed">मूळ फाइल पाठवण्यासाठी तयार करता आली नाही. संपादकाला कोणतीही विनंती केली नाही. स्टिकर तपासा आणि योग्य असल्यास स्वतः पुन्हा प्रयत्न करा.</string>
+</resources>

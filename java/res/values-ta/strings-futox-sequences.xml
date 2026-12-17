@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="futox_seq_title">வரிசைகள்</string>
+    <string name="futox_seq_collections">தொகுப்புகள்</string>
+    <string name="futox_seq_favorites">பிடித்தவை</string>
+    <string name="futox_seq_all">அனைத்தும்</string>
+    <string name="futox_seq_new">புதியது</string>
+    <string name="futox_seq_duplicate">நகலெடு</string>
+    <string name="futox_seq_move">நகர்த்து</string>
+    <string name="futox_seq_label">லேபிள்</string>
+    <string name="futox_seq_text">உரை</string>
+    <string name="futox_seq_share">பகிர்</string>
+    <string name="futox_seq_export">ஏற்றுமதி செய்</string>
+    <string name="futox_seq_manage">நிர்வகி</string>
+</resources>
