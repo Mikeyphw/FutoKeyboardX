@@ -484,44 +484,60 @@ class CollectionReturnNavigationTest {
     }
 
     @Test fun stickerManagerAnimationLifecycle() {
-        val short = animationFixture(100)
+        val short = animationFixture(300)
         val long = animationFixture(100, cycles = 12) // 24 real frames, 24 seconds: longer than the hard playback deadline
         val records = mutableListOf<StickerRecord>()
         fun import(bytes: ByteArray): StickerRecord = StickerLibrary.importSticker(context, bytes.inputStream(), "image/gif", { true }).also {
             check(!it.duplicate); records.add(it.record)
         }.record
-        fun play() = node(By.text(context.getString(R.string.futox_sticker_play)).enabled(true)).click()
-        fun running(scenario: ActivityScenario<StickerManagerActivity>): Animatable {
+        fun play() {
+            val owner = appAction(R.string.futox_sticker_play)
+            check(owner.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        }
+        fun activityRoot(scenario: ActivityScenario<StickerManagerActivity>): View {
+            var value: View? = null
+            scenario.onActivity { value = it.window.decorView }
+            return requireNotNull(value)
+        }
+        fun running(root: View): Animatable {
             var found: Animatable? = null
-            waitPlayback { scenario.onActivity { activity -> found = findAnimation(activity.window.decorView)?.takeIf { it.isRunning } }; found != null }
+            // ActivityScenario.onActivity and UiAutomator click can wait for idle
+            // until a finite drawable has already completed. Observe the live view
+            // on the main thread without an idle barrier.
+            waitPlayback {
+                instrumentation.runOnMainSync { found = findAnimation(root)?.takeIf { it.isRunning } }
+                found != null
+            }
             return requireNotNull(found)
         }
-        fun stopped(scenario: ActivityScenario<StickerManagerActivity>, record: StickerRecord, previous: Animatable, timeout: Long = 10_000L) {
+        fun stopped(root: View, record: StickerRecord, previous: Animatable, timeout: Long = 10_000L) {
             waitPlayback(timeout) {
                 var released = false
-                scenario.onActivity { activity -> released = !previous.isRunning && findAnimation(activity.window.decorView) == null }
+                instrumentation.runOnMainSync { released = !previous.isRunning && findAnimation(root) == null }
                 released && !LocalStickers.playbackRequests.hasRequest(record.id)
             }
         }
         try {
             val fast = import(short)
             ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java).putExtra("sticker_record", fast.id)).use { scenario ->
-                play(); val animation = running(scenario)
-                stopped(scenario, fast, animation, 7000L) // natural completion, not the 15-second timer
+                val root = activityRoot(scenario)
+                play(); val animation = running(root)
+                stopped(root, fast, animation, 9000L) // natural completion, not the 15-second timer
                 check(LocalStickers.get(context).read(fast) { it.readBytes() }.contentEquals(short))
             }
             val slow = import(long)
             ActivityScenario.launch<StickerManagerActivity>(privateActivityIntent(StickerManagerActivity::class.java).putExtra("sticker_record", slow.id)).use { scenario ->
-                play(); val first = running(scenario)
-                node(By.text(context.getString(R.string.futox_sticker_stop)).enabled(true)).click()
-                stopped(scenario, slow, first)
-                play(); val second = running(scenario); check(first !== second)
+                val root = activityRoot(scenario)
+                play(); val first = running(root)
+                check(appAction(R.string.futox_sticker_stop).performAction(AccessibilityNodeInfo.ACTION_CLICK))
+                stopped(root, slow, first)
+                play(); val second = running(root); check(first !== second)
                 scenario.moveToState(Lifecycle.State.STARTED)
-                stopped(scenario, slow, second)
+                stopped(root, slow, second)
                 scenario.moveToState(Lifecycle.State.RESUMED)
                 val started = android.os.SystemClock.uptimeMillis()
-                play(); val timed = running(scenario)
-                stopped(scenario, slow, timed, StickerAnimationPlan.MAX_PLAYBACK_MS + 4000L)
+                play(); val timed = running(root)
+                stopped(root, slow, timed, StickerAnimationPlan.MAX_PLAYBACK_MS + 4000L)
                 check(android.os.SystemClock.uptimeMillis() - started in 13_000L..19_000L)
                 check(LocalStickers.get(context).read(slow) { it.readBytes() }.contentEquals(long))
             }
@@ -550,8 +566,7 @@ class CollectionReturnNavigationTest {
                     return found
                 }
                 fun play(): Animatable {
-                    tap(imeAction(R.string.futox_sticker_panel_play))
-                    imeAction(R.string.futox_sticker_panel_stop)
+                    check(imeAction(R.string.futox_sticker_panel_play).performAction(AccessibilityNodeInfo.ACTION_CLICK))
                     var found: Animatable? = null
                     waitPlayback {
                         instrumentation.runOnMainSync {
@@ -560,6 +575,7 @@ class CollectionReturnNavigationTest {
                         found != null
                     }
                     check(LocalStickers.playbackRequests.hasRequest(record.id))
+                    imeAction(R.string.futox_sticker_panel_stop)
                     return requireNotNull(found)
                 }
                 fun stopped(previous: Animatable) {
@@ -1483,22 +1499,31 @@ class CollectionReturnNavigationTest {
     // This never scrolls or requests input/accessibility focus after navigation.
     private fun completeBackIfKeyboardDismissed(wasVisible: Boolean, detailTitle: Int) {
         val title = context.getString(detailTitle)
+        fun detailVisible() = windowNodes(AccessibilityWindowInfo.TYPE_APPLICATION).any {
+            it.viewIdResourceName?.substringAfterLast('/') == "FutoxCollectionTitle" &&
+                tree(it).any { child -> exactLabel(child, title) }
+        }
         val deadline = android.os.SystemClock.uptimeMillis() + 2500L
+        var retried = false
         do {
-            val detail = windowNodes(AccessibilityWindowInfo.TYPE_APPLICATION).any { exactLabel(it, title) }
-            if (!detail) return
-            if (wasVisible && windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).isEmpty()) {
+            if (!detailVisible()) {
+                android.os.SystemClock.sleep(150)
+                if (!detailVisible()) return
+            }
+            if (wasVisible && windowNodes(AccessibilityWindowInfo.TYPE_INPUT_METHOD).isEmpty() && !retried) {
                 check(device.pressBack())
-                return
+                retried = true
             }
             android.os.SystemClock.sleep(100)
         } while (android.os.SystemClock.uptimeMillis() < deadline)
-        // A restoration scenario targets the return transition, not the routing of
-        // the first Back event. Use the real visible screen navigation if it persisted.
-        val app = windowNodes(AccessibilityWindowInfo.TYPE_APPLICATION)
-        if (app.any { exactLabel(it, title) }) {
-            val back = appAction(R.string.action_keyboard_modes_go_back)
-            check(back.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        // Restoration cases exercise the visible screen's real return action if
+        // Back was consumed elsewhere. The dedicated hardware case stays strict.
+        if (detailVisible()) {
+            val back = labeledOwner(AccessibilityWindowInfo.TYPE_APPLICATION, "collection back", {
+                it.viewIdResourceName?.substringAfterLast('/') == "FutoxCollectionBack" &&
+                    exactLabel(it, context.getString(R.string.action_keyboard_modes_go_back))
+            })
+            tap(back)
         }
     }
 
@@ -1841,11 +1866,29 @@ class CollectionReturnNavigationTest {
         node.viewIdResourceName?.substringAfterLast('/') == "FutoxImeFilter_FAVORITES" &&
             (node.isSelected || (node.isCheckable && node.isChecked))
 
+    private fun awaitFavoritesSelected() {
+        val type = AccessibilityWindowInfo.TYPE_INPUT_METHOD
+        val deadline = android.os.SystemClock.uptimeMillis() + 10000L
+        var scrolled = false
+        do {
+            val nodes = windowNodes(type)
+            if (nodes.any(::favoriteSelected)) return
+            // A filtered result set can move the header offscreen. Inspect only
+            // the real grid; the selected state itself is still mandatory.
+            if (!scrolled && nodes.none { it.viewIdResourceName?.substringAfterLast('/') == "FutoxImeFilter_FAVORITES" }) {
+                val grid = nodes.filter { it.viewIdResourceName?.substringAfterLast('/') == "FutoxImeResults" }.singleOrNull()
+                if (grid != null) { grid.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD); scrolled = true }
+            }
+            android.os.SystemClock.sleep(100)
+        } while (android.os.SystemClock.uptimeMillis() < deadline)
+        imeNode { favoriteSelected(it) }
+    }
+
     private fun selectFavorites() {
         val owner = labeledOwner(AccessibilityWindowInfo.TYPE_INPUT_METHOD, "favorite filter",
             { it.viewIdResourceName?.substringAfterLast('/') == "FutoxImeFilter_FAVORITES" })
-        check(owner.performAction(AccessibilityNodeInfo.ACTION_CLICK))
-        imeNode { favoriteSelected(it) }
+        tap(owner)
+        awaitFavoritesSelected()
     }
     // Compose may expose the icon/text as a separate virtual child. Resolve only
     // the nearest enabled clickable owner in the same target package/window;
@@ -1878,6 +1921,10 @@ class CollectionReturnNavigationTest {
             if (owners.size == 1) {
                 val owner = owners.single()
                 if (owner.refresh() && state(owner)) return owner
+                // Compose virtual nodes may reject refresh during a layout change.
+                // Re-query the actual window and require the same unique owner.
+                val fresh = labeledOwners(type, matches).singleOrNull()
+                if (fresh != null && fresh == owner && state(fresh)) return fresh
             }
             // Structural diagnostics only: never emit a private record label or payload.
             val primaryTags = windowNodes(type).count { it.viewIdResourceName?.substringAfterLast('/') == "FutoxRecordPrimary" }
@@ -2013,8 +2060,21 @@ class CollectionReturnNavigationTest {
     }
 
     private fun assertTraversalPair(first: AccessibilityNodeInfo, next: AccessibilityNodeInfo) {
+        // Accessibility delegates may insert intermediate heading/text nodes.
+        // Verify actual directed platform links, not just source modifiers.
+        fun reaches(start: AccessibilityNodeInfo, target: AccessibilityNodeInfo, forward: Boolean): Boolean {
+            val seen = mutableSetOf<AccessibilityNodeInfo>()
+            var current: AccessibilityNodeInfo? = start
+            repeat(32) {
+                val node = current ?: return false
+                if (node == target) return true
+                if (node.windowId != start.windowId || !seen.add(node)) return false
+                current = if (forward) node.traversalBefore else node.traversalAfter
+            }
+            return false
+        }
         assertTrue("Platform traversal must order primary before its independent secondary action",
-            first.traversalBefore == next || next.traversalAfter == first)
+            reaches(first, next, true) || reaches(next, first, false))
     }
 
     private data class EditorSnapshot(val epoch: Long, val base: InputConnection?, val editor: EditorInfo?,
@@ -2074,7 +2134,7 @@ class CollectionReturnNavigationTest {
                 openAction(R.string.action_emoji_title)
                 tap(imeAction(R.string.futox_seq_title))
                 selectFavorites()
-                imeNode { favoriteSelected(it) }
+                awaitFavoritesSelected()
                 tap(imeAction(R.string.label_search_key))
                 searchWithRealKey(token)
                 val before = awaitEditor { it.privateConnection != null }
@@ -2084,7 +2144,7 @@ class CollectionReturnNavigationTest {
                 assertRevoked(requireNotNull(before.privateConnection))
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
                 tap(imeAction(R.string.label_done_key))
-                imeNode { favoriteSelected(it) }
+                awaitFavoritesSelected()
                 imeResult { it.isClickable && label(it).contains(record.label) }
                 check(hostText() == "recipient sentinel ")
             }
@@ -2118,7 +2178,7 @@ class CollectionReturnNavigationTest {
                 val after = awaitEditor { it.privateConnection == null }
                 check(after.epoch == before.epoch && after.base === before.base)
                 tap(imeAction(R.string.futox_sticker_panel_back))
-                imeNode { favoriteSelected(it) }
+                awaitFavoritesSelected()
                 tap(imeAction(R.string.settings_search_menu_title))
                 imeNode { it.isEditable && it.isFocused && it.text?.toString()?.equals(token + "a", true) == true }
                 check(hostText() == "recipient sentinel ")

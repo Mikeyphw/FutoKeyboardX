@@ -46,13 +46,19 @@ internal fun restoreCollectionRecord(state: CollectionRestoration, ids: List<Str
         if (state.pending !== request || !canRestore()) { state.consume(request); return@LaunchedEffect }
         // A zero-sized viewport or detached lazy child cannot leave a ticket armed indefinitely.
         withTimeoutOrNull(5000L) {
-            if (!isVisible(request.recordId, index)) scroll(index)
-            if (state.pending !== request || !canRestore()) return@withTimeoutOrNull
-            // A scroll request is not evidence that the correct lazy child has been laid out.
+            // The retained state may refer to a detached list while the new screen
+            // is mounting. Retry the actual current index, never a different record.
+            var lastScroll = 0L
             while (!isVisible(request.recordId, index)) {
-                withFrameNanos { }
                 if (state.pending !== request || !canRestore()) return@withTimeoutOrNull
+                val now = android.os.SystemClock.uptimeMillis()
+                if (now - lastScroll >= 250L) {
+                    scroll(index)
+                    lastScroll = now
+                }
+                withFrameNanos { }
             }
+            android.util.Log.i("FutoXCollectionScenario", "restoration stage=laid-out")
             ready = request
             while (state.pending === request && canRestore()) withFrameNanos { }
         }
@@ -85,6 +91,7 @@ internal fun Modifier.collectionRecordFocus(state: CollectionRestoration, ready:
                 }
             }
         }
+        android.util.Log.i("FutoXCollectionScenario", "restoration stage=focus acquired=$focused")
         state.consume(request)
     }
     // Keep the focus target stable after consuming a return ticket, including in touch mode.

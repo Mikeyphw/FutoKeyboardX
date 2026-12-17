@@ -138,6 +138,7 @@ internal fun CollectionPreviewSurface(modifier: Modifier = Modifier, content: @C
 internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enabled: Boolean = true,
                                   modifier: Modifier = Modifier, label: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val checked = selected
     val bg = if (selected && enabled) colors.secondaryContainer else colors.surface
     val fg = if (selected && enabled) colors.onSecondaryContainer else colors.onSurface
     val border = Color(CollectionContrast.foreground((if (selected) colors.primary else colors.outline).toArgb(), listOf(bg.toArgb()), 3.0))
@@ -147,7 +148,7 @@ internal fun CollectionFilterChip(selected: Boolean, onClick: () -> Unit, enable
     val limit = geometry?.let { (it.width - 2 * it.spacing).coerceIn(0f, 320f) } ?: 320f
     Surface(modifier = Modifier.widthIn(max = limit.dp), shape = MaterialTheme.shapes.small, color = bg, contentColor = fg,
         border = BorderStroke(if (selected) 2.dp else 1.dp, border)) {
-        Row(Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed).then(modifier).semantics { this.selected = selected }.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onValueChange = { onClick() })
+        Row(Modifier.heightIn(min = CollectionSpacing.target).collectionControlState(enabled, pressed).then(modifier).semantics { this.selected = checked }.toggleable(value = checked, enabled = enabled, role = Role.Checkbox, interactionSource = interaction, indication = androidx.compose.foundation.LocalIndication.current, onValueChange = { onClick() })
             .padding(horizontal = CollectionSpacing.medium, vertical = CollectionSpacing.small),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
             if (selected) Text("✓", Modifier.clearAndSetSemantics { })

@@ -358,7 +358,8 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('TYPE_INPUT_METHOD).isEmpty()', back)
         self.assertNotIn('requestFocus(', back)
         self.assertNotIn('ACTION_ACCESSIBILITY_FOCUS', back)
-        self.assertIn('appAction(R.string.action_keyboard_modes_go_back)', back)
+        self.assertIn('FutoxCollectionBack', back)
+        self.assertIn('R.string.action_keyboard_modes_go_back', back)
         screen = (uix / 'stickers/StickerManagerScreen.kt').read_text()
         self.assertIn('if (catalog == null) CollectionStatus', screen)
         self.assertIn('else LazyVerticalGrid(', screen)
@@ -379,6 +380,23 @@ class CollectionInstrumentationTests(unittest.TestCase):
         self.assertIn('phase-log.txt', isolated)
         self.assertIn('FutoXCollectionScenario:I', isolated)
         self.assertIn('FutoXPlayback:I', isolated)
+
+    def test_hf22_hf08_visible_return_and_live_playback(self):
+        uix = ROOT / 'java/src/org/futo/inputmethod/latin/uix'
+        screens = (uix / 'collections/ui/CollectionUi.kt').read_text()
+        for token in ('FutoxCollectionBack', 'FutoxCollectionTitle', 'contentDescription = backLabel'):
+            self.assertIn(token, screens)
+        panel = (uix / 'actions/StickerAction.kt').read_text()
+        self.assertIn('FutoxStickerDetailTitle', panel)
+        self.assertIn('key(record?.id)', panel)
+        self.assertIn('if (record == null) item(key = "toolbar"', panel)
+        test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()
+        self.assertIn('instrumentation.runOnMainSync { found = findAnimation(root)?.takeIf { it.isRunning } }', test)
+        self.assertIn('reaches(first, next, true) || reaches(next, first, false)', test)
+        self.assertIn('awaitFavoritesSelected()', test)
+        isolated = (ROOT / 'futox/sync/collection_isolated.py').read_text()
+        self.assertIn('command("shell", "logcat", "-d", "-s",', isolated)
+        self.assertIn('diagnostic.stdout.splitlines()[-200:]', isolated)
 
     def test_labeled_action_owner_preserves_scope_and_real_focus(self):
         test = (ROOT / 'tests/src/org/futo/inputmethod/latin/uix/collections/CollectionReturnNavigationTest.kt').read_text()

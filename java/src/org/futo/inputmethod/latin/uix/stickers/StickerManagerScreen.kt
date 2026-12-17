@@ -214,7 +214,7 @@ internal fun StickerManagerScreen(
                     }
                     items(rows, key = { "sticker-${it.id}" }) { record ->
                         StickerManagerCard(record, catalog?.details(record.id) ?: StickerDetails(), enabled,
-                            selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(220f).dp,
+                            selectedIds.isNotEmpty(), record.id in selectedIds, geometry.previewEdge(minOf(220f, geometry.height * 0.35f)).dp,
                             restoration, ready, authorized, { onRecord(record) }, { onSelect(record) }, { onMenu(record) }, { onFavorite(record) })
                     }
                 }

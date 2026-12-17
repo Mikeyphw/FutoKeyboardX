@@ -242,10 +242,11 @@ def run(evidence, attempt, *, command=direct.adb, sleep=time.sleep):
         # Keep bounded, structural-only diagnostics per case, including timeouts.
         # The global emulator log can roll over before the campaign finishes.
         try:
-            diagnostic = command("shell", "logcat", "-d", "-t", "200", "-s",
+            diagnostic = command("shell", "logcat", "-d", "-s",
                                  "FutoXCollectionScenario:I", "FutoXPlayback:I", "*:S", timeout=10)
             if diagnostic.returncode == 0:
-                (case / "phase-log.txt").write_text(diagnostic.stdout, encoding="utf-8")
+                lines = diagnostic.stdout.splitlines()[-200:]
+                (case / "phase-log.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
         except (OSError, subprocess.TimeoutExpired):
             pass  # Diagnostic capture never changes the case outcome.
         results.append(record)

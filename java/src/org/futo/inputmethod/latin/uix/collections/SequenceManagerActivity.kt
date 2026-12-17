@@ -195,8 +195,10 @@ open class SequenceManagerActivity : PrivateCollectionActivity() {
 
     private fun cancelPrompt(expected: SequencePrompt) {
         if (prompt === expected) {
+            // Refresh before exposing the browse composition so its return ticket
+            // cannot be consumed against a stale roster.
+            safely { updateLibrary(store.library()) }
             prompt = null
-            safely { showLibrary() }
         }
     }
 

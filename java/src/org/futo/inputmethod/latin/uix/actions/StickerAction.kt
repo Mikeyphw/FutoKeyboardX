@@ -50,6 +50,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -362,6 +363,20 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     }
                 }
             }
+            if (record != null) {
+                val detailTitle = data?.details(record.id)?.label.orEmpty().ifBlank { stickerDescription(record) }
+                Row(Modifier.fillMaxWidth().heightIn(max = geometry.headingLimit.dp).verticalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    CollectionTextButton(enabled = !busy, onClick = {
+                        if (!busy && !searchActive() && selected == record && canRestore()) {
+                            LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.request(record.id); selected = null
+                        }
+                    }) { Text(stringResource(R.string.futox_sticker_panel_back)) }
+                    Text(detailTitle, Modifier.weight(1f).semantics {
+                        heading(); testTag = "FutoxStickerDetailTitle"; testTagsAsResourceId = true
+                    }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
             // An empty provisional catalog would clamp a retained lazy position to the headers.
             if (data == null) {
                 Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(8.dp)) {
@@ -370,15 +385,15 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         CollectionTextButton(onClick = { if (authorized() && !busy) revision++ }, enabled = !busy) { Text(stringResource(R.string.futox_panel_retry)) }
                     } else CircularProgressIndicator(Modifier.size(20.dp))
                 }
-            } else LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f).semantics {
+            } else key(record?.id) { LazyVerticalGrid(columns = GridCells.Adaptive(geometry.gridCell(104f).dp), state = gridState, modifier = Modifier.fillMaxWidth().weight(1f).semantics {
                     testTag = "FutoxImeResults"; testTagsAsResourceId = true
                 },
                 contentPadding = PaddingValues(geometry.spacing.dp), horizontalArrangement = Arrangement.spacedBy(geometry.spacing.dp),
                 verticalArrangement = Arrangement.spacedBy(geometry.spacing.dp)) {
-                item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {
+                if (record == null) item(key = "toolbar", span = { GridItemSpan(maxLineSpan) }) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
-                        if (record != null) item { CollectionTextButton(enabled = !busy, onClick = { if (!busy && !searchActive() && selected == record && canRestore()) { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.request(record.id); selected = null } }) {
-                            Text(stringResource(R.string.futox_sticker_panel_back)) } }
+                        item { CollectionTextButton(enabled = enabled, onClick = { if (authorized() && !busy && !searchActive()) { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.clear(); searchGeneration++; editingSearch = true; selected = null } }) {
+                            Text(stringResource(R.string.settings_search_menu_title)) } }
                         item { CollectionTextButton(enabled = enabled, onClick = {
                             if (authorized() && !busy && !searchActive() && (target == null || manager.isStickerTargetCurrent(target))) {
                                 LocalStickers.playbackRequests.stopOwner(parentOpen)
@@ -387,14 +402,12 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                             }
                         }) { Text(stringResource(R.string.resource_importer_import_button)) } }
                         item { CollectionTextButton(enabled = enabled, onClick = { manage(record) }) { Text(stringResource(R.string.futox_seq_manage)) } }
-                        item { CollectionTextButton(enabled = enabled, onClick = { if (authorized() && !busy && !searchActive()) { LocalStickers.playbackRequests.stopOwner(parentOpen); restoration.clear(); searchGeneration++; editingSearch = true; selected = null } }) {
-                            Text(stringResource(R.string.settings_search_menu_title)) } }
                         if (term.isNotEmpty() && !editingSearch) item { CollectionTextButton(enabled = !busy, onClick = { if (authorized()) { restoration.clear(); search.value = "" } }) {
                             Text(stringResource(R.string.futox_sticker_panel_clear)) } }
                         if (error) item { CollectionTextButton(enabled = enabled, onClick = { if (authorized() && !busy) revision++ }) { Text(stringResource(R.string.futox_panel_retry)) } }
                     }
                 }
-                if (nativeEditorStatus != null) item(key = "instagram-status", span = { GridItemSpan(maxLineSpan) }) {
+                if (record == null && nativeEditorStatus != null) item(key = "instagram-status", span = { GridItemSpan(maxLineSpan) }) {
                     CollectionOutlinedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(CollectionSpacing.medium), verticalArrangement = Arrangement.spacedBy(CollectionSpacing.small)) {
                             Text(stringResource(R.string.futox_ig_status_title), style = MaterialTheme.typography.titleSmall)
@@ -477,8 +490,6 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                     item(key = "detail-${record.id}", span = { GridItemSpan(maxLineSpan) }) {
                         CollectionOutlinedCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(CollectionSpacing.medium), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(data?.details(record.id)?.label.orEmpty().ifBlank { stickerDescription(record) },
-                                    modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(collectionDisplayFragment(stickerDescription(record)), style = MaterialTheme.typography.labelMedium)
                                 StickerPreview(manager, record, StickerLimits.PREVIEW_EDGE, Modifier.fillMaxWidth(),
                                     previewHeight = geometry.previewEdge(minOf(220f, geometry.height * 0.45f)).dp, animationControls = enabled, decorative = false, authorized = ::sessionAuthorized, playbackOwner = parentOpen)
@@ -540,7 +551,7 @@ private fun StickerPanel(manager: KeyboardManagerForAction, target: StickerTarge
                         }
                     }
                 }
-            }
+            } }
         }
     }
 }

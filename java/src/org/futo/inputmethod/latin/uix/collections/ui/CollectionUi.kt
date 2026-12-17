@@ -53,6 +53,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -176,6 +179,7 @@ abstract class PrivateCollectionActivity : ComponentActivity() {
 }
 
 /** A fixed, accessible heading and back action; child screens choose their own scrolling strategy. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun CollectionScreen(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     CollectionViewport(modifier.fillMaxSize()) { geometry ->
@@ -185,11 +189,15 @@ fun CollectionScreen(title: String, onBack: () -> Unit, modifier: Modifier = Mod
                     Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = geometry.spacing.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.Top
                 ) {
-                    CollectionIconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_keyboard_modes_go_back))
+                    val backLabel = stringResource(R.string.action_keyboard_modes_go_back)
+                    CollectionIconButton(onClick = onBack, modifier = Modifier.semantics {
+                        contentDescription = backLabel
+                        testTag = "FutoxCollectionBack"; testTagsAsResourceId = true
+                    }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, null)
                     }
                     Text(title, Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 8.dp)
-                        .semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                        .semantics { heading(); testTag = "FutoxCollectionTitle"; testTagsAsResourceId = true }, style = MaterialTheme.typography.titleLarge)
                 }
             }
             Column(Modifier.fillMaxWidth().weight(1f), content = content)

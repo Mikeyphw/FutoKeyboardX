@@ -89,6 +89,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.AnnotatedString
@@ -544,6 +545,7 @@ fun RowScope.SuggestionItems(words: SuggestedWords, onClick: (i: Int) -> Unit, o
 @OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LazyItemScope.ActionItem(idx: Int, action: Action, onSelect: (Action) -> Unit, onLongSelect: (Action) -> Unit) {
+    val actionLabel = stringResource(action.name)
     val width = 56.dp
 
     val modifier = Modifier
@@ -554,13 +556,13 @@ fun LazyItemScope.ActionItem(idx: Int, action: Action, onSelect: (Action) -> Uni
 
     Box(modifier = modifier
         .clip(CircleShape)
-        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true }
+        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true; contentDescription = actionLabel }
         .combinedClickable(
             onLongClick = action.altPressImpl?.let { { onLongSelect(action) } },
             onClick = { onSelect(action) }), contentAlignment = Center) {
         Icon(
             painter = painterResource(id = action.icon),
-            contentDescription = stringResource(action.name),
+            contentDescription = null,
             tint = contentCol,
             modifier = Modifier.size(20.dp),
         )
@@ -570,6 +572,7 @@ fun LazyItemScope.ActionItem(idx: Int, action: Action, onSelect: (Action) -> Uni
 @OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (Action) -> Unit) {
+    val actionLabel = stringResource(action.name)
     val bgCol = LocalKeyboardScheme.current.keyboardContainer
     val fgCol = LocalKeyboardScheme.current.onKeyboardContainer
 
@@ -588,7 +591,7 @@ fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (A
             )
         }
         .clip(CircleShape)
-        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true }
+        .semantics { testTag = "FutoxAction_${action.name}"; testTagsAsResourceId = true; contentDescription = actionLabel }
         .combinedClickable(onLongClick = action.altPressImpl?.let { { onLongSelect(action) } }) {
             onSelect(
                 action
@@ -598,7 +601,7 @@ fun ActionItemSmall(action: Action, onSelect: (Action) -> Unit, onLongSelect: (A
     ) {
         Icon(
             painter = painterResource(id = action.icon),
-            contentDescription = stringResource(action.name),
+            contentDescription = null,
             tint = fgCol,
             modifier = Modifier.size(16.dp)
         )
